@@ -129,28 +129,372 @@
   "exercises": [],
   "skills": [
     {
-      "title": "CNC Milling",
-      "status": "not-assessed"
+      "id": "machining-1",
+      "category": "machining",
+      "title": {
+        "en": "CNC Milling",
+        "ro": "Frezare CNC"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
     },
     {
-      "title": "CNC Turning",
-      "status": "not-assessed"
+      "id": "machining-2",
+      "category": "machining",
+      "title": {
+        "en": "CNC Turning",
+        "ro": "Strunjire CNC"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
     },
     {
-      "title": "G-code",
-      "status": "not-assessed"
+      "id": "machining-3",
+      "category": "machining",
+      "title": {
+        "en": "Machine Setup",
+        "ro": "Reglarea mașinii"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
     },
     {
-      "title": "CAD/CAM",
-      "status": "not-assessed"
+      "id": "machining-4",
+      "category": "machining",
+      "title": {
+        "en": "Cutting Tools",
+        "ro": "Scule așchietoare"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
     },
     {
-      "title": "Metrology",
-      "status": "not-assessed"
+      "id": "programming-1",
+      "category": "programming",
+      "title": {
+        "en": "G-code & M-code",
+        "ro": "Coduri G și M"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
     },
     {
-      "title": "Machine Setup",
-      "status": "not-assessed"
+      "id": "programming-2",
+      "category": "programming",
+      "title": {
+        "en": "Coordinate Systems",
+        "ro": "Sisteme de coordonate"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "programming-3",
+      "category": "programming",
+      "title": {
+        "en": "Tool & Work Offsets",
+        "ro": "Corecții de sculă și origine"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "programming-4",
+      "category": "programming",
+      "title": {
+        "en": "CNC Simulation",
+        "ro": "Simulare CNC"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "cadcam-1",
+      "category": "cadcam",
+      "title": {
+        "en": "CAD Modelling",
+        "ro": "Modelare CAD"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "cadcam-2",
+      "category": "cadcam",
+      "title": {
+        "en": "CAM Programming",
+        "ro": "Programare CAM"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "cadcam-3",
+      "category": "cadcam",
+      "title": {
+        "en": "Toolpath Simulation",
+        "ro": "Simularea traiectoriilor"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "quality-1",
+      "category": "quality",
+      "title": {
+        "en": "Engineering Drawings",
+        "ro": "Desene tehnice"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "quality-2",
+      "category": "quality",
+      "title": {
+        "en": "Precision Measurement",
+        "ro": "Măsurători de precizie"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "quality-3",
+      "category": "quality",
+      "title": {
+        "en": "GD&T",
+        "ro": "Toleranțe geometrice"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "quality-4",
+      "category": "quality",
+      "title": {
+        "en": "Quality Inspection",
+        "ro": "Inspecția calității"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "controls-1",
+      "category": "controls",
+      "title": {
+        "en": "Haas",
+        "ro": "Haas"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "controls-2",
+      "category": "controls",
+      "title": {
+        "en": "Fanuc",
+        "ro": "Fanuc"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "controls-3",
+      "category": "controls",
+      "title": {
+        "en": "Siemens",
+        "ro": "Siemens"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "controls-4",
+      "category": "controls",
+      "title": {
+        "en": "Heidenhain",
+        "ro": "Heidenhain"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "safety-1",
+      "category": "safety",
+      "title": {
+        "en": "Machine Safety",
+        "ro": "Siguranța mașinilor"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "safety-2",
+      "category": "safety",
+      "title": {
+        "en": "Materials",
+        "ro": "Materiale"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
+    },
+    {
+      "id": "safety-3",
+      "category": "safety",
+      "title": {
+        "en": "Cutting Principles",
+        "ro": "Principii de așchiere"
+      },
+      "level": 0,
+      "status": "not-assessed",
+      "certified": false,
+      "evidence": [],
+      "assessmentDate": null
     }
-  ]
+  ],
+  "skillCategories": [
+    {
+      "id": "machining",
+      "title": {
+        "en": "Machining & Operations",
+        "ro": "Prelucrare și operare"
+      }
+    },
+    {
+      "id": "programming",
+      "title": {
+        "en": "CNC Programming",
+        "ro": "Programare CNC"
+      }
+    },
+    {
+      "id": "cadcam",
+      "title": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      }
+    },
+    {
+      "id": "quality",
+      "title": {
+        "en": "Quality & Metrology",
+        "ro": "Calitate și metrologie"
+      }
+    },
+    {
+      "id": "controls",
+      "title": {
+        "en": "CNC Control Systems",
+        "ro": "Sisteme de comandă CNC"
+      }
+    },
+    {
+      "id": "safety",
+      "title": {
+        "en": "Safety & Manufacturing",
+        "ro": "Siguranță și fabricație"
+      }
+    }
+  ],
+  "transferableSkills": [
+    {
+      "title": {
+        "en": "Industrial Machine Programming",
+        "ro": "Programarea mașinilor industriale"
+      },
+      "context": "STOLL CMS"
+    },
+    {
+      "title": {
+        "en": "Machine Setup",
+        "ro": "Reglarea mașinilor"
+      },
+      "context": "STOLL CMS"
+    },
+    {
+      "title": {
+        "en": "Industrial Software",
+        "ro": "Software industrial"
+      },
+      "context": "M1plus"
+    },
+    {
+      "title": {
+        "en": "Machine Troubleshooting",
+        "ro": "Diagnosticarea mașinilor"
+      },
+      "context": "STOLL CMS"
+    },
+    {
+      "title": {
+        "en": "Production Operations",
+        "ro": "Operațiuni de producție"
+      },
+      "context": "Industrial production"
+    }
+  ],
+  "skillsUpdated": "2026-12-19"
 }
