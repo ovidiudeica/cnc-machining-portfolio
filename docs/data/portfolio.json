@@ -1387,8 +1387,7 @@
         }
       ],
       "stageIds": [
-        "STAGE-01",
-        "STAGE-04"
+        "STAGE-01"
       ]
     },
     {
@@ -1896,8 +1895,7 @@
         }
       ],
       "stageIds": [
-        "STAGE-01",
-        "STAGE-04"
+        "STAGE-01"
       ]
     },
     {
@@ -2376,8 +2374,7 @@
         }
       ],
       "stageIds": [
-        "STAGE-01",
-        "STAGE-02"
+        "STAGE-01"
       ]
     },
     {
@@ -2536,8 +2533,7 @@
         }
       ],
       "stageIds": [
-        "STAGE-02",
-        "STAGE-03"
+        "STAGE-02"
       ]
     },
     {
@@ -2737,8 +2733,7 @@
         }
       ],
       "stageIds": [
-        "STAGE-02",
-        "STAGE-03"
+        "STAGE-02"
       ]
     },
     {
@@ -3061,9 +3056,7 @@
         }
       ],
       "stageIds": [
-        "STAGE-01",
-        "STAGE-03",
-        "STAGE-04"
+        "STAGE-01"
       ]
     },
     {
@@ -3215,8 +3208,1099 @@
         }
       ],
       "stageIds": [
-        "STAGE-01",
+        "STAGE-01"
+      ]
+    },
+    {
+      "id": "operator-controls",
+      "title": {
+        "en": "Machine Controls & Production Operation",
+        "ro": "Comenzi și operare în producție"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-01"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "operator-controls-01",
+          "title": {
+            "en": "Panel and operating modes",
+            "ro": "Panou și moduri de operare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of panel and operating modes in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Panou și moduri de operare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "operator-controls-02",
+          "title": {
+            "en": "Approved job and setup checks",
+            "ro": "Verificarea lucrării și reglajului aprobat"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of approved job and setup checks in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea lucrării și reglajului aprobat» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "operator-controls-03",
+          "title": {
+            "en": "Machine status and alarms",
+            "ro": "Starea mașinii și alarme"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of machine status and alarms in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Starea mașinii și alarme» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "operator-controls-04",
+          "title": {
+            "en": "Cycle monitoring",
+            "ro": "Monitorizarea ciclului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of cycle monitoring in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Monitorizarea ciclului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "operator-controls-05",
+          "title": {
+            "en": "Safe loading and unloading",
+            "ro": "Încărcare și descărcare în siguranță"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of safe loading and unloading in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Încărcare și descărcare în siguranță» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "operator-controls-06",
+          "title": {
+            "en": "Shift handover and escalation",
+            "ro": "Predarea schimbului și escaladare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of shift handover and escalation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Predarea schimbului și escaladare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setter-tooling",
+      "title": {
+        "en": "Tool Setup & Offsets",
+        "ro": "Reglarea sculelor și corecții"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
         "STAGE-02"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "setter-tooling-01",
+          "title": {
+            "en": "Toolholder compatibility",
+            "ro": "Compatibilitatea portsculelor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of toolholder compatibility in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Compatibilitatea portsculelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-tooling-02",
+          "title": {
+            "en": "Tool assembly and inspection",
+            "ro": "Asamblarea și inspecția sculelor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of tool assembly and inspection in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Asamblarea și inspecția sculelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-tooling-03",
+          "title": {
+            "en": "Tool measurement principles",
+            "ro": "Principii de măsurare a sculelor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of tool measurement principles in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Principii de măsurare a sculelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-tooling-04",
+          "title": {
+            "en": "Length and radius offsets",
+            "ro": "Corecții de lungime și rază"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of length and radius offsets in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Corecții de lungime și rază» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-tooling-05",
+          "title": {
+            "en": "Turning tool geometry offsets",
+            "ro": "Corecții geometrice la strunjire"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of turning tool geometry offsets in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Corecții geometrice la strunjire» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-tooling-06",
+          "title": {
+            "en": "Wear compensation and authorisation",
+            "ro": "Compensarea uzurii și autorizare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of wear compensation and authorisation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Compensarea uzurii și autorizare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setter-proving",
+      "title": {
+        "en": "Setup Verification & First-off",
+        "ro": "Verificarea reglajului și prima piesă"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-02"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "setter-proving-01",
+          "title": {
+            "en": "Setup documentation",
+            "ro": "Documentația de reglaj"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of setup documentation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Documentația de reglaj» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-proving-02",
+          "title": {
+            "en": "Work origin verification",
+            "ro": "Verificarea originii piesei"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of work origin verification in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea originii piesei» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-proving-03",
+          "title": {
+            "en": "Clearance and collision review",
+            "ro": "Verificarea degajărilor și coliziunilor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of clearance and collision review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea degajărilor și coliziunilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-proving-04",
+          "title": {
+            "en": "Supervised program proving",
+            "ro": "Validarea supravegheată a programului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of supervised program proving in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Validarea supravegheată a programului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-proving-05",
+          "title": {
+            "en": "First-off acceptance",
+            "ro": "Acceptarea primei piese"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of first-off acceptance in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Acceptarea primei piese» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "setter-proving-06",
+          "title": {
+            "en": "Fault diagnosis and escalation",
+            "ro": "Diagnosticare și escaladare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of fault diagnosis and escalation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Diagnosticare și escaladare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "program-basics",
+      "title": {
+        "en": "NC Language & Program Structure",
+        "ro": "Limbaj NC și structura programului"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-03"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "program-basics-01",
+          "title": {
+            "en": "Blocks and addresses",
+            "ro": "Blocuri și adrese"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of blocks and addresses in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Blocuri și adrese» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-basics-02",
+          "title": {
+            "en": "Modal groups",
+            "ro": "Grupuri modale"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of modal groups in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Grupuri modale» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-basics-03",
+          "title": {
+            "en": "Units and planes",
+            "ro": "Unități și plane"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of units and planes in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Unități și plane» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-basics-04",
+          "title": {
+            "en": "Absolute and incremental programming",
+            "ro": "Programare absolută și incrementală"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of absolute and incremental programming in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Programare absolută și incrementală» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-basics-05",
+          "title": {
+            "en": "Linear and circular interpolation",
+            "ro": "Interpolare liniară și circulară"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of linear and circular interpolation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Interpolare liniară și circulară» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-basics-06",
+          "title": {
+            "en": "Controller-specific documentation",
+            "ro": "Documentația specifică comenzii"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of controller-specific documentation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Documentația specifică comenzii» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "program-mill",
+      "title": {
+        "en": "Manual Milling Programming",
+        "ro": "Programare manuală pentru frezare"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-03"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "program-mill-01",
+          "title": {
+            "en": "Program planning",
+            "ro": "Planificarea programului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of program planning in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Planificarea programului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-mill-02",
+          "title": {
+            "en": "Tool and work offset calls",
+            "ro": "Apelarea corecțiilor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of tool and work offset calls in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Apelarea corecțiilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-mill-03",
+          "title": {
+            "en": "Face and contour paths",
+            "ro": "Traiectorii de planare și contur"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of face and contour paths in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Traiectorii de planare și contur» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-mill-04",
+          "title": {
+            "en": "Hole-making cycles",
+            "ro": "Cicluri de găurire"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of hole-making cycles in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Cicluri de găurire» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-mill-05",
+          "title": {
+            "en": "Cutter compensation concepts",
+            "ro": "Compensarea razei sculei"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of cutter compensation concepts in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Compensarea razei sculei» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-mill-06",
+          "title": {
+            "en": "Milling program review",
+            "ro": "Verificarea programului de frezare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of milling program review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea programului de frezare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "program-lathe",
+      "title": {
+        "en": "Manual Turning Programming",
+        "ro": "Programare manuală pentru strunjire"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-03"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "program-lathe-01",
+          "title": {
+            "en": "Lathe coordinate conventions",
+            "ro": "Convenții de coordonate la strung"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of lathe coordinate conventions in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Convenții de coordonate la strung» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-lathe-02",
+          "title": {
+            "en": "Facing and diameter paths",
+            "ro": "Traiectorii de planare și diametru"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of facing and diameter paths in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Traiectorii de planare și diametru» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-lathe-03",
+          "title": {
+            "en": "Roughing and finishing cycles",
+            "ro": "Cicluri de degroșare și finisare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of roughing and finishing cycles in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Cicluri de degroșare și finisare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-lathe-04",
+          "title": {
+            "en": "Grooving and threading concepts",
+            "ro": "Principii de canelare și filetare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of grooving and threading concepts in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Principii de canelare și filetare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-lathe-05",
+          "title": {
+            "en": "Spindle and feed modes",
+            "ro": "Moduri de turație și avans"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of spindle and feed modes in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Moduri de turație și avans» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-lathe-06",
+          "title": {
+            "en": "Turning program review",
+            "ro": "Verificarea programului de strunjire"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of turning program review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea programului de strunjire» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "program-verify",
+      "title": {
+        "en": "Program Verification & Simulation",
+        "ro": "Verificarea și simularea programelor"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-03"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "program-verify-01",
+          "title": {
+            "en": "Subprograms and repetition",
+            "ro": "Subprograme și repetare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of subprograms and repetition in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Subprograme și repetare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-verify-02",
+          "title": {
+            "en": "Program revision control",
+            "ro": "Controlul reviziilor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of program revision control in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Controlul reviziilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-verify-03",
+          "title": {
+            "en": "Static code review",
+            "ro": "Analiza statică a codului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of static code review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Analiza statică a codului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-verify-04",
+          "title": {
+            "en": "Virtual toolpath verification",
+            "ro": "Verificarea virtuală a traiectoriei"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of virtual toolpath verification in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea virtuală a traiectoriei» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-verify-05",
+          "title": {
+            "en": "Collision and limit checks",
+            "ro": "Verificarea coliziunilor și limitelor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of collision and limit checks in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea coliziunilor și limitelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "program-verify-06",
+          "title": {
+            "en": "Reviewed programming assignment",
+            "ro": "Lucrare de programare verificată"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of reviewed programming assignment in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Lucrare de programare verificată» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cad-model",
+      "title": {
+        "en": "CAD Modelling",
+        "ro": "Modelare CAD"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-04"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "cad-model-01",
+          "title": {
+            "en": "Sketch constraints",
+            "ro": "Constrângeri de schiță"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of sketch constraints in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Constrângeri de schiță» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cad-model-02",
+          "title": {
+            "en": "Parametric features",
+            "ro": "Caracteristici parametrice"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of parametric features in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Caracteristici parametrice» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cad-model-03",
+          "title": {
+            "en": "Part modelling",
+            "ro": "Modelarea pieselor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of part modelling in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Modelarea pieselor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cad-model-04",
+          "title": {
+            "en": "Drawing generation",
+            "ro": "Generarea desenelor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of drawing generation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Generarea desenelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cad-model-05",
+          "title": {
+            "en": "Model revision management",
+            "ro": "Gestionarea reviziilor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of model revision management in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Gestionarea reviziilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cad-model-06",
+          "title": {
+            "en": "CAD project review",
+            "ro": "Verificarea proiectului CAD"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of cad project review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea proiectului CAD» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cam-mill",
+      "title": {
+        "en": "CAM Milling",
+        "ro": "CAM pentru frezare"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-04"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "cam-mill-01",
+          "title": {
+            "en": "Stock and setup definition",
+            "ro": "Definirea semifabricatului și reglajului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of stock and setup definition in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Definirea semifabricatului și reglajului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-mill-02",
+          "title": {
+            "en": "Tool libraries",
+            "ro": "Biblioteci de scule"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of tool libraries in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Biblioteci de scule» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-mill-03",
+          "title": {
+            "en": "2D toolpaths",
+            "ro": "Traiectorii 2D"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of 2d toolpaths in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Traiectorii 2D» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-mill-04",
+          "title": {
+            "en": "Pocket and contour strategies",
+            "ro": "Strategii pentru cavități și contururi"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of pocket and contour strategies in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Strategii pentru cavități și contururi» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-mill-05",
+          "title": {
+            "en": "3D toolpath concepts",
+            "ro": "Principii de traiectorii 3D"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of 3d toolpath concepts in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Principii de traiectorii 3D» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-mill-06",
+          "title": {
+            "en": "Virtual milling project",
+            "ro": "Proiect virtual de frezare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of virtual milling project in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Proiect virtual de frezare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cam-lathe",
+      "title": {
+        "en": "CAM Turning",
+        "ro": "CAM pentru strunjire"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-04"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "cam-lathe-01",
+          "title": {
+            "en": "Turning setup definition",
+            "ro": "Definirea reglajului de strunjire"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of turning setup definition in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Definirea reglajului de strunjire» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-lathe-02",
+          "title": {
+            "en": "Tool orientation",
+            "ro": "Orientarea sculelor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of tool orientation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Orientarea sculelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-lathe-03",
+          "title": {
+            "en": "Roughing strategies",
+            "ro": "Strategii de degroșare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of roughing strategies in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Strategii de degroșare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-lathe-04",
+          "title": {
+            "en": "Finishing strategies",
+            "ro": "Strategii de finisare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of finishing strategies in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Strategii de finisare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-lathe-05",
+          "title": {
+            "en": "Groove and thread strategies",
+            "ro": "Strategii de canelare și filetare"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of groove and thread strategies in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Strategii de canelare și filetare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-lathe-06",
+          "title": {
+            "en": "Virtual turning project",
+            "ro": "Proiect virtual de strunjire"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of virtual turning project in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Proiect virtual de strunjire» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cam-verify",
+      "title": {
+        "en": "Post-processing & Digital Verification",
+        "ro": "Postprocesare și verificare digitală"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-04"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "cam-verify-01",
+          "title": {
+            "en": "Machine and post selection",
+            "ro": "Selectarea mașinii și postprocesorului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of machine and post selection in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Selectarea mașinii și postprocesorului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-verify-02",
+          "title": {
+            "en": "Postprocessed code review",
+            "ro": "Verificarea codului postprocesat"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of postprocessed code review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea codului postprocesat» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-verify-03",
+          "title": {
+            "en": "Stock simulation",
+            "ro": "Simularea semifabricatului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of stock simulation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Simularea semifabricatului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-verify-04",
+          "title": {
+            "en": "Collision limitations",
+            "ro": "Limitările verificării coliziunilor"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of collision limitations in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Limitările verificării coliziunilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-verify-05",
+          "title": {
+            "en": "Setup sheets and documentation",
+            "ro": "Fișe de reglaj și documentație"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of setup sheets and documentation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Fișe de reglaj și documentație» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "cam-verify-06",
+          "title": {
+            "en": "Integrated virtual assignment",
+            "ro": "Lucrare virtuală integrată"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of integrated virtual assignment in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Lucrare virtuală integrată» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
+      ]
+    },
+    {
+      "id": "advanced-machining",
+      "title": {
+        "en": "Advanced Machining & Optimisation",
+        "ro": "Prelucrare avansată și optimizare"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Planned specialist module. Full learning materials will be developed during training.",
+        "ro": "Modul specializat planificat. Materialele complete vor fi dezvoltate pe parcursul formării."
+      },
+      "stageIds": [
+        "STAGE-04"
+      ],
+      "skillIds": [],
+      "links": [],
+      "lessons": [
+        {
+          "id": "advanced-machining-01",
+          "title": {
+            "en": "Indexed machining concepts",
+            "ro": "Principii de prelucrare indexată"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of indexed machining concepts in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Principii de prelucrare indexată» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "advanced-machining-02",
+          "title": {
+            "en": "Simultaneous multi-axis concepts",
+            "ro": "Principii de prelucrare multiaxială simultană"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of simultaneous multi-axis concepts in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Principii de prelucrare multiaxială simultană» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "advanced-machining-03",
+          "title": {
+            "en": "Process capability review",
+            "ro": "Analiza capabilității procesului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of process capability review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Analiza capabilității procesului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "advanced-machining-04",
+          "title": {
+            "en": "Tool life and cycle analysis",
+            "ro": "Analiza duratei sculei și ciclului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of tool life and cycle analysis in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Analiza duratei sculei și ciclului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "advanced-machining-05",
+          "title": {
+            "en": "Controlled process improvement",
+            "ro": "Îmbunătățirea controlată a procesului"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of controlled process improvement in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Îmbunătățirea controlată a procesului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        },
+        {
+          "id": "advanced-machining-06",
+          "title": {
+            "en": "Capstone project review",
+            "ro": "Evaluarea proiectului final"
+          },
+          "status": "planned",
+          "body": {
+            "en": "Learning objective: explain and apply the principles of capstone project review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+            "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Evaluarea proiectului final» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+          }
+        }
       ]
     }
   ],
@@ -10257,7 +11341,8 @@
         "tools",
         "metrology",
         "operations",
-        "quality"
+        "quality",
+        "operator-controls"
       ],
       "courseIds": [
         "CNC-HAS-001",
@@ -10330,8 +11415,17 @@
             "en": "Quality Control",
             "ro": "Controlul calității"
           }
+        },
+        {
+          "url": "training.html?stage=STAGE-01&module=operator-controls",
+          "title": {
+            "en": "Machine Controls & Production Operation",
+            "ro": "Comenzi și operare în producție"
+          }
         }
-      ]
+      ],
+      "prerequisiteStageIds": [],
+      "referenceModuleIds": []
     },
     {
       "id": "STAGE-02",
@@ -10348,8 +11442,8 @@
         "workholding",
         "coordinates",
         "parameters",
-        "tools",
-        "quality"
+        "setter-tooling",
+        "setter-proving"
       ],
       "courseIds": [
         "CNC-NSCG-001",
@@ -10382,19 +11476,27 @@
           }
         },
         {
-          "url": "training.html?stage=STAGE-02&module=tools",
+          "url": "training.html?stage=STAGE-02&module=setter-tooling",
           "title": {
-            "en": "Cutting Tools",
-            "ro": "Scule așchietoare"
+            "en": "Tool Setup & Offsets",
+            "ro": "Reglarea sculelor și corecții"
           }
         },
         {
-          "url": "training.html?stage=STAGE-02&module=quality",
+          "url": "training.html?stage=STAGE-02&module=setter-proving",
           "title": {
-            "en": "Quality Control",
-            "ro": "Controlul calității"
+            "en": "Setup Verification & First-off",
+            "ro": "Verificarea reglajului și prima piesă"
           }
         }
+      ],
+      "prerequisiteStageIds": [
+        "STAGE-01"
+      ],
+      "referenceModuleIds": [
+        "tools",
+        "quality",
+        "metrology"
       ]
     },
     {
@@ -10409,9 +11511,10 @@
         "ro": "Dezvoltă și verifică programe specifice comenzii, cicluri și dovezi de simulare."
       },
       "moduleIds": [
-        "coordinates",
-        "parameters",
-        "operations"
+        "program-basics",
+        "program-mill",
+        "program-lathe",
+        "program-verify"
       ],
       "courseIds": [],
       "assessmentGate": {
@@ -10420,26 +11523,41 @@
       },
       "links": [
         {
-          "url": "training.html?stage=STAGE-03&module=coordinates",
+          "url": "training.html?stage=STAGE-03&module=program-basics",
           "title": {
-            "en": "Coordinate Systems",
-            "ro": "Sisteme de coordonate"
+            "en": "NC Language & Program Structure",
+            "ro": "Limbaj NC și structura programului"
           }
         },
         {
-          "url": "training.html?stage=STAGE-03&module=parameters",
+          "url": "training.html?stage=STAGE-03&module=program-mill",
           "title": {
-            "en": "Cutting Parameters",
-            "ro": "Parametri de așchiere"
+            "en": "Manual Milling Programming",
+            "ro": "Programare manuală pentru frezare"
           }
         },
         {
-          "url": "training.html?stage=STAGE-03&module=operations",
+          "url": "training.html?stage=STAGE-03&module=program-lathe",
           "title": {
-            "en": "Milling & Turning Principles",
-            "ro": "Principiile frezării și strunjirii"
+            "en": "Manual Turning Programming",
+            "ro": "Programare manuală pentru strunjire"
+          }
+        },
+        {
+          "url": "training.html?stage=STAGE-03&module=program-verify",
+          "title": {
+            "en": "Program Verification & Simulation",
+            "ro": "Verificarea și simularea programelor"
           }
         }
+      ],
+      "prerequisiteStageIds": [
+        "STAGE-02"
+      ],
+      "referenceModuleIds": [
+        "coordinates",
+        "parameters",
+        "operations"
       ]
     },
     {
@@ -10454,9 +11572,11 @@
         "ro": "Modelează geometria, planifică traiectorii, simulează și verifică rezultatul postprocesării."
       },
       "moduleIds": [
-        "drawings",
-        "intro",
-        "operations"
+        "cad-model",
+        "cam-mill",
+        "cam-lathe",
+        "cam-verify",
+        "advanced-machining"
       ],
       "courseIds": [
         "CNC-TIT-001",
@@ -10468,27 +11588,66 @@
       },
       "links": [
         {
-          "url": "training.html?stage=STAGE-04&module=drawings",
+          "url": "training.html?stage=STAGE-04&module=cad-model",
           "title": {
-            "en": "Engineering Drawings",
-            "ro": "Desene tehnice"
+            "en": "CAD Modelling",
+            "ro": "Modelare CAD"
           }
         },
         {
-          "url": "training.html?stage=STAGE-04&module=intro",
+          "url": "training.html?stage=STAGE-04&module=cam-mill",
           "title": {
-            "en": "Introduction to CNC Machining",
-            "ro": "Introducere în prelucrarea CNC"
+            "en": "CAM Milling",
+            "ro": "CAM pentru frezare"
           }
         },
         {
-          "url": "training.html?stage=STAGE-04&module=operations",
+          "url": "training.html?stage=STAGE-04&module=cam-lathe",
           "title": {
-            "en": "Milling & Turning Principles",
-            "ro": "Principiile frezării și strunjirii"
+            "en": "CAM Turning",
+            "ro": "CAM pentru strunjire"
+          }
+        },
+        {
+          "url": "training.html?stage=STAGE-04&module=cam-verify",
+          "title": {
+            "en": "Post-processing & Digital Verification",
+            "ro": "Postprocesare și verificare digitală"
+          }
+        },
+        {
+          "url": "training.html?stage=STAGE-04&module=advanced-machining",
+          "title": {
+            "en": "Advanced Machining & Optimisation",
+            "ro": "Prelucrare avansată și optimizare"
           }
         }
+      ],
+      "prerequisiteStageIds": [
+        "STAGE-03"
+      ],
+      "referenceModuleIds": [
+        "drawings",
+        "operations",
+        "program-verify"
       ]
     }
-  ]
+  ],
+  "curriculum": {
+    "version": "5.1",
+    "date": "2026-12-19",
+    "scope": "Internal learning plan, not an accredited qualification. Planned topics are not completed learning materials.",
+    "lessonStandard": [
+      "objectives",
+      "theory",
+      "illustrations",
+      "worked examples",
+      "vocabulary",
+      "exercises",
+      "assessment",
+      "revision",
+      "references"
+    ],
+    "progressPolicy": "Count unique lesson IDs; theory completion is separate from supervised practical competence."
+  }
 }
