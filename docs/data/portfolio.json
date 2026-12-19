@@ -352,6 +352,32 @@
           }
         }
       ]
+    },
+    {
+      "id": "JRN-20261219-INTRO-03",
+      "date": "2026-12-19",
+      "title": {
+        "en": "Lesson 03 — Machine Types and Axes completed",
+        "ro": "Lecția 03 — Tipuri de mașini și axe finalizată"
+      },
+      "status": "completed",
+      "mode": {
+        "en": "Theory only",
+        "ro": "Doar teorie"
+      },
+      "body": {
+        "en": "Passed Attempt 04 with 10/10 (100%) after attempts of 70%, 60%, 70% and targeted remedial training. No physical competence or external certification assessed.",
+        "ro": "A promovat Attempt 04 cu 10/10 (100%) după încercări de 70%, 60%, 70% și consolidare individualizată. Fără evaluare practică sau certificare externă."
+      },
+      "links": [
+        {
+          "url": "training.html?stage=STAGE-01&module=intro&lesson=intro-03",
+          "title": {
+            "en": "Lesson 03",
+            "ro": "Lecția 03"
+          }
+        }
+      ]
     }
   ],
   "projects": [],
@@ -1980,7 +2006,7 @@
             "en": "Identify machine types and understand linear and rotary axes from an operator's perspective. Theory only.",
             "ro": "Identifică tipurile de mașini și înțelege axele liniare și rotative din perspectiva operatorului. Doar teorie."
           },
-          "status": "in-progress",
+          "status": "completed",
           "diagram": {
             "title": {
               "en": "Machine types",
@@ -2066,6 +2092,56 @@
               "body": {
                 "en": "Machine coordinates refer to the machine reference system. Work coordinates refer to a selected part datum. They are not interchangeable. Operators follow approved setup and report unexpected positions; do not change offsets or jog unfamiliar equipment without authorisation.",
                 "ro": "Coordonatele mașinii se raportează la sistemul de referință al mașinii. Coordonatele piesei se raportează la originea selectată a piesei. Nu sunt interschimbabile. Operatorii respectă reglajul aprobat și raportează pozițiile neașteptate; nu modifică originile sau deplasează echipamentul necunoscut fără autorizare."
+              }
+            },
+            {
+              "title": {
+                "en": "Remedial training 1 — Machine axes and selection",
+                "ro": "Consolidare 1 — Axe și alegerea mașinii"
+              },
+              "body": {
+                "en": "Z is parallel to the main spindle axis. Typical VMC: Z vertical; HMC: Y vertical, X transverse, Z axial. Basic lathe: X radial, Z axial. Choose turning for concentric shafts and bushes, milling for pockets and prismatic parts. Indexed 3+2 holds rotary orientation during cutting; simultaneous five-axis coordinates orientation and translation.",
+                "ro": "Z este paralelă cu axa arborelui principal. VMC tipic: Z verticală; HMC: Y verticală, X transversală, Z axială. Strung de bază: X radială, Z axială. Alege strunjirea pentru arbori și bucșe concentrice, frezarea pentru buzunare și piese prismatice. La 3+2 orientarea rotativă rămâne fixă în timpul așchierii; la cinci axe simultane se coordonează orientarea și translația."
+              }
+            },
+            {
+              "title": {
+                "en": "Remedial training 2 — Intensive practice",
+                "ro": "Consolidare 2 — Exerciții intensive"
+              },
+              "body": {
+                "en": "Identify axes by relative motion, not screen orientation. HMC axial holes use Z for depth, X and Y for positioning. Facing uses radial X; cylindrical turning and boring use longitudinal Z with X setting radial position.",
+                "ro": "Identifică axele după mișcarea relativă, nu orientarea pe ecran. La HMC găurile coaxiale folosesc Z pentru adâncime, X și Y pentru poziționare. Planarea folosește X radial; strunjirea cilindrică și alezarea folosesc Z longitudinal, cu X pentru poziția radială."
+              }
+            },
+            {
+              "title": {
+                "en": "Remedial training 3 — HMC",
+                "ro": "Consolidare 3 — HMC"
+              },
+              "body": {
+                "en": "For a conventional HMC, Z follows the horizontal spindle, Y is vertical and X is horizontal transverse. Two holes at the same height and depth differ in X; vertically aligned holes differ in Y; depth changes along Z.",
+                "ro": "La HMC convențional, Z urmează arborele orizontal, Y este verticală și X transversală orizontală. Două găuri la aceeași înălțime și adâncime diferă pe X; găurile suprapuse vertical diferă pe Y; adâncimea se modifică pe Z."
+              }
+            },
+            {
+              "title": {
+                "en": "Remedial training 4 — Linear and rotary axes, turning operations",
+                "ro": "Consolidare 4 — Axe liniare și rotative, operații de strunjire"
+              },
+              "body": {
+                "en": "X/Y/Z describe translations; A/B/C describe rotations about X/Y/Z respectively. Either tool or workpiece may move. Facing machines an end face using X. External cylindrical turning and boring use Z for longitudinal feed and X for radial positioning. Ordinary spindle rotation is not necessarily a controlled C axis.",
+                "ro": "X/Y/Z descriu translații; A/B/C descriu rotații în jurul X/Y/Z. Scula sau piesa poate executa mișcarea. Planarea prelucrează fața frontală folosind X. Strunjirea cilindrică exterioară și alezarea folosesc Z pentru avans longitudinal și X pentru poziția radială. Rotația obișnuită a arborelui nu implică neapărat o axă C controlată."
+              }
+            },
+            {
+              "title": {
+                "en": "Final remedial review",
+                "ro": "Recapitulare finală"
+              },
+              "body": {
+                "en": "The learner corrected HMC axial identification and boring radial positioning. Final unscored check confirmed Z/Y/X for HMC, X/Z for boring, and 3 mm radial removal for a bore enlarged from 30 to 36 mm.",
+                "ro": "Cursantul a corectat identificarea axei axiale HMC și poziția radială la alezare. Verificarea finală fără punctaj a confirmat Z/Y/X pentru HMC, X/Z pentru alezare și 3 mm îndepărtare radială la mărirea alezajului de la 30 la 36 mm."
               }
             }
           ],
@@ -2232,6 +2308,96 @@
               "answer": {
                 "en": "6 mm.",
                 "ro": "6 mm."
+              }
+            },
+            {
+              "question": {
+                "en": "HMC: two holes directly above one another; axis?",
+                "ro": "HMC: două găuri suprapuse vertical; axa?"
+              },
+              "answer": {
+                "en": "Y",
+                "ro": "Y"
+              }
+            },
+            {
+              "question": {
+                "en": "HMC: increase coaxial hole depth; axis?",
+                "ro": "HMC: mărește adâncimea găurii coaxiale; axa?"
+              },
+              "answer": {
+                "en": "Z",
+                "ro": "Z"
+              }
+            },
+            {
+              "question": {
+                "en": "HMC: horizontal transverse positioning; axis?",
+                "ro": "HMC: poziționare orizontală transversală; axa?"
+              },
+              "answer": {
+                "en": "X",
+                "ro": "X"
+              }
+            },
+            {
+              "question": {
+                "en": "Identify operation and feed axis for a flat end face.",
+                "ro": "Identifică operația și axa de avans pentru fața frontală."
+              },
+              "answer": {
+                "en": "Facing, X",
+                "ro": "Planare, X"
+              }
+            },
+            {
+              "question": {
+                "en": "Identify operation and feed axis for a constant external diameter.",
+                "ro": "Identifică operația și axa de avans pentru diametru exterior constant."
+              },
+              "answer": {
+                "en": "External turning, Z",
+                "ro": "Strunjire exterioară, Z"
+              }
+            },
+            {
+              "question": {
+                "en": "Identify radial positioning and axial feed for boring.",
+                "ro": "Identifică poziționarea radială și avansul axial la alezare."
+              },
+              "answer": {
+                "en": "X and Z",
+                "ro": "X și Z"
+              }
+            },
+            {
+              "question": {
+                "en": "Bush: OD 70 to 60, ID 20 to 30, length 55 to 50 mm. Identify operations, radial removals and final wall thickness.",
+                "ro": "Bucșă: OD 70 la 60, ID 20 la 30, lungime 55 la 50 mm. Identifică operațiile, îndepărtările radiale și grosimea finală."
+              },
+              "answer": {
+                "en": "Facing, external turning, boring; 5 mm each radial removal; wall 15 mm.",
+                "ro": "Planare, strunjire exterioară, alezare; câte 5 mm radial; perete 15 mm."
+              }
+            },
+            {
+              "question": {
+                "en": "Bore 30 to 36 mm: radial axis and removal?",
+                "ro": "Alezaj 30 la 36 mm: axa radială și îndepărtarea?"
+              },
+              "answer": {
+                "en": "X, 3 mm",
+                "ro": "X, 3 mm"
+              }
+            },
+            {
+              "question": {
+                "en": "Can a workpiece translate while a tool head rotates?",
+                "ro": "Poate piesa translata și capul portsculă roti?"
+              },
+              "answer": {
+                "en": "Yes, depending on machine kinematics.",
+                "ro": "Da, în funcție de cinematica mașinii."
               }
             }
           ],
@@ -2622,7 +2788,145 @@
               },
               "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 225\"><rect width=\"350\" height=\"225\" fill=\"#f8fafc\"/><rect x=\"25\" y=\"20\" width=\"300\" height=\"180\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><rect x=\"125\" y=\"55\" width=\"155\" height=\"100\" fill=\"#94a3b8\"/><path d=\"M45 180H110M45 180V115\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M125 155H195M125 155V85\" stroke=\"#0284c7\" stroke-width=\"2\"/><path d=\"M45 180L125 155\" stroke=\"#ca8a04\" stroke-dasharray=\"5 4\"/><g font-family=\"Arial\" font-size=\"12\" fill=\"#0f172a\"><text x=\"30\" y=\"214\">Machine zero</text><text x=\"135\" y=\"173\">Work zero</text><text x=\"170\" y=\"110\">Workpiece / Piesă</text></g></svg>"
             }
-          ]
+          ],
+          "assessmentAttempts": [
+            {
+              "attempt": 1,
+              "date": "2026-12-19",
+              "answers": [
+                "A",
+                "A",
+                "B",
+                "A",
+                "C",
+                "B",
+                "B",
+                "B",
+                "A",
+                "C"
+              ],
+              "answerKey": [
+                "A",
+                "B",
+                "C",
+                "A",
+                "C",
+                "B",
+                "D",
+                "B",
+                "A",
+                "C"
+              ],
+              "score": 7,
+              "maxScore": 10,
+              "mode": "Theory only",
+              "passed": false
+            },
+            {
+              "attempt": 2,
+              "date": "2026-12-19",
+              "answers": [
+                "B",
+                "B",
+                "B",
+                "B",
+                "C",
+                "B",
+                "A",
+                "D",
+                "C",
+                "C"
+              ],
+              "answerKey": [
+                "C",
+                "B",
+                "A",
+                "D",
+                "C",
+                "B",
+                "A",
+                "D",
+                "B",
+                "C"
+              ],
+              "score": 6,
+              "maxScore": 10,
+              "mode": "Theory only",
+              "passed": false
+            },
+            {
+              "attempt": 3,
+              "date": "2026-12-19",
+              "answers": [
+                "C",
+                "A",
+                "D",
+                "B",
+                "D",
+                "D",
+                "B",
+                "B",
+                "C",
+                "D"
+              ],
+              "answerKey": [
+                "C",
+                "A",
+                "D",
+                "B",
+                "C",
+                "A",
+                "D",
+                "B",
+                "C",
+                "D"
+              ],
+              "score": 7,
+              "maxScore": 10,
+              "mode": "Theory only",
+              "passed": false
+            },
+            {
+              "attempt": 4,
+              "date": "2026-12-19",
+              "answers": [
+                "B",
+                "D",
+                "A",
+                "C",
+                "B",
+                "D",
+                "A",
+                "C",
+                "D",
+                "B"
+              ],
+              "answerKey": [
+                "B",
+                "D",
+                "A",
+                "C",
+                "B",
+                "D",
+                "A",
+                "C",
+                "D",
+                "B"
+              ],
+              "score": 10,
+              "maxScore": 10,
+              "mode": "Theory only",
+              "passed": true
+            }
+          ],
+          "assessment": {
+            "date": "2026-12-19",
+            "type": "Multiple-choice knowledge check — Attempt 04",
+            "score": 10,
+            "maxScore": 10,
+            "mode": "Theory only"
+          },
+          "studyVersion": "Reconstructed remedial notes, not verbatim"
         },
         {
           "id": "intro-04",
