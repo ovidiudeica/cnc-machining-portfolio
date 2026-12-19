@@ -3299,7 +3299,7 @@
               "en": "A=(20,10), B=(60,40); Δ=(40,30).",
               "ro": "A=(20,10), B=(60,40); Δ=(40,30)."
             },
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g stroke=\"#94a3b8\" fill=\"none\"><path d=\"M100 250H580M100 250V35\"/><path d=\"M220 250V190H100M460 250V10H100\" stroke-dasharray=\"5 5\"/></g><path d=\"M220 190L460 10\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#a)\"/><g fill=\"#1d4ed8\"><circle cx=\"220\" cy=\"190\" r=\"6\"/><circle cx=\"460\" cy=\"10\" r=\"6\"/></g><text x=\"230\" y=\"210\">A (20,10)</text><text x=\"470\" y=\"30\">B (60,40)</text><text x=\"310\" y=\"140\">Δ (40,30)</text><text x=\"85\" y=\"270\">O</text></g></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 340\"><rect width=\"650\" height=\"340\" rx=\"12\" fill=\"#f8fafc\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M80 30V280H610\"/><path d=\"M200 220H440V40\" stroke=\"#64748b\" stroke-dasharray=\"6 5\"/><path d=\"M200 220L440 40\" stroke=\"#2563eb\" stroke-width=\"3\"/></g><g fill=\"#2563eb\"><circle cx=\"200\" cy=\"220\" r=\"6\"/><circle cx=\"440\" cy=\"40\" r=\"6\"/></g><g font-family=\"Arial\" font-size=\"16\" fill=\"#0f172a\"><text x=\"190\" y=\"245\">A (20,10)</text><text x=\"450\" y=\"40\">B (60,40)</text><text x=\"300\" y=\"245\">ΔX = 40</text><text x=\"450\" y=\"140\">ΔY = 30</text><text x=\"615\" y=\"285\">X</text><text x=\"65\" y=\"25\">Y</text><text x=\"60\" y=\"300\">0</text><text x=\"220\" y=\"320\">Equal axis scale / Scară egală</text></g></svg>"
           }
         },
         {
@@ -3496,10 +3496,10 @@
               "ro": "Concept de poziționare 3-2-1"
             },
             "caption": {
-              "en": "Conceptual contact points, not a fixture design.",
-              "ro": "Puncte de contact conceptuale, nu proiect de dispozitiv."
+              "en": "Separate views of three mutually perpendicular datum planes: three non-collinear primary contacts, two separated secondary contacts and one tertiary contact. Locators require appropriate restraint; not a fixture design.",
+              "ro": "Vederi separate ale celor trei plane de referință reciproc perpendiculare: trei contacte primare necoliniare, două contacte secundare separate și un contact terțiar. Poziționarea necesită fixare adecvată; nu este proiect de dispozitiv."
             },
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><path d=\"M150 95L430 95 530 155 250 155Z M150 95V205L250 265V155 M250 265H530V155\" fill=\"#cbd5e1\" stroke=\"#334155\" stroke-width=\"2\"/><g fill=\"#2563eb\"><circle cx=\"280\" cy=\"265\" r=\"8\"/><circle cx=\"390\" cy=\"265\" r=\"8\"/><circle cx=\"490\" cy=\"265\" r=\"8\"/></g><g fill=\"#16a34a\"><circle cx=\"150\" cy=\"135\" r=\"8\"/><circle cx=\"150\" cy=\"185\" r=\"8\"/></g><circle cx=\"530\" cy=\"205\" r=\"8\" fill=\"#dc2626\"/><text x=\"390\" y=\"290\">3</text><text x=\"120\" y=\"165\">2</text><text x=\"550\" y=\"210\">1</text></g></svg>"
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 300\"><rect width=\"650\" height=\"300\" rx=\"12\" fill=\"#f8fafc\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"#e2e8f0\"><rect x=\"25\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"235\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"445\" y=\"65\" width=\"180\" height=\"155\"/></g><g fill=\"#2563eb\"><circle cx=\"60\" cy=\"95\" r=\"9\"/><circle cx=\"175\" cy=\"95\" r=\"9\"/><circle cx=\"110\" cy=\"190\" r=\"9\"/></g><g fill=\"#16a34a\"><circle cx=\"270\" cy=\"145\" r=\"9\"/><circle cx=\"385\" cy=\"145\" r=\"9\"/></g><circle cx=\"535\" cy=\"145\" r=\"9\" fill=\"#dc2626\"/><g font-family=\"Arial\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"117\" y=\"40\">XY — primary / primar</text><text x=\"327\" y=\"40\">XZ — secondary / secundar</text><text x=\"535\" y=\"40\">YZ — tertiary / terțiar</text><text x=\"117\" y=\"250\">3 non-collinear points</text><text x=\"327\" y=\"250\">2 separated points</text><text x=\"535\" y=\"250\">1 point</text><text x=\"325\" y=\"280\">Three perpendicular datum planes / Trei plane de referință perpendiculare</text></g></svg>"
           }
         },
         {
@@ -12374,6 +12374,7 @@
     "progressPolicy": "Count unique lesson IDs; theory completion is separate from supervised practical competence.",
     "lessonStandardVersion": "5.2",
     "interactiveVersion": "5.3",
-    "websiteVersion": "5.4"
+    "websiteVersion": "5.4",
+    "qaVersion": "5.5"
   }
 }
