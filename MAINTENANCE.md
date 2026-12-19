@@ -23,3 +23,7 @@ Language preference persists in session storage. Update trainingPhase in portfol
 
 ## v2.2.0 — Technical content architecture
 Section records support optional stable id, bilingual title/body, course, module, mode, difficulty, control, objective, material, strategy, result, conclusion, issuer, credentialType, issued, image (url and bilingual alt), skillIds and links. Glossary definitions use bilingual definition objects. Lessons may have stable ids and links. Use skillIds to link to skills.html#<skill-id>; skill evidence links can point back to record or lesson anchors. Code records support syntax highlighting and NC download for learning purposes only; they are not approved machine programs. Filters currently use one section-specific field plus search. Do not add unverified achievements. Visual and interactive testing is outstanding.
+
+
+## v2.3.0 — QA
+Static review verified JSON parsing, 22 unique skill IDs, valid category references and levels. Corrected locale-stable filter values, accent-insensitive search and alphabet matching, lesson expansion state, malformed fragment handling and duplicate planned exercise suppression. Level 4 requires assessed physical CNC machine practice. Public URL extraction is not equivalent to interactive or visual browser testing. Desktop/mobile, keyboard interaction and performance checks remain pending.
