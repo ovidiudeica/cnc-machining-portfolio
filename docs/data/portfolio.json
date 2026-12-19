@@ -292,6 +292,36 @@
         "en": "Operator → Setter → Programmer → CAD/CAM Programmer. Stage 1 preparation agreed; coursework and practical assessment not yet confirmed.",
         "ro": "Operator → Reglor → Programator → Programator CAD/CAM. Pregătirea etapei 1 stabilită; studiul și evaluarea practică nu sunt încă confirmate."
       }
+    },
+    {
+      "id": "JRN-20261219-INTRO-01",
+      "date": "2026-12-19",
+      "title": {
+        "en": "Lesson 01 — What is CNC Machining? completed",
+        "ro": "Lecția 01 — Ce este prelucrarea CNC? finalizată"
+      },
+      "status": "completed",
+      "module": {
+        "en": "Module 01 — Introduction to CNC Machining",
+        "ro": "Modulul 01 — Introducere în prelucrarea CNC"
+      },
+      "mode": {
+        "en": "Theoretical knowledge check",
+        "ro": "Verificare teoretică"
+      },
+      "body": {
+        "en": "Completed the introductory lesson and answered all six multiple-choice questions correctly (6/6, 100%). Topics: CNC definition, milling, turning, setter responsibilities, subtractive manufacturing and factors affecting accuracy. No physical machining, independent operation or external certification assessed.",
+        "ro": "A finalizat lecția introductivă și a răspuns corect la toate cele șase întrebări grilă (6/6, 100%). Subiecte: definiția CNC, frezare, strunjire, responsabilitățile reglorului, fabricație subtractivă și factorii care influențează precizia. Nu au fost evaluate prelucrarea fizică, operarea independentă sau certificarea externă."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#intro-intro",
+          "title": {
+            "en": "Lesson 01",
+            "ro": "Lecția 01"
+          }
+        }
+      ]
     }
   ],
   "projects": [],
@@ -674,19 +704,26 @@
         "en": "Introduction to CNC Machining",
         "ro": "Introducere în prelucrarea CNC"
       },
-      "status": "planned",
+      "status": "in-progress",
       "lessons": [
         {
           "id": "intro-intro",
           "title": {
-            "en": "Core principles — introductory reference",
-            "ro": "Principii de bază — referință introductivă"
+            "en": "What is CNC Machining?",
+            "ro": "Ce este prelucrarea CNC?"
           },
           "body": {
             "en": "CNC uses numerical instructions to control machine motion and auxiliary functions. Milling generally rotates the cutting tool; turning generally rotates the workpiece.",
             "ro": "CNC utilizează instrucțiuni numerice pentru controlul mișcărilor și funcțiilor auxiliare. La frezare se rotește în general scula, iar la strunjire piesa."
           },
-          "status": "reference"
+          "status": "completed",
+          "assessment": {
+            "date": "2026-12-19",
+            "type": "Introductory multiple-choice knowledge check",
+            "score": 6,
+            "maxScore": 6,
+            "mode": "Theory only"
+          }
         },
         {
           "id": "intro-02",
@@ -9324,8 +9361,8 @@
     }
   ],
   "trainingPhase": {
-    "en": "Stage 1 — CNC Operator · preparation",
-    "ro": "Etapa 1 — Operator CNC · pregătire"
+    "en": "Stage 1 — CNC Operator · theoretical study in progress",
+    "ro": "Etapa 1 — Operator CNC · studiu teoretic în desfășurare"
   },
   "projectPlans": [
     {
@@ -9703,7 +9740,7 @@
         "en": "CNC Operator",
         "ro": "Operator CNC"
       },
-      "status": "identified",
+      "status": "in-progress",
       "body": {
         "en": "Safety, machine anatomy, drawings, materials, tools, production and inspection. Interpret basic commands; no independent setup assumed.",
         "ro": "Siguranță, anatomia mașinii, desene, materiale, scule, producție și inspecție. Interpretarea comenzilor de bază; fără a presupune reglaj independent."
