@@ -2419,7 +2419,12 @@
           ],
           "simulations": [
             "linear-axes",
-            "rotary-axes"
+            "rotary-axes",
+            "remedial-compare",
+            "remedial-hmc",
+            "remedial-holes",
+            "remedial-turn",
+            "remedial-diameter"
           ],
           "revisionQuiz": [
             {
@@ -2763,6 +2768,256 @@
                 "en": "6 mm.",
                 "ro": "6 mm."
               }
+            },
+            {
+              "question": {
+                "en": "VMC vertical retract",
+                "ro": "Retragere verticală VMC"
+              },
+              "answer": {
+                "en": "Z+",
+                "ro": "Z+"
+              }
+            },
+            {
+              "question": {
+                "en": "VMC front to back",
+                "ro": "VMC față-spate"
+              },
+              "answer": {
+                "en": "Y",
+                "ro": "Y"
+              }
+            },
+            {
+              "question": {
+                "en": "VMC lateral",
+                "ro": "VMC lateral"
+              },
+              "answer": {
+                "en": "X",
+                "ro": "X"
+              }
+            },
+            {
+              "question": {
+                "en": "HMC vertical",
+                "ro": "HMC vertical"
+              },
+              "answer": {
+                "en": "Y",
+                "ro": "Y"
+              }
+            },
+            {
+              "question": {
+                "en": "HMC spindle parallel",
+                "ro": "HMC paralel cu arborele"
+              },
+              "answer": {
+                "en": "Z",
+                "ro": "Z"
+              }
+            },
+            {
+              "question": {
+                "en": "HMC transverse",
+                "ro": "HMC transversal"
+              },
+              "answer": {
+                "en": "X",
+                "ro": "X"
+              }
+            },
+            {
+              "question": {
+                "en": "Lathe axial",
+                "ro": "Strung axial"
+              },
+              "answer": {
+                "en": "Z",
+                "ro": "Z"
+              }
+            },
+            {
+              "question": {
+                "en": "Lathe radial",
+                "ro": "Strung radial"
+              },
+              "answer": {
+                "en": "X",
+                "ro": "X"
+              }
+            },
+            {
+              "question": {
+                "en": "Rotation around X",
+                "ro": "Rotație în jurul X"
+              },
+              "answer": {
+                "en": "A",
+                "ro": "A"
+              }
+            },
+            {
+              "question": {
+                "en": "Rotation around Y",
+                "ro": "Rotație în jurul Y"
+              },
+              "answer": {
+                "en": "B",
+                "ro": "B"
+              }
+            },
+            {
+              "question": {
+                "en": "Rotation around Z",
+                "ro": "Rotație în jurul Z"
+              },
+              "answer": {
+                "en": "C",
+                "ro": "C"
+              }
+            },
+            {
+              "question": {
+                "en": "Stepped shaft",
+                "ro": "Arbore în trepte"
+              },
+              "answer": {
+                "en": "Turning / Strunjire",
+                "ro": "Turning / Strunjire"
+              }
+            },
+            {
+              "question": {
+                "en": "Pocketed plate",
+                "ro": "Placă cu buzunar"
+              },
+              "answer": {
+                "en": "3-axis milling / Frezare 3 axe",
+                "ro": "3-axis milling / Frezare 3 axe"
+              }
+            },
+            {
+              "question": {
+                "en": "Concentric bush",
+                "ro": "Bucșă concentrică"
+              },
+              "answer": {
+                "en": "Turning / Strunjire",
+                "ro": "Turning / Strunjire"
+              }
+            },
+            {
+              "question": {
+                "en": "Impeller with changing orientation",
+                "ro": "Rotor cu orientare variabilă"
+              },
+              "answer": {
+                "en": "Simultaneous 5-axis / 5 axe simultane",
+                "ro": "Simultaneous 5-axis / 5 axe simultane"
+              }
+            },
+            {
+              "question": {
+                "en": "Shaft with flats",
+                "ro": "Arbore cu fețe plane"
+              },
+              "answer": {
+                "en": "Mill-turn / Strunjire-frezare",
+                "ro": "Mill-turn / Strunjire-frezare"
+              }
+            },
+            {
+              "question": {
+                "en": "Fixed rotary orientation during cutting",
+                "ro": "Orientare rotativă fixă în așchiere"
+              },
+              "answer": {
+                "en": "3+2",
+                "ro": "3+2"
+              }
+            },
+            {
+              "question": {
+                "en": "Continuous coordinated orientation",
+                "ro": "Orientare coordonată continuu"
+              },
+              "answer": {
+                "en": "Simultaneous 5-axis / 5 axe simultane",
+                "ro": "Simultaneous 5-axis / 5 axe simultane"
+              }
+            },
+            {
+              "question": {
+                "en": "OD 70 to 60: radial removal",
+                "ro": "OD 70 la 60: îndepărtare radială"
+              },
+              "answer": {
+                "en": "5 mm",
+                "ro": "5 mm"
+              }
+            },
+            {
+              "question": {
+                "en": "ID 24 to 38: radial removal",
+                "ro": "ID 24 la 38: îndepărtare radială"
+              },
+              "answer": {
+                "en": "7 mm",
+                "ro": "7 mm"
+              }
+            },
+            {
+              "question": {
+                "en": "Facing a flange",
+                "ro": "Planarea unei flanșe"
+              },
+              "answer": {
+                "en": "X",
+                "ro": "X"
+              }
+            },
+            {
+              "question": {
+                "en": "Boring a longer cylinder",
+                "ro": "Alezarea unui cilindru mai lung"
+              },
+              "answer": {
+                "en": "Z",
+                "ro": "Z"
+              }
+            },
+            {
+              "question": {
+                "en": "Change bore diameter",
+                "ro": "Modificarea diametrului interior"
+              },
+              "answer": {
+                "en": "X",
+                "ro": "X"
+              }
+            },
+            {
+              "question": {
+                "en": "Straight table movement",
+                "ro": "Deplasare rectilinie masă"
+              },
+              "answer": {
+                "en": "Linear / Liniară",
+                "ro": "Linear / Liniară"
+              }
+            },
+            {
+              "question": {
+                "en": "Tilt spindle head",
+                "ro": "Înclinarea capului portsculă"
+              },
+              "answer": {
+                "en": "Rotary / Rotativă",
+                "ro": "Rotary / Rotativă"
+              }
             }
           ],
           "illustrations": [
@@ -2926,7 +3181,7 @@
             "maxScore": 10,
             "mode": "Theory only"
           },
-          "studyVersion": "Reconstructed remedial notes, not verbatim"
+          "studyVersion": "Reconstructed remedial archive; not a verbatim transcript"
         },
         {
           "id": "intro-04",
