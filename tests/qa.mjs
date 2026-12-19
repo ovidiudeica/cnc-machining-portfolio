@@ -15,3 +15,25 @@ assert(d.modules.every(m=>m.skillIds.length));
 s.set('test',{answer:3});storage.set('cnc-study-v57:test',JSON.stringify({answer:1}));assert.equal(s.get('test',{}).answer,3);
 
 const l3=lessons.find(l=>l.id==='intro-03');assert.equal(l3.status,'completed');assert.equal(l3.assessment.score,10);assert.deepEqual(l3.assessmentAttempts.map(a=>a.score),[7,6,7,10]);for(const a of l3.assessmentAttempts){assert.equal(a.answers.length,10);assert.equal(a.answerKey.length,10);assert.equal(a.answers.filter((v,i)=>v===a.answerKey[i]).length,a.score);assert.equal(a.passed,a.score>=8)}assert(d.journal.some(j=>j.id==='JRN-20261219-INTRO-03'));
+
+class MockElement {
+ constructor(){this.children=[];this.events={};this.value='';this.style={};}
+ append(...nodes){this.children.push(...nodes)}
+ replaceChildren(){this.children=[]}
+ setAttribute(){}
+ addEventListener(k,f){this.events[k]=f}
+}
+for(const lang of ['en','ro']){
+ const window={},document={documentElement:{lang},createElement:()=>new MockElement(),createElementNS:()=>new MockElement()};
+ vm.runInNewContext(fs.readFileSync('docs/simulation.js','utf8'),{window,document,Math,Map});
+ for(const id of l3.simulations){
+  const root=new MockElement();window.CNCSimulation.render(root,{simulations:[id]});
+  assert.equal(root.children.length,2);const panel=root.children[1];assert.equal(panel.className,'section-record interactive-panel simulation-panel',id);
+  function visit(n){if(n.events.input){n.value='10';n.events.input()}if(n.events.change)n.events.change();if(n.events.click)n.events.click();for(const c of n.children||[])visit(c)}
+  visit(panel);
+ }
+}
+assert.equal(l3.simulations.length,7);
+assert.equal(lessons.length,192);
+assert.equal(lessons.filter(l=>l.status==='completed').length,3);
+console.log('Lesson 03 simulation construction and control smoke checks passed in both languages');
