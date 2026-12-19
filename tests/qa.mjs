@@ -13,3 +13,5 @@ console.log('Integrity, syntax and local storage/shuffle checks passed');
 for(const l of lessons){const qs=l.revisionQuiz||[];assert.equal(new Set(qs.map(q=>q.id)).size,qs.length);for(const q of qs){assert(q.id);assert(q.options.every(o=>o.en&&o.ro));assert(q.feedback.en&&q.feedback.ro)}}
 assert(d.modules.every(m=>m.skillIds.length));
 s.set('test',{answer:3});storage.set('cnc-study-v57:test',JSON.stringify({answer:1}));assert.equal(s.get('test',{}).answer,3);
+
+const l3=lessons.find(l=>l.id==='intro-03');assert.equal(l3.status,'completed');assert.equal(l3.assessment.score,10);assert.deepEqual(l3.assessmentAttempts.map(a=>a.score),[7,6,7,10]);for(const a of l3.assessmentAttempts){assert.equal(a.answers.length,10);assert.equal(a.answerKey.length,10);assert.equal(a.answers.filter((v,i)=>v===a.answerKey[i]).length,a.score);assert.equal(a.passed,a.score>=8)}assert(d.journal.some(j=>j.id==='JRN-20261219-INTRO-03'));
