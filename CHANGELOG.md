@@ -1,0 +1,20 @@
+# Change history
+
+## 5.8 — Maintenance baseline (2026-12-19)
+- Remove unreachable quiz reset code and validate stored quiz permutations.
+- Preserve local storage namespace and prefer current in-memory state.
+- Refresh README, maintenance guidance and regression checks.
+- Preserve all learning data and historical assessments.
+- Release candidate pending deployment and browser acceptance.
+
+## 5.7
+Local study workspace, randomised quizzes, skill mappings and automated QA.
+
+## 5.6–5.6.2
+Reusable simulations, projected 3D geometry and mobile workflow alignment.
+
+## 5.0–5.5
+Four-stage curriculum, individual lesson routes, bilingual learning standard, interactive practice, catalogues and partial QA.
+
+## Earlier versions
+Initial portfolio, technical library and documented theory assessments. See commit history for details.
