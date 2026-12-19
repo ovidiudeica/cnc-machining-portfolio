@@ -1,0 +1,156 @@
+{
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": {
+        "en": "Training roadmap",
+        "ro": "Plan de formare"
+      },
+      "body": {
+        "en": "01 Haas Basic Mill Operator · 02 Haas Basic Lathe Operator · 03 TITANS of CNC Academy · 04 Supervised practical training · 05 Operator / Setter / Programmer development.",
+        "ro": "01 Haas Basic Mill Operator · 02 Haas Basic Lathe Operator · 03 TITANS of CNC Academy · 04 Instruire practică supravegheată · 05 Dezvoltare Operator / Setter / Programmer."
+      }
+    },
+    {
+      "id": "journal",
+      "title": {
+        "en": "Learning journal",
+        "ro": "Jurnal de studiu"
+      },
+      "body": {
+        "en": "19 December 2026 — Portfolio established. Haas account clarification pending; coursework not yet confirmed as started.",
+        "ro": "19 decembrie 2026 — Portofoliu inițiat. Clarificarea contului Haas este în așteptare; începerea cursului nu este confirmată."
+      }
+    },
+    {
+      "id": "fundamentals",
+      "title": {
+        "en": "CNC fundamentals",
+        "ro": "Fundamente CNC"
+      },
+      "body": {
+        "en": "Planned: safety, engineering drawings, materials, metrology, tolerances and cutting principles.",
+        "ro": "Planificat: siguranță, desene tehnice, materiale, metrologie, toleranțe și principii de așchiere."
+      }
+    },
+    {
+      "id": "programming",
+      "title": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "body": {
+        "en": "Planned: coordinate systems, offsets, G-code and M-code, milling and turning simulation.",
+        "ro": "Planificat: sisteme de coordonate, corecții, G-code și M-code, simulare frezare și strunjire."
+      }
+    },
+    {
+      "id": "projects",
+      "title": {
+        "en": "CAD/CAM projects",
+        "ro": "Proiecte CAD/CAM"
+      },
+      "body": {
+        "en": "No completed projects published yet.",
+        "ro": "Nu există încă proiecte finalizate publicate."
+      }
+    },
+    {
+      "id": "exercises",
+      "title": {
+        "en": "Practical exercises",
+        "ro": "Exerciții practice"
+      },
+      "body": {
+        "en": "Future exercises will distinguish simulation from supervised machine practice.",
+        "ro": "Exercițiile viitoare vor distinge simularea de practica supravegheată pe mașini."
+      }
+    },
+    {
+      "id": "glossary",
+      "title": {
+        "en": "Technical glossary",
+        "ro": "Glosar tehnic"
+      },
+      "body": {
+        "en": "Bilingual terminology will be added as lessons progress.",
+        "ro": "Terminologia bilingvă va fi adăugată pe parcursul lecțiilor."
+      }
+    },
+    {
+      "id": "certificates",
+      "title": {
+        "en": "Certificates",
+        "ro": "Certificări"
+      },
+      "body": {
+        "en": "No CNC certificates confirmed. Haas certification requires a practical assessment after online coursework.",
+        "ro": "Nicio certificare CNC confirmată. Certificarea Haas necesită evaluare practică după cursul online."
+      }
+    }
+  ],
+  "courses": [
+    {
+      "id": "CNC-HAS-001",
+      "title": "Haas Basic Mill Operator",
+      "status": "identified"
+    },
+    {
+      "id": "CNC-HAS-002",
+      "title": "Haas Basic Lathe Operator",
+      "status": "planned"
+    },
+    {
+      "id": "CNC-TIT-001",
+      "title": "TITANS of CNC Academy",
+      "status": "planned"
+    },
+    {
+      "id": "CNC-NSCG-001",
+      "title": "Introduction to CNC Machining",
+      "status": "identified"
+    }
+  ],
+  "journal": [
+    {
+      "date": "2026-12-19",
+      "title": {
+        "en": "Portfolio established",
+        "ro": "Portofoliu inițiat"
+      },
+      "body": {
+        "en": "Training preparation; no coursework completion confirmed.",
+        "ro": "Pregătirea formării; nicio absolvire confirmată."
+      }
+    }
+  ],
+  "projects": [],
+  "certificates": [],
+  "exercises": [],
+  "skills": [
+    {
+      "title": "CNC Milling",
+      "status": "not-assessed"
+    },
+    {
+      "title": "CNC Turning",
+      "status": "not-assessed"
+    },
+    {
+      "title": "G-code",
+      "status": "not-assessed"
+    },
+    {
+      "title": "CAD/CAM",
+      "status": "not-assessed"
+    },
+    {
+      "title": "Metrology",
+      "status": "not-assessed"
+    },
+    {
+      "title": "Machine Setup",
+      "status": "not-assessed"
+    }
+  ]
+}
