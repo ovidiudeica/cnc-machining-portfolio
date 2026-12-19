@@ -1,10 +1,12 @@
-# Living Portfolio — maintenance / Întreținere
+# Living Portfolio — maintenance
 
 The public site reads `docs/data/portfolio.json`. Update this file after each approved milestone; do not edit the homepage to add routine records. Keep English and Romanian text together as `{ "en": "...", "ro": "..." }`. Use stable unique IDs for courses and projects. Journal dates use ISO YYYY-MM-DD. Status values: identified, planned, in-progress, completed, certified, on-hold, under-consideration, archived, not-assessed. Never mark completion without the learner's confirmation. Distinguish theoretical learning, simulation and supervised practical work. Store original technical files in existing repository folders; do not publish confidential employer information or copyrighted course materials. Update the private Google Drive master plan separately. GitHub Pages deploys from main/docs.
 
-## Română
+Archive discontinued modules without deleting the learning history. Keep private documents in Google Drive.
 
-Actualizează fișierul JSON după fiecare etapă aprobată. Păstrează identificatorii unici și istoricul schimbărilor de direcție; arhivează modulele abandonate, fără a șterge progresul. Nu declara competențe sau certificări neconfirmate. Separă teoria, simularea și practica supravegheată. Documentele private rămân în Google Drive.
+## Language policy
+
+All repository documentation, technical notes, README files, code comments, commit messages and file names must be in English. Bilingual English and Romanian content is reserved for the public website and its localisation data.
 
 ## Current implementation
 
