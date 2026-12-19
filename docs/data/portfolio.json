@@ -280,6 +280,18 @@
         "en": "Portfolio reference materials prepared: 120 introductory lessons, 204 glossary terms, 50 command references, 50 planned exercises and 10 proposed projects. Preparation only; no course completion or practical assessment claimed.",
         "ro": "Materiale de referință pregătite: 120 lecții introductive, 204 termeni, 50 referințe de comenzi, 50 exerciții planificate și 10 proiecte propuse. Doar pregătire; fără absolvire sau evaluare practică declarată."
       }
+    },
+    {
+      "id": "JRN-20261219-PROGRAMME",
+      "date": "2026-12-19",
+      "title": {
+        "en": "Professional development pathway agreed",
+        "ro": "Traseul de dezvoltare profesională stabilit"
+      },
+      "body": {
+        "en": "Operator → Setter → Programmer → CAD/CAM Programmer. Stage 1 preparation agreed; coursework and practical assessment not yet confirmed.",
+        "ro": "Operator → Reglor → Programator → Programator CAD/CAM. Pregătirea etapei 1 stabilită; studiul și evaluarea practică nu sunt încă confirmate."
+      }
     }
   ],
   "projects": [],
@@ -833,6 +845,10 @@
             "ro": "Autodesk — simularea fabricației"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01",
+        "STAGE-04"
       ]
     },
     {
@@ -1003,6 +1019,9 @@
             "ro": "HSE — riscurile fluidelor de prelucrare"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01"
       ]
     },
     {
@@ -1160,6 +1179,9 @@
             "ro": "Referință comenzi CNC"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01"
       ]
     },
     {
@@ -1332,6 +1354,10 @@
             "ro": "Caiet de exerciții"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01",
+        "STAGE-04"
       ]
     },
     {
@@ -1481,6 +1507,9 @@
             "ro": "Caiet de exerciții"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01"
       ]
     },
     {
@@ -1642,6 +1671,9 @@
             "ro": "Caiet de exerciții"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01"
       ]
     },
     {
@@ -1802,6 +1834,10 @@
             "ro": "Caiet de exerciții"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01",
+        "STAGE-02"
       ]
     },
     {
@@ -1958,6 +1994,10 @@
             "ro": "Sandvik Coromant — formule de frezare"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-02",
+        "STAGE-03"
       ]
     },
     {
@@ -2155,6 +2195,10 @@
             "ro": "Manual Haas Mill — coduri G"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-02",
+        "STAGE-03"
       ]
     },
     {
@@ -2315,6 +2359,9 @@
             "ro": "Caiet de exerciții"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-02"
       ]
     },
     {
@@ -2472,6 +2519,11 @@
             "ro": "Referință comenzi CNC"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01",
+        "STAGE-03",
+        "STAGE-04"
       ]
     },
     {
@@ -2621,6 +2673,10 @@
             "ro": "Caiet de exerciții"
           }
         }
+      ],
+      "stageIds": [
+        "STAGE-01",
+        "STAGE-02"
       ]
     }
   ],
@@ -9268,8 +9324,8 @@
     }
   ],
   "trainingPhase": {
-    "en": "Training preparation · December 2026",
-    "ro": "Pregătirea formării · Decembrie 2026"
+    "en": "Stage 1 — CNC Operator · preparation",
+    "ro": "Etapa 1 — Operator CNC · pregătire"
   },
   "projectPlans": [
     {
@@ -9639,5 +9695,260 @@
         }
       }
     ]
-  }
+  },
+  "trainingStages": [
+    {
+      "id": "STAGE-01",
+      "title": {
+        "en": "CNC Operator",
+        "ro": "Operator CNC"
+      },
+      "status": "identified",
+      "body": {
+        "en": "Safety, machine anatomy, drawings, materials, tools, production and inspection. Interpret basic commands; no independent setup assumed.",
+        "ro": "Siguranță, anatomia mașinii, desene, materiale, scule, producție și inspecție. Interpretarea comenzilor de bază; fără a presupune reglaj independent."
+      },
+      "moduleIds": [
+        "intro",
+        "safety",
+        "anatomy",
+        "drawings",
+        "materials",
+        "tools",
+        "metrology",
+        "operations",
+        "quality"
+      ],
+      "courseIds": [
+        "CNC-HAS-001",
+        "CNC-HAS-002"
+      ],
+      "assessmentGate": {
+        "en": "Demonstrate safe authorised operation and dimensional checks under supervision.",
+        "ro": "Demonstrează operarea autorizată în siguranță și verificările dimensionale sub supraveghere."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#intro",
+          "title": {
+            "en": "Introduction to CNC Machining",
+            "ro": "Introducere în prelucrarea CNC"
+          }
+        },
+        {
+          "url": "fundamentals.html#safety",
+          "title": {
+            "en": "Machine Safety",
+            "ro": "Siguranța mașinilor"
+          }
+        },
+        {
+          "url": "fundamentals.html#anatomy",
+          "title": {
+            "en": "CNC Machine Anatomy",
+            "ro": "Anatomia mașinilor CNC"
+          }
+        },
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Engineering Drawings",
+            "ro": "Desene tehnice"
+          }
+        },
+        {
+          "url": "fundamentals.html#materials",
+          "title": {
+            "en": "Engineering Materials",
+            "ro": "Materiale inginerești"
+          }
+        },
+        {
+          "url": "fundamentals.html#tools",
+          "title": {
+            "en": "Cutting Tools",
+            "ro": "Scule așchietoare"
+          }
+        },
+        {
+          "url": "fundamentals.html#metrology",
+          "title": {
+            "en": "Metrology & Tolerances",
+            "ro": "Metrologie și toleranțe"
+          }
+        },
+        {
+          "url": "fundamentals.html#operations",
+          "title": {
+            "en": "Milling & Turning Principles",
+            "ro": "Principiile frezării și strunjirii"
+          }
+        },
+        {
+          "url": "fundamentals.html#quality",
+          "title": {
+            "en": "Quality Control",
+            "ro": "Controlul calității"
+          }
+        }
+      ]
+    },
+    {
+      "id": "STAGE-02",
+      "title": {
+        "en": "CNC Setter",
+        "ro": "Reglor CNC"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Workholding, toolholding, offsets, cutting parameters and first-off inspection.",
+        "ro": "Fixare, portscule, corecții, parametri de așchiere și verificarea primei piese."
+      },
+      "moduleIds": [
+        "workholding",
+        "coordinates",
+        "parameters",
+        "tools",
+        "quality"
+      ],
+      "courseIds": [
+        "CNC-NSCG-001",
+        "CNC-UK-001"
+      ],
+      "assessmentGate": {
+        "en": "Document supervised physical setup and assessor acceptance.",
+        "ro": "Documentează reglajul fizic supravegheat și acceptarea evaluatorului."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#workholding",
+          "title": {
+            "en": "Workholding & Fixtures",
+            "ro": "Fixarea pieselor și dispozitive"
+          }
+        },
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Coordinate Systems",
+            "ro": "Sisteme de coordonate"
+          }
+        },
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Cutting Parameters",
+            "ro": "Parametri de așchiere"
+          }
+        },
+        {
+          "url": "fundamentals.html#tools",
+          "title": {
+            "en": "Cutting Tools",
+            "ro": "Scule așchietoare"
+          }
+        },
+        {
+          "url": "fundamentals.html#quality",
+          "title": {
+            "en": "Quality Control",
+            "ro": "Controlul calității"
+          }
+        }
+      ]
+    },
+    {
+      "id": "STAGE-03",
+      "title": {
+        "en": "CNC Programmer",
+        "ro": "Programator CNC"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Develop and review controller-specific programs, cycles and simulation evidence.",
+        "ro": "Dezvoltă și verifică programe specifice comenzii, cicluri și dovezi de simulare."
+      },
+      "moduleIds": [
+        "coordinates",
+        "parameters",
+        "operations"
+      ],
+      "courseIds": [],
+      "assessmentGate": {
+        "en": "Demonstrate reviewed programs and simulation; physical execution requires separate authorisation.",
+        "ro": "Demonstrează programe verificate și simulare; execuția fizică necesită autorizare separată."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Coordinate Systems",
+            "ro": "Sisteme de coordonate"
+          }
+        },
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Cutting Parameters",
+            "ro": "Parametri de așchiere"
+          }
+        },
+        {
+          "url": "fundamentals.html#operations",
+          "title": {
+            "en": "Milling & Turning Principles",
+            "ro": "Principiile frezării și strunjirii"
+          }
+        }
+      ]
+    },
+    {
+      "id": "STAGE-04",
+      "title": {
+        "en": "CAD/CAM Programmer",
+        "ro": "Programator CAD/CAM"
+      },
+      "status": "planned",
+      "body": {
+        "en": "Model geometry, plan toolpaths, simulate and review postprocessed output.",
+        "ro": "Modelează geometria, planifică traiectorii, simulează și verifică rezultatul postprocesării."
+      },
+      "moduleIds": [
+        "drawings",
+        "intro",
+        "operations"
+      ],
+      "courseIds": [
+        "CNC-TIT-001",
+        "CNC-AUT-001"
+      ],
+      "assessmentGate": {
+        "en": "Complete documented virtual projects and distinguish simulation from physical assessment.",
+        "ro": "Finalizează proiecte virtuale documentate și diferențiază simularea de evaluarea fizică."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Engineering Drawings",
+            "ro": "Desene tehnice"
+          }
+        },
+        {
+          "url": "fundamentals.html#intro",
+          "title": {
+            "en": "Introduction to CNC Machining",
+            "ro": "Introducere în prelucrarea CNC"
+          }
+        },
+        {
+          "url": "fundamentals.html#operations",
+          "title": {
+            "en": "Milling & Turning Principles",
+            "ro": "Principiile frezării și strunjirii"
+          }
+        }
+      ]
+    }
+  ]
 }
