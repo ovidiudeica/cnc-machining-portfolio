@@ -315,7 +315,7 @@
       },
       "links": [
         {
-          "url": "fundamentals.html#intro-intro",
+          "url": "training.html?stage=STAGE-01&module=intro&lesson=intro-intro",
           "title": {
             "en": "Lesson 01",
             "ro": "Lecția 01"
@@ -345,7 +345,7 @@
       },
       "links": [
         {
-          "url": "fundamentals.html#intro-02",
+          "url": "training.html?stage=STAGE-01&module=intro&lesson=intro-02",
           "title": {
             "en": "Lesson 02",
             "ro": "Lecția 02"
@@ -10269,63 +10269,63 @@
       },
       "links": [
         {
-          "url": "fundamentals.html#intro",
+          "url": "training.html?stage=STAGE-01&module=intro",
           "title": {
             "en": "Introduction to CNC Machining",
             "ro": "Introducere în prelucrarea CNC"
           }
         },
         {
-          "url": "fundamentals.html#safety",
+          "url": "training.html?stage=STAGE-01&module=safety",
           "title": {
             "en": "Machine Safety",
             "ro": "Siguranța mașinilor"
           }
         },
         {
-          "url": "fundamentals.html#anatomy",
+          "url": "training.html?stage=STAGE-01&module=anatomy",
           "title": {
             "en": "CNC Machine Anatomy",
             "ro": "Anatomia mașinilor CNC"
           }
         },
         {
-          "url": "fundamentals.html#drawings",
+          "url": "training.html?stage=STAGE-01&module=drawings",
           "title": {
             "en": "Engineering Drawings",
             "ro": "Desene tehnice"
           }
         },
         {
-          "url": "fundamentals.html#materials",
+          "url": "training.html?stage=STAGE-01&module=materials",
           "title": {
             "en": "Engineering Materials",
             "ro": "Materiale inginerești"
           }
         },
         {
-          "url": "fundamentals.html#tools",
+          "url": "training.html?stage=STAGE-01&module=tools",
           "title": {
             "en": "Cutting Tools",
             "ro": "Scule așchietoare"
           }
         },
         {
-          "url": "fundamentals.html#metrology",
+          "url": "training.html?stage=STAGE-01&module=metrology",
           "title": {
             "en": "Metrology & Tolerances",
             "ro": "Metrologie și toleranțe"
           }
         },
         {
-          "url": "fundamentals.html#operations",
+          "url": "training.html?stage=STAGE-01&module=operations",
           "title": {
             "en": "Milling & Turning Principles",
             "ro": "Principiile frezării și strunjirii"
           }
         },
         {
-          "url": "fundamentals.html#quality",
+          "url": "training.html?stage=STAGE-01&module=quality",
           "title": {
             "en": "Quality Control",
             "ro": "Controlul calității"
@@ -10361,35 +10361,35 @@
       },
       "links": [
         {
-          "url": "fundamentals.html#workholding",
+          "url": "training.html?stage=STAGE-02&module=workholding",
           "title": {
             "en": "Workholding & Fixtures",
             "ro": "Fixarea pieselor și dispozitive"
           }
         },
         {
-          "url": "fundamentals.html#coordinates",
+          "url": "training.html?stage=STAGE-02&module=coordinates",
           "title": {
             "en": "Coordinate Systems",
             "ro": "Sisteme de coordonate"
           }
         },
         {
-          "url": "fundamentals.html#parameters",
+          "url": "training.html?stage=STAGE-02&module=parameters",
           "title": {
             "en": "Cutting Parameters",
             "ro": "Parametri de așchiere"
           }
         },
         {
-          "url": "fundamentals.html#tools",
+          "url": "training.html?stage=STAGE-02&module=tools",
           "title": {
             "en": "Cutting Tools",
             "ro": "Scule așchietoare"
           }
         },
         {
-          "url": "fundamentals.html#quality",
+          "url": "training.html?stage=STAGE-02&module=quality",
           "title": {
             "en": "Quality Control",
             "ro": "Controlul calității"
@@ -10420,21 +10420,21 @@
       },
       "links": [
         {
-          "url": "fundamentals.html#coordinates",
+          "url": "training.html?stage=STAGE-03&module=coordinates",
           "title": {
             "en": "Coordinate Systems",
             "ro": "Sisteme de coordonate"
           }
         },
         {
-          "url": "fundamentals.html#parameters",
+          "url": "training.html?stage=STAGE-03&module=parameters",
           "title": {
             "en": "Cutting Parameters",
             "ro": "Parametri de așchiere"
           }
         },
         {
-          "url": "fundamentals.html#operations",
+          "url": "training.html?stage=STAGE-03&module=operations",
           "title": {
             "en": "Milling & Turning Principles",
             "ro": "Principiile frezării și strunjirii"
@@ -10445,8 +10445,8 @@
     {
       "id": "STAGE-04",
       "title": {
-        "en": "CAD/CAM Programmer",
-        "ro": "Programator CAD/CAM"
+        "en": "CAD/CAM & Advanced Machining",
+        "ro": "CAD/CAM și prelucrare avansată"
       },
       "status": "planned",
       "body": {
@@ -10468,21 +10468,21 @@
       },
       "links": [
         {
-          "url": "fundamentals.html#drawings",
+          "url": "training.html?stage=STAGE-04&module=drawings",
           "title": {
             "en": "Engineering Drawings",
             "ro": "Desene tehnice"
           }
         },
         {
-          "url": "fundamentals.html#intro",
+          "url": "training.html?stage=STAGE-04&module=intro",
           "title": {
             "en": "Introduction to CNC Machining",
             "ro": "Introducere în prelucrarea CNC"
           }
         },
         {
-          "url": "fundamentals.html#operations",
+          "url": "training.html?stage=STAGE-04&module=operations",
           "title": {
             "en": "Milling & Turning Principles",
             "ro": "Principiile frezării și strunjirii"
