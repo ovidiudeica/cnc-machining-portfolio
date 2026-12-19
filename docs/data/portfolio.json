@@ -25,23 +25,23 @@
     {
       "id": "fundamentals",
       "title": {
-        "en": "CNC fundamentals",
-        "ro": "Fundamente CNC"
+        "en": "Module reference index",
+        "ro": "Index module de referință"
       },
       "body": {
-        "en": "Open any lesson to study or revise. Completed lessons retain theory, assessment results and review materials.",
-        "ro": "Deschide orice lecție pentru studiu sau recapitulare. Lecțiile finalizate păstrează teoria, rezultatele și materialele de recapitulare."
+        "en": "Browse modules across the four training stages. Open a module to access its individual lessons.",
+        "ro": "Consultă modulele celor patru etape. Deschide un modul pentru acces la lecțiile individuale."
       }
     },
     {
       "id": "programming",
       "title": {
-        "en": "CNC programming",
-        "ro": "Programare CNC"
+        "en": "G/M-code reference",
+        "ro": "Referință G/M-code"
       },
       "body": {
-        "en": "Planned: coordinate systems, offsets, G-code and M-code, milling and turning simulation.",
-        "ro": "Planificat: sisteme de coordonate, corecții, G-code și M-code, simulare frezare și strunjire."
+        "en": "Controller-specific reference material, not completed programming training or approved machine code.",
+        "ro": "Material de referință specific comenzii, nu formare finalizată în programare sau cod aprobat pentru mașină."
       }
     },
     {
@@ -80,12 +80,12 @@
     {
       "id": "certificates",
       "title": {
-        "en": "Certificates",
-        "ro": "Certificări"
+        "en": "Courses & certificates",
+        "ro": "Cursuri și certificări"
       },
       "body": {
-        "en": "No CNC certificates confirmed. Haas certification requires a practical assessment after online coursework.",
-        "ro": "Nicio certificare CNC confirmată. Certificarea Haas necesită evaluare practică după cursul online."
+        "en": "Training pathways are separate from earned credentials.",
+        "ro": "Traseele de formare sunt separate de certificatele obținute."
       }
     }
   ],
@@ -12373,6 +12373,7 @@
     ],
     "progressPolicy": "Count unique lesson IDs; theory completion is separate from supervised practical competence.",
     "lessonStandardVersion": "5.2",
-    "interactiveVersion": "5.3"
+    "interactiveVersion": "5.3",
+    "websiteVersion": "5.4"
   }
 }
