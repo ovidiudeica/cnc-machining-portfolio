@@ -6155,6 +6155,966 @@
         "en": "Foundation",
         "ro": "Fundamente"
       }
+    },
+    {
+      "id": "EX-011",
+      "title": {
+        "en": "Unit conversion",
+        "ro": "Conversia unităților"
+      },
+      "body": {
+        "en": "Convert 3.5 inches to mm using 25.4 mm/in.",
+        "ro": "Transformă 3,5 inci în mm folosind 25,4 mm/in."
+      },
+      "category": {
+        "en": "Technical mathematics",
+        "ro": "Matematică tehnică"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-012",
+      "title": {
+        "en": "Decimal arithmetic",
+        "ro": "Calcul zecimal"
+      },
+      "body": {
+        "en": "Calculate 18.75 + 2.125 − 0.375 mm.",
+        "ro": "Calculează 18,75 + 2,125 − 0,375 mm."
+      },
+      "category": {
+        "en": "Technical mathematics",
+        "ro": "Matematică tehnică"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-013",
+      "title": {
+        "en": "Circle circumference",
+        "ro": "Circumferința cercului"
+      },
+      "body": {
+        "en": "Calculate the circumference of a 32 mm diameter circle.",
+        "ro": "Calculează circumferința unui cerc cu diametrul de 32 mm."
+      },
+      "category": {
+        "en": "Technical mathematics",
+        "ro": "Matematică tehnică"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-014",
+      "title": {
+        "en": "Circle area",
+        "ro": "Aria cercului"
+      },
+      "body": {
+        "en": "Calculate the area of a circle of radius 12 mm.",
+        "ro": "Calculează aria unui cerc cu raza de 12 mm."
+      },
+      "category": {
+        "en": "Technical mathematics",
+        "ro": "Matematică tehnică"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-015",
+      "title": {
+        "en": "Right triangle",
+        "ro": "Triunghi dreptunghic"
+      },
+      "body": {
+        "en": "Find the hypotenuse for legs of 30 and 40 mm.",
+        "ro": "Determină ipotenuza pentru catete de 30 și 40 mm."
+      },
+      "category": {
+        "en": "Technical mathematics",
+        "ro": "Matematică tehnică"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-016",
+      "title": {
+        "en": "Percentage change",
+        "ro": "Variație procentuală"
+      },
+      "body": {
+        "en": "Find the percentage increase from 80 to 100.",
+        "ro": "Determină creșterea procentuală de la 80 la 100."
+      },
+      "category": {
+        "en": "Technical mathematics",
+        "ro": "Matematică tehnică"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-017",
+      "title": {
+        "en": "Rectangular volume",
+        "ro": "Volum paralelipipedic"
+      },
+      "body": {
+        "en": "Calculate the volume of a 60 × 40 × 12 mm block.",
+        "ro": "Calculează volumul unui bloc de 60 × 40 × 12 mm."
+      },
+      "category": {
+        "en": "Technical mathematics",
+        "ro": "Matematică tehnică"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-018",
+      "title": {
+        "en": "Quadrants",
+        "ro": "Cadrane"
+      },
+      "body": {
+        "en": "Identify the quadrants of (4,5), (−4,5), (−4,−5) and (4,−5).",
+        "ro": "Identifică cadranele punctelor (4,5), (−4,5), (−4,−5) și (4,−5)."
+      },
+      "category": {
+        "en": "Coordinate geometry",
+        "ro": "Geometrie de coordonate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-019",
+      "title": {
+        "en": "Absolute positions",
+        "ro": "Poziții absolute"
+      },
+      "body": {
+        "en": "List the four corners of a 40 × 20 rectangle with origin at its lower-left corner.",
+        "ro": "Enumeră cele patru colțuri ale unui dreptunghi 40 × 20 cu originea în colțul stânga-jos."
+      },
+      "category": {
+        "en": "Coordinate geometry",
+        "ro": "Geometrie de coordonate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-020",
+      "title": {
+        "en": "Incremental displacement",
+        "ro": "Deplasare incrementală"
+      },
+      "body": {
+        "en": "Find successive displacements along (0,0), (12,0), (12,8), (0,8).",
+        "ro": "Determină deplasările succesive între (0,0), (12,0), (12,8), (0,8)."
+      },
+      "category": {
+        "en": "Coordinate geometry",
+        "ro": "Geometrie de coordonate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-021",
+      "title": {
+        "en": "Point distance",
+        "ro": "Distanța dintre puncte"
+      },
+      "body": {
+        "en": "Find the distance between (−2,1) and (4,9).",
+        "ro": "Determină distanța dintre (−2,1) și (4,9)."
+      },
+      "category": {
+        "en": "Coordinate geometry",
+        "ro": "Geometrie de coordonate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-022",
+      "title": {
+        "en": "Midpoint",
+        "ro": "Punct median"
+      },
+      "body": {
+        "en": "Find the midpoint of (2,6) and (10,14).",
+        "ro": "Determină punctul median dintre (2,6) și (10,14)."
+      },
+      "category": {
+        "en": "Coordinate geometry",
+        "ro": "Geometrie de coordonate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-023",
+      "title": {
+        "en": "Origin translation",
+        "ro": "Translația originii"
+      },
+      "body": {
+        "en": "Express point (30,20) relative to a new origin at (10,5), without rotation.",
+        "ro": "Exprimă punctul (30,20) față de originea nouă (10,5), fără rotație."
+      },
+      "category": {
+        "en": "Coordinate geometry",
+        "ro": "Geometrie de coordonate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-024",
+      "title": {
+        "en": "Circle membership",
+        "ro": "Apartenența la cerc"
+      },
+      "body": {
+        "en": "Check whether (6,8) lies on a circle of radius 10 centred at (0,0).",
+        "ro": "Verifică dacă (6,8) aparține cercului cu raza 10 și centrul (0,0)."
+      },
+      "category": {
+        "en": "Coordinate geometry",
+        "ro": "Geometrie de coordonate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-025",
+      "title": {
+        "en": "Orthographic views",
+        "ro": "Vederi ortogonale"
+      },
+      "body": {
+        "en": "Sketch front, top and side views of a hypothetical rectangular block.",
+        "ro": "Schițează vederile frontală, de sus și laterală ale unui bloc dreptunghiular ipotetic."
+      },
+      "category": {
+        "en": "Engineering drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-026",
+      "title": {
+        "en": "Asymmetric tolerance",
+        "ro": "Toleranță asimetrică"
+      },
+      "body": {
+        "en": "Find the limits for 25 +0.04/−0.02 mm.",
+        "ro": "Determină limitele pentru 25 +0,04/−0,02 mm."
+      },
+      "category": {
+        "en": "Engineering drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-027",
+      "title": {
+        "en": "Tolerance stack",
+        "ro": "Lanț de toleranțe"
+      },
+      "body": {
+        "en": "Calculate worst-case limits for the sum of 15 ±0.1 and 20 ±0.2 mm.",
+        "ro": "Calculează limitele în cazul extrem pentru suma 15 ±0,1 și 20 ±0,2 mm."
+      },
+      "category": {
+        "en": "Engineering drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-028",
+      "title": {
+        "en": "Clearance calculation",
+        "ro": "Calculul jocului"
+      },
+      "body": {
+        "en": "Calculate diametral clearance for a 12.04 mm hole and 11.98 mm shaft.",
+        "ro": "Calculează jocul diametral pentru gaura de 12,04 mm și arborele de 11,98 mm."
+      },
+      "category": {
+        "en": "Engineering drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-029",
+      "title": {
+        "en": "Section view",
+        "ro": "Vedere în secțiune"
+      },
+      "body": {
+        "en": "Sketch a section through a hypothetical block containing a through-hole.",
+        "ro": "Schițează o secțiune printr-un bloc ipotetic cu gaură străpunsă."
+      },
+      "category": {
+        "en": "Engineering drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-030",
+      "title": {
+        "en": "Thread callout",
+        "ro": "Indicația filetului"
+      },
+      "body": {
+        "en": "Explain the nominal diameter and pitch in M10 × 1.5.",
+        "ro": "Explică diametrul nominal și pasul din M10 × 1,5."
+      },
+      "category": {
+        "en": "Engineering drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-031",
+      "title": {
+        "en": "Drawing review",
+        "ro": "Verificarea desenului"
+      },
+      "body": {
+        "en": "Create a checklist for part number, revision, units, tolerances and notes.",
+        "ro": "Creează o listă de verificare pentru codul piesei, revizie, unități, toleranțe și note."
+      },
+      "category": {
+        "en": "Engineering drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-032",
+      "title": {
+        "en": "Command classification",
+        "ro": "Clasificarea comenzilor"
+      },
+      "body": {
+        "en": "Classify G00, G01, G17, G21, M05 and M30 by function using the Haas Mill reference.",
+        "ro": "Clasifică G00, G01, G17, G21, M05 și M30 după funcție folosind referința Haas Mill."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-033",
+      "title": {
+        "en": "Modal states",
+        "ro": "Stări modale"
+      },
+      "body": {
+        "en": "Explain why modal state must be known when interpreting an isolated program block.",
+        "ro": "Explică de ce starea modală trebuie cunoscută la interpretarea unui bloc izolat."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-034",
+      "title": {
+        "en": "Units and modes",
+        "ro": "Unități și moduri"
+      },
+      "body": {
+        "en": "Compare the meanings of G20/G21 and G90/G91 in Haas Mill documentation.",
+        "ro": "Compară semnificațiile G20/G21 și G90/G91 în documentația Haas Mill."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-035",
+      "title": {
+        "en": "Plane interpretation",
+        "ro": "Interpretarea planului"
+      },
+      "body": {
+        "en": "Identify the coordinate planes associated with G17, G18 and G19 on Haas Mill.",
+        "ro": "Identifică planele asociate G17, G18 și G19 pe Haas Mill."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-036",
+      "title": {
+        "en": "Offset concepts",
+        "ro": "Concepte de corecții"
+      },
+      "body": {
+        "en": "Compare the purposes of G54, G43 and G40 without executing commands.",
+        "ro": "Compară scopurile G54, G43 și G40 fără executarea comenzilor."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-037",
+      "title": {
+        "en": "Program control",
+        "ro": "Controlul programului"
+      },
+      "body": {
+        "en": "Compare M00, M01 and M30 using the controller reference.",
+        "ro": "Compară M00, M01 și M30 folosind referința comenzii."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-038",
+      "title": {
+        "en": "Feed modes",
+        "ro": "Moduri de avans"
+      },
+      "body": {
+        "en": "Explain the difference between G94 and G95 in the Haas Mill context.",
+        "ro": "Explică diferența dintre G94 și G95 în contextul Haas Mill."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-039",
+      "title": {
+        "en": "Cycle interpretation",
+        "ro": "Interpretarea ciclurilor"
+      },
+      "body": {
+        "en": "Compare the conceptual purposes of G81, G83 and G80 without generating executable code.",
+        "ro": "Compară scopurile conceptuale G81, G83 și G80 fără generarea codului executabil."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-040",
+      "title": {
+        "en": "Controller comparison",
+        "ro": "Compararea comenzilor numerice"
+      },
+      "body": {
+        "en": "Find one documented difference between Haas Mill and a selected lathe control; cite both manuals.",
+        "ro": "Identifică o diferență documentată între Haas Mill și o comandă de strung; citează ambele manuale."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-041",
+      "title": {
+        "en": "Program review checklist",
+        "ro": "Listă de verificare a programului"
+      },
+      "body": {
+        "en": "Draft a theoretical checklist covering units, offsets, tool identity, modal states and authorised verification.",
+        "ro": "Redactează o listă teoretică privind unitățile, corecțiile, identitatea sculei, stările modale și verificarea autorizată."
+      },
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-042",
+      "title": {
+        "en": "Theoretical spindle speed",
+        "ro": "Turație teoretică"
+      },
+      "body": {
+        "en": "Calculate n for hypothetical D=25 mm and Vc=80 m/min. Arithmetic only, not a machine setting.",
+        "ro": "Calculează n pentru D=25 mm și Vc=80 m/min ipotetice. Doar calcul, nu reglaj."
+      },
+      "category": {
+        "en": "Cutting parameters",
+        "ro": "Parametri de așchiere"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-043",
+      "title": {
+        "en": "Milling feed arithmetic",
+        "ro": "Calculul avansului la frezare"
+      },
+      "body": {
+        "en": "Calculate Vf for hypothetical fz=0.04 mm, z=4 and n=1000 rpm. Arithmetic only.",
+        "ro": "Calculează Vf pentru fz=0,04 mm, z=4 și n=1000 rot/min ipotetice. Doar calcul."
+      },
+      "category": {
+        "en": "Cutting parameters",
+        "ro": "Parametri de așchiere"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-044",
+      "title": {
+        "en": "Turning feed arithmetic",
+        "ro": "Calculul avansului la strunjire"
+      },
+      "body": {
+        "en": "Calculate theoretical feed velocity for f=0.15 mm/rev and n=600 rpm. Not operating advice.",
+        "ro": "Calculează viteza teoretică de avans pentru f=0,15 mm/rot și n=600 rot/min. Nu este recomandare de operare."
+      },
+      "category": {
+        "en": "Cutting parameters",
+        "ro": "Parametri de așchiere"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-045",
+      "title": {
+        "en": "Material removal arithmetic",
+        "ro": "Calculul debitului de material"
+      },
+      "body": {
+        "en": "Calculate ideal rectangular removal rate for hypothetical ap=2 mm, ae=5 mm and Vf=100 mm/min.",
+        "ro": "Calculează debitul dreptunghiular ideal pentru ap=2 mm, ae=5 mm și Vf=100 mm/min ipotetice."
+      },
+      "category": {
+        "en": "Cutting parameters",
+        "ro": "Parametri de așchiere"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-046",
+      "title": {
+        "en": "Instrument selection",
+        "ro": "Selectarea instrumentului"
+      },
+      "body": {
+        "en": "Compare caliper, micrometer and bore gauge for three hypothetical dimensional tasks; justify selection using uncertainty requirements.",
+        "ro": "Compară șublerul, micrometrul și alezometrul pentru trei sarcini ipotetice; justifică alegerea prin cerințele de incertitudine."
+      },
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-047",
+      "title": {
+        "en": "Mean and range",
+        "ro": "Medie și amplitudine"
+      },
+      "body": {
+        "en": "Calculate mean and range for 20.01, 20.03, 20.02 and 20.00 mm.",
+        "ro": "Calculează media și amplitudinea pentru 20,01, 20,03, 20,02 și 20,00 mm."
+      },
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-048",
+      "title": {
+        "en": "Thermal expansion",
+        "ro": "Dilatare termică"
+      },
+      "body": {
+        "en": "Calculate ΔL for hypothetical α=12 µm/(m·K), L=0.2 m and ΔT=5 K.",
+        "ro": "Calculează ΔL pentru α=12 µm/(m·K), L=0,2 m și ΔT=5 K ipotetice."
+      },
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-049",
+      "title": {
+        "en": "Inspection decision",
+        "ro": "Decizie de inspecție"
+      },
+      "body": {
+        "en": "For 10 ±0.02 mm and a reading of 10.019 mm, explain why uncertainty and decision rule matter.",
+        "ro": "Pentru 10 ±0,02 mm și indicația 10,019 mm, explică importanța incertitudinii și regulii de decizie."
+      },
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
+    },
+    {
+      "id": "EX-050",
+      "title": {
+        "en": "Nonconformity report",
+        "ro": "Raport de neconformitate"
+      },
+      "body": {
+        "en": "Draft a fictional report for an out-of-tolerance dimension, clearly distinguishing observation from suspected cause.",
+        "ro": "Redactează un raport fictiv pentru o dimensiune în afara toleranței, separând observația de cauza suspectată."
+      },
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      }
     }
   ],
   "trainingPhase": {
