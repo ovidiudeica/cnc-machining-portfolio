@@ -604,5 +604,9 @@
       },
       "status": "planned"
     }
-  ]
+  ],
+  "trainingPhase": {
+    "en": "Training preparation · December 2026",
+    "ro": "Pregătirea formării · Decembrie 2026"
+  }
 }
