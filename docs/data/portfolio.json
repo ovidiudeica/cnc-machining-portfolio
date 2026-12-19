@@ -784,6 +784,26 @@
           },
           "status": "reference"
         }
+      ],
+      "skillIds": [
+        "machining-1",
+        "machining-2"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
+        }
       ]
     },
     {
@@ -913,6 +933,32 @@
             "ro": "Raportează prompt condițiile nesigure, incidentele evitate și accidentările conform procedurilor. Nu reporni echipamentul defect fără autorizare."
           },
           "status": "reference"
+        }
+      ],
+      "skillIds": [
+        "safety-1"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
+        },
+        {
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer.htm",
+          "title": {
+            "en": "HSE — PUWER guidance (reading resource)",
+            "ro": "HSE — ghid PUWER (resursă de studiu)"
+          }
         }
       ]
     },
@@ -1044,6 +1090,33 @@
           },
           "status": "reference"
         }
+      ],
+      "skillIds": [
+        "machining-3",
+        "controls-1"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "CNC command reference",
+            "ro": "Referință comenzi CNC"
+          }
+        }
       ]
     },
     {
@@ -1173,6 +1246,26 @@
             "ro": "Verifică identificatorul, revizia, unitățile, notele și standardele aplicabile înaintea planificării. Rezolvă cerințele contradictorii prin canale autorizate."
           },
           "status": "reference"
+        }
+      ],
+      "skillIds": [
+        "quality-1",
+        "quality-3"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
         }
       ]
     },
@@ -1304,6 +1397,25 @@
           },
           "status": "reference"
         }
+      ],
+      "skillIds": [
+        "safety-2"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
+        }
       ]
     },
     {
@@ -1433,6 +1545,26 @@
             "ro": "Pentru indicațiile 15,01, 15,03 și 15,02 mm, calculează media și amplitudinea. Răspuns: 15,02 mm și 0,02 mm; acestea nu stabilesc exactitatea."
           },
           "status": "reference"
+        }
+      ],
+      "skillIds": [
+        "quality-2",
+        "quality-4"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
         }
       ]
     },
@@ -1564,6 +1696,25 @@
           },
           "status": "reference"
         }
+      ],
+      "skillIds": [
+        "machining-4"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
+        }
       ]
     },
     {
@@ -1693,6 +1844,25 @@
             "ro": "La diametru fix, dublarea vitezei teoretice de așchiere dublează turația calculată. La turație și număr de dinți fixe, dublarea avansului pe dinte dublează viteza de avans calculată. Sunt relații matematice, nu recomandări de operare."
           },
           "status": "reference"
+        }
+      ],
+      "skillIds": [
+        "safety-3"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
         }
       ]
     },
@@ -1824,6 +1994,33 @@
           },
           "status": "reference"
         }
+      ],
+      "skillIds": [
+        "programming-2",
+        "programming-3"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "CNC command reference",
+            "ro": "Referință comenzi CNC"
+          }
+        }
       ]
     },
     {
@@ -1953,6 +2150,25 @@
             "ro": "O fișă controlată identifică dispozitivul, elementele de referință și verificările necesare. Nu înlocuiește instruirea sau verificările fizice."
           },
           "status": "reference"
+        }
+      ],
+      "skillIds": [
+        "machining-3"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
         }
       ]
     },
@@ -2084,6 +2300,33 @@
           },
           "status": "reference"
         }
+      ],
+      "skillIds": [
+        "machining-1",
+        "machining-2"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "CNC command reference",
+            "ro": "Referință comenzi CNC"
+          }
+        }
       ]
     },
     {
@@ -2213,6 +2456,25 @@
             "ro": "Redactează un raport ipotetic pentru o cotă de 20 ± 0,05 mm cu indicația 20,02 mm. Include revizia, instrumentul, incertitudinea și regula de decizie; nu pretinde inspecție reală."
           },
           "status": "reference"
+        }
+      ],
+      "skillIds": [
+        "quality-4"
+      ],
+      "links": [
+        {
+          "url": "glossary.html",
+          "title": {
+            "en": "Technical glossary",
+            "ro": "Glosar tehnic"
+          }
+        },
+        {
+          "url": "exercises.html",
+          "title": {
+            "en": "Practice workbook",
+            "ro": "Caiet de exerciții"
+          }
         }
       ]
     }
@@ -3770,7 +4032,10 @@
         "en": "Controlled direction of motion.",
         "ro": "Direcție controlată de mișcare."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3783,7 +4048,10 @@
         "en": "Main supporting machine structure.",
         "ro": "Structura principală de susținere."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3796,7 +4064,10 @@
         "en": "Vertical structural member.",
         "ro": "Element structural vertical."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3809,7 +4080,10 @@
         "en": "Surface supporting fixtures or parts.",
         "ro": "Suprafață de susținere a dispozitivelor sau pieselor."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3822,7 +4096,10 @@
         "en": "Element constraining linear motion.",
         "ro": "Element care constrânge mișcarea liniară."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3835,7 +4112,10 @@
         "en": "Screw drive using recirculating balls.",
         "ro": "Transmisie cu șurub și bile recirculante."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3848,7 +4128,10 @@
         "en": "Motor used in controlled motion systems.",
         "ro": "Motor utilizat în sisteme de mișcare controlată."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3861,7 +4144,10 @@
         "en": "Sensor reporting position or motion.",
         "ro": "Senzor care furnizează poziția sau mișcarea."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3874,7 +4160,10 @@
         "en": "Indexable tool carrier on a lathe.",
         "ro": "Suport indexabil de scule al strungului."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3887,7 +4176,10 @@
         "en": "Lathe assembly supporting the free end of a part.",
         "ro": "Ansamblu al strungului care susține capătul liber al piesei."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3900,7 +4192,10 @@
         "en": "Device gripping a tool or workpiece.",
         "ro": "Dispozitiv de prindere a sculei sau piesei."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3913,7 +4208,10 @@
         "en": "Contracting gripping sleeve.",
         "ro": "Bucșă de prindere prin contracție."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3926,7 +4224,10 @@
         "en": "Clamping device with jaws.",
         "ro": "Dispozitiv de strângere cu bacuri."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3939,7 +4240,10 @@
         "en": "Component connecting tool to machine interface.",
         "ro": "Componentă care conectează scula la interfața mașinii."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3952,7 +4256,10 @@
         "en": "Mechanism exchanging tools.",
         "ro": "Mecanism de schimbare a sculelor."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3965,7 +4272,10 @@
         "en": "Storage assembly for machine tools.",
         "ro": "Ansamblu de stocare a sculelor mașinii."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3978,7 +4288,10 @@
         "en": "Mechanism transporting removed chips.",
         "ro": "Mecanism de transport al așchiilor."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -3991,7 +4304,10 @@
         "en": "System supplying lubricant to components.",
         "ro": "Sistem care furnizează lubrifiant componentelor."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -4004,7 +4320,10 @@
         "en": "System transmitting power through pressurised liquid.",
         "ro": "Sistem care transmite putere prin lichid presurizat."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -4017,7 +4336,10 @@
         "en": "System using compressed gas for actuation.",
         "ro": "Sistem care utilizează gaz comprimat pentru acționare."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -4030,7 +4352,10 @@
         "en": "Operator interface for machine control.",
         "ro": "Interfață a operatorului pentru comanda mașinii."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -4043,7 +4368,10 @@
         "en": "Available range of axis movement.",
         "ro": "Domeniul disponibil de deplasare a axei."
       },
-      "category": "Machine components",
+      "category": {
+        "en": "Machine components",
+        "ro": "Componentele mașinilor"
+      },
       "status": "reference"
     },
     {
@@ -4056,7 +4384,10 @@
         "en": "Material removal using a rotating cutter.",
         "ro": "Îndepărtarea materialului cu o freză rotativă."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4069,7 +4400,10 @@
         "en": "Machining with a rotating workpiece.",
         "ro": "Prelucrare cu piesa în rotație."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4082,7 +4416,10 @@
         "en": "Machining an end face on a lathe.",
         "ro": "Prelucrarea unei fețe de capăt la strung."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4095,7 +4432,10 @@
         "en": "Producing a hole with a drill.",
         "ro": "Realizarea unei găuri cu burghiul."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4108,7 +4448,10 @@
         "en": "Enlarging an existing hole with a cutting tool.",
         "ro": "Mărirea unei găuri existente cu o sculă așchietoare."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4121,7 +4464,10 @@
         "en": "Finishing a hole using a reamer.",
         "ro": "Finisarea unei găuri cu alezorul."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4134,7 +4480,10 @@
         "en": "Producing a helical thread.",
         "ro": "Realizarea unui filet elicoidal."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4147,7 +4496,10 @@
         "en": "Producing an internal thread using a tap.",
         "ro": "Realizarea unui filet interior cu tarodul."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4160,7 +4512,10 @@
         "en": "Machining a narrow recess.",
         "ro": "Prelucrarea unei degajări înguste."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4173,7 +4528,10 @@
         "en": "Separating a part from stock by cutting.",
         "ro": "Separarea piesei de semifabricat prin așchiere."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4186,7 +4544,10 @@
         "en": "Machining a recessed region.",
         "ro": "Prelucrarea unei regiuni adâncite."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4199,7 +4560,10 @@
         "en": "Machining an elongated recess.",
         "ro": "Prelucrarea unei degajări alungite."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4212,7 +4576,10 @@
         "en": "Removing bulk material before finishing.",
         "ro": "Îndepărtarea volumului principal înainte de finisare."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4225,7 +4592,10 @@
         "en": "Machining to final geometry and surface requirements.",
         "ro": "Prelucrare pentru geometria și suprafața finale."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4238,7 +4608,10 @@
         "en": "Producing a bevel at an edge.",
         "ro": "Realizarea unei teșituri la muchie."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4251,7 +4624,10 @@
         "en": "Removing unwanted burrs.",
         "ro": "Îndepărtarea bavurilor nedorite."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4264,7 +4640,10 @@
         "en": "Material removal with abrasive grains.",
         "ro": "Îndepărtarea materialului cu granule abrazive."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4277,7 +4656,10 @@
         "en": "Milling a surface mainly perpendicular to cutter axis.",
         "ro": "Frezarea unei suprafețe predominant perpendiculare pe axa frezei."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4290,7 +4672,10 @@
         "en": "Milling using the cutter circumference.",
         "ro": "Frezare cu periferia sculei."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4303,7 +4688,10 @@
         "en": "Milling with local cutting motion in feed direction.",
         "ro": "Frezare cu mișcarea locală de așchiere în sensul avansului."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4316,7 +4704,10 @@
         "en": "Milling with local cutting motion opposing feed.",
         "ro": "Frezare cu mișcarea locală de așchiere opusă avansului."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4329,7 +4720,10 @@
         "en": "Producing a cylindrical recess around a hole.",
         "ro": "Realizarea unei degajări cilindrice în jurul unei găuri."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4342,7 +4736,10 @@
         "en": "Producing a conical recess at a hole entrance.",
         "ro": "Realizarea unei degajări conice la intrarea găurii."
       },
-      "category": "Machining operations",
+      "category": {
+        "en": "Machining operations",
+        "ro": "Operații de prelucrare"
+      },
       "status": "reference"
     },
     {
@@ -4355,7 +4752,10 @@
         "en": "Rotary tool for producing holes.",
         "ro": "Sculă rotativă pentru realizarea găurilor."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4368,7 +4768,10 @@
         "en": "Multi-edge tool for finishing holes.",
         "ro": "Sculă cu mai multe muchii pentru finisarea găurilor."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4381,7 +4784,10 @@
         "en": "Tool for cutting or forming internal threads.",
         "ro": "Sculă pentru așchierea sau formarea filetelor interioare."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4394,7 +4800,10 @@
         "en": "Tool for producing external threads.",
         "ro": "Sculă pentru realizarea filetelor exterioare."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4407,7 +4816,10 @@
         "en": "Replaceable cutting element.",
         "ro": "Element așchietor înlocuibil."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4420,7 +4832,10 @@
         "en": "Insert with selectable cutting edges.",
         "ro": "Plăcuță cu muchii așchietoare selectabile."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4433,7 +4848,10 @@
         "en": "Hard tool material commonly based on cemented carbides.",
         "ro": "Material dur de scule bazat frecvent pe carburi sinterizate."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4446,7 +4864,10 @@
         "en": "Tool steel retaining hardness at elevated temperatures.",
         "ro": "Oțel de scule care păstrează duritatea la temperaturi ridicate."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4459,7 +4880,10 @@
         "en": "Surface layer modifying tool properties.",
         "ro": "Strat superficial care modifică proprietățile sculei."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4472,7 +4896,10 @@
         "en": "Edge participating in material removal.",
         "ro": "Muchie care participă la îndepărtarea materialului."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4485,7 +4912,10 @@
         "en": "Angle describing rake face orientation in a specified plane.",
         "ro": "Unghi care descrie orientarea feței de degajare într-un plan specificat."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4498,7 +4928,10 @@
         "en": "Angle providing clearance behind the cutting edge.",
         "ro": "Unghi care asigură degajarea în spatele muchiei."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4511,7 +4944,10 @@
         "en": "Groove providing chip space on a tool.",
         "ro": "Canal care oferă spațiu pentru așchii."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4524,7 +4960,10 @@
         "en": "Angle describing helical feature orientation.",
         "ro": "Unghi care descrie orientarea unei caracteristici elicoidale."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4537,7 +4976,10 @@
         "en": "Radius connecting cutting edges at a tool tip.",
         "ro": "Rază care unește muchiile la vârful sculei."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4550,7 +4992,10 @@
         "en": "Geometry influencing chip curling and breakage.",
         "ro": "Geometrie care influențează curbarea și ruperea așchiilor."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4563,7 +5008,10 @@
         "en": "Wear on the clearance face.",
         "ro": "Uzură pe fața de așezare."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4576,7 +5024,10 @@
         "en": "Wear forming a depression on the rake face.",
         "ro": "Uzură care formează o adâncitură pe fața de degajare."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4589,7 +5040,10 @@
         "en": "Work material adhering near the cutting edge.",
         "ro": "Material al piesei aderent lângă muchia așchietoare."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4602,7 +5056,10 @@
         "en": "Cutting duration until a defined end criterion.",
         "ro": "Durată de așchiere până la un criteriu final definit."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4615,7 +5072,10 @@
         "en": "Unsupported projecting length of a tool.",
         "ro": "Lungimea nesusținută a sculei."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4628,7 +5088,10 @@
         "en": "Variation observed during rotation relative to a reference.",
         "ro": "Variație observată în rotație față de o referință."
       },
-      "category": "Cutting tools",
+      "category": {
+        "en": "Cutting tools",
+        "ro": "Scule așchietoare"
+      },
       "status": "reference"
     },
     {
@@ -4641,7 +5104,10 @@
         "en": "Programming word commonly specifying preparatory functions.",
         "ro": "Cuvânt de programare care specifică frecvent funcții pregătitoare."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4654,7 +5120,10 @@
         "en": "Programming word commonly specifying miscellaneous functions.",
         "ro": "Cuvânt de programare care specifică frecvent funcții auxiliare."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4667,7 +5136,10 @@
         "en": "Unit of CNC program instructions.",
         "ro": "Unitate de instrucțiuni ale programului CNC."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4680,7 +5152,10 @@
         "en": "Address and associated value in common CNC syntax.",
         "ro": "Adresă și valoare asociată în sintaxa CNC uzuală."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4693,7 +5168,10 @@
         "en": "Command remaining active according to its modal group rules.",
         "ro": "Comandă care rămâne activă conform regulilor grupului modal."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4706,7 +5184,10 @@
         "en": "Command whose effect does not persist as a modal state.",
         "ro": "Comandă al cărei efect nu persistă ca stare modală."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4719,7 +5200,10 @@
         "en": "Specifying positions relative to a selected origin.",
         "ro": "Specificarea pozițiilor față de originea selectată."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4732,7 +5216,10 @@
         "en": "Specifying changes relative to a reference position.",
         "ro": "Specificarea variațiilor față de o poziție de referință."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4745,7 +5232,10 @@
         "en": "Coordinates referenced to the machine system.",
         "ro": "Coordonate raportate la sistemul mașinii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4758,7 +5248,10 @@
         "en": "Coordinates referenced to the workpiece system.",
         "ro": "Coordonate raportate la sistemul piesei."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4771,7 +5264,10 @@
         "en": "Reference point for a coordinate system.",
         "ro": "Punct de referință al unui sistem de coordonate."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4784,7 +5280,10 @@
         "en": "Generating motion along a straight path.",
         "ro": "Generarea mișcării pe o traiectorie dreaptă."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4797,7 +5296,10 @@
         "en": "Generating motion along a circular arc.",
         "ro": "Generarea mișcării pe un arc circular."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4810,7 +5312,10 @@
         "en": "Positioning motion governed by controller rapid mode.",
         "ro": "Mișcare de poziționare guvernată de modul rapid al comenzii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4823,7 +5328,10 @@
         "en": "Selecting a coordinate plane for relevant operations.",
         "ro": "Selectarea planului de coordonate pentru operațiile relevante."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4836,7 +5344,10 @@
         "en": "Predefined controller operation sequence.",
         "ro": "Secvență de operații predefinită în comandă."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4849,7 +5360,10 @@
         "en": "Reusable program called by another program.",
         "ro": "Program reutilizabil apelat de alt program."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4862,7 +5376,10 @@
         "en": "Parameterized or programmable instruction sequence.",
         "ro": "Secvență de instrucțiuni parametrizată sau programabilă."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4875,7 +5392,10 @@
         "en": "Named or numbered storage for a value.",
         "ro": "Loc de stocare numit sau numerotat pentru o valoare."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4888,7 +5408,10 @@
         "en": "Identifier of a CNC program.",
         "ro": "Identificator al programului CNC."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4901,7 +5424,10 @@
         "en": "Identifier associated with a program block.",
         "ro": "Identificator asociat unui bloc de program."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4914,7 +5440,10 @@
         "en": "Explanatory program text under controller syntax rules.",
         "ro": "Text explicativ conform sintaxei comenzii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4927,7 +5456,10 @@
         "en": "Control adjustment accounting for tool length.",
         "ro": "Corecție de comandă care ține cont de lungimea sculei."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4940,7 +5472,10 @@
         "en": "Control adjustment accounting for cutter radius.",
         "ro": "Corecție de comandă care ține cont de raza frezei."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4953,7 +5488,10 @@
         "en": "Operator adjustment of programmed feed within control rules.",
         "ro": "Ajustare de către operator a avansului programat conform regulilor comenzii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4966,7 +5504,10 @@
         "en": "Operator adjustment of commanded spindle speed within control rules.",
         "ro": "Ajustare a turației comandate conform regulilor comenzii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4979,7 +5520,10 @@
         "en": "Controller mode for stepping through program blocks.",
         "ro": "Mod de comandă pentru parcurgerea blocurilor individuale."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -4992,7 +5536,10 @@
         "en": "Controller-specific test mode that may still involve motion.",
         "ro": "Mod de test specific comenzii care poate implica mișcare."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -5005,7 +5552,10 @@
         "en": "Virtual representation of process or machine behaviour.",
         "ro": "Reprezentare virtuală a procesului sau comportamentului mașinii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -5018,7 +5568,10 @@
         "en": "Software translating CAM output into controller-specific code.",
         "ro": "Software care traduce rezultatul CAM în cod specific comenzii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -5031,7 +5584,10 @@
         "en": "Programmed pause under controller rules.",
         "ro": "Pauză programată conform regulilor comenzii."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -5044,7 +5600,10 @@
         "en": "Rotational speed of the spindle.",
         "ro": "Viteza de rotație a arborelui principal."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -5057,7 +5616,10 @@
         "en": "Nominal feed distance per effective cutting tooth.",
         "ro": "Distanță nominală de avans pe dinte așchietor efectiv."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -5070,7 +5632,10 @@
         "en": "Feed distance per revolution.",
         "ro": "Distanță de avans pe rotație."
       },
-      "category": "CNC programming",
+      "category": {
+        "en": "CNC programming",
+        "ro": "Programare CNC"
+      },
       "status": "reference"
     },
     {
@@ -5083,7 +5648,10 @@
         "en": "Closeness of agreement to a reference or true value.",
         "ro": "Apropierea concordanței față de o valoare de referință sau adevărată."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5096,7 +5664,10 @@
         "en": "Closeness of agreement among repeated indications.",
         "ro": "Apropierea concordanței între indicații repetate."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5109,7 +5680,10 @@
         "en": "Precision under specified repeatability conditions.",
         "ro": "Precizie în condiții specificate de repetabilitate."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5122,7 +5696,10 @@
         "en": "Smallest change producing a perceptible indication change.",
         "ro": "Cea mai mică variație care produce o schimbare perceptibilă a indicației."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5135,7 +5712,10 @@
         "en": "Establishing a relationship between indications and reference values.",
         "ro": "Stabilirea relației dintre indicații și valori de referință."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5148,7 +5728,10 @@
         "en": "Parameter characterising dispersion of attributed quantity values.",
         "ro": "Parametru care caracterizează dispersia valorilor atribuite mărimii."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5161,7 +5744,10 @@
         "en": "Material measure providing a reference length.",
         "ro": "Măsură materializată care furnizează o lungime de referință."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5174,7 +5760,10 @@
         "en": "Instrument indicating small displacements.",
         "ro": "Instrument care indică deplasări mici."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5187,7 +5776,10 @@
         "en": "Instrument for measuring internal bore dimensions.",
         "ro": "Instrument pentru măsurarea dimensiunilor interioare ale alezajelor."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5200,7 +5792,10 @@
         "en": "Machine evaluating geometry from spatial measurements.",
         "ro": "Mașină care evaluează geometria din măsurări spațiale."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5213,7 +5808,10 @@
         "en": "Geometric characteristic of a surface relative to parallel bounding planes.",
         "ro": "Caracteristică geometrică a suprafeței față de plane paralele limită."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5226,7 +5824,10 @@
         "en": "Geometric characteristic of a line or specified derived feature.",
         "ro": "Caracteristică geometrică a unei linii sau a unui element derivat specificat."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5239,7 +5840,10 @@
         "en": "Geometric characteristic of a circular section.",
         "ro": "Caracteristică geometrică a unei secțiuni circulare."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5252,7 +5856,10 @@
         "en": "Geometric characteristic of a cylindrical surface.",
         "ro": "Caracteristică geometrică a unei suprafețe cilindrice."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5265,7 +5872,10 @@
         "en": "Orientation characteristic relative to a specified reference.",
         "ro": "Caracteristică de orientare față de o referință specificată."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5278,7 +5888,10 @@
         "en": "Orientation characteristic requiring a right-angle relationship.",
         "ro": "Caracteristică de orientare care impune o relație la unghi drept."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5291,7 +5904,10 @@
         "en": "Designated reference size of a feature.",
         "ro": "Dimensiune de referință desemnată a unui element."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5304,7 +5920,10 @@
         "en": "Highest permitted value under a specification.",
         "ro": "Cea mai mare valoare permisă conform specificației."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5317,7 +5936,10 @@
         "en": "Lowest permitted value under a specification.",
         "ro": "Cea mai mică valoare permisă conform specificației."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5330,7 +5952,10 @@
         "en": "Fit whose specified limits ensure non-negative clearance.",
         "ro": "Ajustaj ale cărui limite specificate asigură joc nenegativ."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5343,7 +5968,10 @@
         "en": "Fit whose specified limits ensure non-negative interference.",
         "ro": "Ajustaj ale cărui limite specificate asigură strângere nenegativă."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5356,7 +5984,10 @@
         "en": "Failure to fulfil a requirement.",
         "ro": "Neîndeplinirea unei cerințe."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5369,7 +6000,10 @@
         "en": "Ability to trace relevant history or measurement references.",
         "ro": "Capacitatea de a urmări istoricul sau referințele de măsurare relevante."
       },
-      "category": "Metrology and quality",
+      "category": {
+        "en": "Metrology and quality",
+        "ro": "Metrologie și calitate"
+      },
       "status": "reference"
     },
     {
@@ -5382,7 +6016,10 @@
         "en": "Iron-based alloy generally containing carbon.",
         "ro": "Aliaj pe bază de fier care conține în general carbon."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5395,7 +6032,10 @@
         "en": "Steel with chromium providing corrosion resistance.",
         "ro": "Oțel cu crom care conferă rezistență la coroziune."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5408,7 +6048,10 @@
         "en": "Iron-carbon alloy family commonly used in castings.",
         "ro": "Familie de aliaje fier-carbon utilizată frecvent la turnare."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5421,7 +6064,10 @@
         "en": "Alloy based primarily on aluminium.",
         "ro": "Aliaj bazat predominant pe aluminiu."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5434,7 +6080,10 @@
         "en": "Alloy based primarily on titanium.",
         "ro": "Aliaj bazat predominant pe titan."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5447,7 +6096,10 @@
         "en": "Copper-zinc alloy family.",
         "ro": "Familie de aliaje cupru-zinc."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5460,7 +6112,10 @@
         "en": "Copper alloy family traditionally containing tin.",
         "ro": "Familie de aliaje de cupru care conține tradițional staniu."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5473,7 +6128,10 @@
         "en": "Resistance to indentation under a specified test.",
         "ro": "Rezistență la indentare în condițiile unui test specificat."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5486,7 +6144,10 @@
         "en": "Ability to absorb energy before fracture.",
         "ro": "Capacitate de absorbție a energiei înainte de rupere."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5499,7 +6160,10 @@
         "en": "Ability to deform plastically before fracture.",
         "ro": "Capacitate de deformare plastică înainte de rupere."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5512,7 +6176,10 @@
         "en": "Tendency to fracture with limited plastic deformation.",
         "ro": "Tendință de rupere cu deformare plastică limitată."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5525,7 +6192,10 @@
         "en": "Relative behaviour of material during machining.",
         "ro": "Comportamentul relativ al materialului în timpul prelucrării."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5538,7 +6208,10 @@
         "en": "Controlled thermal processing to alter material properties.",
         "ro": "Procesare termică controlată pentru modificarea proprietăților."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5551,7 +6224,10 @@
         "en": "Heat treatment used to obtain specified structural or property changes.",
         "ro": "Tratament termic pentru obținerea unor modificări structurale sau de proprietăți."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5564,7 +6240,10 @@
         "en": "Rapid cooling from a specified thermal condition.",
         "ro": "Răcire rapidă dintr-o stare termică specificată."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5577,7 +6256,10 @@
         "en": "Heat treatment commonly applied after hardening steel.",
         "ro": "Tratament termic aplicat frecvent după călirea oțelului."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5590,7 +6272,10 @@
         "en": "Strengthening associated with plastic deformation.",
         "ro": "Creșterea rezistenței asociată deformării plastice."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5603,7 +6288,10 @@
         "en": "Stress remaining without an applied external load.",
         "ro": "Tensiune rămasă în absența unei sarcini externe aplicate."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5616,7 +6304,10 @@
         "en": "Material property governing conductive heat transfer.",
         "ro": "Proprietate care guvernează transferul termic prin conducție."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5629,7 +6320,10 @@
         "en": "Material reserved for subsequent machining.",
         "ro": "Material rezervat prelucrării ulterioare."
       },
-      "category": "Engineering materials",
+      "category": {
+        "en": "Engineering materials",
+        "ro": "Materiale inginerești"
+      },
       "status": "reference"
     },
     {
@@ -5642,7 +6336,10 @@
         "en": "Two-dimensional geometry used to define a model.",
         "ro": "Geometrie bidimensională utilizată la definirea modelului."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5655,7 +6352,10 @@
         "en": "Rule limiting geometric degrees of freedom.",
         "ro": "Regulă care limitează gradele de libertate geometrice."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5668,7 +6368,10 @@
         "en": "Model governed by parameters and relationships.",
         "ro": "Model guvernat de parametri și relații."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5681,7 +6384,10 @@
         "en": "Digital representation of a volumetric object.",
         "ro": "Reprezentare digitală a unui obiect volumetric."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5694,7 +6400,10 @@
         "en": "Digital representation using surface geometry.",
         "ro": "Reprezentare digitală bazată pe geometria suprafețelor."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5707,7 +6416,10 @@
         "en": "CAD feature extending a profile along a direction.",
         "ro": "Caracteristică CAD care extinde un profil într-o direcție."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5720,7 +6432,10 @@
         "en": "CAD feature generated by rotating a profile around an axis.",
         "ro": "Caracteristică CAD generată prin rotirea profilului în jurul unei axe."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5733,7 +6448,10 @@
         "en": "Rounded transition between geometric features.",
         "ro": "Tranziție rotunjită între elemente geometrice."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5746,7 +6464,10 @@
         "en": "Bevel between adjoining surfaces.",
         "ro": "Suprafață oblică între suprafețe adiacente."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5759,7 +6480,10 @@
         "en": "Model containing related components.",
         "ro": "Model care conține componente corelate."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5772,7 +6496,10 @@
         "en": "Standardised product data exchange format family.",
         "ro": "Familie standardizată de formate pentru schimbul datelor de produs."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5785,7 +6512,10 @@
         "en": "Format representing surfaces with triangular facets.",
         "ro": "Format care reprezintă suprafețele prin fațete triunghiulare."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5798,7 +6528,10 @@
         "en": "Digital representation of starting or remaining material.",
         "ro": "Reprezentare digitală a materialului inițial sau rămas."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5811,7 +6544,10 @@
         "en": "Defined machining arrangement or CAM setup context.",
         "ro": "Configurație definită de prelucrare sau context CAM."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5824,7 +6560,10 @@
         "en": "Collection of tool definitions and associated data.",
         "ro": "Colecție de definiții și date asociate sculelor."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5837,7 +6576,10 @@
         "en": "Method for generating tool motion.",
         "ro": "Metodă de generare a mișcării sculei."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5850,7 +6592,10 @@
         "en": "Spacing between adjacent toolpath passes.",
         "ro": "Distanță între treceri adiacente ale sculei."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5863,7 +6608,10 @@
         "en": "Axial increment between machining levels.",
         "ro": "Increment axial între niveluri de prelucrare."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5876,7 +6624,10 @@
         "en": "Machining targeted at material left by previous operations.",
         "ro": "Prelucrare orientată spre materialul rămas după operații anterioare."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5889,7 +6640,10 @@
         "en": "Checking for interference in a represented system.",
         "ro": "Verificarea interferențelor într-un sistem reprezentat."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5902,7 +6656,10 @@
         "en": "Document describing machining setup information.",
         "ro": "Document care descrie informațiile de reglaj."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5915,7 +6672,10 @@
         "en": "Management of changes to controlled information.",
         "ro": "Gestionarea modificărilor informațiilor controlate."
       },
-      "category": "CAD/CAM",
+      "category": {
+        "en": "CAD/CAM",
+        "ro": "CAD/CAM"
+      },
       "status": "reference"
     },
     {
@@ -5928,7 +6688,10 @@
         "en": "Source or situation with potential to cause harm.",
         "ro": "Sursă sau situație cu potențial de vătămare."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -5941,7 +6704,10 @@
         "en": "Combination of likelihood and severity of harm.",
         "ro": "Combinație între probabilitatea și gravitatea vătămării."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -5954,7 +6720,10 @@
         "en": "Process of identifying hazards and evaluating risks.",
         "ro": "Proces de identificare a pericolelor și evaluare a riscurilor."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -5967,7 +6736,10 @@
         "en": "Physical barrier reducing access to hazards.",
         "ro": "Barieră fizică ce reduce accesul la pericole."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -5980,7 +6752,10 @@
         "en": "Device or function linking access or state to protective control.",
         "ro": "Dispozitiv sau funcție care corelează accesul ori starea cu protecția."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -5993,7 +6768,10 @@
         "en": "Function intended to avert or reduce an emergency hazard.",
         "ro": "Funcție destinată prevenirii sau reducerii unui pericol de urgență."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6006,7 +6784,10 @@
         "en": "Separation from hazardous energy sources under approved procedures.",
         "ro": "Separarea de sursele de energie periculoasă conform procedurilor aprobate."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6019,7 +6800,10 @@
         "en": "Energy retained in a system after supply changes.",
         "ro": "Energie reținută într-un sistem după modificarea alimentării."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6032,7 +6816,10 @@
         "en": "Equipment worn or held to protect against risks.",
         "ro": "Echipament purtat sau ținut pentru protecție împotriva riscurilor."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6045,7 +6832,10 @@
         "en": "Hazard of being caught by moving components.",
         "ro": "Pericol de prindere de componente în mișcare."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6058,7 +6848,10 @@
         "en": "Harm caused by compressive trapping forces.",
         "ro": "Vătămare cauzată de forțe de comprimare prin prindere."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6071,7 +6864,10 @@
         "en": "Uncontrolled expulsion of material or components.",
         "ro": "Expulzare necontrolată a materialului sau componentelor."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6084,7 +6880,10 @@
         "en": "Fluid used in metal machining processes.",
         "ro": "Fluid utilizat în procesele de prelucrare a metalelor."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6097,7 +6896,10 @@
         "en": "Suspended liquid droplets in air.",
         "ro": "Picături lichide suspendate în aer."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6110,7 +6912,10 @@
         "en": "System capturing airborne contaminants near their source.",
         "ro": "Sistem care captează contaminanții aerieni lângă sursă."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6123,7 +6928,10 @@
         "en": "Transporting or supporting loads by human effort.",
         "ro": "Transportarea sau susținerea sarcinilor prin efort uman."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6136,7 +6944,10 @@
         "en": "Event with potential for harm but without the relevant injury or damage.",
         "ro": "Eveniment cu potențial de vătămare fără accidentarea sau paguba relevantă."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     },
     {
@@ -6149,7 +6960,10 @@
         "en": "UK Provision and Use of Work Equipment Regulations.",
         "ro": "Reglementările britanice privind furnizarea și utilizarea echipamentelor de muncă."
       },
-      "category": "Safety",
+      "category": {
+        "en": "Safety",
+        "ro": "Siguranță"
+      },
       "status": "reference"
     }
   ],
@@ -6232,6 +7046,10 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
+      },
+      "solution": {
+        "en": "n = 1000 Vc/(πD), with Vc in m/min and D in mm.",
+        "ro": "n = 1000 Vc/(πD), cu Vc în m/min și D în mm."
       }
     },
     {
@@ -6248,6 +7066,10 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
+      },
+      "solution": {
+        "en": "0.025 × 1000 = 25 mm.",
+        "ro": "0,025 × 1000 = 25 mm."
       }
     },
     {
@@ -6264,6 +7086,10 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
+      },
+      "solution": {
+        "en": "19.95 to 20.05 mm.",
+        "ro": "19,95–20,05 mm."
       }
     },
     {
@@ -6280,6 +7106,10 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
+      },
+      "solution": {
+        "en": "ΔX = 6; ΔY = 4.",
+        "ro": "ΔX = 6; ΔY = 4."
       }
     },
     {
@@ -6336,7 +7166,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "3.5 × 25.4 = 88.9 mm.",
+        "ro": "3,5 × 25,4 = 88,9 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-012",
@@ -6360,7 +7203,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "20.5 mm.",
+        "ro": "20,5 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-013",
@@ -6384,7 +7240,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "32π ≈ 100.53 mm.",
+        "ro": "32π ≈ 100,53 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-014",
@@ -6408,7 +7277,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "144π ≈ 452.39 mm².",
+        "ro": "144π ≈ 452,39 mm²."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-015",
@@ -6432,7 +7314,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "√(30²+40²) = 50 mm.",
+        "ro": "√(30²+40²) = 50 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-016",
@@ -6456,7 +7351,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "(100−80)/80 × 100 = 25%.",
+        "ro": "(100−80)/80 × 100 = 25%."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-017",
@@ -6480,7 +7388,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "60 × 40 × 12 = 28,800 mm³.",
+        "ro": "60 × 40 × 12 = 28 800 mm³."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-018",
@@ -6504,7 +7425,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "I, II, III, IV respectively.",
+        "ro": "I, II, III, IV, respectiv."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-019",
@@ -6528,7 +7462,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "(0,0), (40,0), (40,20), (0,20).",
+        "ro": "(0,0), (40,0), (40,20), (0,20)."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-020",
@@ -6552,7 +7499,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "(+12,0), (0,+8), (−12,0).",
+        "ro": "(+12,0), (0,+8), (−12,0)."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-021",
@@ -6576,7 +7536,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "√(6²+8²) = 10.",
+        "ro": "√(6²+8²) = 10."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-022",
@@ -6600,7 +7573,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "(6,10).",
+        "ro": "(6,10)."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-023",
@@ -6624,7 +7610,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "(20,15).",
+        "ro": "(20,15)."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-024",
@@ -6648,7 +7647,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "Yes: 6²+8² = 100.",
+        "ro": "Da: 6²+8² = 100."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-025",
@@ -6672,7 +7684,16 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-026",
@@ -6696,7 +7717,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "24.98 to 25.04 mm.",
+        "ro": "24,98–25,04 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-027",
@@ -6720,7 +7754,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "34.7 to 35.3 mm.",
+        "ro": "34,7–35,3 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-028",
@@ -6744,7 +7791,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "12.04−11.98 = 0.06 mm.",
+        "ro": "12,04−11,98 = 0,06 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-029",
@@ -6768,7 +7828,16 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-030",
@@ -6792,7 +7861,20 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "solution": {
+        "en": "Nominal diameter 10 mm; pitch 1.5 mm.",
+        "ro": "Diametru nominal 10 mm; pas 1,5 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-031",
@@ -6816,7 +7898,16 @@
       "difficulty": {
         "en": "Foundation",
         "ro": "Fundamente"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#drawings",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-032",
@@ -6840,7 +7931,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-033",
@@ -6864,7 +7971,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-034",
@@ -6888,7 +8011,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-035",
@@ -6912,7 +8051,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-036",
@@ -6936,7 +8091,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-037",
@@ -6960,7 +8131,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-038",
@@ -6984,7 +8171,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-039",
@@ -7008,7 +8211,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-040",
@@ -7032,7 +8251,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-041",
@@ -7056,7 +8291,23 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#coordinates",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "programming.html",
+          "title": {
+            "en": "Command reference",
+            "ro": "Referință comenzi"
+          }
+        }
+      ]
     },
     {
       "id": "EX-042",
@@ -7080,7 +8331,20 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "solution": {
+        "en": "1000×80/(π×25) ≈ 1019 rpm; arithmetic only.",
+        "ro": "1000×80/(π×25) ≈ 1019 rot/min; doar calcul."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-043",
@@ -7104,7 +8368,20 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "solution": {
+        "en": "0.04×4×1000 = 160 mm/min; arithmetic only.",
+        "ro": "0,04×4×1000 = 160 mm/min; doar calcul."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-044",
@@ -7128,7 +8405,20 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "solution": {
+        "en": "0.15×600 = 90 mm/min; arithmetic only.",
+        "ro": "0,15×600 = 90 mm/min; doar calcul."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-045",
@@ -7152,7 +8442,20 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "solution": {
+        "en": "2×5×100 = 1000 mm³/min.",
+        "ro": "2×5×100 = 1000 mm³/min."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#parameters",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-046",
@@ -7176,7 +8479,16 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#metrology",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-047",
@@ -7200,7 +8512,20 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "solution": {
+        "en": "Mean 20.015 mm; range 0.03 mm.",
+        "ro": "Media 20,015 mm; amplitudinea 0,03 mm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#metrology",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-048",
@@ -7224,7 +8549,20 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "solution": {
+        "en": "12×0.2×5 = 12 µm.",
+        "ro": "12×0,2×5 = 12 µm."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#metrology",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-049",
@@ -7248,7 +8586,16 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#metrology",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     },
     {
       "id": "EX-050",
@@ -7272,7 +8619,16 @@
       "difficulty": {
         "en": "Intermediate",
         "ro": "Intermediar"
-      }
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#metrology",
+          "title": {
+            "en": "Related module",
+            "ro": "Modul asociat"
+          }
+        }
+      ]
     }
   ],
   "trainingPhase": {
