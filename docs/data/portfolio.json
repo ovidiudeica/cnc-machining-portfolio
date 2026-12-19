@@ -1244,6 +1244,10 @@
           ],
           "interactiveTools": [
             "process-selector"
+          ],
+          "simulations": [
+            "cutting-animation",
+            "component-3d"
           ]
         },
         {
@@ -1961,6 +1965,9 @@
           "interactiveTools": [
             "tolerance-calculator",
             "workflow-sequence"
+          ],
+          "simulations": [
+            "workflow-explorer"
           ]
         },
         {
@@ -12369,12 +12376,15 @@
       "exercises",
       "assessment",
       "revision",
-      "references"
+      "references",
+      "interactive illustrations where pedagogically useful",
+      "simulation limitations and accessibility"
     ],
     "progressPolicy": "Count unique lesson IDs; theory completion is separate from supervised practical competence.",
     "lessonStandardVersion": "5.2",
     "interactiveVersion": "5.3",
     "websiteVersion": "5.4",
-    "qaVersion": "5.5"
+    "qaVersion": "5.5",
+    "simulationVersion": "5.6"
   }
 }
