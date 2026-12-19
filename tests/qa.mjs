@@ -10,3 +10,6 @@ for(const [id,score] of [['intro-intro',6],['intro-02',10]]){const l=lessons.fin
 for(const file of fs.readdirSync('docs').filter(f=>f.endsWith('.js')))new vm.Script(fs.readFileSync('docs/'+file,'utf8'));
 const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},Map,JSON,Math});const s=window.CNCStudy;s.set('test',{answer:2});assert.equal(s.get('test',{}).answer,2);s.set('test',null);assert.equal(s.get('test',null),null);for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
 console.log('Integrity, syntax and local storage/shuffle checks passed');
+for(const l of lessons){const qs=l.revisionQuiz||[];assert.equal(new Set(qs.map(q=>q.id)).size,qs.length);for(const q of qs){assert(q.id);assert(q.options.every(o=>o.en&&o.ro));assert(q.feedback.en&&q.feedback.ro)}}
+assert(d.modules.every(m=>m.skillIds.length));
+s.set('test',{answer:3});storage.set('cnc-study-v57:test',JSON.stringify({answer:1}));assert.equal(s.get('test',{}).answer,3);
