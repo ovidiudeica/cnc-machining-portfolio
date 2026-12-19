@@ -7120,5 +7120,247 @@
   "trainingPhase": {
     "en": "Training preparation · December 2026",
     "ro": "Pregătirea formării · Decembrie 2026"
-  }
+  },
+  "projectPlans": [
+    {
+      "id": "PRJ-001",
+      "title": {
+        "en": "Mounting plate",
+        "ro": "Placă de montaj"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "CAD study",
+        "ro": "Studiu CAD"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      },
+      "objective": {
+        "en": "Model a rectangular plate with a four-hole pattern.",
+        "ro": "Modelează o placă dreptunghiulară cu patru găuri."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Dimensioned CAD model and drawing; verify hole spacing and overall dimensions.",
+        "ro": "Proiect de formare propus — neînceput. Model CAD cotat și desen; verifică distanțele dintre găuri și dimensiunile generale."
+      }
+    },
+    {
+      "id": "PRJ-002",
+      "title": {
+        "en": "Stepped shaft",
+        "ro": "Arbore în trepte"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "CAD study",
+        "ro": "Studiu CAD"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      },
+      "objective": {
+        "en": "Model a shaft with two diameters and a shoulder.",
+        "ro": "Modelează un arbore cu două diametre și un umăr."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Revolved model and drawing; verify diameters and axial lengths.",
+        "ro": "Proiect de formare propus — neînceput. Model de revoluție și desen; verifică diametrele și lungimile axiale."
+      }
+    },
+    {
+      "id": "PRJ-003",
+      "title": {
+        "en": "Pocketed block",
+        "ro": "Bloc cu buzunar"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      },
+      "objective": {
+        "en": "Model a rectangular pocket and explore a virtual milling strategy.",
+        "ro": "Modelează un buzunar dreptunghiular și explorează o strategie virtuală de frezare."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD model and simulated toolpath report; compare remaining stock to model.",
+        "ro": "Proiect de formare propus — neînceput. Model CAD și raport de simulare; compară materialul rămas cu modelul."
+      }
+    },
+    {
+      "id": "PRJ-004",
+      "title": {
+        "en": "Slotted bracket",
+        "ro": "Suport cu canal"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Design a bracket with a slot and mounting features.",
+        "ro": "Proiectează un suport cu canal și elemente de montaj."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Drawing, CAD model and virtual operation plan; verify feature locations.",
+        "ro": "Proiect de formare propus — neînceput. Desen, model CAD și plan virtual de operații; verifică pozițiile elementelor."
+      }
+    },
+    {
+      "id": "PRJ-005",
+      "title": {
+        "en": "Flanged bush",
+        "ro": "Bucșă cu flanșă"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Model an internal bore, flange and external cylindrical surfaces.",
+        "ro": "Modelează un alezaj interior, flanșă și suprafețe cilindrice exterioare."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD drawing and conceptual turning simulation; verify concentric geometry and lengths.",
+        "ro": "Proiect de formare propus — neînceput. Desen CAD și simulare conceptuală de strunjire; verifică geometria concentrică și lungimile."
+      }
+    },
+    {
+      "id": "PRJ-006",
+      "title": {
+        "en": "Bolt-circle flange",
+        "ro": "Flanșă cu găuri pe cerc"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Create an evenly spaced circular hole pattern.",
+        "ro": "Creează un model de găuri echidistante pe cerc."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Parametric model, coordinate table and virtual drilling study; verify angular spacing.",
+        "ro": "Proiect de formare propus — neînceput. Model parametric, tabel de coordonate și studiu virtual de găurire; verifică distanțarea unghiulară."
+      }
+    },
+    {
+      "id": "PRJ-007",
+      "title": {
+        "en": "Contoured plate",
+        "ro": "Placă profilată"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Design a profile combining straight segments and arcs.",
+        "ro": "Proiectează un profil cu segmente drepte și arce."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD drawing and simulated contour study; check continuity and geometry.",
+        "ro": "Proiect de formare propus — neînceput. Desen CAD și studiu simulat de contur; verifică continuitatea și geometria."
+      }
+    },
+    {
+      "id": "PRJ-008",
+      "title": {
+        "en": "Two-sided component",
+        "ro": "Componentă prelucrată pe două fețe"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Advanced study",
+        "ro": "Studiu avansat"
+      },
+      "objective": {
+        "en": "Explore reference transfer between two virtual setups.",
+        "ro": "Explorează transferul referințelor între două reglaje virtuale."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Two-setup CAM study and reference diagram; document alignment assumptions and virtual clearance.",
+        "ro": "Proiect de formare propus — neînceput. Studiu CAM cu două reglaje și diagramă de referințe; documentează ipotezele de aliniere și degajarea virtuală."
+      }
+    },
+    {
+      "id": "PRJ-009",
+      "title": {
+        "en": "Curved surface study",
+        "ro": "Studiu de suprafață curbată"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Advanced study",
+        "ro": "Studiu avansat"
+      },
+      "objective": {
+        "en": "Compare virtual finishing strategies on a curved surface.",
+        "ro": "Compară strategii virtuale de finisare pe o suprafață curbată."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD surface, simulated toolpaths and comparison of predicted residual material; record simulation limitations.",
+        "ro": "Proiect de formare propus — neînceput. Suprafață CAD, traiectorii simulate și comparație a materialului rezidual estimat; consemnează limitele simulării."
+      }
+    },
+    {
+      "id": "PRJ-010",
+      "title": {
+        "en": "Integrated manufacturing case study",
+        "ro": "Studiu integrat de fabricație"
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Advanced study",
+        "ro": "Studiu avansat"
+      },
+      "objective": {
+        "en": "Combine drawing interpretation, CAD, CAM, controller-specific code review and a hypothetical inspection plan.",
+        "ro": "Combină interpretarea desenului, CAD, CAM, analiza codului specific comenzii și un plan ipotetic de inspecție."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Documented virtual case study with revision history, simulation findings and inspection criteria; no physical execution without authorised supervision.",
+        "ro": "Proiect de formare propus — neînceput. Studiu virtual documentat cu istoricul reviziilor, rezultate ale simulării și criterii de inspecție; fără execuție fizică fără supraveghere autorizată."
+      }
+    }
+  ]
 }
