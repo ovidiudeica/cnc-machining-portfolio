@@ -1059,7 +1059,192 @@
               "url": "https://www.hse.gov.uk/work-equipment-machinery/"
             }
           ],
-          "contentStandard": "5.2"
+          "contentStandard": "5.2",
+          "revisionQuiz": [
+            {
+              "id": "intro-intro-quiz-1",
+              "question": {
+                "en": "What does CNC stand for?",
+                "ro": "Ce înseamnă CNC?"
+              },
+              "options": [
+                {
+                  "en": "Computer Numerical Control",
+                  "ro": "Comandă numerică computerizată"
+                },
+                {
+                  "en": "Computer Network Control",
+                  "ro": "Control computerizat al rețelei"
+                },
+                {
+                  "en": "Central Numerical Calculation",
+                  "ro": "Calcul numeric central"
+                },
+                {
+                  "en": "Computerised Nominal Calibration",
+                  "ro": "Calibrare nominală computerizată"
+                }
+              ],
+              "correct": 0,
+              "feedback": {
+                "en": "Computer Numerical Control",
+                "ro": "Comandă numerică computerizată"
+              }
+            },
+            {
+              "id": "intro-intro-quiz-2",
+              "question": {
+                "en": "What rotates in milling?",
+                "ro": "Ce se rotește la frezare?"
+              },
+              "options": [
+                {
+                  "en": "Workpiece",
+                  "ro": "Piesa"
+                },
+                {
+                  "en": "Cutting tool",
+                  "ro": "Scula așchietoare"
+                },
+                {
+                  "en": "Fixture",
+                  "ro": "Dispozitivul de fixare"
+                },
+                {
+                  "en": "Machine enclosure",
+                  "ro": "Carcasa mașinii"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "Cutting tool",
+                "ro": "Scula"
+              }
+            },
+            {
+              "id": "intro-intro-quiz-3",
+              "question": {
+                "en": "What rotates in conventional turning?",
+                "ro": "Ce se rotește la strunjirea convențională?"
+              },
+              "options": [
+                {
+                  "en": "Fixture",
+                  "ro": "Dispozitivul de fixare"
+                },
+                {
+                  "en": "Tool holder",
+                  "ro": "Portscula"
+                },
+                {
+                  "en": "Workpiece",
+                  "ro": "Piesa"
+                },
+                {
+                  "en": "Control panel",
+                  "ro": "Panoul de comandă"
+                }
+              ],
+              "correct": 2,
+              "feedback": {
+                "en": "Workpiece",
+                "ro": "Piesa"
+              }
+            },
+            {
+              "id": "intro-intro-quiz-4",
+              "question": {
+                "en": "Who typically sets up the machine?",
+                "ro": "Cine reglează mașina?"
+              },
+              "options": [
+                {
+                  "en": "Inspector",
+                  "ro": "Inspectorul"
+                },
+                {
+                  "en": "Planner",
+                  "ro": "Planificatorul"
+                },
+                {
+                  "en": "Dispatcher",
+                  "ro": "Expeditorul"
+                },
+                {
+                  "en": "Setter",
+                  "ro": "Reglorul"
+                }
+              ],
+              "correct": 3,
+              "feedback": {
+                "en": "Setter",
+                "ro": "Reglorul"
+              }
+            },
+            {
+              "id": "intro-intro-quiz-5",
+              "question": {
+                "en": "What is subtractive manufacturing?",
+                "ro": "Ce este fabricația subtractivă?"
+              },
+              "options": [
+                {
+                  "en": "Adding layers",
+                  "ro": "Adăugarea de straturi"
+                },
+                {
+                  "en": "Removing material",
+                  "ro": "Îndepărtarea materialului"
+                },
+                {
+                  "en": "Joining components",
+                  "ro": "Îmbinarea componentelor"
+                },
+                {
+                  "en": "Changing material hardness",
+                  "ro": "Modificarea durității"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "Material removal",
+                "ro": "Îndepărtarea materialului"
+              }
+            },
+            {
+              "id": "intro-intro-quiz-6",
+              "question": {
+                "en": "Is accuracy guaranteed?",
+                "ro": "Precizia este garantată?"
+              },
+              "options": [
+                {
+                  "en": "Yes, regardless of setup",
+                  "ro": "Da, indiferent de reglaj"
+                },
+                {
+                  "en": "Yes, if the program loads",
+                  "ro": "Da, dacă programul se încarcă"
+                },
+                {
+                  "en": "No, machine and process factors matter",
+                  "ro": "Nu, contează factorii mașinii și procesului"
+                },
+                {
+                  "en": "Yes, for every repeated cycle",
+                  "ro": "Da, la fiecare ciclu repetat"
+                }
+              ],
+              "correct": 2,
+              "feedback": {
+                "en": "No; multiple factors matter.",
+                "ro": "Nu; depinde de mai mulți factori."
+              }
+            }
+          ],
+          "interactiveTools": [
+            "process-selector"
+          ]
         },
         {
           "id": "intro-02",
@@ -1470,6 +1655,312 @@
             "Identificarea istoricului unei piese sau al unui lot",
             "Inspection Sheet",
             "Solicit clarificarea și documentația corectă înainte de continuare"
+          ],
+          "revisionQuiz": [
+            {
+              "id": "intro-02-quiz-1",
+              "question": {
+                "en": "Purpose of drawing?",
+                "ro": "Scopul desenului?"
+              },
+              "options": [
+                {
+                  "en": "Geometry and requirements",
+                  "ro": "Geometrie și cerințe"
+                },
+                {
+                  "en": "Shift allocation",
+                  "ro": "Repartizarea schimburilor"
+                },
+                {
+                  "en": "Dispatch schedule",
+                  "ro": "Programul expedierii"
+                },
+                {
+                  "en": "Tool inventory only",
+                  "ro": "Doar inventarul sculelor"
+                }
+              ],
+              "correct": 0,
+              "feedback": {
+                "en": "Geometry and requirements",
+                "ro": "Geometrie și cerințe"
+              }
+            },
+            {
+              "id": "intro-02-quiz-2",
+              "question": {
+                "en": "CAD meaning?",
+                "ro": "Ce înseamnă CAD?"
+              },
+              "options": [
+                {
+                  "en": "Computer-Aided Dispatch",
+                  "ro": "Expediere asistată de calculator"
+                },
+                {
+                  "en": "Computer-Aided Design",
+                  "ro": "Proiectare asistată de calculator"
+                },
+                {
+                  "en": "Computer-Aided Diagnosis",
+                  "ro": "Diagnosticare asistată de calculator"
+                },
+                {
+                  "en": "Computer-Aided Documentation",
+                  "ro": "Documentare asistată de calculator"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "Computer-Aided Design",
+                "ro": "Proiectare asistată de calculator"
+              }
+            },
+            {
+              "id": "intro-02-quiz-3",
+              "question": {
+                "en": "CAM purpose?",
+                "ro": "Scopul CAM?"
+              },
+              "options": [
+                {
+                  "en": "Record attendance",
+                  "ro": "Înregistrarea prezenței"
+                },
+                {
+                  "en": "Approve material certificates",
+                  "ro": "Aprobarea certificatelor de material"
+                },
+                {
+                  "en": "Plan operations and toolpaths",
+                  "ro": "Planificarea operațiilor și traiectoriilor"
+                },
+                {
+                  "en": "Schedule transport",
+                  "ro": "Planificarea transportului"
+                }
+              ],
+              "correct": 2,
+              "feedback": {
+                "en": "Plan operations and toolpaths",
+                "ro": "Planificarea operațiilor și traiectoriilor"
+              }
+            },
+            {
+              "id": "intro-02-quiz-4",
+              "question": {
+                "en": "First-off inspection?",
+                "ro": "Inspecția primei piese?"
+              },
+              "options": [
+                {
+                  "en": "Check packaging",
+                  "ro": "Verificarea ambalajului"
+                },
+                {
+                  "en": "Check the last part only",
+                  "ro": "Verificarea exclusiv a ultimei piese"
+                },
+                {
+                  "en": "Count stock",
+                  "ro": "Numărarea stocului"
+                },
+                {
+                  "en": "Check the first part against requirements",
+                  "ro": "Verificarea primei piese față de cerințe"
+                }
+              ],
+              "correct": 3,
+              "feedback": {
+                "en": "Check first part",
+                "ro": "Verificarea primei piese"
+              }
+            },
+            {
+              "id": "intro-02-quiz-5",
+              "question": {
+                "en": "Limits for 100 ±0.05 mm?",
+                "ro": "Limitele pentru 100 ±0,05 mm?"
+              },
+              "options": [
+                {
+                  "en": "99.95–100.05 mm",
+                  "ro": "99.95–100.05 mm"
+                },
+                {
+                  "en": "99.90–100.10 mm",
+                  "ro": "99.90–100.10 mm"
+                },
+                {
+                  "en": "100.00–100.05 mm",
+                  "ro": "100.00–100.05 mm"
+                },
+                {
+                  "en": "99.50–100.50 mm",
+                  "ro": "99.50–100.50 mm"
+                }
+              ],
+              "correct": 0,
+              "feedback": {
+                "en": "99.95–100.05 mm",
+                "ro": "99,95–100,05 mm"
+              }
+            },
+            {
+              "id": "intro-02-quiz-6",
+              "question": {
+                "en": "Is 100.08 mm within limits?",
+                "ro": "100,08 mm este în limite?"
+              },
+              "options": [
+                {
+                  "en": "Yes, below upper limit",
+                  "ro": "Da, sub limita superioară"
+                },
+                {
+                  "en": "No, 0.03 mm above upper limit",
+                  "ro": "Nu, cu 0,03 mm peste limita superioară"
+                },
+                {
+                  "en": "No, 0.08 mm below lower limit",
+                  "ro": "Nu, cu 0,08 mm sub limita inferioară"
+                },
+                {
+                  "en": "Yes, exactly at upper limit",
+                  "ro": "Da, exact la limita superioară"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "No, 0.03 mm above upper limit",
+                "ro": "Nu, cu 0,03 mm peste limita superioară"
+              }
+            },
+            {
+              "id": "intro-02-quiz-7",
+              "question": {
+                "en": "Nonconformity response?",
+                "ro": "Acțiune la neconformitate?"
+              },
+              "options": [
+                {
+                  "en": "Continue and mix batches",
+                  "ro": "Continuă și amestecă loturile"
+                },
+                {
+                  "en": "Change offsets without approval",
+                  "ro": "Modifică corecțiile fără aprobare"
+                },
+                {
+                  "en": "Stop safely per procedure and report",
+                  "ro": "Oprește în siguranță conform procedurii și raportează"
+                },
+                {
+                  "en": "Discard all records",
+                  "ro": "Elimină toate înregistrările"
+                }
+              ],
+              "correct": 2,
+              "feedback": {
+                "en": "Stop safely per procedure and report",
+                "ro": "Oprire sigură conform procedurii și raportare"
+              }
+            },
+            {
+              "id": "intro-02-quiz-8",
+              "question": {
+                "en": "Traceability purpose?",
+                "ro": "Scopul trasabilității?"
+              },
+              "options": [
+                {
+                  "en": "Estimate cycle time",
+                  "ro": "Estimarea timpului de ciclu"
+                },
+                {
+                  "en": "Select spindle speed",
+                  "ro": "Selectarea turației"
+                },
+                {
+                  "en": "Calculate tool radius",
+                  "ro": "Calcularea razei sculei"
+                },
+                {
+                  "en": "Identify part or batch history",
+                  "ro": "Identificarea istoricului piesei sau lotului"
+                }
+              ],
+              "correct": 3,
+              "feedback": {
+                "en": "Identify part or batch history",
+                "ro": "Identificarea istoricului piesei sau lotului"
+              }
+            },
+            {
+              "id": "intro-02-quiz-9",
+              "question": {
+                "en": "Dimensional record?",
+                "ro": "Document pentru verificări dimensionale?"
+              },
+              "options": [
+                {
+                  "en": "Inspection sheet",
+                  "ro": "Fișă de inspecție"
+                },
+                {
+                  "en": "Dispatch schedule",
+                  "ro": "Program de expediere"
+                },
+                {
+                  "en": "Shift rota",
+                  "ro": "Program de schimburi"
+                },
+                {
+                  "en": "Tool purchase order",
+                  "ro": "Comandă de achiziție scule"
+                }
+              ],
+              "correct": 0,
+              "feedback": {
+                "en": "Inspection sheet",
+                "ro": "Fișă de inspecție"
+              }
+            },
+            {
+              "id": "intro-02-quiz-10",
+              "question": {
+                "en": "Drawing revision mismatch?",
+                "ro": "Revizie necorespunzătoare?"
+              },
+              "options": [
+                {
+                  "en": "Use whichever drawing is newer",
+                  "ro": "Folosește desenul aparent mai nou"
+                },
+                {
+                  "en": "Request clarification and authorised documentation",
+                  "ro": "Solicită clarificări și documentația autorizată"
+                },
+                {
+                  "en": "Ignore revision differences",
+                  "ro": "Ignoră diferențele de revizie"
+                },
+                {
+                  "en": "Choose the easier drawing",
+                  "ro": "Alege desenul mai simplu"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "Request clarification and correct documentation",
+                "ro": "Solicită clarificare și documentație corectă"
+              }
+            }
+          ],
+          "interactiveTools": [
+            "tolerance-calculator",
+            "workflow-sequence"
           ]
         },
         {
@@ -11881,6 +12372,7 @@
       "references"
     ],
     "progressPolicy": "Count unique lesson IDs; theory completion is separate from supervised practical competence.",
-    "lessonStandardVersion": "5.2"
+    "lessonStandardVersion": "5.2",
+    "interactiveVersion": "5.3"
   }
 }
