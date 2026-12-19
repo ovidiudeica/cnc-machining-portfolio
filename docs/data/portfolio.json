@@ -3955,7 +3955,11 @@
       "stageIds": [
         "STAGE-01"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "controls-1",
+        "safety-1",
+        "machining-1"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4046,7 +4050,11 @@
       "stageIds": [
         "STAGE-02"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "machining-3",
+        "machining-4",
+        "programming-3"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4137,7 +4145,11 @@
       "stageIds": [
         "STAGE-02"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "machining-3",
+        "quality-4",
+        "safety-1"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4228,7 +4240,10 @@
       "stageIds": [
         "STAGE-03"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "programming-1",
+        "programming-2"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4319,7 +4334,11 @@
       "stageIds": [
         "STAGE-03"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "programming-1",
+        "machining-1",
+        "programming-3"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4410,7 +4429,11 @@
       "stageIds": [
         "STAGE-03"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "programming-1",
+        "machining-2",
+        "programming-3"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4501,7 +4524,10 @@
       "stageIds": [
         "STAGE-03"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "programming-4",
+        "safety-1"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4592,7 +4618,10 @@
       "stageIds": [
         "STAGE-04"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "cadcam-1",
+        "quality-1"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4683,7 +4712,10 @@
       "stageIds": [
         "STAGE-04"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "cadcam-2",
+        "machining-1"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4774,7 +4806,10 @@
       "stageIds": [
         "STAGE-04"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "cadcam-2",
+        "machining-2"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4865,7 +4900,10 @@
       "stageIds": [
         "STAGE-04"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "cadcam-3",
+        "programming-4"
+      ],
       "links": [],
       "lessons": [
         {
@@ -4956,7 +4994,11 @@
       "stageIds": [
         "STAGE-04"
       ],
-      "skillIds": [],
+      "skillIds": [
+        "cadcam-3",
+        "quality-4",
+        "safety-3"
+      ],
       "links": [],
       "lessons": [
         {
@@ -12385,6 +12427,7 @@
     "interactiveVersion": "5.3",
     "websiteVersion": "5.4",
     "qaVersion": "5.5",
-    "simulationVersion": "5.6"
+    "simulationVersion": "5.6",
+    "reliabilityVersion": "5.7"
   }
 }
