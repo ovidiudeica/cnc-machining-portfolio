@@ -803,6 +803,13 @@
             "en": "Practice workbook",
             "ro": "Caiet de exerciții"
           }
+        },
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
         }
       ]
     },
@@ -958,6 +965,20 @@
           "title": {
             "en": "HSE — PUWER guidance (reading resource)",
             "ro": "HSE — ghid PUWER (resursă de studiu)"
+          }
+        },
+        {
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+          "title": {
+            "en": "HSE — PUWER overview",
+            "ro": "HSE — prezentare PUWER"
+          }
+        },
+        {
+          "url": "https://www.hse.gov.uk/metalworking/about.htm",
+          "title": {
+            "en": "HSE — metalworking fluid risks",
+            "ro": "HSE — riscurile fluidelor de prelucrare"
           }
         }
       ]
@@ -1863,6 +1884,13 @@
             "en": "Practice workbook",
             "ro": "Caiet de exerciții"
           }
+        },
+        {
+          "url": "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/milling-formulas-definitions?newsarchivetagfilter=Turning",
+          "title": {
+            "en": "Sandvik Coromant — milling formulas",
+            "ro": "Sandvik Coromant — formule de frezare"
+          }
         }
       ]
     },
@@ -2019,6 +2047,13 @@
           "title": {
             "en": "CNC command reference",
             "ro": "Referință comenzi CNC"
+          }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
           }
         }
       ]
@@ -2498,13 +2533,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G01",
@@ -2524,13 +2563,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G02",
@@ -2550,13 +2593,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G03",
@@ -2576,13 +2623,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G04",
@@ -2602,13 +2653,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G09",
@@ -2628,13 +2683,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G10",
@@ -2654,13 +2713,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G17",
@@ -2680,13 +2743,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G18",
@@ -2706,13 +2773,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G19",
@@ -2732,13 +2803,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G20",
@@ -2758,13 +2833,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G21",
@@ -2784,13 +2863,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G28",
@@ -2810,13 +2893,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G40",
@@ -2836,13 +2923,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G41",
@@ -2862,13 +2953,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G42",
@@ -2888,13 +2983,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G43",
@@ -2914,13 +3013,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G49",
@@ -2940,13 +3043,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G53",
@@ -2966,13 +3073,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G54",
@@ -2992,13 +3103,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G55",
@@ -3018,13 +3133,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G56",
@@ -3044,13 +3163,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G57",
@@ -3070,13 +3193,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G58",
@@ -3096,13 +3223,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G59",
@@ -3122,13 +3253,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G73",
@@ -3148,13 +3283,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G80",
@@ -3174,13 +3313,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G81",
@@ -3200,13 +3343,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G82",
@@ -3226,13 +3373,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G83",
@@ -3252,13 +3403,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G84",
@@ -3278,13 +3433,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G90",
@@ -3304,13 +3463,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G91",
@@ -3330,13 +3493,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G94",
@@ -3356,13 +3523,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G95",
@@ -3382,13 +3553,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G98",
@@ -3408,13 +3583,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-G99",
@@ -3434,13 +3613,17 @@
       },
       "links": [
         {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
           "title": {
-            "en": "Haas official G-code reference",
-            "ro": "Referință oficială Haas — coduri G"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M00",
@@ -3460,13 +3643,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M01",
@@ -3486,13 +3673,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M02",
@@ -3512,13 +3703,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M03",
@@ -3538,13 +3733,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M04",
@@ -3564,13 +3763,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M05",
@@ -3590,13 +3793,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M06",
@@ -3616,13 +3823,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M08",
@@ -3642,13 +3853,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M09",
@@ -3668,13 +3883,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M19",
@@ -3694,13 +3913,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M30",
@@ -3720,13 +3943,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M98",
@@ -3746,13 +3973,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     },
     {
       "id": "HAAS-MILL-M99",
@@ -3772,13 +4003,17 @@
       },
       "links": [
         {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
           "title": {
-            "en": "Haas official M-code reference",
-            "ro": "Referință oficială Haas — coduri M"
-          },
-          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
-      ]
+      ],
+      "sourceReview": {
+        "date": "2026-12-19",
+        "scope": "Command identity and general purpose checked against published Haas list; not execution validated."
+      }
     }
   ],
   "glossary": [
@@ -7126,7 +7361,16 @@
       "solution": {
         "en": "Supervisor assessment only: verify approved procedure, safety briefing, tool identification, measurement records and acceptance by the assessor. No practical competence is claimed without observed performance.",
         "ro": "Evaluare exclusiv de către supraveghetor: verificarea procedurii aprobate, instruirii de siguranță, identificării sculelor, înregistrărilor de măsurare și acceptării de către evaluator. Nu se declară competență practică fără performanță observată."
-      }
+      },
+      "links": [
+        {
+          "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+          "title": {
+            "en": "HSE — PUWER overview",
+            "ro": "HSE — prezentare PUWER"
+          }
+        }
+      ]
     },
     {
       "id": "EX-005",
@@ -7146,7 +7390,16 @@
       "solution": {
         "en": "n = 1000 Vc/(πD), with Vc in m/min and D in mm.",
         "ro": "n = 1000 Vc/(πD), cu Vc în m/min și D în mm."
-      }
+      },
+      "links": [
+        {
+          "url": "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/milling-formulas-definitions?newsarchivetagfilter=Turning",
+          "title": {
+            "en": "Sandvik Coromant — milling formulas",
+            "ro": "Sandvik Coromant — formule de frezare"
+          }
+        }
+      ]
     },
     {
       "id": "EX-006",
@@ -8062,6 +8315,20 @@
             "en": "Command reference",
             "ro": "Referință comenzi"
           }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
+        },
+        {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
+          "title": {
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
+          }
         }
       ],
       "solution": {
@@ -8105,6 +8372,13 @@
           "title": {
             "en": "Command reference",
             "ro": "Referință comenzi"
+          }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
           }
         }
       ],
@@ -8150,6 +8424,13 @@
             "en": "Command reference",
             "ro": "Referință comenzi"
           }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
       ],
       "solution": {
@@ -8193,6 +8474,13 @@
           "title": {
             "en": "Command reference",
             "ro": "Referință comenzi"
+          }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
           }
         }
       ],
@@ -8238,6 +8526,13 @@
             "en": "Command reference",
             "ro": "Referință comenzi"
           }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
       ],
       "solution": {
@@ -8281,6 +8576,20 @@
           "title": {
             "en": "Command reference",
             "ro": "Referință comenzi"
+          }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
+        },
+        {
+          "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
+          "title": {
+            "en": "Haas Mill M-code manual (Romanian edition)",
+            "ro": "Manual Haas Mill — coduri M"
           }
         }
       ],
@@ -8326,6 +8635,13 @@
             "en": "Command reference",
             "ro": "Referință comenzi"
           }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
         }
       ],
       "solution": {
@@ -8369,6 +8685,13 @@
           "title": {
             "en": "Command reference",
             "ro": "Referință comenzi"
+          }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
           }
         }
       ],
@@ -8414,11 +8737,25 @@
             "en": "Command reference",
             "ro": "Referință comenzi"
           }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+          "title": {
+            "en": "Haas Mill G-code manual",
+            "ro": "Manual Haas Mill — coduri G"
+          }
+        },
+        {
+          "url": "https://haascnc.com/service/online-operator-s-manuals/lathe-operator-s-manual/lathe---g-codes.html",
+          "title": {
+            "en": "Haas Lathe G-code manual",
+            "ro": "Manual Haas Lathe — coduri G"
+          }
         }
       ],
       "solution": {
-        "en": "Candidate comparison to verify: Haas Mill G98/G99 concern canned-cycle return levels, whereas Haas Lathe G98/G99 concern feed per minute/revolution. A completed answer must cite both exact manuals and control versions; this comparison has not yet been source-verified here.",
-        "ro": "Comparație propusă pentru verificare: Haas Mill G98/G99 privesc nivelurile de revenire ale ciclului fix, iar Haas Lathe G98/G99 privesc avansul pe minut/rotație. Răspunsul final trebuie să citeze ambele manuale și versiunile comenzii; comparația nu a fost încă verificată aici."
+        "en": "Haas Mill G98/G99 select canned-cycle return levels; Haas Lathe G98/G99 select feed per minute/revolution. Confirmed against the linked online manuals; check the installed control version separately.",
+        "ro": "Haas Mill G98/G99 selectează nivelurile de revenire ale ciclului fix; Haas Lathe G98/G99 selectează avansul pe minut/rotație. Confirmat în manualele online asociate; verifică separat versiunea comenzii instalate."
       }
     },
     {
@@ -8499,6 +8836,13 @@
             "en": "Related module",
             "ro": "Modul asociat"
           }
+        },
+        {
+          "url": "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/milling-formulas-definitions?newsarchivetagfilter=Turning",
+          "title": {
+            "en": "Sandvik Coromant — milling formulas",
+            "ro": "Sandvik Coromant — formule de frezare"
+          }
         }
       ]
     },
@@ -8535,6 +8879,13 @@
           "title": {
             "en": "Related module",
             "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/milling-formulas-definitions?newsarchivetagfilter=Turning",
+          "title": {
+            "en": "Sandvik Coromant — milling formulas",
+            "ro": "Sandvik Coromant — formule de frezare"
           }
         }
       ]
@@ -8609,6 +8960,13 @@
           "title": {
             "en": "Related module",
             "ro": "Modul asociat"
+          }
+        },
+        {
+          "url": "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/milling-formulas-definitions?newsarchivetagfilter=Turning",
+          "title": {
+            "en": "Sandvik Coromant — milling formulas",
+            "ro": "Sandvik Coromant — formule de frezare"
           }
         }
       ]
@@ -8874,7 +9232,16 @@
       "body": {
         "en": "Proposed training project — not started. CAD model and simulated toolpath report; compare remaining stock to model.",
         "ro": "Proiect de formare propus — neînceput. Model CAD și raport de simulare; compară materialul rămas cu modelul."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     },
     {
       "id": "PRJ-004",
@@ -8898,7 +9265,16 @@
       "body": {
         "en": "Proposed training project — not started. Drawing, CAD model and virtual operation plan; verify feature locations.",
         "ro": "Proiect de formare propus — neînceput. Desen, model CAD și plan virtual de operații; verifică pozițiile elementelor."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     },
     {
       "id": "PRJ-005",
@@ -8922,7 +9298,16 @@
       "body": {
         "en": "Proposed training project — not started. CAD drawing and conceptual turning simulation; verify concentric geometry and lengths.",
         "ro": "Proiect de formare propus — neînceput. Desen CAD și simulare conceptuală de strunjire; verifică geometria concentrică și lungimile."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     },
     {
       "id": "PRJ-006",
@@ -8946,7 +9331,16 @@
       "body": {
         "en": "Proposed training project — not started. Parametric model, coordinate table and virtual drilling study; verify angular spacing.",
         "ro": "Proiect de formare propus — neînceput. Model parametric, tabel de coordonate și studiu virtual de găurire; verifică distanțarea unghiulară."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     },
     {
       "id": "PRJ-007",
@@ -8970,7 +9364,16 @@
       "body": {
         "en": "Proposed training project — not started. CAD drawing and simulated contour study; check continuity and geometry.",
         "ro": "Proiect de formare propus — neînceput. Desen CAD și studiu simulat de contur; verifică continuitatea și geometria."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     },
     {
       "id": "PRJ-008",
@@ -8994,7 +9397,16 @@
       "body": {
         "en": "Proposed training project — not started. Two-setup CAM study and reference diagram; document alignment assumptions and virtual clearance.",
         "ro": "Proiect de formare propus — neînceput. Studiu CAM cu două reglaje și diagramă de referințe; documentează ipotezele de aliniere și degajarea virtuală."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     },
     {
       "id": "PRJ-009",
@@ -9018,7 +9430,16 @@
       "body": {
         "en": "Proposed training project — not started. CAD surface, simulated toolpaths and comparison of predicted residual material; record simulation limitations.",
         "ro": "Proiect de formare propus — neînceput. Suprafață CAD, traiectorii simulate și comparație a materialului rezidual estimat; consemnează limitele simulării."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     },
     {
       "id": "PRJ-010",
@@ -9042,7 +9463,71 @@
       "body": {
         "en": "Proposed training project — not started. Documented virtual case study with revision history, simulation findings and inspection criteria; no physical execution without authorised supervision.",
         "ro": "Proiect de formare propus — neînceput. Studiu virtual documentat cu istoricul reviziilor, rezultate ale simulării și criterii de inspecție; fără execuție fizică fără supraveghere autorizată."
-      }
+      },
+      "links": [
+        {
+          "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+          "title": {
+            "en": "Autodesk — manufacturing simulation",
+            "ro": "Autodesk — simularea fabricației"
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "sourceReview": {
+    "date": "2026-12-19",
+    "scope": "Haas command list comparison, selected arithmetic formulas, PUWER and fluid risk guidance, manufacturing simulation reading references. Full lesson and glossary audit pending.",
+    "sources": [
+      {
+        "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html",
+        "title": {
+          "en": "Haas Mill G-code manual",
+          "ro": "Manual Haas Mill — coduri G"
+        }
+      },
+      {
+        "url": "https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html",
+        "title": {
+          "en": "Haas Mill M-code manual (Romanian edition)",
+          "ro": "Manual Haas Mill — coduri M"
+        }
+      },
+      {
+        "url": "https://haascnc.com/service/online-operator-s-manuals/lathe-operator-s-manual/lathe---g-codes.html",
+        "title": {
+          "en": "Haas Lathe G-code manual",
+          "ro": "Manual Haas Lathe — coduri G"
+        }
+      },
+      {
+        "url": "https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions/milling-formulas-definitions?newsarchivetagfilter=Turning",
+        "title": {
+          "en": "Sandvik Coromant — milling formulas",
+          "ro": "Sandvik Coromant — formule de frezare"
+        }
+      },
+      {
+        "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm",
+        "title": {
+          "en": "HSE — PUWER overview",
+          "ro": "HSE — prezentare PUWER"
+        }
+      },
+      {
+        "url": "https://www.hse.gov.uk/metalworking/about.htm",
+        "title": {
+          "en": "HSE — metalworking fluid risks",
+          "ro": "HSE — riscurile fluidelor de prelucrare"
+        }
+      },
+      {
+        "url": "https://help.autodesk.com/view/fusion360/ENU/?contextId=MFG-REF-SIMULATION",
+        "title": {
+          "en": "Autodesk — manufacturing simulation",
+          "ro": "Autodesk — simularea fabricației"
+        }
+      }
+    ]
+  }
 }
