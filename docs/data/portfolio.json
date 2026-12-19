@@ -92,23 +92,169 @@
   "courses": [
     {
       "id": "CNC-HAS-001",
-      "title": "Haas Basic Mill Operator",
-      "status": "identified"
+      "title": {
+        "en": "Haas Basic Mill Operator",
+        "ro": "Haas Basic Mill Operator — operator freză"
+      },
+      "status": "identified",
+      "issuer": "Haas",
+      "body": {
+        "en": "Online study and quizzes, followed by a required hands-on HFO test for the certificate. A fee may apply. Confirm UK test availability before booking.",
+        "ro": "Studiu online și teste, urmate de evaluarea practică obligatorie la HFO pentru certificat. Poate exista o taxă. Confirmă disponibilitatea în Regatul Unit înainte de rezervare."
+      },
+      "skillIds": [
+        "machining-1",
+        "machining-3",
+        "controls-1",
+        "safety-1",
+        "programming-2"
+      ],
+      "links": [
+        {
+          "url": "https://learn.haascnc.com/certificates/haas-basic-mill-operator?page=47",
+          "title": {
+            "en": "Official provider resource",
+            "ro": "Resursă oficială a furnizorului"
+          }
+        },
+        {
+          "url": "https://learn.haascnc.com/?language=en",
+          "title": {
+            "en": "Official provider resource",
+            "ro": "Resursă oficială a furnizorului"
+          }
+        }
+      ]
     },
     {
       "id": "CNC-HAS-002",
-      "title": "Haas Basic Lathe Operator",
-      "status": "planned"
+      "title": {
+        "en": "Haas Basic Lathe Operator",
+        "ro": "Haas Basic Lathe Operator — operator strung"
+      },
+      "status": "planned",
+      "issuer": "Haas",
+      "body": {
+        "en": "Online topics and quizzes require full marks to progress; certification requires a hands-on HFO test. Local arrangements remain unconfirmed.",
+        "ro": "Testele online necesită punctaj maxim pentru progres; certificarea necesită evaluare practică HFO. Condițiile locale rămân neconfirmate."
+      },
+      "skillIds": [
+        "machining-2",
+        "controls-1",
+        "safety-1"
+      ],
+      "links": [
+        {
+          "url": "https://learn.haascnc.com/certificates/haas-basic-lathe-operator",
+          "title": {
+            "en": "Official provider resource",
+            "ro": "Resursă oficială a furnizorului"
+          }
+        },
+        {
+          "url": "https://learn.haascnc.com/?language=en",
+          "title": {
+            "en": "Official provider resource",
+            "ro": "Resursă oficială a furnizorului"
+          }
+        }
+      ]
     },
     {
       "id": "CNC-TIT-001",
-      "title": "TITANS of CNC Academy",
-      "status": "planned"
+      "title": {
+        "en": "TITANS of CNC Academy",
+        "ro": "Academia TITANS of CNC"
+      },
+      "status": "planned",
+      "issuer": "TITANS of CNC",
+      "body": {
+        "en": "Free project-based learning in CAD, CAM and machining. Selected series offer completion certificates; these are not evidence of independently assessed physical machining.",
+        "ro": "Formare gratuită bazată pe proiecte CAD, CAM și prelucrare. Unele serii oferă certificate de finalizare; acestea nu dovedesc evaluarea independentă a prelucrării fizice."
+      },
+      "skillIds": [
+        "cadcam-1",
+        "cadcam-2",
+        "cadcam-3",
+        "programming-4"
+      ],
+      "links": [
+        {
+          "url": "https://titansofcncacademy.com/course/titan-2m",
+          "title": {
+            "en": "Official provider resource",
+            "ro": "Resursă oficială a furnizorului"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CNC-AUT-001",
+      "title": {
+        "en": "Autodesk Fusion self-study",
+        "ro": "Studiu individual Autodesk Fusion"
+      },
+      "status": "planned",
+      "issuer": "Autodesk",
+      "body": {
+        "en": "Develop CAD modelling and CAM simulation through self-study. Confirm software licence eligibility and limitations; no credential assumed.",
+        "ro": "Dezvoltă modelarea CAD și simularea CAM prin studiu individual. Confirmă eligibilitatea și limitele licenței; nu se presupune obținerea unei calificări."
+      },
+      "skillIds": [
+        "cadcam-1",
+        "cadcam-2",
+        "cadcam-3"
+      ],
+      "links": [
+        {
+          "url": "https://www.autodesk.com/products/fusion-360/overview",
+          "title": {
+            "en": "Official provider resource",
+            "ro": "Resursă oficială a furnizorului"
+          }
+        }
+      ]
     },
     {
       "id": "CNC-NSCG-001",
-      "title": "Introduction to CNC Machining",
-      "status": "identified"
+      "title": {
+        "en": "NSCG supervised CNC / FeatureCAM training option",
+        "ro": "Opțiune NSCG de formare supravegheată CNC / FeatureCAM"
+      },
+      "status": "identified",
+      "issuer": "NSCG (candidate provider)",
+      "body": {
+        "en": "Investigate exact course title, availability, schedule, fees, machine access and assessment. No enrolment or qualification confirmed.",
+        "ro": "Investighează titlul exact, disponibilitatea, programul, taxele, accesul la mașini și evaluarea. Nicio înscriere sau calificare confirmată."
+      },
+      "skillIds": [
+        "machining-3",
+        "quality-2",
+        "safety-1",
+        "cadcam-2"
+      ],
+      "links": []
+    },
+    {
+      "id": "CNC-UK-001",
+      "title": {
+        "en": "Supervised workplace machining development",
+        "ro": "Dezvoltare practică CNC supravegheată la locul de muncă"
+      },
+      "status": "planned",
+      "issuer": "Provider to be confirmed",
+      "body": {
+        "en": "Seek authorised supervised machine practice and documented assessment before claiming practical competence. Employer training and qualifications must be recorded separately.",
+        "ro": "Identifică practică autorizată și supravegheată și evaluare documentată înainte de declararea competenței practice. Instruirea angajatorului și calificările se înregistrează separat."
+      },
+      "skillIds": [
+        "machining-1",
+        "machining-2",
+        "machining-3",
+        "quality-4",
+        "safety-1"
+      ],
+      "links": []
     }
   ],
   "journal": [
@@ -121,6 +267,18 @@
       "body": {
         "en": "Training preparation; no coursework completion confirmed.",
         "ro": "Pregătirea formării; nicio absolvire confirmată."
+      }
+    },
+    {
+      "id": "JRN-20261219-LIBRARY",
+      "date": "2026-12-19",
+      "title": {
+        "en": "Initial technical learning library prepared",
+        "ro": "Biblioteca tehnică inițială pregătită"
+      },
+      "body": {
+        "en": "Portfolio reference materials prepared: 120 introductory lessons, 204 glossary terms, 50 command references, 50 planned exercises and 10 proposed projects. Preparation only; no course completion or practical assessment claimed.",
+        "ro": "Materiale de referință pregătite: 120 lecții introductive, 204 termeni, 50 referințe de comenzi, 50 exerciții planificate și 10 proiecte propuse. Doar pregătire; fără absolvire sau evaluare practică declarată."
       }
     }
   ],
