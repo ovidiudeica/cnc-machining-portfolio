@@ -496,5 +496,113 @@
       "context": "Industrial production"
     }
   ],
-  "skillsUpdated": "2026-12-19"
+  "skillsUpdated": "2026-12-19",
+  "modules": [
+    {
+      "id": "safety",
+      "title": {
+        "en": "Machine Safety",
+        "ro": "Siguranța mașinilor"
+      },
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "drawings",
+      "title": {
+        "en": "Engineering Drawings",
+        "ro": "Desene tehnice"
+      },
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "materials",
+      "title": {
+        "en": "Engineering Materials",
+        "ro": "Materiale inginerești"
+      },
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "metrology",
+      "title": {
+        "en": "Metrology & Tolerances",
+        "ro": "Metrologie și toleranțe"
+      },
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "tools",
+      "title": {
+        "en": "Cutting Tools",
+        "ro": "Scule așchietoare"
+      },
+      "status": "planned",
+      "lessons": []
+    },
+    {
+      "id": "parameters",
+      "title": {
+        "en": "Cutting Parameters",
+        "ro": "Parametri de așchiere"
+      },
+      "status": "planned",
+      "lessons": []
+    }
+  ],
+  "programs": [],
+  "glossary": [],
+  "exercisePlans": [
+    {
+      "id": "EX-001",
+      "title": {
+        "en": "Cartesian coordinate system",
+        "ro": "Sistem cartezian"
+      },
+      "body": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "EX-002",
+      "title": {
+        "en": "Linear and circular interpolation",
+        "ro": "Interpolare liniară și circulară"
+      },
+      "body": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "EX-003",
+      "title": {
+        "en": "Work offset configuration",
+        "ro": "Configurarea originii piesei"
+      },
+      "body": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      },
+      "status": "planned"
+    },
+    {
+      "id": "EX-004",
+      "title": {
+        "en": "Machine setup and tool measurement",
+        "ro": "Reglarea mașinii și măsurarea sculelor"
+      },
+      "body": {
+        "en": "Supervised practice",
+        "ro": "Practică supravegheată"
+      },
+      "status": "planned"
+    }
+  ]
 }
