@@ -7,7 +7,7 @@ Independent UK professional development portfolio, progressing from logistics an
 ## Training
 CNC Operator → CNC Setter → CNC Programmer → CAD/CAM & Advanced Machining.
 
-Current baseline: 24 modules, 192 lessons, two completed theory lessons (6/6 and 10/10). No physical CNC competence or earned certification is implied.
+Current baseline: 24 modules, 192 lessons, three completed theory lessons (6/6, 10/10 and 10/10; Lesson 03 passed on Attempt 04). No physical CNC competence or earned certification is implied.
 
 ## Repository
 - [Public website](docs/)
