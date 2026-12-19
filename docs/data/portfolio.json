@@ -2059,7 +2059,1308 @@
       ]
     }
   ],
-  "programs": [],
+  "programs": [
+    {
+      "id": "HAAS-MILL-G00",
+      "title": {
+        "en": "G00 — Rapid positioning",
+        "ro": "G00 — Poziționare rapidă"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Positioning rather than controlled cutting feed. Study identifier: G00. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Poziționare, nu avans de așchiere controlat. Identificator didactic: G00. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G01",
+      "title": {
+        "en": "G01 — Straight-line feed",
+        "ro": "G01 — Avans rectiliniu"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Linear path at programmed feed. Study identifier: G01. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Traiectorie dreaptă la avansul programat. Identificator didactic: G01. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G02",
+      "title": {
+        "en": "G02 — Clockwise arc",
+        "ro": "G02 — Arc în sens orar"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Circular motion in selected plane. Study identifier: G02. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Mișcare circulară în planul selectat. Identificator didactic: G02. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G03",
+      "title": {
+        "en": "G03 — Counterclockwise arc",
+        "ro": "G03 — Arc în sens antiorar"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Opposite circular direction to G02. Study identifier: G03. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Sens circular opus lui G02. Identificator didactic: G03. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G04",
+      "title": {
+        "en": "G04 — Timed pause",
+        "ro": "G04 — Temporizare"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Pauses execution for a specified duration. Study identifier: G04. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Suspendă execuția pentru o durată specificată. Identificator didactic: G04. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G09",
+      "title": {
+        "en": "G09 — Exact stop check",
+        "ro": "G09 — Oprire exactă"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Applies exact-stop behaviour to the block. Study identifier: G09. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Aplică oprirea exactă blocului. Identificator didactic: G09. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G10",
+      "title": {
+        "en": "G10 — Programmable offsets",
+        "ro": "G10 — Corecții programabile"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Changes offset data; requires particular caution. Study identifier: G10. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Modifică datele corecțiilor; necesită atenție deosebită. Identificator didactic: G10. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G17",
+      "title": {
+        "en": "G17 — XY plane",
+        "ro": "G17 — Plan XY"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects XY for relevant interpolation. Study identifier: G17. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează XY pentru interpolarea relevantă. Identificator didactic: G17. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G18",
+      "title": {
+        "en": "G18 — XZ plane",
+        "ro": "G18 — Plan XZ"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects XZ for relevant interpolation. Study identifier: G18. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează XZ pentru interpolarea relevantă. Identificator didactic: G18. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G19",
+      "title": {
+        "en": "G19 — YZ plane",
+        "ro": "G19 — Plan YZ"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects YZ for relevant interpolation. Study identifier: G19. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează YZ pentru interpolarea relevantă. Identificator didactic: G19. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G20",
+      "title": {
+        "en": "G20 — Inch units",
+        "ro": "G20 — Unități în inci"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects inch programming units. Study identifier: G20. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează unitățile de programare în inci. Identificator didactic: G20. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G21",
+      "title": {
+        "en": "G21 — Metric units",
+        "ro": "G21 — Unități metrice"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects metric programming units. Study identifier: G21. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează unitățile metrice. Identificator didactic: G21. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G28",
+      "title": {
+        "en": "G28 — Machine reference return",
+        "ro": "G28 — Revenire la referința mașinii"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Return behaviour may include intermediate motion. Study identifier: G28. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Revenirea poate include deplasare intermediară. Identificator didactic: G28. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G40",
+      "title": {
+        "en": "G40 — Cancel cutter compensation",
+        "ro": "G40 — Anulare compensare rază"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Disables cutter radius compensation. Study identifier: G40. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Dezactivează compensarea razei frezei. Identificator didactic: G40. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G41",
+      "title": {
+        "en": "G41 — Left cutter compensation",
+        "ro": "G41 — Compensare freză stânga"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Offsets cutter path to the left of programmed direction. Study identifier: G41. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Decalează traiectoria frezei la stânga direcției programate. Identificator didactic: G41. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G42",
+      "title": {
+        "en": "G42 — Right cutter compensation",
+        "ro": "G42 — Compensare freză dreapta"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Offsets cutter path to the right of programmed direction. Study identifier: G42. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Decalează traiectoria frezei la dreapta direcției programate. Identificator didactic: G42. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G43",
+      "title": {
+        "en": "G43 — Positive length compensation",
+        "ro": "G43 — Compensare pozitivă a lungimii"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Applies tool length compensation. Study identifier: G43. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Aplică compensarea lungimii sculei. Identificator didactic: G43. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G49",
+      "title": {
+        "en": "G49 — Cancel length compensation",
+        "ro": "G49 — Anulare compensare lungime"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Cancels tool length compensation. Study identifier: G49. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Anulează compensarea lungimii sculei. Identificator didactic: G49. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G53",
+      "title": {
+        "en": "G53 — Machine coordinate selection",
+        "ro": "G53 — Selectare coordonate mașină"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Uses machine coordinates for the applicable block. Study identifier: G53. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Utilizează coordonatele mașinii pentru blocul aplicabil. Identificator didactic: G53. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G54",
+      "title": {
+        "en": "G54 — Work offset 1",
+        "ro": "G54 — Origine piesă 1"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects first standard work coordinate system. Study identifier: G54. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează primul sistem standard de coordonate piesă. Identificator didactic: G54. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G55",
+      "title": {
+        "en": "G55 — Work offset 2",
+        "ro": "G55 — Origine piesă 2"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects second standard work coordinate system. Study identifier: G55. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează al doilea sistem standard. Identificator didactic: G55. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G56",
+      "title": {
+        "en": "G56 — Work offset 3",
+        "ro": "G56 — Origine piesă 3"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects third standard work coordinate system. Study identifier: G56. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează al treilea sistem standard. Identificator didactic: G56. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G57",
+      "title": {
+        "en": "G57 — Work offset 4",
+        "ro": "G57 — Origine piesă 4"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects fourth standard work coordinate system. Study identifier: G57. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează al patrulea sistem standard. Identificator didactic: G57. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G58",
+      "title": {
+        "en": "G58 — Work offset 5",
+        "ro": "G58 — Origine piesă 5"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects fifth standard work coordinate system. Study identifier: G58. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează al cincilea sistem standard. Identificator didactic: G58. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G59",
+      "title": {
+        "en": "G59 — Work offset 6",
+        "ro": "G59 — Origine piesă 6"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Selects sixth standard work coordinate system. Study identifier: G59. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Selectează al șaselea sistem standard. Identificator didactic: G59. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G73",
+      "title": {
+        "en": "G73 — High-speed peck drilling",
+        "ro": "G73 — Găurire cu pătrunderi succesive rapide"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Controller-defined drilling cycle. Study identifier: G73. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Ciclu de găurire definit de comandă. Identificator didactic: G73. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G80",
+      "title": {
+        "en": "G80 — Cancel canned cycle",
+        "ro": "G80 — Anulare ciclu fix"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Ends active canned cycle mode. Study identifier: G80. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Încheie modul de ciclu fix activ. Identificator didactic: G80. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G81",
+      "title": {
+        "en": "G81 — Basic drilling cycle",
+        "ro": "G81 — Ciclu simplu de găurire"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Controller-defined drilling sequence. Study identifier: G81. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Secvență de găurire definită de comandă. Identificator didactic: G81. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G82",
+      "title": {
+        "en": "G82 — Spot drilling cycle",
+        "ro": "G82 — Ciclu de găurire cu temporizare"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Drilling cycle including dwell. Study identifier: G82. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Ciclu de găurire cu temporizare. Identificator didactic: G82. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G83",
+      "title": {
+        "en": "G83 — Peck drilling cycle",
+        "ro": "G83 — Ciclu de găurire în trepte"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Drilling with successive penetrations. Study identifier: G83. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Găurire cu pătrunderi succesive. Identificator didactic: G83. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G84",
+      "title": {
+        "en": "G84 — Tapping cycle",
+        "ro": "G84 — Ciclu de filetare cu tarod"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Controller-defined tapping sequence. Study identifier: G84. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Secvență de filetare definită de comandă. Identificator didactic: G84. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G90",
+      "title": {
+        "en": "G90 — Absolute coordinates",
+        "ro": "G90 — Coordonate absolute"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Positions referenced to selected origin. Study identifier: G90. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Poziții raportate la originea selectată. Identificator didactic: G90. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G91",
+      "title": {
+        "en": "G91 — Incremental coordinates",
+        "ro": "G91 — Coordonate incrementale"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Positions expressed as relative increments. Study identifier: G91. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Poziții exprimate ca incrementuri relative. Identificator didactic: G91. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G94",
+      "title": {
+        "en": "G94 — Feed per minute",
+        "ro": "G94 — Avans pe minut"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Feed interpreted as distance per minute. Study identifier: G94. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Avans interpretat ca distanță pe minut. Identificator didactic: G94. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G95",
+      "title": {
+        "en": "G95 — Feed per revolution",
+        "ro": "G95 — Avans pe rotație"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Feed interpreted as distance per revolution. Study identifier: G95. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Avans interpretat ca distanță pe rotație. Identificator didactic: G95. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G98",
+      "title": {
+        "en": "G98 — Initial-plane return",
+        "ro": "G98 — Revenire la planul inițial"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Canned-cycle return to initial level. Study identifier: G98. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Revenire a ciclului fix la nivelul inițial. Identificator didactic: G98. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-G99",
+      "title": {
+        "en": "G99 — R-plane return",
+        "ro": "G99 — Revenire la planul R"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Canned-cycle return to R level. Study identifier: G99. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Revenire a ciclului fix la nivelul R. Identificator didactic: G99. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official G-code reference",
+            "ro": "Referință oficială Haas — coduri G"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---g-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M00",
+      "title": {
+        "en": "M00 — Program pause",
+        "ro": "M00 — Oprire program"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Stops program execution pending restart. Study identifier: M00. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Oprește execuția până la reluare. Identificator didactic: M00. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M01",
+      "title": {
+        "en": "M01 — Optional pause",
+        "ro": "M01 — Oprire opțională"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Stops when optional stop is enabled. Study identifier: M01. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Oprește când oprirea opțională este activată. Identificator didactic: M01. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M02",
+      "title": {
+        "en": "M02 — Program end",
+        "ro": "M02 — Sfârșit program"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Terminates program execution. Study identifier: M02. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Încheie execuția programului. Identificator didactic: M02. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M03",
+      "title": {
+        "en": "M03 — Forward spindle rotation",
+        "ro": "M03 — Rotație directă arbore"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Commands forward spindle rotation. Study identifier: M03. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Comandă rotația directă a arborelui. Identificator didactic: M03. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M04",
+      "title": {
+        "en": "M04 — Reverse spindle rotation",
+        "ro": "M04 — Rotație inversă arbore"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Commands reverse spindle rotation. Study identifier: M04. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Comandă rotația inversă a arborelui. Identificator didactic: M04. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M05",
+      "title": {
+        "en": "M05 — Spindle stop",
+        "ro": "M05 — Oprire arbore"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Commands spindle rotation to stop. Study identifier: M05. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Comandă oprirea rotației arborelui. Identificator didactic: M05. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M06",
+      "title": {
+        "en": "M06 — Tool exchange",
+        "ro": "M06 — Schimbare sculă"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Requests tool change sequence. Study identifier: M06. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Solicită secvența de schimbare a sculei. Identificator didactic: M06. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M08",
+      "title": {
+        "en": "M08 — Coolant enable",
+        "ro": "M08 — Pornire răcire"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Activates standard coolant function. Study identifier: M08. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Activează funcția standard de răcire. Identificator didactic: M08. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M09",
+      "title": {
+        "en": "M09 — Coolant disable",
+        "ro": "M09 — Oprire răcire"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Deactivates standard coolant function. Study identifier: M09. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Dezactivează funcția standard de răcire. Identificator didactic: M09. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M19",
+      "title": {
+        "en": "M19 — Spindle orientation",
+        "ro": "M19 — Orientare arbore"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Requests spindle angular orientation. Study identifier: M19. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Solicită orientarea unghiulară a arborelui. Identificator didactic: M19. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M30",
+      "title": {
+        "en": "M30 — End and reset",
+        "ro": "M30 — Sfârșit și resetare"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Ends program and resets program position. Study identifier: M30. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Încheie programul și resetează poziția programului. Identificator didactic: M30. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M98",
+      "title": {
+        "en": "M98 — Subprogram call",
+        "ro": "M98 — Apel subprogram"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Transfers execution to a called subprogram. Study identifier: M98. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Transferă execuția către un subprogram apelat. Identificator didactic: M98. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    },
+    {
+      "id": "HAAS-MILL-M99",
+      "title": {
+        "en": "M99 — Subprogram return",
+        "ro": "M99 — Revenire din subprogram"
+      },
+      "status": "reference",
+      "control": "Haas Mill",
+      "mode": {
+        "en": "Reference only",
+        "ro": "Doar referință"
+      },
+      "body": {
+        "en": "Returns from a subprogram or loops depending on context. Study identifier: M99. Consult the exact control manual for arguments, units, modal interactions and restrictions. Not a runnable program.",
+        "ro": "Revine din subprogram sau repetă în funcție de context. Identificator didactic: M99. Consultă manualul exact pentru argumente, unități, interacțiuni modale și restricții. Nu este un program executabil."
+      },
+      "links": [
+        {
+          "title": {
+            "en": "Haas official M-code reference",
+            "ro": "Referință oficială Haas — coduri M"
+          },
+          "url": "https://www.haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html"
+        }
+      ]
+    }
+  ],
   "glossary": [
     {
       "id": "TERM-001",
