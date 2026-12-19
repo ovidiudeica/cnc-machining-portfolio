@@ -15,3 +15,7 @@ Static HTML/CSS/JavaScript with JSON data, no build dependency. Jekyll migration
 
 ## Modular pages (v2.0.7)
 All nine dedicated pages and the homepage share docs/shell.js, docs/language.js and docs/style.css. Section pages use docs/sections.js and docs/data/portfolio.json. Skills use docs/skills.js. Update modules, programs, glossary, exercisePlans and existing record arrays in the JSON file; keep planned work separate from completed records. Records may include bilingual title/body, status, code and links (title and URL). Never publish illustrative examples as completed work. Browser-test both languages and mobile navigation after changes.
+
+
+## v2.1.0
+Language preference persists in session storage. Update trainingPhase in portfolio.json as training progresses. Module lessons accept bilingual title/body and links. All pages include canonical URLs, descriptions, Open Graph metadata and no-script navigation. Keep sitemap.xml aligned with published routes. The robots.txt file is project-local; host-root robots policy is controlled separately. Browser interaction and visual regression testing remain outstanding.
