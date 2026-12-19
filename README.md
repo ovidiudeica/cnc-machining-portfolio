@@ -4,22 +4,22 @@ Independent professional development portfolio based in the UK. Transitioning fr
 
 **Status:** Training preparation; no CNC course completion or certification confirmed.
 
-Website (after GitHub Pages activation): https://ovidiudeica.github.io/cnc-machining-portfolio/
+Bilingual website (English / Romanian): https://ovidiudeica.github.io/cnc-machining-portfolio/
 
-## Portfolio / Portofoliu
+## Portfolio
 
-- [Training roadmap / Plan de formare](training/)
+- [Training roadmap](training/)
 - [G-code & M-code](gcode/)
-- [CAD/CAM projects / Proiecte](cad-cam/)
-- [Engineering drawings / Desene tehnice](technical-drawings/)
-- [Exercises / Exerciții](exercises/)
-- [Glossary / Glosar](glossary/)
-- [Certificates / Certificări](certificates/)
+- [CAD/CAM projects](cad-cam/)
+- [Engineering drawings](technical-drawings/)
+- [Exercises](exercises/)
+- [Glossary](glossary/)
+- [Certificates](certificates/)
 
-## Română
+## Publication policy
 
-Portofoliu independent de reconversie profesională din logistică și experiența anterioară în programarea mașinilor industriale STOLL CMS către prelucrarea CNC a metalelor și programarea CAD/CAM.
+Only original learning evidence will be published. Simulations are not industrial machine experience.
 
-**Stadiu:** Pregătirea formării; nicio absolvire sau certificare CNC confirmată.
+All repository documentation is written in English. Only the public website and its localisation data are bilingual (English / Romanian).
 
-Only original learning evidence will be published. Simulations are not industrial machine experience. / Vor fi publicate numai materiale originale de studiu. Simulările nu reprezintă experiență industrială pe mașini CNC.
+See [Maintenance guide](MAINTENANCE.md).
