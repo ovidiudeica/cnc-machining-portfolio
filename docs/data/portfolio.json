@@ -322,6 +322,36 @@
           }
         }
       ]
+    },
+    {
+      "id": "JRN-20261219-INTRO-02",
+      "date": "2026-12-19",
+      "title": {
+        "en": "Lesson 02 — Manufacturing Workflow completed",
+        "ro": "Lecția 02 — Fluxul tehnologic de fabricație finalizată"
+      },
+      "status": "completed",
+      "module": {
+        "en": "Module 01 — Introduction to CNC Machining",
+        "ro": "Modulul 01 — Introducere în prelucrarea CNC"
+      },
+      "mode": {
+        "en": "Theoretical knowledge check with industrial scenarios",
+        "ro": "Verificare teoretică cu situații industriale"
+      },
+      "body": {
+        "en": "Completed Lesson 02 with 10/10 correct answers (100%). Assessed engineering drawings, CAD, CAM, first-off inspection, dimensional limits, nonconformity recognition and reporting, traceability, inspection records and drawing revision control. Correctly calculated 99.95–100.05 mm for 100 ±0.05 mm and identified 100.08 mm as 0.03 mm above the upper limit. All ten submitted answers matched the answer key. Theoretical assessment only; no physical operation or external certification assessed.",
+        "ro": "A finalizat lecția 02 cu 10/10 răspunsuri corecte (100%). Au fost evaluate desenul tehnic, CAD, CAM, inspecția primei piese, limitele dimensionale, identificarea și raportarea neconformităților, trasabilitatea, fișele de inspecție și controlul reviziilor. A calculat corect limitele 99,95–100,05 mm pentru 100 ±0,05 mm și a identificat valoarea 100,08 mm ca depășind limita superioară cu 0,03 mm. Toate cele zece răspunsuri transmise corespund baremului. Evaluare exclusiv teoretică; fără evaluarea operării fizice sau certificare externă."
+      },
+      "links": [
+        {
+          "url": "fundamentals.html#intro-02",
+          "title": {
+            "en": "Lesson 02",
+            "ro": "Lecția 02"
+          }
+        }
+      ]
     }
   ],
   "projects": [],
@@ -735,7 +765,14 @@
             "en": "A typical workflow starts with a drawing and material specification, followed by process planning, programming, setup, verification, machining and inspection. CAD defines geometry; CAM helps generate toolpaths; the CNC control interprets machine-specific instructions. A simulation is not proof of safe physical execution. Check: distinguish CAD, CAM and CNC.",
             "ro": "Un flux tipic începe cu desenul și specificația materialului, urmate de planificare, programare, reglare, verificare, prelucrare și inspecție. CAD definește geometria; CAM ajută la generarea traiectoriilor; comanda CNC interpretează instrucțiunile specifice mașinii. Simularea nu dovedește siguranța execuției fizice. Verificare: diferențiază CAD, CAM și CNC."
           },
-          "status": "reference"
+          "status": "completed",
+          "assessment": {
+            "date": "2026-12-19",
+            "type": "Multiple-choice knowledge check with industrial scenarios",
+            "score": 10,
+            "maxScore": 10,
+            "mode": "Theory only"
+          }
         },
         {
           "id": "intro-03",
