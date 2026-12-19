@@ -27,3 +27,8 @@ Section records support optional stable id, bilingual title/body, course, module
 
 ## v2.3.0 — QA
 Static review verified JSON parsing, 22 unique skill IDs, valid category references and levels. Corrected locale-stable filter values, accent-insensitive search and alphabet matching, lesson expansion state, malformed fragment handling and duplicate planned exercise suppression. Level 4 requires assessed physical CNC machine practice. Public URL extraction is not equivalent to interactive or visual browser testing. Desktop/mobile, keyboard interaction and performance checks remain pending.
+
+
+## v4.0 — Professional development programme
+
+The agreed progression is CNC Operator, CNC Setter, CNC Programmer, then CAD/CAM Programmer. `trainingStages` defines learning modules, provider options and assessment gates. Stage 1 is in preparation; no coursework, practical competence or certification is implied. Advance based on documented evidence, not elapsed time. Shared modules may be revisited at increasing depth. Advanced machining remains a later specialisation.
