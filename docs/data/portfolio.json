@@ -1977,10 +1977,10 @@
             "ro": "Tipuri de mașini și axe"
           },
           "body": {
-            "en": "A three-axis mill normally uses X, Y and Z linear axes. Rotary axes A, B and C conventionally rotate about X, Y and Z. A lathe commonly uses X and Z; additional axes depend on configuration. Check: why does axis count not by itself determine machining capability?",
-            "ro": "O freză cu trei axe utilizează în mod obișnuit axele liniare X, Y și Z. Axele rotative A, B și C se rotesc convențional în jurul X, Y și Z. Strungul utilizează frecvent X și Z; axele suplimentare depind de configurație. Verificare: de ce numărul axelor nu determină singur capacitatea de prelucrare?"
+            "en": "Identify machine types and understand linear and rotary axes from an operator's perspective. Theory only.",
+            "ro": "Identifică tipurile de mașini și înțelege axele liniare și rotative din perspectiva operatorului. Doar teorie."
           },
-          "status": "reference",
+          "status": "in-progress",
           "diagram": {
             "title": {
               "en": "Machine types",
@@ -1991,7 +1991,614 @@
               "ro": "Frezare: sculă rotativă; strunjire: piesă rotativă."
             },
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g stroke=\"#334155\" stroke-width=\"3\"><rect x=\"65\" y=\"180\" width=\"200\" height=\"65\" fill=\"#cbd5e1\"/><rect x=\"135\" y=\"45\" width=\"60\" height=\"115\" fill=\"#94a3b8\"/><path d=\"M135 100l60 25m-60 0l60 25\" /><rect x=\"365\" y=\"100\" width=\"60\" height=\"105\" fill=\"#94a3b8\"/><rect x=\"425\" y=\"125\" width=\"145\" height=\"55\" fill=\"#cbd5e1\"/><path d=\"M510 205l25-30 25 30z\" fill=\"#f59e0b\"/></g><g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#a)\"><path d=\"M115 80Q165 30 215 80\"/><path d=\"M455 110Q500 65 545 110\"/></g><text x=\"165\" y=\"270\" text-anchor=\"middle\">MILL</text><text x=\"480\" y=\"270\" text-anchor=\"middle\">LATHE</text></g></svg>"
-          }
+          },
+          "contentStandard": "5.8",
+          "objectives": [
+            {
+              "en": "Identify VMC, HMC, turning and mill-turn centres.",
+              "ro": "Identifică centrele verticale, orizontale, de strunjire și combinate."
+            },
+            {
+              "en": "Explain X, Y, Z and A, B, C.",
+              "ro": "Explică X, Y, Z și A, B, C."
+            },
+            {
+              "en": "Distinguish indexed and simultaneous machining.",
+              "ro": "Diferențiază prelucrarea indexată și simultană."
+            }
+          ],
+          "studySections": [
+            {
+              "title": {
+                "en": "Machine types",
+                "ro": "Tipuri de mașini"
+              },
+              "body": {
+                "en": "VMC: vertical spindle, typical faces, pockets and holes. HMC: horizontal spindle, often rotary tables and pallets. Turning centre: rotating workpiece, usually X and Z for basic turning. Mill-turn combines milling and turning. Five-axis centres provide additional orientations using three linear and two rotary axes.",
+                "ro": "VMC: arbore vertical, suprafețe, cavități și găuri. HMC: arbore orizontal, frecvent mese rotative și paleți. Centru de strunjire: piesă rotativă, uzual X și Z. Mill-turn combină frezarea și strunjirea. Centrele cu cinci axe oferă orientări suplimentare prin trei axe liniare și două rotative."
+              }
+            },
+            {
+              "title": {
+                "en": "Cartesian coordinates",
+                "ro": "Coordonate carteziene"
+              },
+              "body": {
+                "en": "Three mutually perpendicular axes describe relative tool-to-workpiece position. On a typical vertical mill X is left/right, Y front/back, Z parallel to the spindle. X × Y = Z defines a right-handed system. Actual table motion may be opposite to relative tool motion. Positive Z normally increases separation in conventional vertical milling.",
+                "ro": "Trei axe reciproc perpendiculare descriu poziția relativă sculă–piesă. La o freză verticală tipică X este stânga/dreapta, Y față/spate, Z paralel cu arborele. X × Y = Z definește un sistem drept. Mișcarea mesei poate fi opusă mișcării relative a sculei. Z pozitiv mărește de regulă distanța la frezarea verticală convențională."
+              }
+            },
+            {
+              "title": {
+                "en": "Rotary axes",
+                "ro": "Axe rotative"
+              },
+              "body": {
+                "en": "A rotates around X, B around Y, C around Z. Positive rotation follows the right-hand rule. Actual machine kinematics and available axes depend on configuration. Spindle rotation alone is not necessarily a controlled rotary positioning axis.",
+                "ro": "A se rotește în jurul X, B în jurul Y, C în jurul Z. Sensul pozitiv urmează regula mâinii drepte. Cinematica și axele disponibile depind de configurație. Rotația arborelui nu este automat o axă rotativă de poziționare."
+              }
+            },
+            {
+              "title": {
+                "en": "Three, four and five axes",
+                "ro": "Trei, patru și cinci axe"
+              },
+              "body": {
+                "en": "Three-axis milling uses X Y Z. Four-axis machines commonly add one rotary axis, for indexed or simultaneous motion depending on capability. Five-axis machines commonly add two rotary axes. In 3+2 machining rotary axes orient the part or tool and remain fixed during a three-axis cut; simultaneous five-axis machining can coordinate all five axes during cutting. More axes do not automatically improve accuracy.",
+                "ro": "Frezarea cu trei axe folosește X Y Z. Mașinile cu patru axe adaugă uzual o axă rotativă, indexată sau simultană în funcție de capacitate. Cele cu cinci axe adaugă uzual două axe rotative. La 3+2 axele rotative orientează piesa sau scula și rămân fixe în timpul prelucrării cu trei axe; prelucrarea simultană poate coordona toate cele cinci axe. Mai multe axe nu garantează precizie superioară."
+              }
+            },
+            {
+              "title": {
+                "en": "Turning coordinates",
+                "ro": "Coordonate la strunjire"
+              },
+              "body": {
+                "en": "Z is parallel to the spindle; X is perpendicular to it and controls radial position. Many controls display or program X in diameter rather than radius. A diameter change from 40 to 30 mm corresponds to 5 mm radial material removal. Verify the controller convention.",
+                "ro": "Z este paralel cu arborele; X este perpendicular și controlează poziția radială. Multe comenzi afișează sau programează X în diametru, nu rază. Reducerea diametrului de la 40 la 30 mm înseamnă îndepărtarea radială a 5 mm. Verifică convenția comenzii."
+              }
+            },
+            {
+              "title": {
+                "en": "Machine and work coordinates",
+                "ro": "Coordonate mașină și piesă"
+              },
+              "body": {
+                "en": "Machine coordinates refer to the machine reference system. Work coordinates refer to a selected part datum. They are not interchangeable. Operators follow approved setup and report unexpected positions; do not change offsets or jog unfamiliar equipment without authorisation.",
+                "ro": "Coordonatele mașinii se raportează la sistemul de referință al mașinii. Coordonatele piesei se raportează la originea selectată a piesei. Nu sunt interschimbabile. Operatorii respectă reglajul aprobat și raportează pozițiile neașteptate; nu modifică originile sau deplasează echipamentul necunoscut fără autorizare."
+              }
+            }
+          ],
+          "examples": [
+            {
+              "title": {
+                "en": "Plate",
+                "ro": "Placă"
+              },
+              "body": {
+                "en": "A plate with top pockets and holes is a typical three-axis VMC candidate.",
+                "ro": "O placă cu cavități și găuri superioare este un exemplu tipic pentru VMC cu trei axe."
+              }
+            },
+            {
+              "title": {
+                "en": "Four faces",
+                "ro": "Patru fețe"
+              },
+              "body": {
+                "en": "A rotary axis can index a part through 90-degree orientations to present different faces, if the fixture and machine permit.",
+                "ro": "O axă rotativă poate indexa piesa la orientări de 90° pentru acces la fețe diferite, dacă fixarea și mașina permit."
+              }
+            },
+            {
+              "title": {
+                "en": "Complex surface",
+                "ro": "Suprafață complexă"
+              },
+              "body": {
+                "en": "An impeller may benefit from simultaneous five-axis machining, depending on geometry and process planning.",
+                "ro": "Un rotor cu palete poate beneficia de prelucrare simultană cu cinci axe, în funcție de geometrie și planificare."
+              }
+            },
+            {
+              "title": {
+                "en": "Relative displacement",
+                "ro": "Deplasare relativă"
+              },
+              "body": {
+                "en": "A(10,20,50) to B(40,5,30) mm gives ΔX=+30, ΔY=−15, ΔZ=−20 mm. Arithmetic only, not a safe machine path.",
+                "ro": "A(10,20,50) la B(40,5,30) mm produce ΔX=+30, ΔY=−15, ΔZ=−20 mm. Doar aritmetică, nu traiectorie sigură."
+              }
+            }
+          ],
+          "vocabulary": [
+            {
+              "en": "Axis",
+              "ro": "Axă"
+            },
+            {
+              "en": "Linear axis",
+              "ro": "Axă liniară"
+            },
+            {
+              "en": "Rotary axis",
+              "ro": "Axă rotativă"
+            },
+            {
+              "en": "Spindle",
+              "ro": "Arbore principal"
+            },
+            {
+              "en": "Worktable",
+              "ro": "Masă de lucru"
+            },
+            {
+              "en": "Vertical machining centre",
+              "ro": "Centru de prelucrare vertical"
+            },
+            {
+              "en": "Horizontal machining centre",
+              "ro": "Centru de prelucrare orizontal"
+            },
+            {
+              "en": "Turning centre",
+              "ro": "Centru de strunjire"
+            },
+            {
+              "en": "Mill-turn",
+              "ro": "Frezare-strunjire"
+            },
+            {
+              "en": "Coordinate system",
+              "ro": "Sistem de coordonate"
+            },
+            {
+              "en": "Origin",
+              "ro": "Origine"
+            },
+            {
+              "en": "Datum",
+              "ro": "Referință geometrică"
+            },
+            {
+              "en": "Machine coordinates",
+              "ro": "Coordonate mașină"
+            },
+            {
+              "en": "Work coordinates",
+              "ro": "Coordonate piesă"
+            },
+            {
+              "en": "Axis travel",
+              "ro": "Cursă axă"
+            },
+            {
+              "en": "Indexing",
+              "ro": "Indexare"
+            },
+            {
+              "en": "Simultaneous machining",
+              "ro": "Prelucrare simultană"
+            },
+            {
+              "en": "Kinematics",
+              "ro": "Cinematică"
+            },
+            {
+              "en": "Diameter",
+              "ro": "Diametru"
+            },
+            {
+              "en": "Radius",
+              "ro": "Rază"
+            }
+          ],
+          "exercises": [
+            {
+              "question": {
+                "en": "Which machine suits a stepped shaft?",
+                "ro": "Ce mașină este potrivită pentru un arbore în trepte?"
+              },
+              "answer": {
+                "en": "Turning centre, typically.",
+                "ro": "Centru de strunjire, în mod tipic."
+              }
+            },
+            {
+              "question": {
+                "en": "Which axis rotates about Y?",
+                "ro": "Ce axă se rotește în jurul Y?"
+              },
+              "answer": {
+                "en": "B.",
+                "ro": "B."
+              }
+            },
+            {
+              "question": {
+                "en": "Calculate displacement from (5,10,20) to (25,0,35) mm.",
+                "ro": "Calculează deplasarea de la (5,10,20) la (25,0,35) mm."
+              },
+              "answer": {
+                "en": "(+20,−10,+15) mm.",
+                "ro": "(+20,−10,+15) mm."
+              }
+            },
+            {
+              "question": {
+                "en": "Diameter decreases from 60 to 48 mm. Radial removal?",
+                "ro": "Diametrul scade de la 60 la 48 mm. Îndepărtare radială?"
+              },
+              "answer": {
+                "en": "6 mm.",
+                "ro": "6 mm."
+              }
+            }
+          ],
+          "references": [
+            {
+              "title": {
+                "en": "Haas operator manuals",
+                "ro": "Manuale operator Haas"
+              },
+              "url": "https://www.haascnc.com/service/online-operator-s-manuals.html"
+            },
+            {
+              "title": {
+                "en": "HSE work equipment and machinery",
+                "ro": "HSE echipamente și mașini"
+              },
+              "url": "https://www.hse.gov.uk/work-equipment-machinery/"
+            }
+          ],
+          "simulations": [
+            "linear-axes",
+            "rotary-axes"
+          ],
+          "revisionQuiz": [
+            {
+              "id": "intro-03-quiz-1",
+              "question": {
+                "en": "Which spindle orientation defines a VMC?",
+                "ro": "Ce orientare definește VMC?"
+              },
+              "options": [
+                {
+                  "en": "Vertical",
+                  "ro": "Verticală"
+                },
+                {
+                  "en": "Horizontal",
+                  "ro": "Orizontală"
+                },
+                {
+                  "en": "Diagonal",
+                  "ro": "Diagonală"
+                },
+                {
+                  "en": "None",
+                  "ro": "Niciuna"
+                }
+              ],
+              "correct": 0,
+              "feedback": {
+                "en": "Vertical spindle.",
+                "ro": "Arbore vertical."
+              }
+            },
+            {
+              "id": "intro-03-quiz-2",
+              "question": {
+                "en": "Basic turning normally uses which axes?",
+                "ro": "Ce axe folosește strunjirea de bază?"
+              },
+              "options": [
+                {
+                  "en": "X/Y",
+                  "ro": "X/Y"
+                },
+                {
+                  "en": "X/Z",
+                  "ro": "X/Z"
+                },
+                {
+                  "en": "A/B",
+                  "ro": "A/B"
+                },
+                {
+                  "en": "Y/C",
+                  "ro": "Y/C"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "X radial and Z axial.",
+                "ro": "X radial și Z axial."
+              }
+            },
+            {
+              "id": "intro-03-quiz-3",
+              "question": {
+                "en": "Which axis is parallel to the spindle on a typical VMC?",
+                "ro": "Ce axă este paralelă cu arborele la VMC?"
+              },
+              "options": [
+                {
+                  "en": "X",
+                  "ro": "X"
+                },
+                {
+                  "en": "Y",
+                  "ro": "Y"
+                },
+                {
+                  "en": "Z",
+                  "ro": "Z"
+                },
+                {
+                  "en": "A",
+                  "ro": "A"
+                }
+              ],
+              "correct": 2,
+              "feedback": {
+                "en": "Z.",
+                "ro": "Z."
+              }
+            },
+            {
+              "id": "intro-03-quiz-4",
+              "question": {
+                "en": "A rotates around which axis?",
+                "ro": "A se rotește în jurul cărei axe?"
+              },
+              "options": [
+                {
+                  "en": "X",
+                  "ro": "X"
+                },
+                {
+                  "en": "Y",
+                  "ro": "Y"
+                },
+                {
+                  "en": "Z",
+                  "ro": "Z"
+                },
+                {
+                  "en": "C",
+                  "ro": "C"
+                }
+              ],
+              "correct": 0,
+              "feedback": {
+                "en": "A around X.",
+                "ro": "A în jurul X."
+              }
+            },
+            {
+              "id": "intro-03-quiz-5",
+              "question": {
+                "en": "C rotates around which axis?",
+                "ro": "C se rotește în jurul cărei axe?"
+              },
+              "options": [
+                {
+                  "en": "X",
+                  "ro": "X"
+                },
+                {
+                  "en": "Y",
+                  "ro": "Y"
+                },
+                {
+                  "en": "Z",
+                  "ro": "Z"
+                },
+                {
+                  "en": "B",
+                  "ro": "B"
+                }
+              ],
+              "correct": 2,
+              "feedback": {
+                "en": "C around Z.",
+                "ro": "C în jurul Z."
+              }
+            },
+            {
+              "id": "intro-03-quiz-6",
+              "question": {
+                "en": "Typical five-axis configuration?",
+                "ro": "Configurație tipică cinci axe?"
+              },
+              "options": [
+                {
+                  "en": "Five linear",
+                  "ro": "Cinci liniare"
+                },
+                {
+                  "en": "Three linear and two rotary",
+                  "ro": "Trei liniare și două rotative"
+                },
+                {
+                  "en": "Two linear and three rotary",
+                  "ro": "Două liniare și trei rotative"
+                },
+                {
+                  "en": "One linear",
+                  "ro": "Una liniară"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "Three linear plus two rotary.",
+                "ro": "Trei liniare plus două rotative."
+              }
+            },
+            {
+              "id": "intro-03-quiz-7",
+              "question": {
+                "en": "What distinguishes 3+2 machining?",
+                "ro": "Ce diferențiază prelucrarea 3+2?"
+              },
+              "options": [
+                {
+                  "en": "No rotation",
+                  "ro": "Fără rotație"
+                },
+                {
+                  "en": "All axes always move",
+                  "ro": "Toate axele se mișcă mereu"
+                },
+                {
+                  "en": "Only turning",
+                  "ro": "Doar strunjire"
+                },
+                {
+                  "en": "Rotary orientation fixed during three-axis cut",
+                  "ro": "Orientare rotativă fixă în timpul așchierii cu trei axe"
+                }
+              ],
+              "correct": 3,
+              "feedback": {
+                "en": "Indexed orientation then three-axis cutting.",
+                "ro": "Orientare indexată apoi așchiere cu trei axe."
+              }
+            },
+            {
+              "id": "intro-03-quiz-8",
+              "question": {
+                "en": "Diameter 40 to 30 mm: radial removal?",
+                "ro": "Diametru 40 la 30 mm: îndepărtare radială?"
+              },
+              "options": [
+                {
+                  "en": "10 mm",
+                  "ro": "10 mm"
+                },
+                {
+                  "en": "5 mm",
+                  "ro": "5 mm"
+                },
+                {
+                  "en": "20 mm",
+                  "ro": "20 mm"
+                },
+                {
+                  "en": "30 mm",
+                  "ro": "30 mm"
+                }
+              ],
+              "correct": 1,
+              "feedback": {
+                "en": "Half the diameter difference.",
+                "ro": "Jumătate din diferența diametrelor."
+              }
+            },
+            {
+              "id": "intro-03-quiz-9",
+              "question": {
+                "en": "X changes from 10 to 40 mm. Displacement?",
+                "ro": "X trece de la 10 la 40 mm. Deplasare?"
+              },
+              "options": [
+                {
+                  "en": "+30 mm",
+                  "ro": "+30 mm"
+                },
+                {
+                  "en": "−30 mm",
+                  "ro": "−30 mm"
+                },
+                {
+                  "en": "+50 mm",
+                  "ro": "+50 mm"
+                },
+                {
+                  "en": "−50 mm",
+                  "ro": "−50 mm"
+                }
+              ],
+              "correct": 0,
+              "feedback": {
+                "en": "40−10=30.",
+                "ro": "40−10=30."
+              }
+            },
+            {
+              "id": "intro-03-quiz-10",
+              "question": {
+                "en": "Unexpected axis position: what should an operator do?",
+                "ro": "Poziție neașteptată: ce face operatorul?"
+              },
+              "options": [
+                {
+                  "en": "Change offsets immediately",
+                  "ro": "Modifică imediat originile"
+                },
+                {
+                  "en": "Ignore it",
+                  "ro": "Ignoră"
+                },
+                {
+                  "en": "Follow safe procedure and report",
+                  "ro": "Respectă procedura sigură și raportează"
+                },
+                {
+                  "en": "Increase speed",
+                  "ro": "Mărește viteza"
+                }
+              ],
+              "correct": 2,
+              "feedback": {
+                "en": "Do not make unauthorised changes.",
+                "ro": "Nu efectua modificări neautorizate."
+              }
+            }
+          ],
+          "reviewQuestions": [
+            {
+              "question": {
+                "en": "Which machine suits a stepped shaft?",
+                "ro": "Ce mașină este potrivită pentru un arbore în trepte?"
+              },
+              "answer": {
+                "en": "Turning centre, typically.",
+                "ro": "Centru de strunjire, în mod tipic."
+              }
+            },
+            {
+              "question": {
+                "en": "Which axis rotates about Y?",
+                "ro": "Ce axă se rotește în jurul Y?"
+              },
+              "answer": {
+                "en": "B.",
+                "ro": "B."
+              }
+            },
+            {
+              "question": {
+                "en": "Calculate displacement from (5,10,20) to (25,0,35) mm.",
+                "ro": "Calculează deplasarea de la (5,10,20) la (25,0,35) mm."
+              },
+              "answer": {
+                "en": "(+20,−10,+15) mm.",
+                "ro": "(+20,−10,+15) mm."
+              }
+            },
+            {
+              "question": {
+                "en": "Diameter decreases from 60 to 48 mm. Radial removal?",
+                "ro": "Diametrul scade de la 60 la 48 mm. Îndepărtare radială?"
+              },
+              "answer": {
+                "en": "6 mm.",
+                "ro": "6 mm."
+              }
+            }
+          ]
         },
         {
           "id": "intro-04",
