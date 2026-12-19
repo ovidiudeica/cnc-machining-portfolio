@@ -566,7 +566,11 @@
         "en": "Theory",
         "ro": "Teorie"
       },
-      "status": "planned"
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      }
     },
     {
       "id": "EX-002",
@@ -578,7 +582,11 @@
         "en": "Simulation",
         "ro": "Simulare"
       },
-      "status": "planned"
+      "status": "planned",
+      "mode": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      }
     },
     {
       "id": "EX-003",
@@ -590,7 +598,11 @@
         "en": "Simulation",
         "ro": "Simulare"
       },
-      "status": "planned"
+      "status": "planned",
+      "mode": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      }
     },
     {
       "id": "EX-004",
@@ -602,7 +614,11 @@
         "en": "Supervised practice",
         "ro": "Practică supravegheată"
       },
-      "status": "planned"
+      "status": "planned",
+      "mode": {
+        "en": "Supervised practice",
+        "ro": "Practică supravegheată"
+      }
     }
   ],
   "trainingPhase": {
