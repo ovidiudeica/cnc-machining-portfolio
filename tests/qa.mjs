@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const d=JSON.parse(fs.readFileSync('docs/data/portfolio.json','utf8'));
+const lessons=d.modules.flatMap(m=>m.lessons);
+assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length);
+for(const m of d.modules){assert.equal(d.trainingStages.filter(s=>s.moduleIds.includes(m.id)).length,1);for(const id of m.skillIds)assert(d.skills.some(s=>s.id===id));for(const l of m.lessons){assert(l.title.en&&l.title.ro);for(const q of l.revisionQuiz||[]){assert(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length);assert(q.question.en&&q.question.ro)}}}
+for(const s of d.trainingStages)for(const id of s.moduleIds)assert(d.modules.some(m=>m.id===id));
+for(const [id,score] of [['intro-intro',6],['intro-02',10]]){const l=lessons.find(l=>l.id===id);assert.equal(l.status,'completed');assert.equal(l.assessment.score,score);assert.equal(l.assessment.maxScore,score)}
+for(const file of fs.readdirSync('docs').filter(f=>f.endsWith('.js')))new vm.Script(fs.readFileSync('docs/'+file,'utf8'));
+const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},Map,JSON,Math});const s=window.CNCStudy;s.set('test',{answer:2});assert.equal(s.get('test',{}).answer,2);s.set('test',null);assert.equal(s.get('test',null),null);for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
+console.log('Integrity, syntax and local storage/shuffle checks passed');
