@@ -814,6 +814,26 @@
                 "en": "STOLL CMS and M1plus experience provides conceptual familiarity with computer-controlled production, programs, setup, quality checks and troubleshooting. Metal cutting, tool geometry, tolerances and precision metrology require new training.",
                 "ro": "Experiența STOLL CMS și M1plus oferă familiaritate conceptuală cu producția computerizată, programele, reglajul, verificările și diagnosticarea. Așchierea metalelor, geometria sculelor, toleranțele și metrologia de precizie necesită formare nouă."
               }
+            },
+            {
+              "title": {
+                "en": "Machine control and feedback",
+                "ro": "Comandă și reacție de poziție"
+              },
+              "body": {
+                "en": "A CNC controller interprets instructions and commands axis drives and auxiliary systems. Feedback devices can report actual position to the control. The program describes intended motion, but the physical result also depends on the machine, setup and cutting conditions.",
+                "ro": "Comanda CNC interpretează instrucțiunile și comandă acționările axelor și sistemele auxiliare. Traductoarele pot transmite poziția reală către comandă. Programul descrie mișcarea dorită, însă rezultatul fizic depinde și de mașină, reglaj și condițiile de așchiere."
+              }
+            },
+            {
+              "title": {
+                "en": "Operator boundaries",
+                "ro": "Limitele responsabilității operatorului"
+              },
+              "body": {
+                "en": "An approved program and setup do not remove the need for guarding, training and inspection. An operator must follow local procedures, report unexpected behaviour and avoid unauthorised changes. This lesson does not authorise machine operation.",
+                "ro": "Un program și un reglaj aprobate nu elimină necesitatea protecțiilor, instruirii și inspecției. Operatorul respectă procedurile locale, raportează comportamentul neașteptat și evită modificările neautorizate. Lecția nu autorizează operarea mașinii."
+              }
             }
           ],
           "diagram": {
@@ -951,7 +971,95 @@
               }
             }
           ],
-          "studyVersion": "Reconstructed bilingual study notes, 2026-12-19"
+          "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
+          "objectives": [
+            {
+              "en": "Define CNC and distinguish milling from turning.",
+              "ro": "Definește CNC și diferențiază frezarea de strunjire."
+            },
+            {
+              "en": "Explain the controller, program and machine relationship.",
+              "ro": "Explică relația dintre comandă, program și mașină."
+            },
+            {
+              "en": "Distinguish operator, setter and programmer responsibilities.",
+              "ro": "Diferențiază responsabilitățile operatorului, reglorului și programatorului."
+            }
+          ],
+          "examples": [
+            {
+              "title": {
+                "en": "Example: mounting plate",
+                "ro": "Exemplu: placă de montaj"
+              },
+              "body": {
+                "en": "A rectangular plate with pockets and holes is a typical milling candidate. The rotating cutter removes material along controlled paths; inspection checks the specified features.",
+                "ro": "O placă dreptunghiulară cu cavități și găuri este un exemplu tipic pentru frezare. Scula rotativă îndepărtează material pe traiectorii controlate; inspecția verifică elementele specificate."
+              }
+            },
+            {
+              "title": {
+                "en": "Example: stepped shaft",
+                "ro": "Exemplu: arbore în trepte"
+              },
+              "body": {
+                "en": "A stepped cylindrical shaft is a typical turning candidate. The workpiece rotates and the tool moves relative to it. The actual process depends on the drawing and available equipment.",
+                "ro": "Un arbore cilindric în trepte este un exemplu tipic pentru strunjire. Piesa se rotește și scula se deplasează relativ la ea. Procesul real depinde de desen și echipament."
+              }
+            }
+          ],
+          "exercises": [
+            {
+              "question": {
+                "en": "Choose a typical process for a cylindrical bush and explain why.",
+                "ro": "Alege un proces tipic pentru o bucșă cilindrică și explică de ce."
+              },
+              "answer": {
+                "en": "Turning, because the geometry is predominantly rotational.",
+                "ro": "Strunjire, deoarece geometria este predominant de revoluție."
+              }
+            },
+            {
+              "question": {
+                "en": "An approved cycle produces a visibly damaged part. What is the operator's responsibility?",
+                "ro": "Un ciclu aprobat produce o piesă vizibil deteriorată. Care este responsabilitatea operatorului?"
+              },
+              "answer": {
+                "en": "Follow the safe stop and reporting procedure; do not make unauthorised adjustments.",
+                "ro": "Respectă procedura de oprire sigură și raportare; nu efectua reglaje neautorizate."
+              }
+            }
+          ],
+          "illustrations": [
+            {
+              "title": {
+                "en": "Control chain",
+                "ro": "Lanțul de comandă"
+              },
+              "caption": {
+                "en": "Conceptual relationship, not operating instructions.",
+                "ro": "Relație conceptuală, nu instrucțiuni de operare."
+              },
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 330\"><rect width=\"600\" height=\"330\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"100\" y=\"12\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"39\">Drawing / Desen</text><path d=\"M300 55v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"75\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"102\">Program / Program</text><path d=\"M300 118v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"138\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"165\">Controller / Comandă</text><path d=\"M300 181v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"201\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"228\">Machine / Mașină</text><path d=\"M300 244v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"264\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"291\">Inspection / Inspecție</text></g></svg>"
+            }
+          ],
+          "references": [
+            {
+              "title": {
+                "en": "Haas online operator manuals",
+                "ro": "Manuale online Haas"
+              },
+              "url": "https://www.haascnc.com/service/online-operator-s-manuals.html"
+            },
+            {
+              "title": {
+                "en": "HSE: work equipment and machinery",
+                "ro": "HSE: echipamente de muncă și mașini"
+              },
+              "url": "https://www.hse.gov.uk/work-equipment-machinery/"
+            }
+          ],
+          "contentStandard": "5.2"
         },
         {
           "id": "intro-02",
@@ -1040,6 +1148,26 @@
               "body": {
                 "en": "If a part is out of tolerance, stop safely according to procedure, isolate affected parts and notify the responsible person. Do not change programs, offsets or parameters without authorisation. Traceability links part number, drawing revision, job, material batch, machine, program revision, operator and inspection records. Logistics and ERP experience is transferable.",
                 "ro": "Dacă piesa este în afara toleranței, oprește în siguranță conform procedurii, izolează piesele afectate și informează responsabilul. Nu modifica programe, corecții sau parametri fără autorizare. Trasabilitatea leagă codul piesei, revizia desenului, lucrarea, lotul, mașina, revizia programului, operatorul și inspecțiile. Experiența logistică și ERP este transferabilă."
+              }
+            },
+            {
+              "title": {
+                "en": "Quality gates and disposition",
+                "ro": "Puncte de control și decizii"
+              },
+              "body": {
+                "en": "A failed check interrupts normal release of affected product. Identify and segregate suspect parts under the local procedure; authorised personnel decide disposition and restart conditions. A dimensional result alone does not establish conformity to all drawing requirements.",
+                "ro": "O verificare nereușită întrerupe eliberarea normală a produsului afectat. Identifică și separă piesele suspecte conform procedurii locale; personalul autorizat decide destinația și condițiile reluării. Un rezultat dimensional nu demonstrează singur conformitatea cu toate cerințele desenului."
+              }
+            },
+            {
+              "title": {
+                "en": "Revision and batch control",
+                "ro": "Controlul reviziilor și loturilor"
+              },
+              "body": {
+                "en": "A job may link a drawing revision, approved program revision, material batch and inspection plan. If identifiers disagree, do not assume the newest-looking file is authorised. Obtain clarification before continuing.",
+                "ro": "O lucrare poate asocia revizia desenului, revizia programului aprobat, lotul materialului și planul de inspecție. Dacă identificatorii nu coincid, nu presupune că fișierul aparent mai nou este autorizat. Solicită clarificări înainte de continuare."
               }
             }
           ],
@@ -1238,7 +1366,111 @@
               }
             }
           ],
-          "studyVersion": "Reconstructed bilingual study notes, 2026-12-19"
+          "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
+          "objectives": [
+            {
+              "en": "Describe the manufacturing workflow and documentation.",
+              "ro": "Descrie fluxul tehnologic și documentația."
+            },
+            {
+              "en": "Distinguish CAD, CAM and CNC.",
+              "ro": "Diferențiază CAD, CAM și CNC."
+            },
+            {
+              "en": "Calculate dimensional limits and identify nonconformity.",
+              "ro": "Calculează limitele dimensionale și identifică neconformitatea."
+            },
+            {
+              "en": "Explain first-off inspection and traceability.",
+              "ro": "Explică inspecția primei piese și trasabilitatea."
+            }
+          ],
+          "examples": [
+            {
+              "title": {
+                "en": "Worked tolerance calculation",
+                "ro": "Calculul toleranței"
+              },
+              "body": {
+                "en": "Nominal 100.00 mm; lower limit = 100.00 − 0.05 = 99.95 mm; upper limit = 100.00 + 0.05 = 100.05 mm. A reading of 100.08 mm exceeds the upper limit by 0.03 mm. Apply the inspection decision rule and report the result.",
+                "ro": "Nominal 100,00 mm; limita inferioară = 100,00 − 0,05 = 99,95 mm; limita superioară = 100,00 + 0,05 = 100,05 mm. Valoarea 100,08 mm depășește limita cu 0,03 mm. Aplică regula de decizie a inspecției și raportează rezultatul."
+              }
+            },
+            {
+              "title": {
+                "en": "Example: revision mismatch",
+                "ro": "Exemplu: revizii diferite"
+              },
+              "body": {
+                "en": "The job card calls for drawing revision C but the available drawing is B. Pause the affected work and request authorised documentation; do not select a revision by guesswork.",
+                "ro": "Fișa de lucru cere revizia C, dar desenul disponibil este B. Întrerupe lucrarea afectată și solicită documentația autorizată; nu alege revizia prin presupunere."
+              }
+            }
+          ],
+          "exercises": [
+            {
+              "question": {
+                "en": "Calculate limits for 25.00 ±0.02 mm and compare a reading of 25.03 mm.",
+                "ro": "Calculează limitele pentru 25,00 ±0,02 mm și compară valoarea 25,03 mm."
+              },
+              "answer": {
+                "en": "24.98–25.02 mm; reading is 0.01 mm above the upper limit.",
+                "ro": "24,98–25,02 mm; valoarea este cu 0,01 mm peste limita superioară."
+              }
+            },
+            {
+              "question": {
+                "en": "Which records help trace a suspect batch?",
+                "ro": "Ce documente ajută la trasabilitatea unui lot suspect?"
+              },
+              "answer": {
+                "en": "Job card, material batch identification, drawing and program revisions, inspection records.",
+                "ro": "Fișa de lucru, identificarea lotului, reviziile desenului și programului, fișele de inspecție."
+              }
+            }
+          ],
+          "illustrations": [
+            {
+              "title": {
+                "en": "Dimensional limits",
+                "ro": "Limite dimensionale"
+              },
+              "caption": {
+                "en": "100.08 mm is outside the specified dimensional interval.",
+                "ro": "100,08 mm este în afara intervalului dimensional specificat."
+              },
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 180\"><rect width=\"600\" height=\"180\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"100\" y=\"65\" width=\"350\" height=\"35\" fill=\"#bbf7d0\"/><path d=\"M65 100H570 M100 55V115 M275 55V115 M450 55V115 M555 55V115\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"555\" cy=\"82\" r=\"8\" fill=\"#dc2626\"/><g font-family=\"Arial\" font-size=\"15\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"100\" y=\"137\">99.95</text><text x=\"275\" y=\"137\">100.00</text><text x=\"450\" y=\"137\">100.05</text><text x=\"555\" y=\"137\">100.08</text><text x=\"300\" y=\"30\">Diameter / Diametru (mm)</text></g></svg>"
+            }
+          ],
+          "references": [
+            {
+              "title": {
+                "en": "Haas online operator manuals",
+                "ro": "Manuale online Haas"
+              },
+              "url": "https://www.haascnc.com/service/online-operator-s-manuals.html"
+            },
+            {
+              "title": {
+                "en": "HSE: work equipment and machinery",
+                "ro": "HSE: echipamente de muncă și mașini"
+              },
+              "url": "https://www.hse.gov.uk/work-equipment-machinery/"
+            }
+          ],
+          "contentStandard": "5.2",
+          "recordedAnswers": [
+            "Definirea geometriei și cerințelor tehnice ale piesei",
+            "Computer-Aided Design",
+            "Planificarea operațiilor și generarea traiectoriilor sculelor",
+            "Verificarea primei piese produse",
+            "99,95–100,05 mm",
+            "În afara limitelor dimensionale",
+            "Opresc în siguranță conform procedurii și informez persoana responsabilă",
+            "Identificarea istoricului unei piese sau al unui lot",
+            "Inspection Sheet",
+            "Solicit clarificarea și documentația corectă înainte de continuare"
+          ]
         },
         {
           "id": "intro-03",
@@ -11648,6 +11880,7 @@
       "revision",
       "references"
     ],
-    "progressPolicy": "Count unique lesson IDs; theory completion is separate from supervised practical competence."
+    "progressPolicy": "Count unique lesson IDs; theory completion is separate from supervised practical competence.",
+    "lessonStandardVersion": "5.2"
   }
 }
