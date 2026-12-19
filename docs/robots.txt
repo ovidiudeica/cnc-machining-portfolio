@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ovidiudeica.github.io/cnc-machining-portfolio/sitemap.xml
