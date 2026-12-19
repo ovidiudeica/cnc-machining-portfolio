@@ -20,3 +20,16 @@ main nav{gap:10px}main nav a,.hero aside a,footer a{display:inline-flex;align-it
 
 /* QA: prevent overflow and preserve readable code on narrow screens */
 .top>div{display:flex;gap:4px}.section-record pre{max-width:100%}.skill-category{min-width:0}.section-search input{min-width:0;width:100%}.section-record,.skill-item{scroll-margin-top:110px}.alphabet-index button:focus-visible{outline:2px solid var(--accent)}
+
+/* v4.1.1 — reading layout, scoped to the study library */
+body[data-section="fundamentals"] .section-grid{grid-template-columns:minmax(0,1fr);max-width:960px;margin-inline:auto;gap:20px}
+body[data-section="fundamentals"] .section-record{width:100%;min-width:0;padding:clamp(16px,3vw,32px)}
+body[data-section="fundamentals"] .section-record h2{font-size:clamp(1.25rem,2vw,1.65rem)}
+body[data-section="fundamentals"] .lesson{scroll-margin-top:100px}
+body[data-section="fundamentals"] .lesson>summary{padding:8px 0;line-height:1.5;font-weight:600;overflow-wrap:break-word}
+body[data-section="fundamentals"] .lesson>p,body[data-section="fundamentals"] .lesson>ul,body[data-section="fundamentals"] .lesson>h3,body[data-section="fundamentals"] .lesson>figure{max-width:76ch}
+body[data-section="fundamentals"] .lesson>h3{margin-top:1.6em;margin-bottom:.5em}
+body[data-section="fundamentals"] .lesson img{display:block;height:auto;max-width:100%!important}
+body[data-section="fundamentals"] progress{height:12px;accent-color:var(--accent)}
+body[data-section="fundamentals"] .module-index{max-width:960px;margin:0 auto 20px;padding:0;gap:8px}
+body[data-section="fundamentals"] .module-index a{font-size:.875rem;min-height:40px;padding:6px 12px}
