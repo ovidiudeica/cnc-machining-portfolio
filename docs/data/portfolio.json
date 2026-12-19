@@ -499,13 +499,70 @@
   "skillsUpdated": "2026-12-19",
   "modules": [
     {
+      "id": "intro",
+      "title": {
+        "en": "Introduction to CNC Machining",
+        "ro": "Introducere în prelucrarea CNC"
+      },
+      "status": "planned",
+      "lessons": [
+        {
+          "id": "intro-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "CNC uses numerical instructions to control machine motion and auxiliary functions. Milling generally rotates the cutting tool; turning generally rotates the workpiece.",
+            "ro": "CNC utilizează instrucțiuni numerice pentru controlul mișcărilor și funcțiilor auxiliare. La frezare se rotește în general scula, iar la strunjire piesa."
+          },
+          "status": "reference"
+        }
+      ]
+    },
+    {
       "id": "safety",
       "title": {
         "en": "Machine Safety",
         "ro": "Siguranța mașinilor"
       },
       "status": "planned",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "safety-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Training, guarding, risk assessment and authorised procedures are essential. Never bypass interlocks or reach into a moving machine.",
+            "ro": "Instruirea, protecțiile, evaluarea riscurilor și procedurile autorizate sunt esențiale. Nu dezactiva interblocările și nu interveni într-o mașină în mișcare."
+          },
+          "status": "reference"
+        }
+      ]
+    },
+    {
+      "id": "anatomy",
+      "title": {
+        "en": "CNC Machine Anatomy",
+        "ro": "Anatomia mașinilor CNC"
+      },
+      "status": "planned",
+      "lessons": [
+        {
+          "id": "anatomy-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "The spindle, axes, control, toolholding and workholding systems perform distinct functions.",
+            "ro": "Arborele principal, axele, comanda numerică și sistemele de prindere a sculei și piesei au funcții distincte."
+          },
+          "status": "reference"
+        }
+      ]
     },
     {
       "id": "drawings",
@@ -514,7 +571,20 @@
         "ro": "Desene tehnice"
       },
       "status": "planned",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "drawings-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Read dimensions, units, views, tolerances and revision information before interpreting a drawing.",
+            "ro": "Citește dimensiunile, unitățile, vederile, toleranțele și revizia înainte de interpretarea desenului."
+          },
+          "status": "reference"
+        }
+      ]
     },
     {
       "id": "materials",
@@ -523,7 +593,20 @@
         "ro": "Materiale inginerești"
       },
       "status": "planned",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "materials-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Material properties such as hardness, toughness and thermal conductivity influence machinability.",
+            "ro": "Proprietățile precum duritatea, tenacitatea și conductivitatea termică influențează prelucrabilitatea."
+          },
+          "status": "reference"
+        }
+      ]
     },
     {
       "id": "metrology",
@@ -532,7 +615,20 @@
         "ro": "Metrologie și toleranțe"
       },
       "status": "planned",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "metrology-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "A tolerance defines permitted variation. Measurement uncertainty and instrument suitability affect acceptance decisions.",
+            "ro": "Toleranța definește variația permisă. Incertitudinea măsurării și adecvarea instrumentului influențează decizia de acceptare."
+          },
+          "status": "reference"
+        }
+      ]
     },
     {
       "id": "tools",
@@ -541,7 +637,20 @@
         "ro": "Scule așchietoare"
       },
       "status": "planned",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "tools-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Tool geometry, material and coating influence chip formation, wear and surface finish.",
+            "ro": "Geometria, materialul și acoperirea sculei influențează formarea așchiilor, uzura și finisarea."
+          },
+          "status": "reference"
+        }
+      ]
     },
     {
       "id": "parameters",
@@ -550,11 +659,353 @@
         "ro": "Parametri de așchiere"
       },
       "status": "planned",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "parameters-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "For diameter D in mm and cutting speed Vc in m/min, spindle speed n = 1000 Vc/(πD). This is a theoretical calculation, not a machine setting recommendation.",
+            "ro": "Pentru diametrul D în mm și viteza Vc în m/min, turația n = 1000 Vc/(πD). Este un calcul teoretic, nu o recomandare de reglaj."
+          },
+          "status": "reference"
+        }
+      ]
+    },
+    {
+      "id": "coordinates",
+      "title": {
+        "en": "Coordinate Systems",
+        "ro": "Sisteme de coordonate"
+      },
+      "status": "planned",
+      "lessons": [
+        {
+          "id": "coordinates-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Machine coordinates and work coordinates use different reference origins. Absolute and incremental positions must be distinguished.",
+            "ro": "Coordonatele mașinii și ale piesei utilizează origini diferite. Pozițiile absolute și incrementale trebuie diferențiate."
+          },
+          "status": "reference"
+        }
+      ]
+    },
+    {
+      "id": "workholding",
+      "title": {
+        "en": "Workholding & Fixtures",
+        "ro": "Fixarea pieselor și dispozitive"
+      },
+      "status": "planned",
+      "lessons": [
+        {
+          "id": "workholding-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Workholding locates and restrains a workpiece against machining forces. Actual setup requires supervised verification.",
+            "ro": "Fixarea poziționează și imobilizează piesa împotriva forțelor de prelucrare. Reglajul real necesită verificare supravegheată."
+          },
+          "status": "reference"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "title": {
+        "en": "Milling & Turning Principles",
+        "ro": "Principiile frezării și strunjirii"
+      },
+      "status": "planned",
+      "lessons": [
+        {
+          "id": "operations-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Milling removes material with rotating cutting edges; turning produces surfaces using relative motion between a rotating workpiece and tool.",
+            "ro": "Frezarea îndepărtează materialul cu muchii rotative; strunjirea generează suprafețe prin mișcarea relativă dintre piesa rotativă și sculă."
+          },
+          "status": "reference"
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "title": {
+        "en": "Quality Control",
+        "ro": "Controlul calității"
+      },
+      "status": "planned",
+      "lessons": [
+        {
+          "id": "quality-intro",
+          "title": {
+            "en": "Core principles — introductory reference",
+            "ro": "Principii de bază — referință introductivă"
+          },
+          "body": {
+            "en": "Inspection compares measured characteristics against specified requirements. Record results and deviations.",
+            "ro": "Inspecția compară caracteristicile măsurate cu cerințele specificate. Înregistrează rezultatele și abaterile."
+          },
+          "status": "reference"
+        }
+      ]
     }
   ],
   "programs": [],
-  "glossary": [],
+  "glossary": [
+    {
+      "id": "TERM-001",
+      "title": {
+        "en": "Spindle",
+        "ro": "Arbore principal"
+      },
+      "definition": {
+        "en": "Rotating assembly that drives the tool or workpiece.",
+        "ro": "Ansamblu rotativ care antrenează scula sau piesa."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-002",
+      "title": {
+        "en": "Workpiece",
+        "ro": "Piesă de prelucrat"
+      },
+      "definition": {
+        "en": "Material or component being machined.",
+        "ro": "Materialul sau componenta supusă prelucrării."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-003",
+      "title": {
+        "en": "Feed rate",
+        "ro": "Viteză de avans"
+      },
+      "definition": {
+        "en": "Rate of relative feed motion.",
+        "ro": "Viteza mișcării relative de avans."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-004",
+      "title": {
+        "en": "Cutting speed",
+        "ro": "Viteză de așchiere"
+      },
+      "definition": {
+        "en": "Relative surface speed at the cutting edge.",
+        "ro": "Viteza relativă la muchia așchietoare."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-005",
+      "title": {
+        "en": "Tolerance",
+        "ro": "Toleranță"
+      },
+      "definition": {
+        "en": "Permitted variation of a specified characteristic.",
+        "ro": "Variația permisă a unei caracteristici specificate."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-006",
+      "title": {
+        "en": "Datum",
+        "ro": "Referință geometrică"
+      },
+      "definition": {
+        "en": "Theoretically exact reference used to establish geometry.",
+        "ro": "Referință teoretic exactă pentru stabilirea geometriei."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-007",
+      "title": {
+        "en": "Backlash",
+        "ro": "Joc mecanic"
+      },
+      "definition": {
+        "en": "Lost motion when a drive reverses direction.",
+        "ro": "Mișcare pierdută la inversarea sensului unei transmisii."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-008",
+      "title": {
+        "en": "Tool offset",
+        "ro": "Corecție de sculă"
+      },
+      "definition": {
+        "en": "Control value accounting for tool geometry or wear.",
+        "ro": "Valoare de comandă care compensează geometria sau uzura sculei."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-009",
+      "title": {
+        "en": "Work offset",
+        "ro": "Decalaj de origine a piesei"
+      },
+      "definition": {
+        "en": "Relationship between machine and work coordinate origins.",
+        "ro": "Relația dintre originile coordonatelor mașinii și piesei."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-010",
+      "title": {
+        "en": "Interpolation",
+        "ro": "Interpolare"
+      },
+      "definition": {
+        "en": "Calculation of intermediate positions along a programmed path.",
+        "ro": "Calculul pozițiilor intermediare pe o traiectorie programată."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-011",
+      "title": {
+        "en": "Coolant",
+        "ro": "Lichid de răcire"
+      },
+      "definition": {
+        "en": "Fluid used to manage heat and assist machining.",
+        "ro": "Fluid utilizat pentru gestionarea căldurii și facilitarea prelucrării."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-012",
+      "title": {
+        "en": "Chip",
+        "ro": "Așchie"
+      },
+      "definition": {
+        "en": "Material removed by a cutting edge.",
+        "ro": "Material îndepărtat de o muchie așchietoare."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-013",
+      "title": {
+        "en": "Fixture",
+        "ro": "Dispozitiv de fixare"
+      },
+      "definition": {
+        "en": "Device that locates and restrains a workpiece.",
+        "ro": "Dispozitiv care poziționează și imobilizează piesa."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-014",
+      "title": {
+        "en": "End mill",
+        "ro": "Freză deget"
+      },
+      "definition": {
+        "en": "Rotary milling cutter with cutting edges at its end and typically its sides.",
+        "ro": "Sculă rotativă cu muchii la capăt și, de regulă, lateral."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-015",
+      "title": {
+        "en": "Surface roughness",
+        "ro": "Rugozitate superficială"
+      },
+      "definition": {
+        "en": "Small-scale irregularities of a surface.",
+        "ro": "Neregularități la scară mică ale unei suprafețe."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-016",
+      "title": {
+        "en": "Micrometer",
+        "ro": "Micrometru"
+      },
+      "definition": {
+        "en": "Precision dimensional measuring instrument.",
+        "ro": "Instrument de măsurare dimensională de precizie."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-017",
+      "title": {
+        "en": "Caliper",
+        "ro": "Șubler"
+      },
+      "definition": {
+        "en": "Instrument for measuring external, internal or depth dimensions.",
+        "ro": "Instrument pentru măsurarea dimensiunilor exterioare, interioare sau adâncimilor."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-018",
+      "title": {
+        "en": "Toolpath",
+        "ro": "Traiectoria sculei"
+      },
+      "definition": {
+        "en": "Path followed by the tool relative to the workpiece.",
+        "ro": "Traiectoria urmată de sculă față de piesă."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-019",
+      "title": {
+        "en": "CAD",
+        "ro": "Proiectare asistată de calculator"
+      },
+      "definition": {
+        "en": "Computer-aided design.",
+        "ro": "Proiectare asistată de calculator."
+      },
+      "status": "reference"
+    },
+    {
+      "id": "TERM-020",
+      "title": {
+        "en": "CAM",
+        "ro": "Fabricație asistată de calculator"
+      },
+      "definition": {
+        "en": "Computer-aided manufacturing.",
+        "ro": "Fabricație asistată de calculator."
+      },
+      "status": "reference"
+    }
+  ],
   "exercisePlans": [
     {
       "id": "EX-001",
@@ -618,6 +1069,102 @@
       "mode": {
         "en": "Supervised practice",
         "ro": "Practică supravegheată"
+      }
+    },
+    {
+      "id": "EX-005",
+      "title": {
+        "en": "Calculate spindle speed symbolically from cutting speed and diameter.",
+        "ro": "Calculează simbolic turația din viteza de așchiere și diametru."
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-006",
+      "title": {
+        "en": "Convert 0.025 m to millimetres.",
+        "ro": "Transformă 0,025 m în milimetri."
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-007",
+      "title": {
+        "en": "Find the permitted limits for 20 ± 0.05 mm.",
+        "ro": "Determină limitele admise pentru 20 ± 0,05 mm."
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-008",
+      "title": {
+        "en": "Find the displacement from (2,3) to (8,7).",
+        "ro": "Determină deplasarea de la (2,3) la (8,7)."
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-009",
+      "title": {
+        "en": "Explain the difference between machine and work coordinates.",
+        "ro": "Explică diferența dintre coordonatele mașinii și piesei."
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      }
+    },
+    {
+      "id": "EX-010",
+      "title": {
+        "en": "Distinguish milling from turning.",
+        "ro": "Diferențiază frezarea de strunjire."
+      },
+      "status": "planned",
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
       }
     }
   ],
