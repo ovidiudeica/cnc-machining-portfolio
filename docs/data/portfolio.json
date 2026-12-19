@@ -541,6 +541,42 @@
             "ro": "O freză cu trei axe utilizează în mod obișnuit axele liniare X, Y și Z. Axele rotative A, B și C se rotesc convențional în jurul X, Y și Z. Strungul utilizează frecvent X și Z; axele suplimentare depind de configurație. Verificare: de ce numărul axelor nu determină singur capacitatea de prelucrare?"
           },
           "status": "reference"
+        },
+        {
+          "id": "intro-04",
+          "title": {
+            "en": "Process planning",
+            "ro": "Planificarea procesului"
+          },
+          "body": {
+            "en": "A process plan identifies operations, sequence, resources and inspection requirements. Compare alternative routes against drawing requirements.",
+            "ro": "Planul de proces identifică operațiile, succesiunea, resursele și cerințele de inspecție. Compară traseele alternative cu cerințele desenului."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "intro-05",
+          "title": {
+            "en": "Production types",
+            "ro": "Tipuri de producție"
+          },
+          "body": {
+            "en": "Prototype, batch and mass production differ in repetition, setup cost and flexibility. A fixture investment may be justified by repeated use.",
+            "ro": "Producția de prototipuri, de serie și de masă diferă prin repetitivitate, costul reglajului și flexibilitate. Investiția într-un dispozitiv poate fi justificată prin utilizare repetată."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "intro-06",
+          "title": {
+            "en": "Digital manufacturing chain",
+            "ro": "Lanțul digital de fabricație"
+          },
+          "body": {
+            "en": "CAD geometry, CAM operations, postprocessed code and controller execution are separate representations. Revision control prevents mismatches.",
+            "ro": "Geometria CAD, operațiile CAM, codul postprocesat și execuția comenzii sunt reprezentări distincte. Controlul reviziilor previne neconcordanțele."
+          },
+          "status": "reference"
         }
       ]
     },
@@ -585,6 +621,42 @@
           "body": {
             "en": "An emergency stop is not a substitute for energy isolation. Maintenance, clearing jams and access to hazardous areas require authorised procedures addressing electrical, pneumatic, hydraulic and stored energy. Do not attempt interventions without training. Check: why is a stopped spindle not proof of isolation?",
             "ro": "Oprirea de urgență nu înlocuiește izolarea energiei. Mentenanța, deblocarea și accesul în zone periculoase necesită proceduri autorizate pentru energia electrică, pneumatică, hidraulică și acumulată. Nu interveni fără instruire. Verificare: de ce un arbore oprit nu dovedește izolarea?"
+          },
+          "status": "reference"
+        },
+        {
+          "id": "safety-04",
+          "title": {
+            "en": "Metalworking fluids",
+            "ro": "Fluide de prelucrare"
+          },
+          "body": {
+            "en": "Fluid mist and skin contact can cause respiratory and skin problems. Exposure controls and hygiene must follow the workplace assessment.",
+            "ro": "Ceața de fluid și contactul cutanat pot provoca probleme respiratorii și cutanate. Controlul expunerii și igiena trebuie să respecte evaluarea locului de muncă."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "safety-05",
+          "title": {
+            "en": "Chip hazards",
+            "ro": "Pericolele așchiilor"
+          },
+          "body": {
+            "en": "Chips can be sharp, hot or entangled. Removal requires approved tools and procedures with hazardous motion controlled.",
+            "ro": "Așchiile pot fi ascuțite, fierbinți sau încâlcite. Îndepărtarea necesită scule și proceduri aprobate, cu mișcarea periculoasă controlată."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "safety-06",
+          "title": {
+            "en": "Risk assessment",
+            "ro": "Evaluarea riscurilor"
+          },
+          "body": {
+            "en": "Identify hazards, people exposed, existing controls and further measures. Report defects and near misses through site procedures.",
+            "ro": "Identifică pericolele, persoanele expuse, măsurile existente și cele suplimentare. Raportează defectele și incidentele evitate conform procedurilor locale."
           },
           "status": "reference"
         }
@@ -633,6 +705,42 @@
             "ro": "Arborele principal asigură mișcarea de rotație. Schimbătoarele de scule, răcirea, ungerea și transportoarele de așchii susțin procesul. O alarmă indică o stare ce trebuie interpretată conform manualului mașinii. Verificare: numește trei sisteme auxiliare și funcțiile lor."
           },
           "status": "reference"
+        },
+        {
+          "id": "anatomy-04",
+          "title": {
+            "en": "Machine rigidity",
+            "ro": "Rigiditatea mașinii"
+          },
+          "body": {
+            "en": "Structural compliance permits deflection under load. Rigidity depends on the complete machine, tool and fixture system.",
+            "ro": "Flexibilitatea structurală permite deformarea sub sarcină. Rigiditatea depinde de ansamblul mașină, sculă și dispozitiv."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "anatomy-05",
+          "title": {
+            "en": "Tool interfaces",
+            "ro": "Interfețe de scule"
+          },
+          "body": {
+            "en": "Spindle tapers and holder interfaces locate and retain tools. Compatibility depends on the exact machine and holder specification.",
+            "ro": "Conurile arborelui și interfețele portsculelor poziționează și rețin sculele. Compatibilitatea depinde de specificația exactă a mașinii și portsculei."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "anatomy-06",
+          "title": {
+            "en": "Thermal behaviour",
+            "ro": "Comportament termic"
+          },
+          "body": {
+            "en": "Temperature changes can alter machine and part dimensions. Thermal stability is important in precision machining.",
+            "ro": "Variațiile temperaturii pot modifica dimensiunile mașinii și piesei. Stabilitatea termică este importantă în prelucrarea de precizie."
+          },
+          "status": "reference"
         }
       ]
     },
@@ -677,6 +785,42 @@
           "body": {
             "en": "A dimension of 30 ± 0.02 mm permits 29.98–30.02 mm. Geometric tolerances may constrain form, orientation or location independently of size. Datum references establish a reference framework where specified. Check: calculate limits for 12 +0.03/−0.01 mm.",
             "ro": "Cota 30 ± 0,02 mm permite 29,98–30,02 mm. Toleranțele geometrice pot limita forma, orientarea sau poziția independent de dimensiune. Referințele geometrice stabilesc un cadru de referință unde sunt specificate. Verificare: calculează limitele pentru 12 +0,03/−0,01 mm."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "drawings-04",
+          "title": {
+            "en": "Projection conventions",
+            "ro": "Convenții de proiecție"
+          },
+          "body": {
+            "en": "First-angle and third-angle projection arrange views differently. Identify the projection symbol before interpreting the layout.",
+            "ro": "Proiecțiile în primul și al treilea diedru dispun vederile diferit. Identifică simbolul proiecției înainte de interpretare."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "drawings-05",
+          "title": {
+            "en": "Surface texture symbols",
+            "ro": "Simboluri de textură superficială"
+          },
+          "body": {
+            "en": "Surface texture requirements may specify a parameter such as Ra and additional conditions. Ra is not a dimensional tolerance.",
+            "ro": "Cerințele de textură pot specifica un parametru precum Ra și condiții suplimentare. Ra nu este o toleranță dimensională."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "drawings-06",
+          "title": {
+            "en": "Threads and holes",
+            "ro": "Filete și găuri"
+          },
+          "body": {
+            "en": "Hole and thread callouts can specify diameter, depth, pitch and tolerance class. Interpret the complete callout rather than diameter alone.",
+            "ro": "Indicațiile găurilor și filetelor pot specifica diametrul, adâncimea, pasul și clasa de toleranță. Interpretează indicația completă, nu doar diametrul."
           },
           "status": "reference"
         }
@@ -725,6 +869,42 @@
             "ro": "Duritatea descrie rezistența la indentare în condițiile unui test specificat. Tenacitatea privește absorbția energiei înainte de rupere. Prelucrabilitatea include durata de viață a sculei, controlul așchiilor, forțele și calitatea suprafeței. Verificare: de ce duritatea și tenacitatea nu sunt sinonime?"
           },
           "status": "reference"
+        },
+        {
+          "id": "materials-04",
+          "title": {
+            "en": "Heat treatment",
+            "ro": "Tratament termic"
+          },
+          "body": {
+            "en": "Heat treatment can change hardness, strength and microstructure. The specified condition affects machining behaviour.",
+            "ro": "Tratamentul termic poate modifica duritatea, rezistența și microstructura. Starea specificată influențează comportamentul la prelucrare."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "materials-05",
+          "title": {
+            "en": "Work hardening",
+            "ro": "Ecruisare"
+          },
+          "body": {
+            "en": "Plastic deformation can increase local hardness in some alloys. This can affect subsequent cutting and tool wear.",
+            "ro": "Deformarea plastică poate crește duritatea locală a unor aliaje. Aceasta poate influența așchierea ulterioară și uzura sculei."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "materials-06",
+          "title": {
+            "en": "Material traceability",
+            "ro": "Trasabilitatea materialului"
+          },
+          "body": {
+            "en": "Grade, batch and material certificates may be required by the job specification. Visual appearance is not sufficient identification.",
+            "ro": "Marca, lotul și certificatele materialului pot fi cerute de specificație. Aspectul vizual nu este suficient pentru identificare."
+          },
+          "status": "reference"
         }
       ]
     },
@@ -769,6 +949,42 @@
           "body": {
             "en": "For 50 ± 0.05 mm, the specification limits are 49.95 and 50.05 mm. A reading of 50.04 mm lies inside the limits, but acceptance also depends on measurement uncertainty and the applicable decision rule. Check: calculate the tolerance width.",
             "ro": "Pentru 50 ± 0,05 mm, limitele sunt 49,95 și 50,05 mm. Indicația 50,04 mm se află între limite, dar acceptarea depinde și de incertitudine și regula de decizie aplicabilă. Verificare: calculează lățimea câmpului de toleranță."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "metrology-04",
+          "title": {
+            "en": "Zero and calibration",
+            "ro": "Zero și calibrare"
+          },
+          "body": {
+            "en": "A zero check is not equivalent to calibration. Calibration establishes a relationship with reference values under specified conditions.",
+            "ro": "Verificarea zeroului nu este echivalentă cu calibrarea. Calibrarea stabilește relația cu valori de referință în condiții specificate."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "metrology-05",
+          "title": {
+            "en": "Thermal expansion",
+            "ro": "Dilatare termică"
+          },
+          "body": {
+            "en": "For uniform temperature change, approximate length change is ΔL = αLΔT. With hypothetical α = 12 µm/(m·K), L = 0.1 m and ΔT = 5 K, ΔL = 6 µm.",
+            "ro": "Pentru variație uniformă de temperatură, modificarea aproximativă este ΔL = αLΔT. Cu α ipotetic = 12 µm/(m·K), L = 0,1 m și ΔT = 5 K, ΔL = 6 µm."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "metrology-06",
+          "title": {
+            "en": "Measurement repeatability",
+            "ro": "Repetabilitatea măsurării"
+          },
+          "body": {
+            "en": "Repeated readings under similar conditions reveal short-term variation. Agreement between readings does not establish absence of systematic error.",
+            "ro": "Indicațiile repetate în condiții similare evidențiază variația pe termen scurt. Concordanța indicațiilor nu dovedește absența erorii sistematice."
           },
           "status": "reference"
         }
@@ -817,6 +1033,42 @@
             "ro": "Uzura pe fața de așezare, uzura crateriformă, ciobirea și depunerile pe muchie sunt fenomene distincte. Identificarea sculei include tipul, dimensiunile, marca și compatibilitatea portsculei. Nu diagnostica uzura numai vizual fără context. Verificare: diferențiază uzura progresivă de ruperea muchiei."
           },
           "status": "reference"
+        },
+        {
+          "id": "tools-04",
+          "title": {
+            "en": "Indexable inserts",
+            "ro": "Plăcuțe amovibile"
+          },
+          "body": {
+            "en": "Indexable inserts provide replaceable cutting edges. Shape, size, grade and geometry must match the holder and application.",
+            "ro": "Plăcuțele amovibile oferă muchii așchietoare înlocuibile. Forma, dimensiunea, marca și geometria trebuie să corespundă portsculei și aplicației."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "tools-05",
+          "title": {
+            "en": "Tool overhang",
+            "ro": "Lungimea în consolă a sculei"
+          },
+          "body": {
+            "en": "Greater unsupported length generally increases deflection and vibration susceptibility. The actual response depends on geometry and support.",
+            "ro": "Lungimea nesusținută mai mare crește în general deformarea și susceptibilitatea la vibrații. Răspunsul real depinde de geometrie și susținere."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "tools-06",
+          "title": {
+            "en": "Runout",
+            "ro": "Bătaie radială"
+          },
+          "body": {
+            "en": "Runout describes variation observed during rotation relative to a reference. It can cause unequal cutting-edge loading.",
+            "ro": "Bătaia descrie variația observată în timpul rotației față de o referință. Poate produce încărcarea inegală a muchiilor."
+          },
+          "status": "reference"
         }
       ]
     },
@@ -861,6 +1113,42 @@
           "body": {
             "en": "Axial depth ap and radial width ae describe engagement in milling. Tool limits, machine capability, workholding, material and stability constrain usable cutting data. Turning feed is often expressed in mm/revolution. Check: distinguish mm/tooth, mm/revolution and mm/min.",
             "ro": "Adâncimea axială ap și lățimea radială ae descriu angajarea la frezare. Limitele sculei, capacitatea mașinii, fixarea, materialul și stabilitatea constrâng datele utilizabile. Avansul la strunjire este adesea exprimat în mm/rotație. Verificare: diferențiază mm/dinte, mm/rotație și mm/min."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "parameters-04",
+          "title": {
+            "en": "Turning feed arithmetic",
+            "ro": "Calculul avansului la strunjire"
+          },
+          "body": {
+            "en": "Theoretical feed velocity Vf = f × n. For hypothetical f = 0.12 mm/rev and n = 800 rpm, Vf = 96 mm/min. This is not a recommended machine setting.",
+            "ro": "Viteza teoretică de avans Vf = f × n. Pentru f ipotetic = 0,12 mm/rot și n = 800 rot/min, Vf = 96 mm/min. Nu este un reglaj recomandat."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "parameters-05",
+          "title": {
+            "en": "Material removal rate",
+            "ro": "Debit de material îndepărtat"
+          },
+          "body": {
+            "en": "For ideal rectangular milling engagement, Q = ap × ae × Vf in mm³/min when dimensions are in mm. This is a geometric estimate, not a capacity rating.",
+            "ro": "Pentru angajare dreptunghiulară ideală la frezare, Q = ap × ae × Vf în mm³/min când dimensiunile sunt în mm. Este o estimare geometrică, nu o capacitate nominală."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "parameters-06",
+          "title": {
+            "en": "Cutting power concepts",
+            "ro": "Concepte privind puterea de așchiere"
+          },
+          "body": {
+            "en": "Cutting power depends on cutting force and velocity. Machine input power also includes losses and auxiliary loads. Actual limits require manufacturer data.",
+            "ro": "Puterea de așchiere depinde de forță și viteză. Puterea absorbită include și pierderile și sarcinile auxiliare. Limitele reale necesită datele producătorului."
           },
           "status": "reference"
         }
@@ -909,6 +1197,42 @@
             "ro": "Pozițiile de referință ale mașinii, decalajele originii piesei și corecțiile sculei au roluri diferite. Interpretarea depinde de comandă și configurație. O corecție greșită poate provoca o coliziune. Verificare: explică de ce o traiectorie geometric validă nu garantează execuția sigură."
           },
           "status": "reference"
+        },
+        {
+          "id": "coordinates-04",
+          "title": {
+            "en": "Cartesian geometry",
+            "ro": "Geometrie carteziană"
+          },
+          "body": {
+            "en": "The distance between (0,0) and (3,4) is √(3²+4²) = 5 units. Distance is scalar; displacement has direction.",
+            "ro": "Distanța dintre (0,0) și (3,4) este √(3²+4²) = 5 unități. Distanța este scalară; deplasarea are direcție."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "coordinates-05",
+          "title": {
+            "en": "Plane selection",
+            "ro": "Selectarea planului"
+          },
+          "body": {
+            "en": "XY, XZ and YZ are principal coordinate planes. Circular interpolation conventions depend on the selected plane and controller.",
+            "ro": "XY, XZ și YZ sunt planele principale de coordonate. Convențiile interpolării circulare depind de planul selectat și de comandă."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "coordinates-06",
+          "title": {
+            "en": "Coordinate transformations",
+            "ro": "Transformări de coordonate"
+          },
+          "body": {
+            "en": "Translation changes the origin without rotating axes. Rotation changes orientation. Both can affect the interpretation of programmed positions.",
+            "ro": "Translația schimbă originea fără rotirea axelor. Rotația schimbă orientarea. Ambele pot afecta interpretarea pozițiilor programate."
+          },
+          "status": "reference"
         }
       ]
     },
@@ -953,6 +1277,42 @@
           "body": {
             "en": "Vices, chucks, collets and dedicated fixtures serve different geometries and processes. Excessive or uneven clamping may deform a part; insufficient restraint can permit movement. Actual selection requires supervised assessment. Check: why might a thin-walled part be sensitive to clamping?",
             "ro": "Menghinele, mandrinele, bucșele elastice și dispozitivele dedicate servesc geometrii și procese diferite. Strângerea excesivă sau neuniformă poate deforma piesa; imobilizarea insuficientă permite deplasarea. Selecția reală necesită evaluare supravegheată. Verificare: de ce o piesă cu pereți subțiri poate fi sensibilă la strângere?"
+          },
+          "status": "reference"
+        },
+        {
+          "id": "workholding-04",
+          "title": {
+            "en": "Degrees of freedom",
+            "ro": "Grade de libertate"
+          },
+          "body": {
+            "en": "A free rigid body has three translational and three rotational degrees of freedom. Locating and restraint must address relevant motion.",
+            "ro": "Un corp rigid liber are trei grade de libertate de translație și trei de rotație. Poziționarea și imobilizarea trebuie să controleze mișcările relevante."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "workholding-05",
+          "title": {
+            "en": "Repeatable location",
+            "ro": "Poziționare repetabilă"
+          },
+          "body": {
+            "en": "Consistent locating surfaces support repeatability. Dirt, burrs and wear can alter contact conditions.",
+            "ro": "Suprafețele de poziționare consecvente susțin repetabilitatea. Murdăria, bavurile și uzura pot modifica condițiile de contact."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "workholding-06",
+          "title": {
+            "en": "Fixture accessibility",
+            "ro": "Accesibilitatea dispozitivului"
+          },
+          "body": {
+            "en": "Fixture geometry must permit required tool access and inspection while maintaining restraint. Virtual clearance checks do not replace physical verification.",
+            "ro": "Geometria dispozitivului trebuie să permită accesul sculei și inspecția menținând imobilizarea. Verificările virtuale nu înlocuiesc verificarea fizică."
           },
           "status": "reference"
         }
@@ -1001,6 +1361,42 @@
             "ro": "Planarea frontală generează o suprafață de capăt; strunjirea longitudinală modifică diametrul exterior; alezarea cu cuțit mărește o gaură existentă. Canelarea și filetarea generează elemente specifice. Verificare: diferențiază găurirea de alezarea cu cuțit."
           },
           "status": "reference"
+        },
+        {
+          "id": "operations-04",
+          "title": {
+            "en": "Conventional and climb milling",
+            "ro": "Frezare în contra avansului și în sensul avansului"
+          },
+          "body": {
+            "en": "The two modes differ in the relationship between cutter rotation and feed direction. Chip thickness evolution and force direction differ; suitability depends on machine and setup.",
+            "ro": "Cele două moduri diferă prin relația dintre rotația frezei și direcția avansului. Evoluția grosimii așchiei și direcția forțelor diferă; adecvarea depinde de mașină și reglaj."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "operations-05",
+          "title": {
+            "en": "Hole-making processes",
+            "ro": "Procese de realizare a găurilor"
+          },
+          "body": {
+            "en": "Drilling creates holes, boring enlarges or corrects existing holes, and reaming can improve size and finish. Each has distinct limitations.",
+            "ro": "Găurirea creează găuri, alezarea cu cuțit mărește sau corectează găurile existente, iar alezarea cu alezor poate îmbunătăți dimensiunea și finisarea. Fiecare are limite distincte."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "operations-06",
+          "title": {
+            "en": "Surface finish influences",
+            "ro": "Factorii finisării suprafeței"
+          },
+          "body": {
+            "en": "Tool geometry, feed, vibration, material and wear influence surface texture. A visually smooth surface is not proof of compliance.",
+            "ro": "Geometria sculei, avansul, vibrațiile, materialul și uzura influențează textura. O suprafață aparent netedă nu dovedește conformitatea."
+          },
+          "status": "reference"
         }
       ]
     },
@@ -1045,6 +1441,42 @@
           "body": {
             "en": "A nonconformity is failure to meet a requirement. Segregation and disposition follow authorised procedures. Process variation may arise from tool wear, thermal effects, material or measurement. Check: distinguish correcting a defective part from eliminating its root cause.",
             "ro": "Neconformitatea reprezintă neîndeplinirea unei cerințe. Separarea și decizia asupra produsului urmează proceduri autorizate. Variația poate proveni din uzura sculei, efecte termice, material sau măsurare. Verificare: diferențiază corectarea unei piese defecte de eliminarea cauzei fundamentale."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "quality-04",
+          "title": {
+            "en": "First-off inspection",
+            "ro": "Inspecția primei piese"
+          },
+          "body": {
+            "en": "First-off inspection checks initial output against specified requirements before further production where required. It does not eliminate later inspection obligations.",
+            "ro": "Inspecția primei piese verifică rezultatul inițial față de cerințe înaintea continuării producției, unde este necesar. Nu elimină obligațiile de inspecție ulterioară."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "quality-05",
+          "title": {
+            "en": "Statistical variation",
+            "ro": "Variație statistică"
+          },
+          "body": {
+            "en": "The mean of readings 10.01, 10.02 and 10.03 mm is 10.02 mm; the range is 0.02 mm. Three readings alone cannot establish process capability.",
+            "ro": "Media indicațiilor 10,01, 10,02 și 10,03 mm este 10,02 mm; amplitudinea este 0,02 mm. Trei indicații nu pot stabili singure capabilitatea procesului."
+          },
+          "status": "reference"
+        },
+        {
+          "id": "quality-06",
+          "title": {
+            "en": "Corrective action",
+            "ro": "Acțiune corectivă"
+          },
+          "body": {
+            "en": "Correction addresses a detected nonconformity; corrective action addresses its cause to prevent recurrence. Effectiveness must be evaluated.",
+            "ro": "Corecția tratează o neconformitate detectată; acțiunea corectivă tratează cauza pentru prevenirea reapariției. Eficacitatea trebuie evaluată."
           },
           "status": "reference"
         }
