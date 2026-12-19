@@ -19,3 +19,7 @@ All nine dedicated pages and the homepage share docs/shell.js, docs/language.js 
 
 ## v2.1.0
 Language preference persists in session storage. Update trainingPhase in portfolio.json as training progresses. Module lessons accept bilingual title/body and links. All pages include canonical URLs, descriptions, Open Graph metadata and no-script navigation. Keep sitemap.xml aligned with published routes. The robots.txt file is project-local; host-root robots policy is controlled separately. Browser interaction and visual regression testing remain outstanding.
+
+
+## v2.2.0 — Technical content architecture
+Section records support optional stable id, bilingual title/body, course, module, mode, difficulty, control, objective, material, strategy, result, conclusion, issuer, credentialType, issued, image (url and bilingual alt), skillIds and links. Glossary definitions use bilingual definition objects. Lessons may have stable ids and links. Use skillIds to link to skills.html#<skill-id>; skill evidence links can point back to record or lesson anchors. Code records support syntax highlighting and NC download for learning purposes only; they are not approved machine programs. Filters currently use one section-specific field plus search. Do not add unverified achievements. Visual and interactive testing is outstanding.
