@@ -1,10 +1,10 @@
-# Version 6.1 — Release candidate
+# Version 6.1 — 2026-12-20
 
 - Stable review IDs and explicit repeated practice metadata.
 - Conceptual simulator corrections and native modal accessibility.
 - Local JSON backup with validated merge restore.
 - Expanded regression tests and deployed-file comparison.
-- Release pending successful QA; historical theory assessments unchanged.
+- Published-site and local Chromium QA passed (six tests each); integrity QA passed. Historical theory assessments unchanged.
 
 # Version 6.0 — 2026-12-20
 
