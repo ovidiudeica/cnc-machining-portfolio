@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   chromium:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/adaptive-learning-v6'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/technical-reliability-v61'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
@@ -27,7 +27,12 @@ jobs:
       - if: matrix.target == 'published' && github.ref == 'refs/heads/main'
         run: |
           for i in $(seq 1 30); do
-            if curl -fsS "https://ovidiudeica.github.io/cnc-machining-portfolio/training.html?qa=$GITHUB_SHA" | grep -q 'adaptive.js?v=6.0.0'; then exit 0; fi
+            ok=1
+            for f in training.html training.js study.js adaptive.js simulation.js interactive.js data/portfolio.json; do
+              curl -fsS "https://ovidiudeica.github.io/cnc-machining-portfolio/$f?qa=$GITHUB_SHA" -o /tmp/cnc-published || { ok=0; break; }
+              cmp -s "docs/$f" /tmp/cnc-published || { ok=0; break; }
+            done
+            if [ "$ok" = 1 ]; then exit 0; fi
             sleep 10
           done
           exit 1

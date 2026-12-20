@@ -1,3 +1,11 @@
+# Version 6.1 — Release candidate
+
+- Stable review IDs and explicit repeated practice metadata.
+- Conceptual simulator corrections and native modal accessibility.
+- Local JSON backup with validated merge restore.
+- Expanded regression tests and deployed-file comparison.
+- Release pending successful QA; historical theory assessments unchanged.
+
 # Version 6.0 — 2026-12-20
 
 - Adaptive bilingual study guides and nine initial learning tools for lessons 01–03.

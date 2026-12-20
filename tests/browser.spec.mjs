@@ -16,6 +16,7 @@ for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
  const sliders=p.locator('input[type=range]');
  expect(await sliders.count()).toBeGreaterThan(0);
  for(const s of await sliders.all()){
+ if(await s.isDisabled())continue;
  const before=await p.locator('svg').first().innerHTML();
  await s.evaluate(e=>{e.value=e.value===e.max?e.min:e.max;e.dispatchEvent(new Event('input',{bubbles:true}))});
  expect(await p.locator('svg').first().innerHTML()).not.toBe(before);
@@ -62,3 +63,7 @@ for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
  expect(errors).toEqual([]);await page.close();
  });
 }
+
+test('v6.1 reliability and backup',async({page})=>{await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');await expect(page.locator('.study-backup')).toBeVisible();const p=page.locator('.simulation-panel').filter({hasText:'Universal axis comparison'});await p.locator('select').selectOption('Lathe');await expect(p.locator('input[type=range]').nth(1)).toBeDisabled();const turn=page.locator('.simulation-panel').filter({hasText:'Turning operations'});await turn.locator('select').selectOption('Boring');await turn.locator('input[type=range]').nth(1).evaluate(e=>{e.value='7';e.dispatchEvent(new Event('input',{bubbles:true}))});await expect(turn).toContainText('ID 38 mm');const dia=page.locator('.simulation-panel').filter({hasText:'Diameter explorer'});await expect(dia).toContainText('OD 100 / ID 20 mm');const expand=p.getByRole('button',{name:'Expand view'});await expand.click();await expect(page.locator('dialog[open]')).toBeVisible();await page.keyboard.press('Escape');await expect(expand).toBeFocused();await expect(page.locator('.study-table-wrap th[scope=col]')).toHaveCount(3);const notes=page.getByRole('textbox',{name:'Personal notes'});await notes.fill('backup verification');const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export study data'}).click();const f=await download;await notes.fill('changed');await page.locator('.study-backup input[type=file]').setInputFiles(await f.path());page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Restore selected backup'}).click();await expect(notes).toHaveValue('backup verification');});
+
+test('HMC positive Z retracts tool from workpiece',async({page})=>{await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');const p=page.locator('.simulation-panel').filter({hasText:'HMC axis explorer'});const tool=p.locator('svg rect[fill="#38bdf8"]');const before=Number(await tool.getAttribute('x'));await p.locator('input[type=range]').nth(2).evaluate(e=>{e.value='20';e.dispatchEvent(new Event('input',{bubbles:true}))});expect(Number(await tool.getAttribute('x'))).toBe(before-20);});
