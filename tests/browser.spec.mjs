@@ -252,3 +252,42 @@ test('AUD-005 reviewed technical sources are rendered bilingually only on audite
  await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-04');
  await expect(page.locator('.training-reading')).toContainText('verificarea independentă a surselor este în așteptare');
 });
+
+for(const width of [320,390,768,1440]){
+ test('v6.2.2 homepage horizontal actions and global navigation '+width,async({browser},info)=>{
+  const page=await browser.newPage({viewport:{width,height:900}});
+  try{
+   await page.goto(base+'/index.html');
+   for(const lang of ['en','ro']){
+    await page.locator('#'+lang).click();
+    const actions=page.locator('.home-actions'),links=actions.locator('a'),dashboard=links.nth(0),training=links.nth(1);
+    await expect(dashboard).toHaveText(lang==='en'?'Dashboard':'Panou de studiu');
+    await expect(training).toHaveText(lang==='en'?'CNC Training':'Formare CNC');
+    await expect(dashboard).toHaveAttribute('href','dashboard.html');await expect(training).toHaveAttribute('href','training.html');
+    await expect(actions.locator('svg[aria-hidden="true"]')).toHaveCount(2);
+    const [a,b,h]=await Promise.all([dashboard.boundingBox(),training.boundingBox(),page.locator('.home-hero').boundingBox()]);
+    expect(a).not.toBeNull();expect(b).not.toBeNull();expect(h).not.toBeNull();
+    expect(Math.abs(a.y-b.y)).toBeLessThan(1);expect(Math.abs(a.width-b.width)).toBeLessThan(1);
+    expect(a.x+a.width).toBeLessThanOrEqual(b.x);expect(a.height).toBeGreaterThanOrEqual(44);expect(b.height).toBeGreaterThanOrEqual(44);
+    expect(h.y-(a.y+a.height)).toBeLessThanOrEqual(16);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+    await expect(page.locator('.author-widget')).toBeVisible();
+    await page.screenshot({path:info.outputPath('homepage-'+lang+'-'+width+'.png')});
+    await page.locator('#menu-toggle').focus();await page.keyboard.press('Enter');
+    const drawer=page.locator('#navigation-drawer');await expect(drawer).toBeVisible();await expect(page.locator('#menu-close')).toBeFocused();
+    const names=lang==='en'?['CNC Training','Technical Library','Professional Portfolio']:['Formare CNC','Bibliotecă tehnică','Portofoliu profesional'];
+    await expect(drawer.locator('summary')).toHaveText(names);
+    for(let i=0;i<3;i++){const details=drawer.locator('details').nth(i);if(!(await details.evaluate(e=>e.open)))await details.locator('summary').click();}
+    const expected=['./','dashboard.html','training.html',...['01','02','03','04'].map(n=>'training.html?stage=STAGE-'+n),'fundamentals.html','programming.html','glossary.html','exercises.html','roadmap.html','journal.html','projects.html','skills.html','certificates.html','./#about'];
+    expect(await drawer.locator('nav a').evaluateAll(es=>es.map(e=>e.getAttribute('href')).sort())).toEqual(expected.sort());
+    await expect(drawer.locator('details').nth(1).locator('a[href="exercises.html"]')).toBeVisible();
+    await expect(drawer.locator('details').nth(2).locator('a[href="skills.html"]')).toBeVisible();
+    await expect(drawer.locator('a[href="./"]')).toHaveAttribute('aria-current','page');
+    await page.screenshot({path:info.outputPath('navigation-'+lang+'-'+width+'.png')});
+    await page.keyboard.press('Escape');await expect(page.locator('#menu-toggle')).toBeFocused();await expect(drawer).not.toBeVisible();
+   }
+   await page.locator('.home-action-secondary').click();await expect(page).toHaveURL(/dashboard\.html$/);
+   await page.goto(base+'/index.html');await page.locator('.home-action-primary').click();await expect(page).toHaveURL(/training\.html$/);
+  }finally{await page.close()}
+ });
+}

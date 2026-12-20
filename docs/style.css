@@ -39,3 +39,21 @@ body[data-section="fundamentals"] .module-index a{font-size:.875rem;min-height:4
 
 /* v6.2 QA: reflow, dashboard focus and accessible controls */
 #dashboard{display:grid;gap:16px;min-width:0;overflow-wrap:anywhere}#dashboard .metrics{margin:12px 0}#dashboard .panel,#dashboard .metric{min-width:0}#dashboard .metric strong{font-size:clamp(1.2rem,5vw,1.75rem);overflow-wrap:anywhere}#dashboard progress{width:100%;accent-color:var(--accent)}#dashboard .matrix-link{max-width:100%;white-space:normal;margin:4px 6px 4px 0;overflow-wrap:anywhere}#dashboard .section-record{border-top:1px solid var(--line);padding-block:12px}#dashboard dt{color:var(--muted)}#dashboard dd{margin:0 0 8px;font-weight:600}#dashboard-status:empty{margin:0}#dashboard h2:focus-visible,main:focus-visible,.training-reading h2:focus-visible,.training-reading h3:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#dashboard h2{scroll-margin-top:110px}#navigation-drawer summary,#navigation-drawer button{min-height:44px}#navigation-drawer a{overflow-wrap:anywhere}.lesson-mode-buttons button,.lesson-section-controls button{max-width:100%;overflow-wrap:anywhere}.lesson-section-controls select,.study-backup input[type=file]{width:100%;max-width:100%;min-width:0}.study-backup input[type=file]{font:inherit}textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:360px){.top .brand{letter-spacing:0}.top .brand,.top button{padding-inline:6px}.training-reading .section-record{padding:10px}.lesson-view-controls{padding:8px}}
+
+/* v6.2.2 stage 02 — compact homepage actions and grouped global navigation. */
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:480px;margin:12px 0 0}
+.home-actions .home-action{justify-content:center;gap:7px;min-width:0;min-height:44px;padding:8px 10px;font-size:clamp(.8rem,3.4vw,1rem);line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.home-action span{min-width:0}
+.nav-icon{flex:none;display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em}
+.home-actions .home-action-primary{background:var(--accent);color:var(--bg)}
+.home-actions .home-action-primary:hover{background:#7dd3fc;border-color:#7dd3fc;color:var(--bg)}
+.hero.home-hero{gap:16px;padding:16px 0 24px}
+.home-hero .hero-copy{padding:8px 0 12px}
+.home-hero .hero-copy .eyebrow{margin-top:0;margin-bottom:8px}
+.home-hero h1{margin-top:8px}
+#navigation-drawer nav>a{gap:8px}
+#navigation-drawer summary .nav-icon{color:var(--accent);margin-inline:4px 8px}
+#navigation-drawer nav>a .nav-icon{color:var(--accent)}
+#navigation-drawer summary{overflow-wrap:anywhere}
+@media(min-width:800px){.hero.home-hero{gap:24px;padding-top:20px}}
+@media(max-width:360px){.home-actions .home-action{gap:5px;padding-inline:6px}}
