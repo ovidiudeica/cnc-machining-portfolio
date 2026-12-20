@@ -67,3 +67,22 @@ for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
 test('v6.1 reliability and backup',async({page})=>{await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');await expect(page.locator('.study-backup')).toBeVisible();const p=page.locator('.simulation-panel').filter({hasText:'Universal axis comparison'});await p.locator('select').selectOption('Lathe');await expect(p.locator('input[type=range]').nth(1)).toBeDisabled();const turn=page.locator('.simulation-panel').filter({hasText:'Turning operations'});await turn.locator('select').selectOption('Boring');await turn.locator('input[type=range]').nth(1).evaluate(e=>{e.value='7';e.dispatchEvent(new Event('input',{bubbles:true}))});await expect(turn).toContainText('ID 38 mm');const dia=page.locator('.simulation-panel').filter({hasText:'Diameter explorer'});await expect(dia).toContainText('OD 100 / ID 20 mm');const expand=p.getByRole('button',{name:'Expand view'});await expand.click();await expect(page.locator('dialog[open]')).toBeVisible();await page.keyboard.press('Escape');await expect(expand).toBeFocused();await expect(page.locator('.study-table-wrap th[scope=col]')).toHaveCount(3);const notes=page.getByRole('textbox',{name:'Personal notes'});await notes.fill('backup verification');const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export study data'}).click();const f=await download;await notes.fill('changed');await page.locator('.study-backup input[type=file]').setInputFiles(await f.path());page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Restore selected backup'}).click();await expect(notes).toHaveValue('backup verification');});
 
 test('HMC positive Z retracts tool from workpiece',async({page})=>{await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');const p=page.locator('.simulation-panel').filter({hasText:'HMC axis explorer'});const tool=p.locator('svg rect[fill="#38bdf8"]');const before=Number(await tool.getAttribute('x'));await p.locator('input[type=range]').nth(2).evaluate(e=>{e.value='20';e.dispatchEvent(new Event('input',{bubbles:true}))});expect(Number(await tool.getAttribute('x'))).toBe(before-20);});
+
+test('Language switch preserves interactive exercise inputs',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-02');
+ const calculator=page.locator('.interactive-panel').filter({hasText:'Dimensional tolerance calculator'});
+ await calculator.locator('input[type=number]').first().fill('42');
+ const workflow=page.locator('.workflow-order');
+ await workflow.locator('li').first().getByRole('button').last().click();
+ const order=await workflow.locator('li .workflow-step-name').allTextContents();
+ await page.locator('#ro').click();
+ await expect(page.locator('.interactive-panel').filter({hasText:'Calculator de toleranțe dimensionale'}).locator('input[type=number]').first()).toHaveValue('42');
+ await page.locator('#en').click();
+ await expect(workflow.locator('li .workflow-step-name')).toHaveText(order);
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');
+ await page.locator('.adaptive-tool').filter({hasText:'Formula explorer'}).locator('input[type=number]').first().fill('30');
+ await page.locator('#ro').click();
+ await expect(page.locator('.adaptive-tool').filter({hasText:'Explorarea formulei'}).locator('input[type=number]').first()).toHaveValue('30');
+});
+
+test('All public pages load in both languages',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));for(const file of ['index','roadmap','journal','fundamentals','programming','projects','exercises','glossary','certificates','skills','training']){const response=await page.goto(base+'/'+file+'.html');expect(response.status()).toBe(200);await page.locator('#ro').click();await expect(page.locator('html')).toHaveAttribute('lang','ro');await page.locator('#en').click();await expect(page.locator('html')).toHaveAttribute('lang','en');}expect(errors).toEqual([]);});
