@@ -189,3 +189,31 @@ test('Mixed schema-1 backup restores legacy and v6.2 data without altering histo
  await expect(page.locator('#mistake-notebook article')).toHaveCount(0);
  await expect(page.locator('#dashboard .metric').last()).toContainText('26/26');
 });
+
+test('AUD-001 hole positioning follows signed relative Z and retains independent XY',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');
+ for(const lang of ['en','ro']){
+  await page.locator('#'+lang).click();
+  const panel=page.locator('.simulation-panel').filter({hasText:lang==='ro'?'Poziționarea găurilor':'Hole positioning'});
+  const tool=panel.locator('[data-hole-tool]'),zero=panel.locator('[data-z-zero]'),target=panel.locator('[data-hole-target]');
+  const range=panel.locator('input[type=range]'),set=async(i,v)=>range.nth(i).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},v);
+  await expect(panel).toBeVisible();const origin=Number(await zero.getAttribute('x1'));
+  await expect(tool).toHaveAttribute('x',String(origin));
+  for(const v of [-20,-10,0,20,40]){await set(2,v);await expect(tool).toHaveAttribute('x',String(origin+v));expect(origin+v+Number(await tool.getAttribute('width'))).toBeLessThanOrEqual(360);}
+  await set(0,40);await set(1,-40);await expect(target).toHaveAttribute('cx','150');await expect(target).toHaveAttribute('cy','155');await expect(tool).toHaveAttribute('x',String(origin+40));
+  await expect(panel).toContainText(lang==='ro'?'Z pozitiv retrage scula':'Positive Z retracts the tool');
+  await panel.getByRole('button',{name:lang==='ro'?'Resetează':'Reset',exact:true}).click();
+  await expect(tool).toHaveAttribute('x',String(origin));await expect(target).toHaveAttribute('cx','110');await expect(target).toHaveAttribute('cy','115');
+  for(let i=0;i<3;i++)await expect(range.nth(i)).toHaveValue('0');
+ }
+});
+test('AUD-001 boring feed stays axial after radial adjustment',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');
+ const panel=page.locator('.simulation-panel').filter({hasText:'Turning operations'});
+ await panel.locator('select').selectOption('Boring');
+ const sliders=panel.locator('input[type=range]');
+ for(const [i,v] of [[1,7],[0,50]])await sliders.nth(i).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}))},v);
+ const line=panel.locator('[data-turn-feed]');expect(await line.getAttribute('y1')).toBe(await line.getAttribute('y2'));expect(Number(await line.getAttribute('x2'))).toBeLessThan(Number(await line.getAttribute('x1')));
+ await expect(panel).toContainText('ID 38 mm');
+ await panel.getByRole('button',{name:'Reset',exact:true}).click();await expect(panel).toContainText('ID 24 mm');
+});
