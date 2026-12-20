@@ -142,3 +142,14 @@ assert.equal(s.restore(compactBackup),3);assert.equal(s.get('intro-03:view').mod
 s.validateBackup({...s.backup(),records:s.backup().records.filter(([k])=>compactBackup.records.some(([id])=>id===k))});
 assert.throws(()=>s.validateBackup({...compactBackup,records:[['intro-03:view',{mode:'compact',section:'bad#id'}]]}));
 console.log('v6.2.2 compact, full and focus schema-1 preferences passed');
+
+const searchWindow={};vm.runInNewContext(fs.readFileSync('docs/search.js','utf8'),{window:searchWindow,URLSearchParams});
+const searchApi=searchWindow.CNCSearch,publicSearchIndex=searchApi.buildIndex(d);
+assert.equal(publicSearchIndex.filter(r=>r.type==='stage').length,4);assert.equal(publicSearchIndex.filter(r=>r.type==='module').length,24);assert.equal(publicSearchIndex.filter(r=>r.type==='lesson').length,192);
+assert.equal(publicSearchIndex.filter(r=>r.type==='topic').length,lessons.reduce((n,l)=>n+(l.studySections||[]).length,0));
+assert.equal(searchApi.normalize('  TOLERANȚE și precizie '),'tolerante si precizie');
+assert(searchApi.search(publicSearchIndex,'process planning').results.some(r=>r.href.endsWith('lesson=intro-04')));
+assert(searchApi.search(publicSearchIndex,'planificarea procesului').results.some(r=>r.href.endsWith('lesson=intro-04')));
+assert.equal(searchApi.search(publicSearchIndex,'zzzz-no-such-topic-123').total,0);assert.equal(searchApi.search(publicSearchIndex,' ').total,0);assert(searchApi.search(publicSearchIndex,'CNC').results.length<=25);
+assert(fs.readFileSync('.github/workflows/browser-qa.yml','utf8').includes('search.js'));
+console.log('v6.2.2 public bilingual search index, ranking, bounds and deployed asset coverage passed');
