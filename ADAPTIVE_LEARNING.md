@@ -7,3 +7,5 @@ Version 6.0 includes concept relationships, flashcards, active recall, structure
 ## v6.1 reliability update
 
 Review IDs must remain stable when questions are reordered. Deliberate repeated practice is labelled. Export personal study data regularly and before restoring; JSON backups are unencrypted and must not be committed to the public repository. Restore overwrites matching keys only. Official assessments remain repository records. Independent technical and accessibility validation remains pending.
+
+Published acceptance: merge commit `5606e8f43c2ad90690f6aa3198c8b5ea40f75d0f`; integrity run 50620853859 and browser run 50620853780 passed on 20 December 2026. Browser tests are not independent CNC or WCAG certification.
