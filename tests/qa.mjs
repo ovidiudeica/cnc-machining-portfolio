@@ -17,14 +17,15 @@ s.set('test',{answer:3});storage.set('cnc-study-v57:test',JSON.stringify({answer
 const l3=lessons.find(l=>l.id==='intro-03');assert.equal(l3.status,'completed');assert.equal(l3.assessment.score,10);assert.deepEqual(l3.assessmentAttempts.map(a=>a.score),[7,6,7,10]);for(const a of l3.assessmentAttempts){assert.equal(a.answers.length,10);assert.equal(a.answerKey.length,10);assert.equal(a.answers.filter((v,i)=>v===a.answerKey[i]).length,a.score);assert.equal(a.passed,a.score>=8)}assert(d.journal.some(j=>j.id==='JRN-20261219-INTRO-03'));
 
 class MockElement {
- constructor(){this.children=[];this.events={};this.value='';this.style={};}
+ constructor(tag=''){this.tag=tag;this.attrs={};this.children=[];this.events={};this.value='';this.style={};}
+ insertBefore(node,ref){const i=this.children.indexOf(ref);this.children.splice(i<0?this.children.length:i,0,node)}
  append(...nodes){this.children.push(...nodes)}
  replaceChildren(){this.children=[]}
- setAttribute(){}
+ setAttribute(k,v){this.attrs[k]=String(v)}
  addEventListener(k,f){this.events[k]=f}
 }
 for(const lang of ['en','ro']){
- const window={},document={documentElement:{lang},createElement:()=>new MockElement(),createElementNS:()=>new MockElement()};
+ const window={},document={documentElement:{lang},createElement:tag=>new MockElement(tag),createElementNS:(_,tag)=>new MockElement(tag)};
  vm.runInNewContext(fs.readFileSync('docs/simulation.js','utf8'),{window,document,Math,Map});
  for(const id of l3.simulations){
   const root=new MockElement();window.CNCSimulation.render(root,{simulations:[id]});
@@ -88,3 +89,50 @@ assert.equal(dashboardWindow.CNCDashboard.summary(dashboardRows).max,26);
 assert.throws(()=>s.validateBackup({...mixedBackup,records:[...mixedBackup.records,['intro-03:view',{mode:'bogus',section:'overview'}]]}));
 for(const name of ['dashboard.html','dashboard.js'])assert(fs.readFileSync('.github/workflows/browser-qa.yml','utf8').includes(name));
 console.log('Mixed legacy/v6.2 backup and published asset coverage passed');
+
+for(const lang of ['en','ro']){
+ const simWindow={},doc={documentElement:{lang},createElement:tag=>new MockElement(tag),createElementNS:(_,tag)=>new MockElement(tag)};
+ vm.runInNewContext(fs.readFileSync('docs/simulation.js','utf8'),{window:simWindow,document:doc,Math,Map});
+ const walk=n=>[n,...n.children.flatMap(walk)];
+ const render=id=>{const root=new MockElement();simWindow.CNCSimulation.render(root,{simulations:[id]});return root.children[1]};
+ const holes=render('remedial-holes'),find=(p,attr)=>walk(p).find(n=>n.attrs[attr]==='true'),ranges=p=>walk(p).filter(n=>n.tag==='input'&&n.type==='range');
+ const [x,y,z]=ranges(holes);const set=(n,v)=>{n.value=String(v);n.events.input()};
+ const zero=Number(find(holes,'data-z-zero').attrs.x1);
+ assert.equal(zero,260);assert.equal(Number(find(holes,'data-hole-tool').attrs.x),zero);
+ for(const v of [-20,-10,0,20,40]){set(z,v);const tool=find(holes,'data-hole-tool');assert.equal(Number(tool.attrs.x),zero+v);assert(Number(tool.attrs.x)>=0&&Number(tool.attrs.x)+Number(tool.attrs.width)<=360);}
+ set(x,40);set(y,-40);assert.equal(find(holes,'data-hole-target').attrs.cx,'150');assert.equal(find(holes,'data-hole-target').attrs.cy,'155');assert.equal(Number(find(holes,'data-hole-tool').attrs.x),zero+40);
+ walk(holes).find(n=>n.tag==='button'&&n.textContent===(lang==='ro'?'Resetează':'Reset')).events.click();
+ assert.equal(Number(find(holes,'data-hole-tool').attrs.x),zero);assert.equal(find(holes,'data-hole-target').attrs.cx,'110');assert.equal(find(holes,'data-hole-target').attrs.cy,'115');
+ const turn=render('remedial-turn'),select=walk(turn).find(n=>n.tag==='select');select.value='Boring';select.events.change();const [feed,radial]=ranges(turn);set(radial,7);set(feed,50);
+ const trace=find(turn,'data-turn-feed');assert.equal(trace.attrs.y1,trace.attrs.y2);assert(Number(trace.attrs.x2)<Number(trace.attrs.x1));
+}
+console.log('AUD-001 signed Z geometry, independent XY, reset and axial boring feed passed (EN/RO)');
+
+/* Technical content identity and bilingual clarification gates (v6.2.1). */
+const protectedIntroIds=[["intro-intro",[["intro-intro-quiz-1",0],["intro-intro-quiz-2",1],["intro-intro-quiz-3",2],["intro-intro-quiz-4",3],["intro-intro-quiz-5",1],["intro-intro-quiz-6",2]],["intro-intro-review-001","intro-intro-review-002","intro-intro-review-003","intro-intro-review-004","intro-intro-review-005","intro-intro-review-006","intro-intro-review-007","intro-intro-review-008"]],["intro-02",[["intro-02-quiz-1",0],["intro-02-quiz-2",1],["intro-02-quiz-3",2],["intro-02-quiz-4",3],["intro-02-quiz-5",0],["intro-02-quiz-6",1],["intro-02-quiz-7",2],["intro-02-quiz-8",3],["intro-02-quiz-9",0],["intro-02-quiz-10",1]],["intro-02-review-001","intro-02-review-002","intro-02-review-003","intro-02-review-004","intro-02-review-005","intro-02-review-006","intro-02-review-007","intro-02-review-008","intro-02-review-009","intro-02-review-010","intro-02-review-011","intro-02-review-012"]],["intro-03",[["intro-03-quiz-1",0],["intro-03-quiz-2",1],["intro-03-quiz-3",2],["intro-03-quiz-4",0],["intro-03-quiz-5",2],["intro-03-quiz-6",1],["intro-03-quiz-7",3],["intro-03-quiz-8",1],["intro-03-quiz-9",0],["intro-03-quiz-10",2]],["intro-03-review-001","intro-03-review-002","intro-03-review-003","intro-03-review-004","intro-03-review-005","intro-03-review-006","intro-03-review-007","intro-03-review-008","intro-03-review-009","intro-03-review-010","intro-03-review-011","intro-03-review-012","intro-03-review-013","intro-03-review-014","intro-03-review-015","intro-03-review-016","intro-03-review-017","intro-03-review-018","intro-03-review-019","intro-03-review-020","intro-03-review-021","intro-03-review-022","intro-03-review-023","intro-03-review-024","intro-03-review-025","intro-03-review-026","intro-03-review-027","intro-03-review-028","intro-03-review-029","intro-03-review-030","intro-03-review-031","intro-03-review-032"]]];
+for(const [id,quizKeys,reviewKeys] of protectedIntroIds){
+ const l=lessons.find(x=>x.id===id);
+ assert.deepEqual(l.revisionQuiz.map(q=>[q.id,q.correct]),quizKeys);
+ assert.deepEqual(l.reviewQuestions.map(q=>q.id),reviewKeys);
+}
+const auditL1=lessons.find(l=>l.id==='intro-intro'),auditL2=lessons.find(l=>l.id==='intro-02');
+assert(auditL1.studySections[1].body.en.includes('Trueness'));
+assert(auditL1.studySections[1].body.ro.includes('Justețea'));
+assert(auditL2.studySections[4].body.en.includes('First Article Inspection (FAI)'));
+assert(auditL2.studySections[4].body.ro.includes('First Article Inspection (FAI)'));
+const auditX=l3.revisionQuiz.find(q=>q.id==='intro-03-quiz-9');
+assert.equal(auditX.options[auditX.correct].en,'+30 mm');
+assert(auditX.question.en.includes('not lathe diameter mode'));assert(auditX.question.ro.includes('nu în modul diametru'));
+for(const lang of ['en','ro']){assert(auditX.feedback[lang].includes('+15 mm'));assert(l3.reviewQuestions.find(q=>q.id==='intro-03-review-020').answer[lang].includes(lang==='en'?'separate setup':'reglaj separat'));}
+assert.equal(lessons.find(l=>l.id==='intro-04').status,'reference');
+console.log('AUD-002/003/004 bilingual technical clarifications and stable quiz/review identities passed');
+
+const expectedReviewedReferences=[["intro-intro",["https://jcgm.bipm.org/vim/en/2.13.html","https://jcgm.bipm.org/vim/en/2.14.html","https://jcgm.bipm.org/vim/en/2.15.html","https://jcgm.bipm.org/vim/en/2.20.html","https://jcgm.bipm.org/vim/en/2.21.html","https://www.sandvik.coromant.com/en-gb/knowledge/milling","https://www.sandvik.coromant.com/en-us/knowledge/general-turning/external-turning","https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---basic-programming.html","https://www.linuxcnc.org/docs/html/gcode/machining-center.html","https://occupational-maps.skillsengland.education.gov.uk/maps/occupation/OCC1305","https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm","https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm"]],["intro-02",["https://occupational-maps.skillsengland.education.gov.uk/maps/occupation/OCC1305","https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm","https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---part-setup.html","https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-OVERVIEW-MILLING-WORKFLOW.htm","https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-POST-PROCESSING-OVERVIEW.htm","https://iaqg.org/standard/9102-first-article-inspection-requirement/","https://ilac.org/publications-and-resources/ilac-guidance-series/"]],["intro-03",["https://www.polimill.polimi.it/en/digital-machining/l1-001/","https://www.linuxcnc.org/docs/html/gcode/machining-center.html","https://www.linuxcnc.org/docs/stable/html/gcode/g-code.html","https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---basic-programming.html","https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---part-setup.html","https://haascnc.com/service/online-operator-s-manuals/lathe-operator-s-manual/lathe---part-setup.html","https://www.sandvik.coromant.com/en-us/knowledge/general-turning/external-turning","https://www.sandvik.coromant.com/en-gb/knowledge/boring","https://www.autodesk.com/products/fusion-360/blog/3-axis-vs-5-axis-machining/"]]];
+for(const [id,urls] of expectedReviewedReferences){
+ const l=lessons.find(x=>x.id===id);
+ assert.equal(l.referenceValidation.status,'documentary-reviewed');assert.equal(l.referenceValidation.date,'2026-12-20');
+ assert.deepEqual(l.references.map(r=>r.url),urls);assert.equal(new Set(urls).size,urls.length);
+ for(const r of l.references){assert(r.title.en&&r.title.ro);assert.equal(new URL(r.url).protocol,'https:');}
+}
+assert.deepEqual(lessons.filter(l=>l.referenceValidation?.status==='documentary-reviewed').map(l=>l.id),expectedReviewedReferences.map(x=>x[0]));
+console.log('AUD-005 scoped reference metadata, bilingual titles and exact source URLs passed (offline checks only)');
