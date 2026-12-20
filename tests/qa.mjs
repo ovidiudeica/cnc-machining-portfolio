@@ -8,7 +8,7 @@ for(const m of d.modules){assert.equal(d.trainingStages.filter(s=>s.moduleIds.in
 for(const s of d.trainingStages)for(const id of s.moduleIds)assert(d.modules.some(m=>m.id===id));
 for(const [id,score] of [['intro-intro',6],['intro-02',10]]){const l=lessons.find(l=>l.id===id);assert.equal(l.status,'completed');assert.equal(l.assessment.score,score);assert.equal(l.assessment.maxScore,score)}
 for(const file of fs.readdirSync('docs').filter(f=>f.endsWith('.js')))new vm.Script(fs.readFileSync('docs/'+file,'utf8'));
-const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},Map,JSON,Math});const s=window.CNCStudy;s.set('test',{answer:2});assert.equal(s.get('test',{}).answer,2);s.set('test',null);assert.equal(s.get('test',null),null);for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
+const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},Map,JSON,Math});const s=window.CNCStudy;s.set('test',{answer:2});assert.equal(s.get('test',{}).answer,2);s.set('test',null);assert.equal(s.get('test',null),null);for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
 console.log('Integrity, syntax and local storage/shuffle checks passed');
 for(const l of lessons){const qs=l.revisionQuiz||[];assert.equal(new Set(qs.map(q=>q.id)).size,qs.length);for(const q of qs){assert(q.id);assert(q.options.every(o=>o.en&&o.ro));assert(q.feedback.en&&q.feedback.ro)}}
 assert(d.modules.every(m=>m.skillIds.length));
@@ -50,3 +50,7 @@ console.log('Adaptive content integrity and historical assessment checks passed'
 
 // Stable review identities and deliberate repetition metadata.
 for(const l of lessons){const ids=new Set();for(const q of l.reviewQuestions||[]){assert(typeof q.id==="string"&&q.id.startsWith(l.id+"-review-"));assert(!ids.has(q.id));ids.add(q.id);if(q.repeatedPractice)assert(l.exercises.some(e=>e.question.en===q.question.en));}if(l.adaptive)assert.equal(l.adaptive.version,"6.1");}
+
+storage.delete('cnc-study-v57:test'); // isolate legacy smoke-test key
+const backup={format:'cnc-study-backup',schema:1,records:[['intro-03:notes','test backup'],['intro-03:v6:links',[['A','includes','B']]]]};
+assert.equal(s.restore(backup),2);assert.equal(s.get('intro-03:notes'),'test backup');assert(s.backup().records.some(([k,v])=>k==='intro-03:notes'&&v==='test backup'));assert.throws(()=>s.restore({...backup,records:[...backup.records,backup.records[0]]}));assert.throws(()=>s.restore({...backup,records:[['intro-03:history',[{date:'invalid',score:9,max:2}]]]}));assert.equal(s.get('intro-03:notes'),'test backup');console.log('Backup validation and merge restore passed');
