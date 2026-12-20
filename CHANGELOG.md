@@ -1,3 +1,12 @@
+# v6.2 — Learning Experience (2026-12-20, published and validated)
+
+- Curriculum-derived dashboard and next/last lesson links; historical theory scores separated from private practice evidence.
+- Due-based Revision Centre, stable-ID Mistake Notebook with explicit deletion, and Knowledge Retention Tracking.
+- Full reading, section navigation, print mode, and per-lesson view preferences with schema-1 backup compatibility.
+- Responsive and keyboard improvements, EN/RO regression, deterministic quiz tests and published-asset parity checks.
+- [PR #4](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/4) merged as `2e78fae616bda302e61a461dc678962c09ea473f`; [integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630547148), [local/published browser QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630547231) (19 tests passed on each target), and [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630545952) passed.
+- Curriculum and historical assessments unchanged; private data stays in the browser. Independent technical verification and comprehensive accessibility conformance review remain outside automated release acceptance.
+
 ## v6.1.1 — Reliability Patch (published)
 
 - Due-based review scheduling, safer backup URL validation and review answer migration.

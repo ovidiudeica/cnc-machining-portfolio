@@ -4,6 +4,10 @@ Independent UK professional development portfolio, progressing from logistics an
 
 [Public bilingual learning platform](https://ovidiudeica.github.io/cnc-machining-portfolio/)
 
+## Version 6.2 — Learning Experience (current)
+
+Published and validated on 20 December 2026 via [PR #4](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/4). [Learning Dashboard](https://ovidiudeica.github.io/cnc-machining-portfolio/dashboard.html), due-based Revision Centre, Mistake Notebook, Knowledge Retention Tracking and bilingual lesson study modes. Local-only study records remain compatible with schema-1 backups. Integrity QA and 19 Chromium tests on each of local and published targets passed; deployed-file equality confirmed. See [release evidence and learning experience guide](LEARNING_EXPERIENCE.md).
+
 ## Version 6.1 — Technical Reliability
 
 Stable review identities, local JSON backup and merge restore, conceptual lathe and boring corrections, native modal illustration views and expanded regression checks. Published and validated on 20 December 2026: integrity QA and six Chromium tests each on local and published targets. Backup files are unencrypted; keep them private.
@@ -21,7 +25,8 @@ Current baseline: 24 modules, 192 lessons, three completed theory lessons (6/6, 
 - [Public website](docs/)
 - [Learning data](docs/data/portfolio.json)
 - [Maintenance](MAINTENANCE.md)
-- [Learning content standard](LEARNING_CONTENT_STANDARD.md)
+- [Adaptive learning standard](ADAPTIVE_LEARNING.md)
+- [Learning experience and release evidence](LEARNING_EXPERIENCE.md)
 - [Simulation standard](SIMULATION_STANDARD.md)
 - [Change history](CHANGELOG.md)
 - [Automated checks](tests/qa.mjs)

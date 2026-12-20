@@ -26,3 +26,25 @@ No private learning records are committed. No practical qualification or certifi
 - Add responsive tests for 320, 390, 768 and 1440 CSS pixels, EN/RO, keyboard controls, section selection, and screenshots. Use deterministic incorrect answers rather than depending on randomized option order.
 - Exercise legacy and v6.2 schema-1 backups together, with historical scores unchanged. Include dashboard HTML/JS in the published-file comparison before browser QA.
 - Published checks are prepared here, but run against production only at stage 07. Automated structural and keyboard checks are not a full WCAG conformance audit.
+
+## Stage 07 — Controlled merge and publication
+
+Released on 2026-12-20. PR [#4](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/4) merged development head `eac9534d7774b2e92ec34ca6f86bd8861fa0d502` into main as `2e78fae616bda302e61a461dc678962c09ea473f` with identical Git tree `0d76fd7880d87c9f2dc739f8821ec6a8be9d94cf`.
+
+| Evidence | Result |
+| --- | --- |
+| [Pre-merge integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630002855) | PASS |
+| [Pre-merge browser QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630002842) | PASS |
+| [Main integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630547148) | PASS |
+| [Main browser QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630547231) — local Chromium | 19 passed |
+| Main browser QA — published Chromium | 19 passed |
+| Published asset byte equality (including dashboard) | PASS |
+| [GitHub Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50630545952) | PASS |
+
+## Stage 08 — Documentation and repository cleanup
+
+- README, changelog, maintenance guide and this record updated to identify v6.2 as the validated functional release. Corrected the obsolete README link to the missing learning content standard by linking to the existing adaptive learning standard.
+- Curriculum data was not changed by the release: 192 lessons, 3 completed theory lessons and 26/26 historical theory points. Personal learning records remain local.
+- The development branch had zero commits unmerged into main and no file differences at the release merge. It is eligible for deletion after documentation QA. Branch deletion is left to the repository owner; no history rewrite.
+- Documentation-only closeout changes do not change published website assets. Recheck workflows for the closeout commit.
+- Independent technical validation, hands-on competence and comprehensive accessibility conformance are not claimed.
