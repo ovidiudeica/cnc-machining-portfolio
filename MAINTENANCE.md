@@ -1,4 +1,4 @@
-# Maintenance — v6.2.1 baseline
+# Maintenance — v6.2.2 baseline
 
 GitHub Pages publishes main/docs. The website uses native HTML, CSS, JavaScript and JSON without a build dependency.
 
@@ -6,7 +6,7 @@ GitHub Pages publishes main/docs. The website uses native HTML, CSS, JavaScript 
 Update docs/data/portfolio.json after approved learning milestones. Preserve stable IDs, bilingual en/ro fields, public routes and historical assessments. Keep planned, theoretical, simulated and supervised practical achievements distinct. Never infer certification or physical competence. Keep private and employer-confidential material outside the public repository. Archive discontinued content rather than deleting learning history.
 
 ## Components
-shell.js and language.js provide navigation and localisation; portfolio.js renders the homepage; sections.js and skills.js render catalogues and skills; training.js renders stage/module/lesson routes; interactive.js, simulation.js, adaptive.js and study.js provide practice and local study features; dashboard.html and dashboard.js aggregate curriculum progress and local review evidence. Preserve the cnc-study-v57: storage namespace across releases. See [adaptive learning](ADAPTIVE_LEARNING.md), [simulation standard](SIMULATION_STANDARD.md) and [learning experience](LEARNING_EXPERIENCE.md).
+shell.js and language.js provide navigation and localisation; search.js indexes public learning material only; portfolio.js renders the homepage; sections.js and skills.js render catalogues and skills; training.js renders stage/module/lesson routes; interactive.js, simulation.js, adaptive.js and study.js provide practice and local study features; dashboard.html and dashboard.js aggregate curriculum progress and local review evidence. Preserve the cnc-study-v57: storage namespace across releases. See [adaptive learning](ADAPTIVE_LEARNING.md), [simulation standard](SIMULATION_STANDARD.md) and [learning experience](LEARNING_EXPERIENCE.md).
 
 ## Release checklist
 Run node tests/qa.mjs and confirm GitHub Actions. Check public deployment, desktop/mobile, keyboard interaction, both languages, quiz reset and scoring, notes and history, calculators, links and print mode. Verify technical sources independently. Static checks are not browser or machining validation. Update CHANGELOG.md and asset versions when changed. Do not delete legacy routes without verified replacements. Keep documentation and commit messages in English. Review maintenance at module completion.
@@ -25,3 +25,12 @@ Run node tests/qa.mjs and confirm GitHub Actions. Check public deployment, deskt
 - Preserve signed relative tool-axis conventions, stable quiz/review IDs and historical assessments. Run geometry and bilingual regression checks when modifying simulations or content.
 - The release-specific `node tests/technical-patch-baseline.mjs` comparison requires a full-history checkout of the v6.2.1 release. It is not a permanent gate on new approved study milestones.
 - Temporary branch `technical-validation-v621` is fully merged; remove only after documentation-closeout checks complete and the owner confirms deletion. Never delete main.
+
+## v6.2.2 navigation and release safeguards
+
+- See [navigation UX](NAVIGATION_UX.md) for design contracts, regression history and release evidence. Preserve all training query-string routes, stable section/quiz/review IDs, bilingual labels and accessible focus/keyboard behavior. Keep the single persistent section selector; do not introduce overlapping navigation bars. Verify compact, focus, full and print states and context-sensitive shortcuts.
+- Search indexes only the explicit public curriculum/glossary fields; never index local notes, backup or practice records. Preserve exact bilingual title ranking and the modal Escape/Close/launcher focus regression tests.
+- Schema-1 backups retain the existing two-field view preference and accept compact/full/focus. Pre-v6.2.2 software may reject the Compact value; export private backups before rollback and do not publish them.
+- Release-specific baseline check: `node tests/navigation-ux-baseline.mjs` protects exact v6.2.1 curriculum bytes for this UX release only. It runs on the v6.2.2 development branch/PR, not as a permanent gate for future approved learning progress.
+- Verify local and published Chromium and deployed asset parity (including search.js), four viewport widths in EN/RO, keyboard, touch landscape, modal lifecycle, notes, backup and print. Automated tests are not full accessibility certification or human usability review.
+- Temporary branch `navigation-ux-v622` is fully merged via PR #6; remove after documentation-closeout checks pass and owner confirms cleanup. Never delete main. Preserve the merge commit and evidence links.

@@ -4,7 +4,11 @@ Independent UK professional development portfolio, progressing from logistics an
 
 [Public bilingual learning platform](https://ovidiudeica.github.io/cnc-machining-portfolio/)
 
-## Version 6.2.1 — Technical Validation Patch (current)
+## Version 6.2.2 — Navigation & First-Time Visitor UX (current)
+
+Published and software-validated on 20 December 2026. Compact horizontal homepage actions, expandable training explorer, Compact/Focus/Full reading modes, persistent section navigation, accessible contextual shortcuts, bilingual public search and first-visit guidance. [PR #6](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/6) merged as `153f08cdac49497b3cdc35f491f9f45744c91193`; [integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884317), [local/published Chromium QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884391) (47/47 on each target), [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647882331) and deployed-asset byte comparison passed. Lesson 03 compact article height was approximately 92.6–92.7% lower than Full at the four tested viewport widths; this is not a curriculum-wide or real-device performance claim. See [navigation UX and release evidence](NAVIGATION_UX.md). Curriculum bytes and historical 26/26 theory scores unchanged. Human visual review, non-Chromium testing and comprehensive accessibility conformance remain unverified.
+
+## Version 6.2.1 — Technical Validation Patch
 
 Published and software-validated on 20 December 2026 via [PR #5](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/5). Corrected conceptual simulator motion, bilingual CNC terminology, coordinate conventions and process-selection guidance; 28 reference entries from 22 distinct public sources across lessons 01–03. [Integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440850), [local and published browser QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440880) (23/23 each), and [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639439254) passed, including published-asset parity. See [technical audit and release evidence](TECHNICAL_VALIDATION.md). AI-assisted documentary review and software QA do not constitute independent human engineering approval or practical competence.
 
@@ -33,6 +37,7 @@ Current baseline: 24 modules, 192 lessons, three completed theory lessons (6/6, 
 - [Learning experience and release evidence](LEARNING_EXPERIENCE.md)
 - [Simulation standard](SIMULATION_STANDARD.md)
 - [Technical validation and release evidence](TECHNICAL_VALIDATION.md)
+- [Navigation UX and release evidence](NAVIGATION_UX.md)
 - [Change history](CHANGELOG.md)
 - [Automated checks](tests/qa.mjs)
 

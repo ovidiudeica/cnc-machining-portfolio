@@ -117,3 +117,24 @@ Stage 01 is documentation only; no production assets or curriculum changes. Desi
 - Stage 07 integrity passed (50646676344), including the exact curriculum baseline. Browser run 50646676376 (job 156278748729) passed 41/46; five failures all concern Escape dismissal of the search modal or restoring the launcher focus. Ranking, topic/vocabulary navigation and privacy checks reached their assertions before the dismissal failures. The filled native search input can consume Escape; the candidate now handles Escape in the modal capture phase, prevents native search clearing, closes just the search dialog and restores the launcher synchronously. Native cancel/Close use the same dismissal path, and delayed close handling avoids clearing a reopened dialog's origin. Refreshed search asset version on all 12 pages. Added a regression for homepage and drawer launchers, focused result and Close button; retained all 46 prior tests.
 - Observed lesson 03 article heights (Compact / Full) from the same run: 320 px: 2929 / 39925 (92.7%); 390 px: 2730 / 37026 (92.6%); 768 px: 2452 / 33102 (92.6%); 1440 px: 2452 / 33090 (92.6%). Measurements apply to that test lesson, not all lessons or real-device performance.
 - RC1 must pass integrity and the full 47-test Chromium suite before opening/merging a release PR. No publication while the gate is red or pending.
+
+## Stage 08 — controlled merge and post-publication acceptance
+
+Release date: 2026-12-20. RC1 `38f690b0c9aa04ce275bfb4de429af84349f1bee`, tree `acf64adafa037eed571e32213a1ed5a34a705b96`.
+
+| Gate | Evidence | Result |
+| --- | --- | --- |
+| RC1 integrity | [50647180287](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647180287) | PASS |
+| RC1 Chromium | [50647180277](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647180277), job 156280340243 | 47/47 PASS |
+| PR integrity | [50647655089](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647655089) | PASS |
+| Controlled merge | [PR #6](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/6), commit `153f08cdac49497b3cdc35f491f9f45744c91193` | Closed, merged; exact RC1 tree |
+| Main integrity | [50647884317](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884317) | PASS |
+| Pages deployment | [50647882331](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647882331) | PASS |
+| Local Chromium | [50647884391](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884391), job 156282511019 | 47/47 PASS |
+| Published asset byte parity and Chromium | [50647884391](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884391), job 156282510735 | PASS; 47/47 PASS |
+
+Published test metrics (Lesson 03 article height): 320 px 2929/39953 px Compact/Full (92.7%); 390 px 2730/37054 (92.6%); 768 px 2452/33102 (92.6%); 1440 px 2452/33090 (92.6%). Measured in Chromium; not an all-lesson or real-device claim. Minor layout-height differences between local and published tests do not change the rounded reduction.
+
+Final curriculum blob `cb722155c2d0e7a03e6779ea8192531f67dcc2ab` is identical to v6.2.1: 4 stages, 24 modules, 192 lessons, three completed theory assessments (26/26). All six functional UX deliverables and automated release gates accepted; no website asset or learning data changes in this documentation closeout. Human visual inspection of screenshots, non-Chromium testing, independent usability research and full WCAG conformance have not been established. This release does not expand the technical documentary review or confer practical CNC competence.
+
+Closeout: README, changelog, maintenance and this record updated. Confirm documentation-only commit checks and branch ancestry before owner deletes `navigation-ux-v622`. No further UX scope expansion required for release acceptance.

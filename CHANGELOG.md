@@ -1,3 +1,12 @@
+# v6.2.2 — Navigation & First-Time Visitor UX (2026-12-20, published and software-validated)
+
+- Compact horizontal homepage actions; grouped global menu; expandable stage/module/lesson explorer with progress and next lesson.
+- Compact/Focus/Full reading, contextual Notes/Quiz/Sources, persistent section selector, adjacent lesson links, bilingual tooltips and visitor orientation.
+- Client-side bilingual public search (stage/module/lesson, topic, vocabulary and glossary), exact-title ranking, keyboard dismissal and focus restoration; private notes and practice data excluded.
+- [PR #6](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/6) merged as `153f08cdac49497b3cdc35f491f9f45744c91193`; [integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884317), [local/published Chromium QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884391) (47/47 on each target), [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647882331) and deployed-asset byte comparison passed.
+- Exact v6.2.1 curriculum blob unchanged (`cb722155c2d0e7a03e6779ea8192531f67dcc2ab`): 4 stages, 24 modules, 192 lessons, historical 26/26. Schema-1 backup retained with added Compact preference; older software may reject that new mode value.
+- Lesson 03 measured Compact versus Full height reduction 92.6–92.7% at 320/390/768/1440 CSS px in published Chromium. Human visual review, other browser engines and full WCAG conformance are not established. See [navigation UX release evidence](NAVIGATION_UX.md).
+
 # v6.2.1 — Technical Validation Patch (2026-12-20, published and software-validated)
 
 - AUD-001: signed relative Z and axial boring illustration fixes, tested in EN/RO.
