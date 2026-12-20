@@ -394,3 +394,64 @@ test('v6.2.2 compact mode schema-1 backup round trip',async({page})=>{
  await page.reload();await expect(page.getByRole('button',{name:'Compact',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.locator('#topic-1')).toBeVisible();
  await page.getByRole('button',{name:'Full reading'}).click();await expect(page.getByRole('textbox',{name:'Personal notes'})).toHaveValue('compact backup');
 });
+
+for(const width of [320,390,768,1440]){
+ test('v6.2.2 persistent quick navigation and contextual tooltips '+width,async({browser},info)=>{
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const lesson=base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03';
+  try{
+   await page.goto(lesson);
+   const quick=page.locator('.lesson-quick-nav'),select=quick.locator('select');
+   await expect(quick).toBeVisible();await expect(page.locator('.training-crumb [aria-current="page"]')).toHaveText('Machine types and axes');
+   await expect(page.locator('.training-crumb a[href="./"]')).toBeVisible();
+   const top=page.locator('.lesson-links[data-position="top"]'),bottom=page.locator('.lesson-links[data-position="bottom"]');
+   for(const nav of [top,bottom]){
+    await expect(nav.locator('a[href$="lesson=intro-02"]')).toBeVisible();await expect(nav.locator('a[href$="lesson=intro-04"]')).toBeVisible();
+    await expect(nav.locator('a[href="training.html?stage=STAGE-01&module=intro"]')).toBeVisible();
+   }
+   const shortcut=id=>quick.locator('[data-quick-action="'+id+'"]');
+   for(const lang of ['en','ro']){
+    await page.locator('#'+lang).click();
+    await expect(quick.locator('button')).toHaveCount(3);
+    await expect(shortcut('notes')).toHaveText(lang==='en'?'Notes':'Notițe');
+    await expect(shortcut('quiz')).toHaveText(lang==='en'?'Quiz':'Test');
+    await expect(shortcut('sources')).toHaveText(lang==='en'?'Sources':'Surse');
+    for(const id of ['notes','quiz','sources']){
+     const b=shortcut(id);await expect(b.locator('svg[aria-hidden="true"]')).toHaveCount(1);
+     await expect(b).toHaveAttribute('aria-describedby','lesson-tip-'+id);
+     expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+    await shortcut('notes').focus();await expect(quick.locator('#lesson-tip-notes')).toBeVisible();
+    await page.keyboard.press('Escape');await expect(quick.locator('#lesson-tip-notes')).toBeHidden();
+    await shortcut('quiz').hover();await expect(quick.locator('#lesson-tip-quiz')).toBeVisible();
+    await shortcut('quiz').click();
+    const quiz=page.locator('.interactive-panel').filter({has:page.locator('form')});
+    await expect(quiz).toBeVisible();await expect(quiz.locator('h3').first()).toBeFocused();
+    await shortcut('sources').click();await expect(page.locator('[data-lesson-quick="sources"]')).toBeFocused();
+    await shortcut('notes').click();await expect(page.getByRole('textbox',{name:lang==='en'?'Personal notes':'Notițe personale'})).toBeVisible();
+    await expect(page.locator('#study-personal-0')).toBeFocused();
+    const rects=await page.evaluate(()=>({header:document.querySelector('header').getBoundingClientRect().bottom,quick:document.querySelector('.lesson-quick-nav').getBoundingClientRect().toJSON(),target:document.querySelector('#study-personal-0').getBoundingClientRect().top}));
+    expect(rects.quick.top).toBeGreaterThanOrEqual(rects.header-1);
+    expect(rects.quick.bottom).toBeLessThan(900);
+    expect(rects.target).toBeGreaterThanOrEqual(rects.quick.bottom-2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+    await page.screenshot({path:info.outputPath('quick-'+lang+'-'+width+'.png')});
+    await page.getByRole('button',{name:lang==='en'?'Full reading':'Lectură integrală'}).click();await expect(select).toBeVisible();
+    await page.getByRole('button',{name:'Compact',exact:true}).click();
+   }
+   await page.locator('#en').click();
+   await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-04');
+   await expect(quick.locator('[data-quick-action="quiz"]')).toHaveCount(0);
+   await expect(shortcut('notes')).toBeVisible();
+   await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');
+   await expect(page.locator('.lesson-links[data-position="top"] a').filter({hasText:'Previous lesson'})).toHaveCount(0);
+   const data=await page.evaluate(()=>fetch('data/portfolio.json').then(r=>r.json()));
+   const stage=data.trainingStages[0],m=data.modules.find(x=>x.id===stage.moduleIds[0]),next=data.modules.find(x=>x.id===stage.moduleIds[1]);
+   await page.goto(base+'/training.html?stage='+stage.id+'&module='+m.id+'&lesson='+m.lessons.at(-1).id);
+   await expect(page.locator('.lesson-links[data-position="top"] a').filter({hasText:'Next lesson'})).toHaveAttribute('href','training.html?'+new URLSearchParams({stage:stage.id,module:next.id,lesson:next.lessons[0].id}));
+   await page.emulateMedia({media:'print'});await expect(quick).toBeHidden();await expect(page.locator('.lesson-links[data-position="top"]')).toBeHidden();await page.emulateMedia({media:'screen'});
+   expect(errors).toEqual([]);
+  }finally{await page.close()}
+ });
+}

@@ -6,6 +6,7 @@ function backupControls(parent){const section=el("section");section.className="s
 
 let activeView;
 const compactOpenByLesson=new Map();
+let lessonNavObserver;
 function lessonView(article,key,toc){
  const groups=[],overview={id:"overview",title:tr("Overview","Prezentare"),nodes:[],heading:null};
  groups.push(overview);let current=overview;
@@ -42,10 +43,31 @@ function lessonView(article,key,toc){
  const prev=button(tr("Previous section","Secțiunea anterioară"),()=>go(index-1,true));
  const next=button(tr("Next section","Secțiunea următoare"),()=>go(index+1,true));
  const status=el("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- controls.append(label,select,prev,next,status);bar.append(modes,controls);
+ controls.append(prev,next,status);bar.append(modes,controls);
+ const quick=el("nav");quick.className="lesson-quick-nav";quick.setAttribute("aria-label",tr("Quick lesson navigation","Navigare rapidă în lecție"));
+ const chooser=el("div");chooser.className="lesson-quick-chooser";chooser.append(label,select);quick.append(chooser);
+ const shortcuts=el("div");shortcuts.className="lesson-shortcuts";
+ const icons={notes:'<path d="M6 3h12v18H6zM3 7h5M3 12h5M3 17h5M10 8h5M10 12h5"/>',quiz:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 9 2 2 4-4M8 15h8"/>',sources:'<path d="M4 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4zM14 7a3 3 0 0 1 3-3h3v14h-3a3 3 0 0 0-3 3"/>'};
+ function shortcut(kind,title,description,i){
+  if(i<0)return;
+  const item=el("div");item.className="lesson-quick-item";
+  const b=button("",()=>go(i,true));b.className="lesson-quick-button";b.dataset.quickAction=kind;
+  b.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[kind]+'</svg>';
+  b.append(el("span",title));
+  const tip=el("span",description);tip.className="lesson-tooltip";tip.id="lesson-tip-"+kind;tip.setAttribute("role","tooltip");b.setAttribute("aria-describedby",tip.id);
+  item.append(b,tip);
+  b.addEventListener("keydown",e=>{if(e.key==="Escape")item.classList.add("tooltip-dismissed")});
+  b.addEventListener("blur",()=>item.classList.remove("tooltip-dismissed"));
+  item.addEventListener("pointerleave",()=>item.classList.remove("tooltip-dismissed"));
+  shortcuts.append(item);
+ }
+ shortcut("notes",tr("Notes","Notițe"),tr("Open personal notes stored on this device","Deschide notițele personale stocate pe acest dispozitiv"),indexFor("study-personal-0"));
+ shortcut("quiz",tr("Quiz","Test"),tr("Go to the interactive revision quiz","Mergi la testul interactiv de recapitulare"),groups.findIndex(g=>g.nodes.some(n=>n.matches(".interactive-panel")&&n.querySelector("form"))));
+ shortcut("sources",tr("Sources","Surse"),tr("Go to technical references for this lesson","Mergi la referințele tehnice ale lecției"),groups.findIndex(g=>g.heading?.dataset.lessonQuick==="sources"));
+ if(shortcuts.children.length)quick.append(shortcuts);
  const savedScroll=get(key+":scroll",0);
  if(savedScroll>0)bar.append(button(tr("Resume saved position","Reia de la poziția salvată"),()=>{if(mode!=="full")go(index,true);else window.scrollTo(0,savedScroll)}));
- article.prepend(bar);
+ article.prepend(bar);bar.after(quick);
  // Buttons control existing nodes; no cloning or remounting of exercises, dialogs or notes.
  groups.forEach((g,i)=>{
   if(!g.nodes.length)return;
@@ -73,7 +95,7 @@ function lessonView(article,key,toc){
  }
  function render(){
   article.dataset.lessonMode=mode;compact.setAttribute("aria-pressed",String(mode==="compact"));full.setAttribute("aria-pressed",String(mode==="full"));focus.setAttribute("aria-pressed",String(mode==="focus"));
-  controls.hidden=mode==="full";prev.hidden=next.hidden=mode!=="focus";select.value=String(index);prev.disabled=index===0;next.disabled=index===groups.length-1;
+  controls.hidden=mode!=="focus";prev.hidden=next.hidden=mode!=="focus";select.value=String(index);prev.disabled=index===0;next.disabled=index===groups.length-1;
   status.textContent=tr("Section ","Secțiunea ")+(index+1)+"/"+groups.length+" — "+groups[index].title;
   visibility();
  }
@@ -100,6 +122,17 @@ function lessonView(article,key,toc){
  });
  activeView={hash(){reveal(hashId())},print(value){printing=value;visibility()}};
  render();
+ // Sticky header and toolbar heights vary by language and viewport. Offset anchor targets accordingly.
+ lessonNavObserver?.disconnect();
+ const header=document.querySelector("header");
+ const measure=()=>{
+  if(!article.isConnected)return;
+  article.style.setProperty("--lesson-header-height",(header?.getBoundingClientRect().height||0)+"px");
+  article.style.setProperty("--lesson-quick-height",quick.getBoundingClientRect().height+"px");
+ };
+ measure();
+ if(typeof ResizeObserver!=="undefined"){lessonNavObserver=new ResizeObserver(measure);if(header)lessonNavObserver.observe(header);lessonNavObserver.observe(quick);}
+ requestAnimationFrame(measure);
  if(initialTarget&&initialIndex>=0)requestAnimationFrame(()=>{if(article.isConnected)document.getElementById(initialTarget)?.scrollIntoView({block:"start"})});
 }
 window.addEventListener("hashchange",()=>activeView?.hash());

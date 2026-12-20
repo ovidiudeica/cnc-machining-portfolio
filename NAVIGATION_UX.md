@@ -86,3 +86,12 @@ Stage 01 is documentation only; no production assets or curriculum changes. Desi
 - Updated study.js cache key on training/dashboard and scoped the disclosure styles to training.html. No portfolio.json change.
 - Existing browser regressions that require the prior full-page default explicitly select Full reading, preserving their feature assertions. Added fresh-session Compact regressions at 320/390/768/1440 (EN/RO, keyboard, height comparison, focus, deep links, notes, print, reload) and a schema-1 round-trip regression. Actual measured reduction awaits QA; no quantitative claim yet.
 - Stage 03 integrity and browser QA passed (50642925163, 50642925084). Stage 04 QA pending; no merge/publication.
+
+## Stage 05 — Quick Navigation & Tooltips
+
+- Stage 04 QA passed: integrity 50643303795; browser 50643303760 (36/36 Chromium tests, including compact height comparison at all four viewports).
+- Reused the existing section selector in a single sticky quick-navigation bar, available in Compact, Focus and Full. Desktop uses a horizontal chooser/shortcut layout; narrow screens use two compact rows. On short landscape viewports the bar becomes non-sticky to protect reading space. No competing side drawer or separate desktop section index.
+- Added contextual Notes, Quiz and Sources shortcuts only when their actual target group exists, with decorative inline SVG, bilingual visible labels, focus/hover descriptions and Escape dismissal. Touch users do not need hover. Existing section IDs, quiz state and references preserved.
+- Complete breadcrumb adds Home and current lesson. Previous / Lessons / Next links at top and bottom follow curriculum order across module/stage boundaries; unavailable first/last links omitted. Links retain existing query-string routes and descriptive destination titles.
+- Dynamically measure sticky header/toolbar heights for anchor scrolling; print hides navigation. Cache keys refreshed for study.js and training.js. No curriculum edits.
+- Four new viewport regressions cover EN/RO, focus and hover, shortcut targets, sticky offset, Full-mode selector, missing quiz, first lesson and module boundary, print and no horizontal overflow. New QA pending; no public merge.
