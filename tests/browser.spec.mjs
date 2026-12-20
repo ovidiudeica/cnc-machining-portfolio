@@ -84,3 +84,5 @@ test('Language switch preserves interactive exercise inputs',async({page})=>{
  await page.locator('#ro').click();
  await expect(page.locator('.adaptive-tool').filter({hasText:'Explorarea formulei'}).locator('input[type=number]').first()).toHaveValue('30');
 });
+
+test('All public pages load in both languages',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));for(const file of ['index','roadmap','journal','fundamentals','programming','projects','exercises','glossary','certificates','skills','training']){const response=await page.goto(base+'/'+file+'.html');expect(response.status()).toBe(200);await page.locator('#ro').click();await expect(page.locator('html')).toHaveAttribute('lang','ro');await page.locator('#en').click();await expect(page.locator('html')).toHaveAttribute('lang','en');}expect(errors).toEqual([]);});
