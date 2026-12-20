@@ -525,3 +525,33 @@ test('v6.2.2 search Escape and Close preserve the launching context',async({page
  await trigger.click();await dialog.getByRole('button',{name:'Close',exact:true}).click();await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
  await page.keyboard.press('Escape');await expect(drawer).not.toBeVisible();await expect(page.locator('#menu-toggle')).toBeFocused();
 });
+
+test('v6.2.3 backup export refuses corrupted data with bilingual diagnostics',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');await openFull(page);
+ await page.evaluate(()=>{localStorage.setItem('cnc-study-v57:intro-02:notes','{broken');localStorage.setItem('cnc-study-v57:intro-intro:notes',JSON.stringify('preserve me'))});
+ let downloads=0;page.on('download',()=>downloads++);
+ const backup=page.locator('.study-backup');
+ await backup.getByRole('button',{name:'Export study data'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('Damaged local records found');
+ await expect(backup.locator('[role=status]')).toContainText('intro-02:notes');
+ await page.locator('#ro').click();
+ await backup.getByRole('button',{name:'Exportă datele de studiu'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('înregistrări locale deteriorate');
+ expect(await page.evaluate(()=>[localStorage.getItem('cnc-study-v57:intro-02:notes'),localStorage.getItem('cnc-study-v57:intro-intro:notes')])).toEqual(['{broken','"preserve me"']);
+ expect(downloads).toBe(0);
+});
+test('v6.2.3 backup size limits and invalid restore do not change local records',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');await openFull(page);
+ const backup=page.locator('.study-backup'),notes=page.getByRole('textbox',{name:'Personal notes'});
+ await notes.fill('keep my notes');
+ await backup.locator('input[type=file]').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{broken')});
+ await backup.getByRole('button',{name:'Restore selected backup'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('Invalid backup format');await expect(notes).toHaveValue('keep my notes');
+ await backup.locator('input[type=file]').setInputFiles({name:'oversized.json',mimeType:'application/json',buffer:Buffer.alloc(5*1024*1024+1,32)});
+ await backup.getByRole('button',{name:'Restore selected backup'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('5 MiB');await expect(notes).toHaveValue('keep my notes');
+ await page.evaluate(()=>localStorage.setItem('cnc-study-v57:intro-02:notes',JSON.stringify('a'.repeat(200001))));
+ await backup.getByRole('button',{name:'Export study data'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('oversized record');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('cnc-study-v57:intro-02:notes')).length)).toBe(200001);
+});

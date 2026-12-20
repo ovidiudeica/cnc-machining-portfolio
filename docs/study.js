@@ -1,8 +1,82 @@
-(()=>{const tr=(e,r)=>document.documentElement.lang==="ro"?r:e;const prefix="cnc-study-v57:";const mem=new Map();function get(k,f){if(mem.has(k))return mem.get(k);try{const raw=localStorage.getItem(prefix+k);return raw===null?f:JSON.parse(raw)}catch{return f}}function set(k,v){mem.set(k,v);try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch{return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function el(tag,t){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e}function button(t,fn){const b=el("button",t);b.type="button";b.onclick=fn;return b}function backup(){const records=new Map();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(prefix))records.set(k.slice(prefix.length),JSON.parse(localStorage.getItem(k)))}}catch{if(!mem.size)throw Error("Storage cannot be read safely")}for(const [k,v] of mem)records.set(k,v);return {format:"cnc-study-backup",schema:1,createdAt:new Date().toISOString(),records:[...records]}}
-function validRecord(k,v){if(typeof k!=="string"||k.length>4096||!k.length)return false;const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);const text=x=>typeof x==="string"&&x.length<=200000;const integer=x=>Number.isInteger(x)&&x>=0;const safe=x=>{if(x===null||typeof x==="boolean"||typeof x==="string"||typeof x==="number")return true;if(Array.isArray(x))return x.every(safe);return obj(x)&&Object.keys(x).every(k=>!["__proto__","constructor","prototype"].includes(k)&&safe(x[k]))};if(!safe(v))return false;if(k==="last")return obj(v)&&text(v.id)&&typeof v.url==="string"&&/^\/(?!\/)[^?#]*training\.html\?/.test(v.url);if(!/^[a-z0-9-]+:/.test(k))return false;if(k.endsWith(":view"))return obj(v)&&Object.keys(v).length===2&&["full","focus","compact"].includes(v.mode)&&typeof v.section==="string"&&/^(overview|topic-\d+|study-section-\d+|study-personal-\d+)$/.test(v.section);if(k.endsWith(":mistakes"))return Array.isArray(v)&&v.length<=500&&new Set(v.map(a=>a?.id)).size===v.length&&v.every(a=>obj(a)&&text(a.id)&&date(a.date)&&integer(a.count)&&a.count>0&&integer(a.selected)&&typeof a.resolved==="boolean");if(k.endsWith(":scroll"))return typeof v==="number"&&Number.isFinite(v)&&v>=0;if(k.endsWith(":v6:links"))return Array.isArray(v)&&v.length<=1000&&v.every(a=>Array.isArray(a)&&a.length===3&&a.every(text));if(k.endsWith(":v6:revision"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&[1,2,3,4].includes(a.confidence)&&typeof a.correct==="boolean");if(k.endsWith(":history"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&integer(a.score)&&integer(a.max)&&a.max>0&&a.score<=a.max);if(k.endsWith(":quiz"))return v===null||obj(v)&&Array.isArray(v.ids)&&v.ids.every(text)&&Array.isArray(v.order)&&v.order.every(text)&&obj(v.options)&&Object.values(v.options).every(a=>Array.isArray(a)&&a.every(integer))&&obj(v.answers)&&Object.values(v.answers).every(integer)&&typeof v.graded==="boolean";if(k.endsWith(":v6:confidence"))return ["1","2","3","4"].includes(v);return /:(notes|adaptive-synthesis|text:\d+|review:.+|v6:attempt|v6:data:[0-3])$/.test(k)&&text(v)}
-function validateBackup(b){if(!b||b.format!=="cnc-study-backup"||b.schema!==1||!Array.isArray(b.records)||b.records.length>10000)throw Error("Invalid backup format");const seen=new Set();for(const row of b.records){if(!Array.isArray(row)||row.length!==2||seen.has(row[0])||!validRecord(...row))throw Error("Invalid backup record");seen.add(row[0])}return b.records}
-function restore(b){const rows=validateBackup(b),previous=new Map();try{for(const [k,v] of rows){previous.set(k,localStorage.getItem(prefix+k));localStorage.setItem(prefix+k,JSON.stringify(v))}}catch(e){let failed=false;for(const [k,v] of previous){try{if(v===null)localStorage.removeItem(prefix+k);else localStorage.setItem(prefix+k,v)}catch{failed=true}}throw Error(failed?"Restore failed; rollback incomplete":"Restore failed; changes rolled back")}for(const [k,v] of rows)mem.set(k,v);return rows.length}
-function backupControls(parent){const section=el("section");section.className="study-backup";const status=el("p");status.setAttribute("role","status");const file=el("input");file.type="file";file.accept=".json,application/json";file.setAttribute("aria-label",tr("Select study backup","Selectează copia de studiu"));section.append(el("h2",tr("Learning data backup","Copie de siguranță a studiului")),el("p",tr("Private local data. Export before restoring. Files are unencrypted; do not publish them. Official assessments are not included.","Date locale private. Exportă înainte de restaurare. Fișierele nu sunt criptate; nu le publica. Evaluările oficiale nu sunt incluse.")),button(tr("Export study data","Exportă datele de studiu"),()=>{try{const b=backup(),url=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download="cnc-study-backup-"+b.createdAt.slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=tr("Export prepared","Export pregătit")}catch{status.textContent=tr("Export failed","Export eșuat")}}),file,button(tr("Restore selected backup","Restaurează copia selectată"),async()=>{try{const f=file.files[0];if(!f||f.size>5*1024*1024)throw Error("Missing or oversized file");const b=JSON.parse(await f.text()),rows=validateBackup(b);if(!confirm(tr("Restore "+rows.length+" records? Matching local records will be overwritten; other records remain.","Restaurezi "+rows.length+" înregistrări? Datele locale cu aceleași chei vor fi suprascrise; celelalte rămân.")))return;restore(b);location.reload()}catch(e){status.textContent=tr("Restore failed: ","Restaurare eșuată: ")+e.message}}),status);parent.append(section)}
+(()=>{const tr=(e,r)=>document.documentElement.lang==="ro"?r:e;const prefix="cnc-study-v57:";const mem=new Map();function get(k,f){if(mem.has(k))return mem.get(k);try{const raw=localStorage.getItem(prefix+k);return raw===null?f:JSON.parse(raw)}catch{return f}}function set(k,v){mem.set(k,v);try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch{return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function el(tag,t){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e}function button(t,fn){const b=el("button",t);b.type="button";b.onclick=fn;return b}
+// Schema-1 export/import use the same validation and exact UTF-8 file limit.
+const MAX_BACKUP_BYTES=5*1024*1024;
+function backupError(code,keys=[]){const e=Error(code);e.code=code;e.keys=keys;return e}
+function backup(){
+ const records=new Map(),damaged=[];
+ let keys;
+ try{keys=Array.from({length:localStorage.length},(_,i)=>localStorage.key(i)).filter(k=>k?.startsWith(prefix))}
+ catch{throw backupError("storage-read")}
+ for(const k of keys){
+  let raw;try{raw=localStorage.getItem(k)}catch{throw backupError("storage-read")}
+  try{if(raw===null)throw Error("Record disappeared");records.set(k.slice(prefix.length),JSON.parse(raw))}
+  catch{damaged.push(k.slice(prefix.length))}
+ }
+ if(damaged.length)throw backupError("damaged",damaged);
+ // Current-session values intentionally win, including unsaved changes after a failed storage write.
+ for(const [k,v] of mem)records.set(k,v);
+ const b={format:"cnc-study-backup",schema:1,createdAt:new Date().toISOString(),records:[...records]};
+ validateBackup(b);return b;
+}
+function validRecord(k,v){if(typeof k!=="string"||k.length>4096||!k.length)return false;const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);const text=x=>typeof x==="string"&&x.length<=200000;const integer=x=>Number.isInteger(x)&&x>=0;const safe=x=>{if(x===null||typeof x==="boolean"||typeof x==="string"||typeof x==="number")return typeof x!=="number"||Number.isFinite(x);if(Array.isArray(x))return x.every(safe);return obj(x)&&Object.keys(x).every(k=>!["__proto__","constructor","prototype"].includes(k)&&safe(x[k]))};if(!safe(v))return false;if(k==="last")return obj(v)&&text(v.id)&&typeof v.url==="string"&&/^\/(?!\/)[^?#\\\u0000-\u001f]*training\.html\?/.test(v.url);if(!/^[a-z0-9-]+:/.test(k))return false;if(k.endsWith(":view"))return obj(v)&&Object.keys(v).length===2&&["full","focus","compact"].includes(v.mode)&&typeof v.section==="string"&&/^(overview|topic-\d+|study-section-\d+|study-personal-\d+)$/.test(v.section);if(k.endsWith(":mistakes"))return Array.isArray(v)&&v.length<=500&&new Set(v.map(a=>a?.id)).size===v.length&&v.every(a=>obj(a)&&text(a.id)&&date(a.date)&&integer(a.count)&&a.count>0&&integer(a.selected)&&typeof a.resolved==="boolean");if(k.endsWith(":scroll"))return typeof v==="number"&&Number.isFinite(v)&&v>=0;if(k.endsWith(":v6:links"))return Array.isArray(v)&&v.length<=1000&&v.every(a=>Array.isArray(a)&&a.length===3&&a.every(text));if(k.endsWith(":v6:revision"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&[1,2,3,4].includes(a.confidence)&&typeof a.correct==="boolean");if(k.endsWith(":history"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&integer(a.score)&&integer(a.max)&&a.max>0&&a.score<=a.max);if(k.endsWith(":quiz"))return v===null||obj(v)&&Array.isArray(v.ids)&&v.ids.every(text)&&Array.isArray(v.order)&&v.order.every(text)&&obj(v.options)&&Object.values(v.options).every(a=>Array.isArray(a)&&a.every(integer))&&obj(v.answers)&&Object.values(v.answers).every(integer)&&typeof v.graded==="boolean";if(k.endsWith(":v6:confidence"))return ["1","2","3","4"].includes(v);return /:(notes|adaptive-synthesis|text:\d+|review:.+|v6:attempt|v6:data:[0-3])$/.test(k)&&text(v)}
+function validateBackup(b){
+ if(!b||b.format!=="cnc-study-backup"||b.schema!==1||!Array.isArray(b.records)||b.records.length>10000)throw backupError("format");
+ const seen=new Set(),invalid=[];
+ for(const row of b.records){
+  if(!Array.isArray(row)||row.length!==2||typeof row[0]!=="string")throw backupError("record");
+  const k=row[0];let valid=false;try{valid=validRecord(k,row[1])}catch{}
+  if(seen.has(k)||!valid)invalid.push(k);seen.add(k);
+ }
+ if(invalid.length)throw backupError("record",invalid);
+ let json;try{json=JSON.stringify(b)}catch{throw backupError("format")}
+ if(new TextEncoder().encode(json).byteLength>MAX_BACKUP_BYTES)throw backupError("size");
+ return b.records;
+}
+function restore(b){
+ const rows=validateBackup(b),previous=new Map(),attempted=[];
+ // Read every original value before touching any record.
+ try{for(const [k] of rows)previous.set(k,localStorage.getItem(prefix+k))}
+ catch{throw backupError("storage-read")}
+ try{for(const [k,v] of rows){attempted.push(k);localStorage.setItem(prefix+k,JSON.stringify(v))}}
+ catch{
+  let failed=false;
+  for(const k of attempted.reverse()){
+   try{const v=previous.get(k);if(localStorage.getItem(prefix+k)===v)continue;if(v===null)localStorage.removeItem(prefix+k);else localStorage.setItem(prefix+k,v)}
+   catch{failed=true}
+  }
+  throw backupError(failed?"rollback-incomplete":"rollback");
+ }
+ for(const [k,v] of rows)mem.set(k,v);return rows.length;
+}
+function backupMessage(e){
+ const messages={
+  "storage-read":tr("Local storage could not be read completely. No backup was created or restore started.","Stocarea locală nu a putut fi citită integral. Nu s-a creat o copie și nu a început restaurarea."),
+  "damaged":tr("Damaged local records found. No backup created; existing data has not been deleted.","Au fost găsite înregistrări locale deteriorate. Nu s-a creat copia; datele existente nu au fost șterse."),
+  "record":tr("Invalid, duplicate or oversized record. No changes were applied.","Înregistrare invalidă, duplicată sau prea mare. Nu s-au aplicat modificări."),
+  "format":tr("Invalid backup format.","Format de copie invalid."),
+  "size":tr("Backup exceeds the 5 MiB file limit. No data was removed.","Copia depășește limita de 5 MiB. Nu s-au eliminat date."),
+  "missing":tr("Select a backup file first.","Selectează mai întâi o copie de siguranță."),
+  "rollback":tr("Storage write failed; original records were restored.","Scrierea a eșuat; înregistrările originale au fost restaurate."),
+  "rollback-incomplete":tr("Storage write failed and rollback was incomplete. Keep the original backup and do not retry until storage is available.","Scrierea a eșuat și revenirea a fost incompletă. Păstrează copia originală și nu reîncerca până când stocarea este disponibilă.")
+ };
+ const message=messages[e?.code]||tr("Operation failed. Keep existing data and any original backup.","Operațiunea a eșuat. Păstrează datele existente și orice copie originală.");
+ const keys=e?.keys||[];return message+(keys.length?" "+tr("Affected records","Înregistrări afectate")+": "+keys.slice(0,5).map(k=>String(k).slice(0,120)).join(", ")+(keys.length>5?" ("+keys.length+" "+tr("total","în total")+")":""):"");
+}
+function backupControls(parent){
+ const section=el("section");section.className="study-backup";const status=el("p");status.setAttribute("role","status");
+ const file=el("input");file.type="file";file.accept=".json,application/json";file.setAttribute("aria-label",tr("Select study backup","Selectează copia de studiu"));
+ section.append(el("h2",tr("Learning data backup","Copie de siguranță a studiului")),el("p",tr("Private local data. Export before restoring. Files are unencrypted; do not publish them. Official assessments are not included.","Date locale private. Exportă înainte de restaurare. Fișierele nu sunt criptate; nu le publica. Evaluările oficiale nu sunt incluse.")),el("p",tr("Complete, validated backups only (maximum 5 MiB). If an export fails, keep your existing data and backups; no records are automatically deleted.","Doar copii complete și validate (maximum 5 MiB). Dacă exportul eșuează, păstrează datele și copiile existente; nicio înregistrare nu este ștearsă automat.")),
+ button(tr("Export study data","Exportă datele de studiu"),()=>{
+  try{const b=backup(),url=URL.createObjectURL(new Blob([JSON.stringify(b)],{type:"application/json"})),a=el("a");a.href=url;a.download="cnc-study-backup-"+b.createdAt.slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=tr("Export prepared: "+b.records.length+" validated records","Export pregătit: "+b.records.length+" înregistrări validate")}
+  catch(e){status.textContent=tr("Export failed: ","Export eșuat: ")+backupMessage(e)}
+ }),file,button(tr("Restore selected backup","Restaurează copia selectată"),async()=>{
+  try{const f=file.files[0];if(!f)throw backupError("missing");if(f.size>MAX_BACKUP_BYTES)throw backupError("size");
+   let b;try{b=JSON.parse(await f.text())}catch{throw backupError("format")}
+   const rows=validateBackup(b);if(!confirm(tr("Restore "+rows.length+" records? Matching local records will be overwritten; other records remain.","Restaurezi "+rows.length+" înregistrări? Datele locale cu aceleași chei vor fi suprascrise; celelalte rămân.")))return;
+   restore(b);location.reload()
+  }catch(e){status.textContent=tr("Restore failed: ","Restaurare eșuată: ")+backupMessage(e)}
+ }),status);parent.append(section)
+}
 
 let activeView;
 const compactOpenByLesson=new Map();

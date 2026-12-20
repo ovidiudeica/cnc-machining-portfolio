@@ -8,11 +8,11 @@ for(const m of d.modules){assert.equal(d.trainingStages.filter(s=>s.moduleIds.in
 for(const s of d.trainingStages)for(const id of s.moduleIds)assert(d.modules.some(m=>m.id===id));
 for(const [id,score] of [['intro-intro',6],['intro-02',10]]){const l=lessons.find(l=>l.id===id);assert.equal(l.status,'completed');assert.equal(l.assessment.score,score);assert.equal(l.assessment.maxScore,score)}
 for(const file of fs.readdirSync('docs').filter(f=>f.endsWith('.js')))new vm.Script(fs.readFileSync('docs/'+file,'utf8'));
-const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},Map,JSON,Math});const s=window.CNCStudy;s.set('test',{answer:2});assert.equal(s.get('test',{}).answer,2);s.set('test',null);assert.equal(s.get('test',null),null);for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
+const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},Map,JSON,Math,TextEncoder});const s=window.CNCStudy;s.set('intro-02:notes','answer 2');assert.equal(s.get('intro-02:notes',''),'answer 2');s.set('intro-02:notes','');assert.equal(s.get('intro-02:notes',null),'');for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
 console.log('Integrity, syntax and local storage/shuffle checks passed');
 for(const l of lessons){const qs=l.revisionQuiz||[];assert.equal(new Set(qs.map(q=>q.id)).size,qs.length);for(const q of qs){assert(q.id);assert(q.options.every(o=>o.en&&o.ro));assert(q.feedback.en&&q.feedback.ro)}}
 assert(d.modules.every(m=>m.skillIds.length));
-s.set('test',{answer:3});storage.set('cnc-study-v57:test',JSON.stringify({answer:1}));assert.equal(s.get('test',{}).answer,3);
+s.set('intro-02:notes','answer 3');storage.set('cnc-study-v57:intro-02:notes',JSON.stringify('answer 1'));assert.equal(s.get('intro-02:notes',''),'answer 3');
 
 const l3=lessons.find(l=>l.id==='intro-03');assert.equal(l3.status,'completed');assert.equal(l3.assessment.score,10);assert.deepEqual(l3.assessmentAttempts.map(a=>a.score),[7,6,7,10]);for(const a of l3.assessmentAttempts){assert.equal(a.answers.length,10);assert.equal(a.answerKey.length,10);assert.equal(a.answers.filter((v,i)=>v===a.answerKey[i]).length,a.score);assert.equal(a.passed,a.score>=8)}assert(d.journal.some(j=>j.id==='JRN-20261219-INTRO-03'));
 
@@ -52,7 +52,7 @@ console.log('Adaptive content integrity and historical assessment checks passed'
 // Stable review identities and deliberate repetition metadata.
 for(const l of lessons){const ids=new Set();for(const q of l.reviewQuestions||[]){assert(typeof q.id==="string"&&q.id.startsWith(l.id+"-review-"));assert(!ids.has(q.id));ids.add(q.id);if(q.repeatedPractice)assert(l.exercises.some(e=>e.question.en===q.question.en));}if(l.adaptive)assert.equal(l.adaptive.version,"6.1");}
 
-storage.delete('cnc-study-v57:test'); // isolate legacy smoke-test key
+// The storage precedence test uses a legitimate schema-1 note key, so complete export remains valid.
 const backup={format:'cnc-study-backup',schema:1,records:[['intro-03:notes','test backup'],['intro-03:v6:links',[['A','includes','B']]]]};
 assert.equal(s.restore(backup),2);assert.equal(s.get('intro-03:notes'),'test backup');assert(s.backup().records.some(([k,v])=>k==='intro-03:notes'&&v==='test backup'));assert.throws(()=>s.restore({...backup,records:[...backup.records,backup.records[0]]}));assert.throws(()=>s.restore({...backup,records:[['intro-03:history',[{date:'invalid',score:9,max:2}]]]}));assert.equal(s.get('intro-03:notes'),'test backup');console.log('Backup validation and merge restore passed');
 
@@ -190,3 +190,45 @@ for(const page of publicPages){
 }
 for(const file of fs.readdirSync('docs').filter(p=>p.endsWith('.js')))assert(referencedAssets.has(file),'Unreferenced top-level browser script: '+file);
 console.log('Public script/style inventory, duplicate references and cache-key consistency passed');
+
+// v6.2.3: isolated storage fault injection; never touch actual user data.
+function backupHarness(entries=[],faults={}){
+ const state=new Map(entries),w={addEventListener(){}},prefix='cnc-study-v57:';
+ const localStorage={get length(){if(faults.enumerate)throw Error('blocked');return state.size},key:i=>[...state.keys()][i],
+ getItem:k=>{if(faults.read?.(k))throw Error('blocked');return state.get(k)??null},
+ setItem:(k,v)=>{if(faults.write?.(k,v))throw Error('quota');state.set(k,v)},
+ removeItem:k=>{if(faults.remove?.(k))throw Error('blocked');state.delete(k)}};
+ vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window:w,localStorage,TextEncoder,Map,JSON,Math});
+ return {api:w.CNCStudy,state,prefix,faults};
+}
+const pk='cnc-study-v57:',noteA=pk+'intro-intro:notes',noteB=pk+'intro-02:notes',noteC=pk+'intro-03:notes';
+const damaged=backupHarness([[noteA,'"first"'],[noteB,'{broken'],[noteC,'"third"']]);
+damaged.api.set('intro-intro:notes','new first');
+assert.throws(()=>damaged.api.backup(),e=>e.code==='damaged'&&e.keys.includes('intro-02:notes'));
+assert.equal(damaged.state.get(noteB),'{broken');assert.equal(damaged.state.get(noteC),'"third"');
+const unreadable=backupHarness([[noteA,'"first"'],[noteC,'"third"']],{read:k=>k===noteC});
+unreadable.api.set('intro-02:notes','current');
+assert.throws(()=>unreadable.api.backup(),e=>e.code==='storage-read');
+unreadable.faults.enumerate=true;assert.throws(()=>unreadable.api.backup(),e=>e.code==='storage-read');
+const invalid=backupHarness([[noteA,JSON.stringify('a'.repeat(200001))]]);
+assert.throws(()=>invalid.api.backup(),e=>e.code==='record'&&e.keys.includes('intro-intro:notes'));
+assert.equal(JSON.parse(invalid.state.get(noteA)).length,200001);
+const large=backupHarness(Array.from({length:27},(_,i)=>[pk+'intro-03:review:test-'+i,JSON.stringify('ă'.repeat(100000))]));
+assert.throws(()=>large.api.backup(),e=>e.code==='size');
+const valid=backupHarness([[noteA,'"first"'],['unrelated','untouched'],[noteC,'"third"']]);
+valid.faults.write=k=>k===noteB;assert.equal(valid.api.set('intro-02:notes','unsaved but recoverable'),false);
+const complete=valid.api.backup();assert.equal(complete.records.length,3);assert(complete.records.some(([k,v])=>k==='intro-02:notes'&&v==='unsaved but recoverable'));
+const restored=backupHarness([['unrelated','untouched'],[pk+'intro-03:scroll','15']]);
+const parsed=JSON.parse(JSON.stringify(complete));assert.equal(restored.api.restore(parsed),3);
+assert.equal(restored.api.get('intro-02:notes'),'unsaved but recoverable');assert.equal(restored.state.get('unrelated'),'untouched');assert.equal(restored.api.get('intro-03:scroll'),15);
+assert.equal(restored.api.validateBackup(restored.api.backup()).length,4);
+const failRead=backupHarness([[noteA,'"old"'],[noteB,'"old two"']],{read:k=>k===noteB});
+const replacement={format:'cnc-study-backup',schema:1,records:[['intro-intro:notes','new'],['intro-02:notes','new two']]};
+assert.throws(()=>failRead.api.restore(replacement),e=>e.code==='storage-read');assert.equal(failRead.state.get(noteA),'"old"');
+const rollback=backupHarness([[noteA,'"old"']],{write:k=>k===noteB});
+assert.throws(()=>rollback.api.restore(replacement),e=>e.code==='rollback');assert.equal(rollback.state.get(noteA),'"old"');assert(!rollback.state.has(noteB));
+const incomplete=backupHarness([[noteA,'"old"']],{write:(k,v)=>k===noteB||k===noteA&&v==='"old"'});
+assert.throws(()=>incomplete.api.restore(replacement),e=>e.code==='rollback-incomplete');
+assert.throws(()=>restored.api.validateBackup({...replacement,records:[['last',{id:'intro-03',url:'/\\evil.test/training.html?lesson=intro-03'}]]}));
+assert.throws(()=>restored.api.validateBackup({...replacement,records:[['intro-03:scroll',Infinity]]}));
+console.log('v6.2.3 complete backup, shared UTF-8 limit, corrupt/read/write failure, merge and rollback checks passed');
