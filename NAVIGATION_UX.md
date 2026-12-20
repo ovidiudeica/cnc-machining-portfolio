@@ -1,0 +1,63 @@
+# Navigation & First-Time Visitor UX — v6.2.2
+
+## Stage 01 — UX architecture and navigation audit
+
+Date: 2026-12-20. Baseline: `826eea76a362aa359d289e583ec61ad84f0e8819` (published v6.2.1). Development branch: `navigation-ux-v622`. This patch changes presentation and navigation, not the CNC curriculum, assessments or documentary review scope.
+
+### Evidence and current architecture
+
+The owner supplied a mobile homepage screenshot showing two vertically stacked calls to action and a large gap before the hero. The following findings come from that screenshot and inspection of the pinned repository source, not from a new instrumented browser audit or user study.
+
+| ID | Existing implementation | Observed problem / risk | Target |
+| --- | --- | --- | --- |
+| UX-01 | index.html places Learning Dashboard and Open CNC Training in separate paragraphs; hero has additional vertical padding. | Repeated vertical whitespace before the page introduction. | Two compact equal-width links in one row at 320 CSS px and above; accent primary CNC Training, outlined Dashboard; icons and short bilingual labels. Reduce excess hero spacing without removing author content. |
+| UX-02 | shell.js already provides an accessible native dialog, expandable navigation groups and language selection. | Existing categories separate related learning resources; a new visitor needs clearer entry points. | Reorganise existing routes under Home, CNC Training, Technical Library and Professional Portfolio; preserve About author, language controls, current-page indicator and dialog focus return. |
+| UX-03 | training.js renders stage, module and lesson card grids on separate query-string routes. | Navigating multiple levels requires page changes and scrolling. | Expandable stage → module → lesson explorer with concise progress/status and direct links; current path expanded; other branches collapsed by default. Preserve individual routes, stage prerequisites, assessment gates and resources. |
+| UX-04 | study.js groups lesson DOM by headings, provides Full reading and Section by section (focus), and a full contents disclosure. New visitors default to Full. | Long initial page; section chooser is visible only in focus mode; repeated headings and tools compete for attention. | Reuse existing grouping and DOM, default new users to Compact, keep Full/Focus, show collapsed section titles and open Overview initially. Preserve existing saved Full/Focus choices, content, controls and notes. |
+| UX-05 | Breadcrumb exists but omits the current lesson; previous/next lesson links are at the end. Global header is sticky. | Finding a particular tool or leaving a long lesson requires scrolling. | Complete breadcrumb, adjacent lesson links near top and bottom, persistent quick navigation with labelled jump selector and context-sensitive Notes/Quiz/Sources shortcuts. Avoid a second oversized sticky header. |
+| UX-06 | Dashboard already computes curriculum and next lesson from data. No global search in shell. | First-time visitors may confuse training overview with personal progress and struggle to locate a topic among 192 lessons. | Brief bilingual orientation, shared data-derived next link, local search over stage/module/lesson titles, public topic text/titles and vocabulary; result links deep-link only to real targets. No private data indexing. |
+| UX-07 | Existing responsive, focus, modal, print, backup and bilingual regression coverage; 23 Chromium tests per target on v6.2.1. | New disclosures, sticky controls, search and mode values can regress accessibility or saved state. | Expand automated checks, visual screenshots and public asset parity; no blanket WCAG claim. |
+
+### Route inventory (all retained)
+
+- Home: index.html and ./; About author anchor.
+- Training: training.html, ?stage=STAGE-0N, &module=ID, &lesson=ID; existing topic hashes, prerequisites and previous/next links. Four stages, 24 modules (10/5/4/5), 192 lessons. Stage 01 next reference lesson: intro-04 (Process planning).
+- Dashboard: dashboard.html with current study links, Revision Centre, Mistake Notebook and Knowledge Retention Tracking.
+- Technical Library: fundamentals.html, programming.html, glossary.html, exercises.html.
+- Professional Portfolio: roadmap.html, journal.html, projects.html, skills.html, certificates.html.
+
+### Approved interaction architecture
+
+Homepage: two links, same row, visible short labels (Dashboard / Panou de studiu; CNC Training / Formare CNC). Training is the primary action, not an instruction that prior study must restart. Use decorative inline SVG icons with aria-hidden, text names and touch-friendly target sizes; no external icon dependency.
+
+Training explorer: native disclosure controls and genuine route links, not navigation attached only to a click handler. Show stage/module progress derived from portfolio.json; distinguish completed theory, reference and planned. Expand selected path when visiting a route. Keep descriptions, prerequisites and links accessible without forcing all cards open. On desktop use available width; mobile uses the same hierarchy, not a separate duplicate tree.
+
+Lesson interface: extend existing study.js lessonView rather than create parallel rendering. Maintain stable heading IDs (topic-N, study-section-N, study-personal-N, overview), deep-link handling and textarea/review keys. Compact uses disclosure summaries for actual existing groups; Overview open initially, users can open other groups, and jump links reveal the target. Focus shows one group; Full reveals all. Move between modes without destroying live form state or cloning interactive panels. Full printing must reveal all printable content independent of current mode and restore the screen state afterward; preserve intentional privacy exclusions. Retain expanded illustration modal lifecycle and focus.
+
+Navigation: desktop persistent section index where space permits, mobile compact disclosure or selector; use one shared navigation model, not competing overlays. Keep previous/module/next links available near lesson start and end, with boundary-safe behaviour. Short labelled shortcuts only where a corresponding section exists; no inert Notes/Quiz/Sources control. Use tooltips as supplemental information, accessible on focus and hover, not the sole label or the only mobile explanation. Ensure focus and hash targets are not hidden by sticky UI.
+
+Search: static, bilingual, client-side, based solely on public portfolio data. Normalize case and diacritics, handle empty/no-results states, cap displayed matches and show contextual breadcrumbs; keyboard-operable results and clear close/return focus. Link to existing lesson/topic IDs and glossary route where appropriate; never index local notes, revision answers or backup data. No external search service.
+
+### State and compatibility contracts
+
+- Keep `cnc-study-v57:` and schema-1 backup envelope. Existing Full/Focus saved values remain valid. Extend the current view record validator to accept Compact, keeping the same two-field shape (mode, section); no mass storage rewrite. A fresh visitor defaults to Compact; existing valid preferences take precedence. Legacy v6.2.1 software is not guaranteed to import a new Compact preference on rollback; explicitly test and document this boundary.
+- Keep stable lesson, quiz/review, section and local note IDs; do not reorder stored response indices. Existing language-switch and quiz retry behaviour must continue working. Local data remains private.
+- Do not edit docs/data/portfolio.json for this UX release. Check its exact baseline blob identity before merge; preserve all 192 lessons, 24 modules, historical scores 6/6, 10/10, 10/10, attempts and journal. No practical qualification inferred.
+- Maintain all current public routes, hash anchors and no-script fallback links. No third-party framework or service required.
+
+### Delivery stages and release gates
+
+| Stage | Deliverable | Acceptance checks |
+| --- | --- | --- |
+| 01 | UX architecture and navigation audit | Pinned baseline, route/state inventory, scope, testable acceptance criteria, isolated branch. |
+| 02 | Homepage & Global Menu | Equal row CTAs at 320/390/768/1440 CSS px in EN/RO, correct links and short visible labels; reduce whitespace; all navigation destinations retained; keyboard/dialog focus. |
+| 03 | Training Explorer | All stages/modules/lessons reachable, active path expanded, route validation and status/progress parity; preserve prerequisites and stage-specific resource links. |
+| 04 | Compact Lesson Interface | Compact default on fresh session; old Full/Focus preserved; disclosure, focus, full, deep links, mode changes and print preserve content/state; backup validator supports Compact. |
+| 05 | Quick Navigation & Tooltips | Context-aware section jump, visible labelled shortcuts, complete breadcrumb, adjacent lesson links, keyboard focus and sticky offset without obscured content. |
+| 06 | Global Search & Visitor Orientation | EN/RO local search, diacritic normalization, correct links, keyboard, empty/no results, no private indexing, clear first-time entry points. |
+| 07 | Responsive, Accessibility & Regression QA | All old tests retained or updated only for intentional defaults; new tests at 320/390/768/1440 EN/RO; no overflow, 44px target where feasible, no focus traps/obscured targets, reduced motion, backup compatibility and exact curriculum comparison. Capture screenshots; record limitations. |
+| 08 | Controlled Merge & Publication | Only merge pinned passing head; verify main tree, local/published Chromium, byte equality of all changed deployed assets, Pages deployment, update release documentation, then owner cleanup of branch. |
+
+### Scope control
+
+Stage 01 is documentation only; no production assets or curriculum changes. Design direction approved by owner; exact responsive thresholds and control wording may be refined during implementation and recorded. The screenshot and source review identify plausible usability issues; no quantified scroll reduction or accessibility conformance is claimed until measured. Do not delay the actual CNC study with unrelated feature expansion.
