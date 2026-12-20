@@ -1274,7 +1274,166 @@
           "simulations": [
             "cutting-animation",
             "component-3d"
-          ]
+          ],
+          "adaptive": {
+            "version": "6.0-draft",
+            "context": {
+              "en": "A drawing specifies a metal component. CNC machining converts stock into the required geometry through controlled relative tool and workpiece motion.",
+              "ro": "Un desen specifică o componentă metalică. Prelucrarea CNC transformă semifabricatul în geometria cerută prin mișcarea relativă controlată a sculei și piesei."
+            },
+            "map": [
+              {
+                "en": "Drawing → geometry and tolerances",
+                "ro": "Desen → geometrie și toleranțe"
+              },
+              {
+                "en": "Program → controlled motion",
+                "ro": "Program → mișcare controlată"
+              },
+              {
+                "en": "Milling → rotating cutter; turning → rotating workpiece",
+                "ro": "Frezare → sculă rotativă; strunjire → piesă rotativă"
+              },
+              {
+                "en": "Inspection → evidence of conformity",
+                "ro": "Inspecție → dovada conformității"
+              }
+            ],
+            "compare": [
+              [
+                {
+                  "en": "Milling",
+                  "ro": "Frezare"
+                },
+                {
+                  "en": "Rotating cutter",
+                  "ro": "Sculă rotativă"
+                },
+                {
+                  "en": "Slots and flat faces",
+                  "ro": "Canale și suprafețe plane"
+                }
+              ],
+              [
+                {
+                  "en": "Turning",
+                  "ro": "Strunjire"
+                },
+                {
+                  "en": "Rotating workpiece",
+                  "ro": "Piesă rotativă"
+                },
+                {
+                  "en": "Cylindrical surfaces",
+                  "ro": "Suprafețe cilindrice"
+                }
+              ]
+            ],
+            "task": {
+              "en": "A cylindrical shaft needs a reduced outside diameter. Choose the process and explain which component rotates.",
+              "ro": "Un arbore cilindric necesită reducerea diametrului exterior. Alege procesul și explică ce componentă se rotește."
+            },
+            "solution": {
+              "en": "Turning: the workpiece rotates while the cutting tool moves relative to it.",
+              "ro": "Strunjire: piesa se rotește, iar scula se deplasează relativ la aceasta."
+            },
+            "sessions": [
+              {
+                "topic": 0,
+                "title": {
+                  "en": "Definition and objectives",
+                  "ro": "Definiție și obiective"
+                }
+              },
+              {
+                "topic": 1,
+                "title": {
+                  "en": "Conventional versus CNC machining",
+                  "ro": "Prelucrare convențională versus CNC"
+                }
+              },
+              {
+                "topic": 2,
+                "title": {
+                  "en": "Manufacturing principle",
+                  "ro": "Principiul fabricației"
+                }
+              },
+              {
+                "topic": 3,
+                "title": {
+                  "en": "Milling and turning",
+                  "ro": "Frezare și strunjire"
+                }
+              },
+              {
+                "topic": 4,
+                "title": {
+                  "en": "Professional roles",
+                  "ro": "Roluri profesionale"
+                }
+              },
+              {
+                "topic": 5,
+                "title": {
+                  "en": "Transferable industrial experience",
+                  "ro": "Experiență industrială transferabilă"
+                }
+              },
+              {
+                "topic": 6,
+                "title": {
+                  "en": "Machine control and feedback",
+                  "ro": "Comandă și reacție de poziție"
+                }
+              },
+              {
+                "topic": 7,
+                "title": {
+                  "en": "Operator boundaries",
+                  "ro": "Limitele responsabilității operatorului"
+                }
+              }
+            ],
+            "recall": [
+              {
+                "en": "Computer Numerical Control",
+                "ro": "Comandă numerică computerizată"
+              },
+              {
+                "en": "Machine Tool",
+                "ro": "Mașină-unealtă"
+              },
+              {
+                "en": "Machining",
+                "ro": "Prelucrare mecanică"
+              },
+              {
+                "en": "Milling",
+                "ro": "Frezare"
+              },
+              {
+                "en": "Turning",
+                "ro": "Strunjire"
+              },
+              {
+                "en": "Workpiece",
+                "ro": "Piesă de prelucrat"
+              },
+              {
+                "en": "Raw Material",
+                "ro": "Materie primă"
+              },
+              {
+                "en": "Cutting Tool",
+                "ro": "Sculă așchietoare"
+              }
+            ],
+            "synthesis": {
+              "en": "Build your own concept map: identify three key concepts and explain two relationships in your own words.",
+              "ro": "Construiește propria hartă conceptuală: identifică trei concepte și explică două relații cu propriile cuvinte."
+            }
+          }
         },
         {
           "id": "intro-02",
@@ -1994,7 +2153,187 @@
           ],
           "simulations": [
             "workflow-explorer"
-          ]
+          ],
+          "adaptive": {
+            "version": "6.0-draft",
+            "context": {
+              "en": "A batch must meet the current drawing revision and remain traceable from stock to dispatch.",
+              "ro": "Un lot trebuie să respecte revizia curentă a desenului și să rămână trasabil de la semifabricat la expediere."
+            },
+            "map": [
+              {
+                "en": "Requirements → drawing and revision",
+                "ro": "Cerințe → desen și revizie"
+              },
+              {
+                "en": "Planning → material, tools and sequence",
+                "ro": "Planificare → material, scule și succesiune"
+              },
+              {
+                "en": "Preparation → setup and approved program",
+                "ro": "Pregătire → reglaj și program aprobat"
+              },
+              {
+                "en": "Production → inspection → authorised disposition",
+                "ro": "Producție → inspecție → decizie autorizată"
+              }
+            ],
+            "compare": [
+              [
+                {
+                  "en": "CAD",
+                  "ro": "CAD"
+                },
+                {
+                  "en": "Geometry",
+                  "ro": "Geometrie"
+                },
+                {
+                  "en": "Model or drawing",
+                  "ro": "Model sau desen"
+                }
+              ],
+              [
+                {
+                  "en": "CAM",
+                  "ro": "CAM"
+                },
+                {
+                  "en": "Toolpath planning",
+                  "ro": "Planificarea traiectoriei"
+                },
+                {
+                  "en": "Postprocessed program",
+                  "ro": "Program postprocesat"
+                }
+              ],
+              [
+                {
+                  "en": "CNC",
+                  "ro": "CNC"
+                },
+                {
+                  "en": "Controlled execution",
+                  "ro": "Execuție controlată"
+                },
+                {
+                  "en": "Machined part",
+                  "ro": "Piesă prelucrată"
+                }
+              ]
+            ],
+            "task": {
+              "en": "A measured dimension is outside tolerance. Describe the next actions without assuming the part can be reworked.",
+              "ro": "O dimensiune măsurată este în afara toleranței. Descrie acțiunile următoare fără să presupui că piesa poate fi reprelucrată."
+            },
+            "solution": {
+              "en": "Follow the site nonconformity procedure: identify and segregate the part, record the result and seek authorised disposition.",
+              "ro": "Urmează procedura locală: identifică și separă piesa, înregistrează rezultatul și solicită decizia autorizată."
+            },
+            "sessions": [
+              {
+                "topic": 0,
+                "title": {
+                  "en": "Manufacturing workflow",
+                  "ro": "Fluxul tehnologic"
+                }
+              },
+              {
+                "topic": 1,
+                "title": {
+                  "en": "Planning and preparation",
+                  "ro": "Planificare și pregătire"
+                }
+              },
+              {
+                "topic": 2,
+                "title": {
+                  "en": "Production and inspection",
+                  "ro": "Producție și inspecție"
+                }
+              },
+              {
+                "topic": 3,
+                "title": {
+                  "en": "Worked example: flange",
+                  "ro": "Exemplu aplicat: flanșă"
+                }
+              },
+              {
+                "topic": 4,
+                "title": {
+                  "en": "CAD, CAM and CNC",
+                  "ro": "CAD, CAM și CNC"
+                }
+              },
+              {
+                "topic": 5,
+                "title": {
+                  "en": "Production documentation",
+                  "ro": "Documentație de producție"
+                }
+              },
+              {
+                "topic": 6,
+                "title": {
+                  "en": "Nonconformity and traceability",
+                  "ro": "Neconformitate și trasabilitate"
+                }
+              },
+              {
+                "topic": 7,
+                "title": {
+                  "en": "Quality gates and disposition",
+                  "ro": "Puncte de control și decizii"
+                }
+              },
+              {
+                "topic": 8,
+                "title": {
+                  "en": "Revision and batch control",
+                  "ro": "Controlul reviziilor și loturilor"
+                }
+              }
+            ],
+            "recall": [
+              {
+                "en": "Manufacturing Workflow",
+                "ro": "Flux tehnologic de fabricație"
+              },
+              {
+                "en": "Process Planning",
+                "ro": "Planificarea procesului"
+              },
+              {
+                "en": "Engineering Drawing",
+                "ro": "Desen tehnic"
+              },
+              {
+                "en": "Job Card",
+                "ro": "Fișă de lucru"
+              },
+              {
+                "en": "Work Order",
+                "ro": "Ordin de fabricație"
+              },
+              {
+                "en": "Route Card",
+                "ro": "Fișă de parcurs"
+              },
+              {
+                "en": "Setup Sheet",
+                "ro": "Fișă de reglaj"
+              },
+              {
+                "en": "Raw Stock",
+                "ro": "Semifabricat"
+              }
+            ],
+            "synthesis": {
+              "en": "Build your own concept map: identify three key concepts and explain two relationships in your own words.",
+              "ro": "Construiește propria hartă conceptuală: identifică trei concepte și explică două relații cu propriile cuvinte."
+            }
+          }
         },
         {
           "id": "intro-03",
@@ -3181,7 +3520,201 @@
             "maxScore": 10,
             "mode": "Theory only"
           },
-          "studyVersion": "Reconstructed remedial archive; not a verbatim transcript"
+          "studyVersion": "Reconstructed remedial archive; not a verbatim transcript",
+          "adaptive": {
+            "version": "6.0-draft",
+            "context": {
+              "en": "Choose a machine and interpret its axes before planning a machining operation.",
+              "ro": "Alege mașina și interpretează axele înainte de planificarea unei operații."
+            },
+            "map": [
+              {
+                "en": "Linear axes → X, Y, Z translations",
+                "ro": "Axe liniare → translații X, Y, Z"
+              },
+              {
+                "en": "Rotary axes → A about X, B about Y, C about Z",
+                "ro": "Axe rotative → A în jurul X, B în jurul Y, C în jurul Z"
+              },
+              {
+                "en": "Mill → Z parallel to spindle axis",
+                "ro": "Freză → Z paralelă cu axa arborelui"
+              },
+              {
+                "en": "Lathe → Z axial, X radial direction",
+                "ro": "Strung → Z axial, X direcție radială"
+              }
+            ],
+            "compare": [
+              [
+                {
+                  "en": "VMC",
+                  "ro": "VMC"
+                },
+                {
+                  "en": "Vertical spindle",
+                  "ro": "Arbore vertical"
+                },
+                {
+                  "en": "Z vertical",
+                  "ro": "Z verticală"
+                }
+              ],
+              [
+                {
+                  "en": "HMC",
+                  "ro": "HMC"
+                },
+                {
+                  "en": "Horizontal spindle",
+                  "ro": "Arbore orizontal"
+                },
+                {
+                  "en": "Z horizontal; Y usually vertical",
+                  "ro": "Z orizontală; Y de regulă verticală"
+                }
+              ],
+              [
+                {
+                  "en": "Lathe",
+                  "ro": "Strung"
+                },
+                {
+                  "en": "Rotating workpiece",
+                  "ro": "Piesă rotativă"
+                },
+                {
+                  "en": "Z axial; X radial direction",
+                  "ro": "Z axială; X direcție radială"
+                }
+              ]
+            ],
+            "task": {
+              "en": "A bore grows from 24 mm to 38 mm in diameter. Find the radial change and identify the axial direction on a conventional two-axis lathe.",
+              "ro": "Un alezaj crește de la 24 mm la 38 mm în diametru. Calculează variația radială și identifică direcția axială pe un strung convențional cu două axe."
+            },
+            "solution": {
+              "en": "Radial change = (38 − 24)/2 = 7 mm. Z is axial. X display may use diameter or radius depending on control configuration.",
+              "ro": "Variația radială = (38 − 24)/2 = 7 mm. Z este axială. Afișarea X poate utiliza diametrul sau raza, în funcție de configurarea comenzii."
+            },
+            "sessions": [
+              {
+                "topic": 0,
+                "title": {
+                  "en": "Machine types",
+                  "ro": "Tipuri de mașini"
+                }
+              },
+              {
+                "topic": 1,
+                "title": {
+                  "en": "Cartesian coordinates",
+                  "ro": "Coordonate carteziene"
+                }
+              },
+              {
+                "topic": 2,
+                "title": {
+                  "en": "Rotary axes",
+                  "ro": "Axe rotative"
+                }
+              },
+              {
+                "topic": 3,
+                "title": {
+                  "en": "Three, four and five axes",
+                  "ro": "Trei, patru și cinci axe"
+                }
+              },
+              {
+                "topic": 4,
+                "title": {
+                  "en": "Turning coordinates",
+                  "ro": "Coordonate la strunjire"
+                }
+              },
+              {
+                "topic": 5,
+                "title": {
+                  "en": "Machine and work coordinates",
+                  "ro": "Coordonate mașină și piesă"
+                }
+              },
+              {
+                "topic": 6,
+                "title": {
+                  "en": "Remedial training 1 — Machine axes and selection",
+                  "ro": "Consolidare 1 — Axe și alegerea mașinii"
+                }
+              },
+              {
+                "topic": 7,
+                "title": {
+                  "en": "Remedial training 2 — Intensive practice",
+                  "ro": "Consolidare 2 — Exerciții intensive"
+                }
+              },
+              {
+                "topic": 8,
+                "title": {
+                  "en": "Remedial training 3 — HMC",
+                  "ro": "Consolidare 3 — HMC"
+                }
+              },
+              {
+                "topic": 9,
+                "title": {
+                  "en": "Remedial training 4 — Linear and rotary axes, turning operations",
+                  "ro": "Consolidare 4 — Axe liniare și rotative, operații de strunjire"
+                }
+              },
+              {
+                "topic": 10,
+                "title": {
+                  "en": "Final remedial review",
+                  "ro": "Recapitulare finală"
+                }
+              }
+            ],
+            "recall": [
+              {
+                "en": "Axis",
+                "ro": "Axă"
+              },
+              {
+                "en": "Linear axis",
+                "ro": "Axă liniară"
+              },
+              {
+                "en": "Rotary axis",
+                "ro": "Axă rotativă"
+              },
+              {
+                "en": "Spindle",
+                "ro": "Arbore principal"
+              },
+              {
+                "en": "Worktable",
+                "ro": "Masă de lucru"
+              },
+              {
+                "en": "Vertical machining centre",
+                "ro": "Centru de prelucrare vertical"
+              },
+              {
+                "en": "Horizontal machining centre",
+                "ro": "Centru de prelucrare orizontal"
+              },
+              {
+                "en": "Turning centre",
+                "ro": "Centru de strunjire"
+              }
+            ],
+            "synthesis": {
+              "en": "Build your own concept map: identify three key concepts and explain two relationships in your own words.",
+              "ro": "Construiește propria hartă conceptuală: identifică trei concepte și explică două relații cu propriile cuvinte."
+            }
+          }
         },
         {
           "id": "intro-04",
