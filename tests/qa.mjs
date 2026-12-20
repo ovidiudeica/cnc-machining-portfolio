@@ -136,3 +136,9 @@ for(const [id,urls] of expectedReviewedReferences){
 }
 assert.deepEqual(lessons.filter(l=>l.referenceValidation?.status==='documentary-reviewed').map(l=>l.id),expectedReviewedReferences.map(x=>x[0]));
 console.log('AUD-005 scoped reference metadata, bilingual titles and exact source URLs passed (offline checks only)');
+
+const compactBackup={format:'cnc-study-backup',schema:1,records:[['intro-03:view',{mode:'compact',section:'topic-1'}],['intro-02:view',{mode:'full',section:'overview'}],['intro-intro:view',{mode:'focus',section:'topic-0'}]]};
+assert.equal(s.restore(compactBackup),3);assert.equal(s.get('intro-03:view').mode,'compact');
+s.validateBackup({...s.backup(),records:s.backup().records.filter(([k])=>compactBackup.records.some(([id])=>id===k))});
+assert.throws(()=>s.validateBackup({...compactBackup,records:[['intro-03:view',{mode:'compact',section:'bad#id'}]]}));
+console.log('v6.2.2 compact, full and focus schema-1 preferences passed');

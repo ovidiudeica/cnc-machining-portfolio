@@ -77,3 +77,12 @@ Stage 01 is documentation only; no production assets or curriculum changes. Desi
 - Added responsive CSS scoped to the explorer and updated style cache keys on all 12 pages, training.js cache key on training.html. No curriculum or private storage changes.
 - Added four viewport browser tests verifying exact ordered lesson IDs, statuses and hrefs against the data, 4/24/192 hierarchy, initial expansion, EN/RO, no overflow, keyboard disclosure, language retention, stage prerequisites, active route, direct lesson navigation and invalid-route behaviour. Screenshots captured by the test run.
 - Stage 02 integrity and browser QA passed (50642484179, 50642484223). Stage 03 QA pending. No merge or public deployment.
+
+## Stage 04 — Compact Lesson Interface
+
+- Extended study.js lessonView with Compact as the default for a fresh lesson, retaining existing Full and Focus preferences. Compact disclosure buttons expose the actual heading groups (no duplicated interactive content). Overview opens initially; saved section and valid deep-link targets are revealed. Multiple sections may be opened. Expansion choices persist through EN/RO re-render within the page; after reload, Overview and the last selected section open. Focus retains single-section navigation, Full retains complete reading.
+- The same existing nodes are hidden/revealed with aria-expanded/aria-controls and hidden state, keeping original headings/anchors, quiz and textarea identities, modal lifecycle and live form values. Compact offers the existing section selector; previous/next section controls are shown in Focus. Printing restores printable content and hides compact controls; personal study tools remain excluded.
+- Expanded schema-1 view validation to accept compact with the existing two-field shape; no storage namespace change. Existing Full/Focus backups remain supported; a backup containing Compact may be rejected by pre-v6.2.2 software on rollback.
+- Updated study.js cache key on training/dashboard and scoped the disclosure styles to training.html. No portfolio.json change.
+- Existing browser regressions that require the prior full-page default explicitly select Full reading, preserving their feature assertions. Added fresh-session Compact regressions at 320/390/768/1440 (EN/RO, keyboard, height comparison, focus, deep links, notes, print, reload) and a schema-1 round-trip regression. Actual measured reduction awaits QA; no quantitative claim yet.
+- Stage 03 integrity and browser QA passed (50642925163, 50642925084). Stage 04 QA pending; no merge/publication.
