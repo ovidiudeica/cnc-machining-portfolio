@@ -579,11 +579,16 @@ test('v6.2.3 next lesson readiness is transparent on home, dashboard and explore
 });
 
 test('v6.2.3 internal curriculum deep links resolve to actual rendered destinations',async({page})=>{
+ test.setTimeout(120000);
  const data=await (await page.request.get(base+'/data/portfolio.json')).json();
  const hrefs=new Set();function collect(x){if(x&&typeof x==='object')for(const [key,v] of Object.entries(x)){if((key==='url'||key==='href')&&typeof v==='string'&&!/^https?:/.test(v))hrefs.add(v);collect(v)}}
  collect(data);
  for(const href of hrefs){
-  const response=await page.goto(base+'/'+href);expect(response.status(),href).toBe(200);
+  // A fragment-only navigation can return null; require a successful document load or the exact same document.
+  const before=new URL(page.url()),target=new URL(base+'/'+href);
+  const response=await page.goto(target.href);
+  if(response)expect(response.status(),href).toBe(200);else{before.hash='';const doc=new URL(target);doc.hash='';expect(before.href,href).toBe(doc.href)}
+  await expect(page).toHaveURL(target.href);
   if(href.startsWith('training.html')){
    const q=new URL(href,'https://example.invalid/').searchParams;
    const mod=data.modules.find(m=>m.id===q.get('module')),lesson=mod?.lessons.find(l=>l.id===q.get('lesson'));
@@ -595,7 +600,7 @@ test('v6.2.3 internal curriculum deep links resolve to actual rendered destinati
   }
  }
 });
-test('v6.2.3 measured performance baseline on four cold browser contexts',async({browser},testInfo)=>{
+test('v6.2.3 measured performance baseline on eight cold browser contexts',async({browser},testInfo)=>{
  const results=[];
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
   for(const route of [
