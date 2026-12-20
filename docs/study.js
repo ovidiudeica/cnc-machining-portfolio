@@ -10,7 +10,7 @@ function lessonView(article,key,toc){
  groups.push(overview);let current=overview;
  for(const node of [...article.children]){
   if(node===toc)continue;
-  const heading=node.matches("h2")?node:node.querySelector(":scope > h2");
+  const heading=node.matches("h2")?node:node.querySelector(node.matches(".interactive-panel")?":scope > h2, :scope > h3":":scope > h2");
   if(heading){
    current={id:heading.id,title:heading.textContent,nodes:[],heading};groups.push(current);
   }
