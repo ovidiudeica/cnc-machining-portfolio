@@ -1,13 +1,93 @@
 (()=>{const tr=(e,r)=>document.documentElement.lang==="ro"?r:e;const prefix="cnc-study-v57:";const mem=new Map();function get(k,f){if(mem.has(k))return mem.get(k);try{const raw=localStorage.getItem(prefix+k);return raw===null?f:JSON.parse(raw)}catch{return f}}function set(k,v){mem.set(k,v);try{localStorage.setItem(prefix+k,JSON.stringify(v));return true}catch{return false}}function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function el(tag,t){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;return e}function button(t,fn){const b=el("button",t);b.type="button";b.onclick=fn;return b}function backup(){const records=new Map();try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(prefix))records.set(k.slice(prefix.length),JSON.parse(localStorage.getItem(k)))}}catch{if(!mem.size)throw Error("Storage cannot be read safely")}for(const [k,v] of mem)records.set(k,v);return {format:"cnc-study-backup",schema:1,createdAt:new Date().toISOString(),records:[...records]}}
-function validRecord(k,v){if(typeof k!=="string"||k.length>4096||!k.length)return false;const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);const text=x=>typeof x==="string"&&x.length<=200000;const integer=x=>Number.isInteger(x)&&x>=0;const safe=x=>{if(x===null||typeof x==="boolean"||typeof x==="string"||typeof x==="number")return true;if(Array.isArray(x))return x.every(safe);return obj(x)&&Object.keys(x).every(k=>!["__proto__","constructor","prototype"].includes(k)&&safe(x[k]))};if(!safe(v))return false;if(k==="last")return obj(v)&&text(v.id)&&typeof v.url==="string"&&/^\/(?!\/)[^?#]*training\.html\?/.test(v.url);if(!/^[a-z0-9-]+:/.test(k))return false;if(k.endsWith(":scroll"))return typeof v==="number"&&Number.isFinite(v)&&v>=0;if(k.endsWith(":v6:links"))return Array.isArray(v)&&v.length<=1000&&v.every(a=>Array.isArray(a)&&a.length===3&&a.every(text));if(k.endsWith(":v6:revision"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&[1,2,3,4].includes(a.confidence)&&typeof a.correct==="boolean");if(k.endsWith(":history"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&integer(a.score)&&integer(a.max)&&a.max>0&&a.score<=a.max);if(k.endsWith(":quiz"))return v===null||obj(v)&&Array.isArray(v.ids)&&v.ids.every(text)&&Array.isArray(v.order)&&v.order.every(text)&&obj(v.options)&&Object.values(v.options).every(a=>Array.isArray(a)&&a.every(integer))&&obj(v.answers)&&Object.values(v.answers).every(integer)&&typeof v.graded==="boolean";if(k.endsWith(":v6:confidence"))return ["1","2","3","4"].includes(v);return /:(notes|adaptive-synthesis|text:\d+|review:.+|v6:attempt|v6:data:[0-3])$/.test(k)&&text(v)}
+function validRecord(k,v){if(typeof k!=="string"||k.length>4096||!k.length)return false;const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);const text=x=>typeof x==="string"&&x.length<=200000;const integer=x=>Number.isInteger(x)&&x>=0;const safe=x=>{if(x===null||typeof x==="boolean"||typeof x==="string"||typeof x==="number")return true;if(Array.isArray(x))return x.every(safe);return obj(x)&&Object.keys(x).every(k=>!["__proto__","constructor","prototype"].includes(k)&&safe(x[k]))};if(!safe(v))return false;if(k==="last")return obj(v)&&text(v.id)&&typeof v.url==="string"&&/^\/(?!\/)[^?#]*training\.html\?/.test(v.url);if(!/^[a-z0-9-]+:/.test(k))return false;if(k.endsWith(":view"))return obj(v)&&Object.keys(v).length===2&&["full","focus"].includes(v.mode)&&typeof v.section==="string"&&/^(overview|topic-\d+|study-section-\d+|study-personal-\d+)$/.test(v.section);if(k.endsWith(":mistakes"))return Array.isArray(v)&&v.length<=500&&new Set(v.map(a=>a?.id)).size===v.length&&v.every(a=>obj(a)&&text(a.id)&&date(a.date)&&integer(a.count)&&a.count>0&&integer(a.selected)&&typeof a.resolved==="boolean");if(k.endsWith(":scroll"))return typeof v==="number"&&Number.isFinite(v)&&v>=0;if(k.endsWith(":v6:links"))return Array.isArray(v)&&v.length<=1000&&v.every(a=>Array.isArray(a)&&a.length===3&&a.every(text));if(k.endsWith(":v6:revision"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&[1,2,3,4].includes(a.confidence)&&typeof a.correct==="boolean");if(k.endsWith(":history"))return Array.isArray(v)&&v.length<=100&&v.every(a=>obj(a)&&date(a.date)&&integer(a.score)&&integer(a.max)&&a.max>0&&a.score<=a.max);if(k.endsWith(":quiz"))return v===null||obj(v)&&Array.isArray(v.ids)&&v.ids.every(text)&&Array.isArray(v.order)&&v.order.every(text)&&obj(v.options)&&Object.values(v.options).every(a=>Array.isArray(a)&&a.every(integer))&&obj(v.answers)&&Object.values(v.answers).every(integer)&&typeof v.graded==="boolean";if(k.endsWith(":v6:confidence"))return ["1","2","3","4"].includes(v);return /:(notes|adaptive-synthesis|text:\d+|review:.+|v6:attempt|v6:data:[0-3])$/.test(k)&&text(v)}
 function validateBackup(b){if(!b||b.format!=="cnc-study-backup"||b.schema!==1||!Array.isArray(b.records)||b.records.length>10000)throw Error("Invalid backup format");const seen=new Set();for(const row of b.records){if(!Array.isArray(row)||row.length!==2||seen.has(row[0])||!validRecord(...row))throw Error("Invalid backup record");seen.add(row[0])}return b.records}
 function restore(b){const rows=validateBackup(b),previous=new Map();try{for(const [k,v] of rows){previous.set(k,localStorage.getItem(prefix+k));localStorage.setItem(prefix+k,JSON.stringify(v))}}catch(e){let failed=false;for(const [k,v] of previous){try{if(v===null)localStorage.removeItem(prefix+k);else localStorage.setItem(prefix+k,v)}catch{failed=true}}throw Error(failed?"Restore failed; rollback incomplete":"Restore failed; changes rolled back")}for(const [k,v] of rows)mem.set(k,v);return rows.length}
 function backupControls(parent){const section=el("section");section.className="study-backup";const status=el("p");status.setAttribute("role","status");const file=el("input");file.type="file";file.accept=".json,application/json";file.setAttribute("aria-label",tr("Select study backup","Selectează copia de studiu"));section.append(el("h2",tr("Learning data backup","Copie de siguranță a studiului")),el("p",tr("Private local data. Export before restoring. Files are unencrypted; do not publish them. Official assessments are not included.","Date locale private. Exportă înainte de restaurare. Fișierele nu sunt criptate; nu le publica. Evaluările oficiale nu sunt incluse.")),button(tr("Export study data","Exportă datele de studiu"),()=>{try{const b=backup(),url=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:"application/json"})),a=el("a");a.href=url;a.download="cnc-study-backup-"+b.createdAt.slice(0,10)+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=tr("Export prepared","Export pregătit")}catch{status.textContent=tr("Export failed","Export eșuat")}}),file,button(tr("Restore selected backup","Restaurează copia selectată"),async()=>{try{const f=file.files[0];if(!f||f.size>5*1024*1024)throw Error("Missing or oversized file");const b=JSON.parse(await f.text()),rows=validateBackup(b);if(!confirm(tr("Restore "+rows.length+" records? Matching local records will be overwritten; other records remain.","Restaurezi "+rows.length+" înregistrări? Datele locale cu aceleași chei vor fi suprascrise; celelalte rămân.")))return;restore(b);location.reload()}catch(e){status.textContent=tr("Restore failed: ","Restaurare eșuată: ")+e.message}}),status);parent.append(section)}
-function enhance(article,l){const key=l.id;const heads=[...article.querySelectorAll("h2,h3")];const toc=el("details");toc.className="study-toc";toc.append(el("summary",tr("Full lesson contents","Cuprins complet")));heads.forEach((h,i)=>{if(!h.id)h.id="study-section-"+i;const a=el("a",h.textContent);a.href="#"+h.id;toc.append(a)});article.prepend(toc);for(const old of article.querySelectorAll("details:not(.study-toc)"))if(old.querySelector('a[href^="#topic-"]'))old.remove();const tools=el("section");tools.className="study-tools";tools.append(button(tr("Print / Save PDF","Tipărește / Salvează PDF"),()=>window.print()));const notes=el("textarea");notes.rows=5;notes.value=get(key+":notes","");notes.setAttribute("aria-label",tr("Personal notes","Notițe personale"));const status=el("p");status.setAttribute("role","status");notes.oninput=()=>{status.textContent=set(key+":notes",notes.value)?tr("Saved on this device","Salvat pe acest dispozitiv"):tr("Storage unavailable; temporary only","Stocare indisponibilă; doar temporar")};tools.append(el("h2",tr("Personal notes","Notițe personale")),notes,status);const history=el("ol");function refresh(){history.replaceChildren();for(const x of get(key+":history",[]).slice().reverse())history.append(el("li",new Date(x.date).toLocaleString()+" — "+x.score+"/"+x.max))}refresh();tools.append(el("h2",tr("Revision history (local)","Istoric recapitulări (local)")),history,button(tr("Clear revision history","Șterge istoricul recapitulărilor"),()=>{if(confirm(tr("Clear local revision history?","Ștergi istoricul local?"))){set(key+":history",[]);refresh()}}));backupControls(tools);article.append(tools);for(const [i,h] of [...tools.querySelectorAll("h2")].entries()){h.id="study-personal-"+i;const a=el("a",h.textContent);a.href="#"+h.id;toc.append(a)}article.addEventListener("cnc-revision",refresh);for(const [i,ta] of [...article.querySelectorAll("textarea")].filter(x=>x!==notes&&!x.dataset.adaptiveSynthesis).entries()){const k=ta.dataset.reviewKey?key+":review:"+ta.dataset.reviewKey:key+":text:"+i;ta.value=get(k,ta.dataset.legacyReviewKey?get(key+":review:"+ta.dataset.legacyReviewKey,""):get(key+":text:"+i,""));if(ta.dataset.reviewKey)set(k,ta.value);ta.addEventListener("input",()=>set(k,ta.value))}for(const target of article.querySelectorAll("figure,.simulation-panel")){
+
+let activeView;
+function lessonView(article,key,toc){
+ const groups=[],overview={id:"overview",title:tr("Overview","Prezentare"),nodes:[],heading:null};
+ groups.push(overview);let current=overview;
+ for(const node of [...article.children]){
+  if(node===toc)continue;
+  const heading=node.matches("h2")?node:node.querySelector(node.matches(".interactive-panel")?":scope > h2, :scope > h3":":scope > h2");
+  if(heading){
+   current={id:heading.id,title:heading.textContent,nodes:[],heading};groups.push(current);
+  }
+  current.nodes.push(node);
+ }
+ const indexFor=id=>groups.findIndex(g=>g.id===id||g.nodes.some(n=>n.id===id||[...n.querySelectorAll("[id]")].some(h=>h.id===id)));
+ const hashId=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return ""}};
+ const saved=get(key+":view",null);
+ let mode=saved?.mode==="focus"?"focus":"full",index=Math.max(0,indexFor(saved?.section)),printing=false;
+ const initialTarget=hashId(),initialIndex=indexFor(initialTarget);
+ if(initialTarget&&initialIndex>=0)index=initialIndex;
+ const bar=el("section");bar.className="lesson-view-controls";bar.setAttribute("aria-label",tr("Lesson study modes","Moduri de studiu"));
+ const modes=el("div");modes.className="lesson-mode-buttons";modes.setAttribute("role","group");modes.setAttribute("aria-label",tr("Study mode","Mod de studiu"));
+ const full=button(tr("Full reading","Lectură integrală"),()=>changeMode("full"));
+ const focus=button(tr("Section by section","Secțiune cu secțiune"),()=>changeMode("focus"));
+ const print=button(tr("Print / Save PDF","Tipărește / Salvează PDF"),()=>window.print());
+ modes.append(full,focus,print);
+ const controls=el("div");controls.className="lesson-section-controls";
+ const label=el("label",tr("Choose section","Alege secțiunea"));const select=el("select");
+ select.id="lesson-section-select";label.htmlFor=select.id;
+ groups.forEach((g,i)=>{const o=el("option",(i+1)+". "+g.title);o.value=String(i);select.append(o)});
+ select.onchange=()=>go(Number(select.value),true);
+ const prev=button(tr("Previous section","Secțiunea anterioară"),()=>go(index-1,true));
+ const next=button(tr("Next section","Secțiunea următoare"),()=>go(index+1,true));
+ const status=el("p");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+ controls.append(label,select,prev,next,status);bar.append(modes,controls);
+ const savedScroll=get(key+":scroll",0);
+ if(savedScroll>0)bar.append(button(tr("Resume saved position","Reia de la poziția salvată"),()=>{if(mode==="focus")go(index,true);else window.scrollTo(0,savedScroll)}));
+ article.prepend(bar);
+ function persist(){set(key+":view",{mode,section:groups[index].id})}
+ function visibility(){
+  groups.forEach((g,i)=>g.nodes.forEach(n=>{
+   const hide=!printing&&mode==="focus"&&i!==index;
+   if(hide&&!n.hidden){n.dataset.studyModeHidden="true";n.hidden=true}
+   else if(!hide&&n.dataset.studyModeHidden==="true"){delete n.dataset.studyModeHidden;n.hidden=false}
+  }));
+ }
+ function render(){
+  full.setAttribute("aria-pressed",String(mode==="full"));focus.setAttribute("aria-pressed",String(mode==="focus"));
+  controls.hidden=mode!=="focus";select.value=String(index);prev.disabled=index===0;next.disabled=index===groups.length-1;
+  status.textContent=tr("Section ","Secțiunea ")+(index+1)+"/"+groups.length+" — "+groups[index].title;
+  visibility();
+ }
+ function moveTo(node){if(!node)return;node.tabIndex=-1;node.focus({preventScroll:true});node.scrollIntoView({block:"start"})}
+ function go(i,move){
+  if(!Number.isInteger(i)||i<0||i>=groups.length)return;
+  index=i;persist();render();
+  if(move){
+   const h=groups[i].heading;
+   const u=new URL(location.href);u.hash=h?h.id:"";history.replaceState(history.state,"",u);
+   moveTo(h||groups[i].nodes[0]||bar);
+  }
+ }
+ function changeMode(value){mode=value;persist();render();if(mode==="focus")select.focus({preventScroll:true})}
+ function reveal(id){const i=indexFor(id);if(id&&i>=0)go(i,false)}
+ article.addEventListener("click",event=>{
+  const link=event.target.closest("a[href^='#']");
+  if(!link||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const id=link.getAttribute("href").slice(1);
+  if(indexFor(id)<0)return;
+  reveal(id);
+  const target=document.getElementById(id);
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true})}
+ });
+ activeView={hash(){reveal(hashId())},print(value){printing=value;visibility()}};
+ render();
+ if(initialTarget&&initialIndex>=0)requestAnimationFrame(()=>{if(article.isConnected)document.getElementById(initialTarget)?.scrollIntoView({block:"start"})});
+}
+window.addEventListener("hashchange",()=>activeView?.hash());
+window.addEventListener("beforeprint",()=>activeView?.print(true));
+window.addEventListener("afterprint",()=>activeView?.print(false));
+
+function enhance(article,l){const key=l.id;const heads=[...article.querySelectorAll("h2,h3")];const toc=el("details");toc.className="study-toc";toc.append(el("summary",tr("Full lesson contents","Cuprins complet")));heads.forEach((h,i)=>{if(!h.id)h.id="study-section-"+i;const a=el("a",h.textContent);a.href="#"+h.id;toc.append(a)});article.prepend(toc);for(const old of article.querySelectorAll("details:not(.study-toc)"))if(old.querySelector('a[href^="#topic-"]'))old.remove();const tools=el("section");tools.className="study-tools";const notes=el("textarea");notes.rows=5;notes.value=get(key+":notes","");notes.setAttribute("aria-label",tr("Personal notes","Notițe personale"));const status=el("p");status.setAttribute("role","status");notes.oninput=()=>{status.textContent=set(key+":notes",notes.value)?tr("Saved on this device","Salvat pe acest dispozitiv"):tr("Storage unavailable; temporary only","Stocare indisponibilă; doar temporar")};tools.append(el("h2",tr("Personal notes","Notițe personale")),notes,status);const history=el("ol");function refresh(){history.replaceChildren();for(const x of get(key+":history",[]).slice().reverse())history.append(el("li",new Date(x.date).toLocaleString()+" — "+x.score+"/"+x.max))}refresh();tools.append(el("h2",tr("Revision history (local)","Istoric recapitulări (local)")),history,button(tr("Clear revision history","Șterge istoricul recapitulărilor"),()=>{if(confirm(tr("Clear local revision history?","Ștergi istoricul local?"))){set(key+":history",[]);refresh()}}));backupControls(tools);article.append(tools);for(const [i,h] of [...tools.querySelectorAll("h2")].entries()){h.id="study-personal-"+i;const a=el("a",h.textContent);a.href="#"+h.id;toc.append(a)}article.addEventListener("cnc-revision",refresh);for(const [i,ta] of [...article.querySelectorAll("textarea")].filter(x=>x!==notes&&!x.dataset.adaptiveSynthesis).entries()){const k=ta.dataset.reviewKey?key+":review:"+ta.dataset.reviewKey:key+":text:"+i;ta.value=get(k,ta.dataset.legacyReviewKey?get(key+":review:"+ta.dataset.legacyReviewKey,""):get(key+":text:"+i,""));if(ta.dataset.reviewKey)set(k,ta.value);ta.addEventListener("input",()=>set(k,ta.value))}for(const target of article.querySelectorAll("figure,.simulation-panel")){
  const dialog=el("dialog");dialog.className="study-modal";dialog.setAttribute("aria-label",target.querySelector("h3,figcaption")?.textContent||tr("Expanded illustration","Ilustrație mărită"));
  const anchor=el("span");anchor.hidden=true;target.before(anchor,dialog);
  const close=button(tr("Close expanded view","Închide vizualizarea"),()=>dialog.close());
  const b=button(tr("Expand view","Mărește vizualizarea"),()=>{b.hidden=true;dialog.append(close,target);dialog.showModal();close.focus()});
  b.className="study-expand";target.prepend(b);
  dialog.addEventListener("close",()=>{anchor.after(target);b.hidden=false;b.focus({preventScroll:true})});
- }set("last",{url:location.pathname+location.search,id:key});const saved=get(key+":scroll",0);if(saved>0)tools.prepend(button(tr("Resume saved position","Reia de la poziția salvată"),()=>window.scrollTo(0,saved)));}let timer;window.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(()=>{const id=new URLSearchParams(location.search).get("lesson");if(id)set(id+":scroll",window.scrollY)},200)},{passive:true});window.CNCStudy={get,set,shuffle,enhance,backup,validateBackup,restore};})();
+ }set("last",{url:location.pathname+location.search,id:key});lessonView(article,key,toc);}let timer;window.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(()=>{const id=new URLSearchParams(location.search).get("lesson");if(id)set(id+":scroll",window.scrollY)},200)},{passive:true});window.CNCStudy={get,set,shuffle,enhance,backup,validateBackup,restore};})();

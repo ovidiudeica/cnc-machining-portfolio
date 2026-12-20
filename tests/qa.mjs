@@ -64,3 +64,27 @@ assert.equal(schedule([first,early,due]).due,Date.parse('2026-12-05T10:00:00Z'))
 assert.equal(schedule([first,due,review('2026-12-03T10:00:00Z',false)]).due,Date.parse('2026-12-04T10:00:00Z'));
 assert.throws(()=>s.validateBackup({format:'cnc-study-backup',schema:1,records:[['last',{id:'intro-03',url:'//example.com/training.html?lesson=intro-03'}]]}));
 console.log('Reliability patch regression checks passed');
+
+const dashboardWindow={};vm.runInNewContext(fs.readFileSync('docs/dashboard.js','utf8'),{window:dashboardWindow,document:{getElementById:()=>null}});const dashboardRows=dashboardWindow.CNCDashboard.records(d),dashboardSummary=dashboardWindow.CNCDashboard.summary(dashboardRows);assert.equal(dashboardSummary.total,lessons.length);assert.equal(dashboardSummary.completed,lessons.filter(l=>l.status==='completed').length);assert.equal(new Set(dashboardRows.map(x=>x.lesson.id)).size,lessons.length);assert.equal(dashboardSummary.score,lessons.filter(l=>l.status==='completed'&&l.assessment?.maxScore>0).reduce((n,l)=>n+l.assessment.score,0));console.log('Dashboard curriculum aggregation passed');
+
+const revisionRows=[{lesson:{id:'a',status:'completed',adaptive:{}}},{lesson:{id:'b',status:'completed',adaptive:{}}},{lesson:{id:'c',status:'completed',adaptive:{}}},{lesson:{id:'d',status:'planned',adaptive:{}}}];const revisionData={a:[{date:'2026-12-01T10:00:00Z',correct:true}],b:[{date:'2026-12-03T10:00:00Z',correct:true}]};const revisionItems=dashboardWindow.CNCDashboard.revisions(revisionRows,(k,f)=>revisionData[k.split(':')[0]]||f,schedule,Date.parse('2026-12-03T12:00:00Z'));assert.equal(revisionItems.map(x=>x.status).join(','),'due,upcoming,unreviewed');console.log('Revision centre classification passed');
+
+const mistake={id:'test-question',date:'2026-12-20T10:00:00Z',count:2,selected:1,resolved:false};const mistakeBackup={format:'cnc-study-backup',schema:1,records:[['intro-03:mistakes',[mistake]]]};assert.equal(s.restore(mistakeBackup),1);assert.equal(s.get('intro-03:mistakes')[0].count,2);assert(s.backup().records.some(([k])=>k==='intro-03:mistakes'));assert.throws(()=>s.validateBackup({...mistakeBackup,records:[['intro-03:mistakes',[mistake,mistake]]]}));assert.throws(()=>s.validateBackup({...mistakeBackup,records:[['intro-03:mistakes',[{...mistake,count:0}]]]}));console.log('Mistake notebook backup checks passed');
+
+const retentionData={':history':[{date:'2026-12-01T10:00:00Z',score:6,max:10},{date:'2026-12-01T12:00:00Z',score:8,max:10},{date:'2026-12-02T12:00:00Z',score:9,max:10},{date:'invalid',score:10,max:10}],':v6:revision':[first,due],':mistakes':[{count:2,resolved:false},{count:1,resolved:true}]};const retained=dashboardWindow.CNCDashboard.retention({lesson:{id:'a'}},(k,f)=>retentionData[k.slice(1)]||f,schedule,Date.parse('2026-12-03T12:00:00Z'));assert.equal(retained.latest.score,9);assert.equal(retained.days,2);assert.equal(retained.quizzes.length,3);assert.equal(retained.correct,2);assert.equal(retained.confidence,3);assert.equal(retained.unresolved,1);assert.equal(retained.mistakes,3);assert.equal(retained.due,Date.parse('2026-12-05T10:00:00Z'));const emptyRetention=dashboardWindow.CNCDashboard.retention({lesson:{id:'a'}},(k,f)=>f,schedule);assert.equal(emptyRetention.latest,null);assert.equal(emptyRetention.confidence,null);console.log('Retention evidence aggregation passed');
+
+const viewBackup={format:'cnc-study-backup',schema:1,records:[['intro-03:view',{mode:'focus',section:'topic-0'}]]};
+assert.equal(s.restore(viewBackup),1);assert.equal(s.get('intro-03:view').section,'topic-0');
+assert(s.backup().records.some(([k,v])=>k==='intro-03:view'&&v.mode==='focus'));
+for(const v of [{mode:'invalid',section:'topic-0'},{mode:'focus',section:'bad#id'},{mode:'focus',section:'topic-0',extra:true}])assert.throws(()=>s.validateBackup({...viewBackup,records:[['intro-03:view',v]]}));
+console.log('Lesson study view backup validation passed');
+
+const mixedBackup={format:'cnc-study-backup',schema:1,records:[...backup.records,...mistakeBackup.records,...viewBackup.records,['intro-03:history',[{date:'2020-01-01T12:00:00Z',score:4,max:10}]],['intro-03:v6:revision',[{date:'2020-01-01T12:00:00Z',correct:true,confidence:3}]]]};
+assert.equal(s.restore(mixedBackup),mixedBackup.records.length);
+for(const [k,v] of mixedBackup.records)assert.equal(JSON.stringify(s.get(k)),JSON.stringify(v));
+const exported=s.backup();s.validateBackup({...exported,records:exported.records.filter(([k])=>mixedBackup.records.some(([id])=>id===k))});
+assert.equal(dashboardWindow.CNCDashboard.summary(dashboardRows).score,26);
+assert.equal(dashboardWindow.CNCDashboard.summary(dashboardRows).max,26);
+assert.throws(()=>s.validateBackup({...mixedBackup,records:[...mixedBackup.records,['intro-03:view',{mode:'bogus',section:'overview'}]]}));
+for(const name of ['dashboard.html','dashboard.js'])assert(fs.readFileSync('.github/workflows/browser-qa.yml','utf8').includes(name));
+console.log('Mixed legacy/v6.2 backup and published asset coverage passed');

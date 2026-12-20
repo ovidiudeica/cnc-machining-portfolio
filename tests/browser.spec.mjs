@@ -85,4 +85,107 @@ test('Language switch preserves interactive exercise inputs',async({page})=>{
  await expect(page.locator('.adaptive-tool').filter({hasText:'Explorarea formulei'}).locator('input[type=number]').first()).toHaveValue('30');
 });
 
-test('All public pages load in both languages',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));for(const file of ['index','roadmap','journal','fundamentals','programming','projects','exercises','glossary','certificates','skills','training']){const response=await page.goto(base+'/'+file+'.html');expect(response.status()).toBe(200);await page.locator('#ro').click();await expect(page.locator('html')).toHaveAttribute('lang','ro');await page.locator('#en').click();await expect(page.locator('html')).toHaveAttribute('lang','en');}expect(errors).toEqual([]);});
+test('All public pages load in both languages',async({page})=>{const errors=[];page.on('pageerror',e=>errors.push(e.message));for(const file of ['index','roadmap','journal','fundamentals','programming','projects','exercises','glossary','certificates','skills','training','dashboard']){const response=await page.goto(base+'/'+file+'.html');expect(response.status()).toBe(200);await page.locator('#ro').click();await expect(page.locator('html')).toHaveAttribute('lang','ro');await page.locator('#en').click();await expect(page.locator('html')).toHaveAttribute('lang','en');}expect(errors).toEqual([]);});
+
+test('Learning dashboard shows curriculum progress in both languages',async({page})=>{await page.goto(base+'/dashboard.html');await expect(page.locator('#dashboard .metric').first()).toContainText('3/192');await expect(page.locator('#dashboard')).toContainText('26/26');await expect(page.locator('#dashboard a[href*="lesson=intro-04"]')).toBeVisible();await page.locator('#ro').click();await expect(page.locator('#dashboard')).toContainText('Progres pe etape');await expect(page.locator('#dashboard .metric').first()).toContainText('3/192');});
+
+test('Revision centre classifies local review records',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('cnc-study-v57:intro-intro:v6:revision',JSON.stringify([{date:'2020-01-01T00:00:00Z',correct:true,confidence:3}]))});await page.goto(base+'/dashboard.html');const centre=page.locator('#revision-centre');await expect(centre).toContainText('Due now (1)');await expect(centre).toContainText('Not yet reviewed (2)');await page.locator('#ro').click();await expect(centre).toContainText('Scadente (1)');await expect(centre.locator('a[href*="lesson=intro-intro"]')).toBeVisible();});
+
+test('Mistake notebook records wrong quiz answers and supports deletion',async({page})=>{await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');const form=page.locator('.interactive-panel form');const data=await page.evaluate(()=>fetch('data/portfolio.json').then(r=>r.json()));const quiz=data.modules.flatMap(m=>m.lessons).find(l=>l.id==='intro-intro').revisionQuiz;for(const q of quiz)await form.locator('input[name='+JSON.stringify(q.id)+'][value='+JSON.stringify(String((q.correct+1)%q.options.length))+']').check();await form.getByRole('button',{name:'Check answers'}).click();const mistakes=await page.evaluate(()=>JSON.parse(localStorage.getItem('cnc-study-v57:intro-intro:mistakes')));expect(Array.isArray(mistakes)).toBeTruthy();await page.goto(base+'/dashboard.html');const notebook=page.locator('#mistake-notebook');await expect(notebook).toBeVisible();expect(mistakes.length).toBe(quiz.length);if(mistakes.length){await expect(notebook.locator('article')).toHaveCount(mistakes.length);page.once('dialog',d=>d.accept());await notebook.getByRole('button',{name:'Delete record'}).first().click();await expect(notebook.locator('article')).toHaveCount(mistakes.length-1);}});
+
+test('Retention tracking separates local evidence from historical scores',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('cnc-study-v57:intro-intro:history',JSON.stringify([{date:'2020-01-01T00:00:00Z',score:4,max:6},{date:'2020-01-02T00:00:00Z',score:5,max:6}]))});await page.goto(base+'/dashboard.html');const panel=page.locator('#knowledge-retention');await expect(panel).toBeVisible();await expect(panel.locator('article').first()).toContainText('5/6');await expect(panel.locator('article').first()).toContainText('2 / 2');await expect(page.locator('#dashboard .metric').last()).toContainText('26/26');await page.locator('#ro').click();await expect(panel).toContainText('Monitorizarea retenției cunoștințelor');await expect(panel.locator('article').first()).toContainText('5/6');});
+
+test('Lesson navigation, reading modes, state and print',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');
+ const full=page.getByRole('button',{name:'Full reading'}),focus=page.getByRole('button',{name:'Section by section'});
+ const topic=page.locator('#topic-0'),other=page.locator('#topic-1'),notes=page.getByRole('textbox',{name:'Personal notes'});
+ await expect(full).toHaveAttribute('aria-pressed','true');await expect(topic).toBeVisible();await notes.fill('preserve notes during navigation');
+ await focus.click();await expect(focus).toHaveAttribute('aria-pressed','true');await expect(topic).toBeHidden();
+ const choose=page.getByLabel('Choose section');await choose.selectOption({label:await choose.locator('option').filter({hasText:await topic.textContent()}).first().textContent()});
+ await expect(topic).toBeVisible();await expect(other).toBeHidden();
+ await page.getByRole('button',{name:'Next section',exact:true}).click();await expect(other).toBeVisible();await expect(topic).toBeHidden();await expect(other).toBeFocused();
+ await page.getByRole('button',{name:'Previous section',exact:true}).click();await expect(topic).toBeFocused();
+ await page.locator('.study-toc summary').click();await page.locator('.study-toc a[href="#topic-1"]').click();await expect(other).toBeVisible();
+ await page.locator('#ro').click();await expect(page.getByRole('button',{name:'Secțiune cu secțiune'})).toHaveAttribute('aria-pressed','true');await expect(other).toBeVisible();await expect(topic).toBeHidden();
+ await page.reload();await expect(other).toBeVisible();await expect(topic).toBeHidden();
+ await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await expect(topic).toBeVisible();await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await expect(topic).toBeHidden();
+ await page.emulateMedia({media:'print'});await expect(topic).toBeVisible();await expect(page.locator('.lesson-view-controls')).toBeHidden();await page.emulateMedia({media:'screen'});
+ await page.getByRole('button',{name:'Lectură integrală'}).click();await expect(topic).toBeVisible();await expect(page.getByRole('textbox',{name:'Notițe personale'})).toHaveValue('preserve notes during navigation');
+ expect(errors).toEqual([]);
+});
+
+for(const width of [320,390,768,1440]){
+ test('v6.2 dashboard and lesson reflow '+width,async({browser},info)=>{
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/dashboard.html');
+  for(const lang of ['en','ro']){
+   await page.locator('#'+lang).click();await expect(page.locator('#knowledge-retention')).toBeVisible();
+   await expect(page.locator('#dashboard .metric').first()).toContainText('3/192');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBeTruthy();
+   await page.locator('#menu-toggle').focus();await page.keyboard.press('Enter');
+   await expect(page.locator('#navigation-drawer')).toBeVisible();
+   await expect(page.locator('#menu-close')).toBeFocused();
+   await expect(page.locator('#navigation-drawer a[href="dashboard.html"]')).toBeVisible();
+   await expect(page.locator('#navigation-drawer a[href="dashboard.html"]')).toHaveAttribute('aria-current','page');
+   await page.keyboard.press('Escape');await expect(page.locator('#menu-toggle')).toBeFocused();
+   await expect(page.locator('#menu-toggle')).toHaveAttribute('aria-expanded','false');
+   await page.screenshot({path:info.outputPath('dashboard-'+lang+'.png'),fullPage:true});
+  }
+  await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');
+  for(const lang of ['en','ro']){
+   await page.locator('#'+lang).click();await expect(page.locator('.lesson-view-controls')).toBeVisible();
+   await page.getByRole('button',{name:/^(Section by section|Secțiune cu secțiune)$/}).click();
+   await expect(page.locator('#lesson-section-select')).toBeFocused();
+   await page.locator('#lesson-section-select').selectOption('0');
+   await expect(page.getByRole('button',{name:/^(Previous section|Secțiunea anterioară)$/})).toBeDisabled();
+   await page.locator('#lesson-section-select').selectOption('1');
+   await expect(page.locator('.lesson-section-controls [role=status]')).toContainText('2/');
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBeTruthy();
+   await page.getByRole('button',{name:/^(Full reading|Lectură integrală)$/}).click();
+   await expect(page.locator('#topic-0')).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBeTruthy();
+   await page.screenshot({path:info.outputPath('lesson-'+lang+'.png')});
+  }
+  expect(errors).toEqual([]);await page.close();
+ });
+}
+test('Focused quiz restart preserves section navigation and accessible heading',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');
+ const panel=page.locator('.interactive-panel').filter({has:page.locator('form')});
+ const title=await panel.locator('h3').first().textContent();
+ await page.getByRole('button',{name:'Section by section'}).click();
+ const select=page.getByLabel('Choose section');const option=select.locator('option').filter({hasText:title});
+ const index=await option.getAttribute('value');await select.selectOption(index);
+ await expect(panel).toBeVisible();
+ const id=await panel.locator('h3').first().getAttribute('id');
+ await panel.getByRole('button',{name:'Try again'}).click();
+ await expect(panel.locator('h3').first()).toBeFocused();
+ await expect(panel.locator('h3').first()).toHaveAttribute('id',id);
+ await select.selectOption('0');await expect(panel).toBeHidden();
+ await select.selectOption(index);await expect(panel).toBeVisible();
+});
+test('Mixed schema-1 backup restores legacy and v6.2 data without altering historical assessment',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');
+ const data=await page.evaluate(()=>fetch('data/portfolio.json').then(r=>r.json()));
+ const q=data.modules.flatMap(m=>m.lessons).find(l=>l.id==='intro-intro').revisionQuiz[0];
+ const backup={format:'cnc-study-backup',schema:1,records:[
+ ['intro-intro:notes','legacy note'],['intro-intro:history',[{date:'2020-01-01T12:00:00Z',score:4,max:6}]],
+ ['intro-intro:v6:revision',[{date:'2020-01-01T12:00:00Z',confidence:3,correct:true}]],
+ ['intro-intro:mistakes',[{id:q.id,date:'2020-01-01T12:00:00Z',count:1,selected:(q.correct+1)%q.options.length,resolved:false}]],
+ ['intro-intro:view',{mode:'full',section:'overview'}]]};
+ await page.locator('.study-backup input[type=file]').setInputFiles({name:'mixed-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Restore selected backup'}).click();
+ await expect(page.getByRole('textbox',{name:'Personal notes'})).toHaveValue('legacy note');
+ await page.goto(base+'/dashboard.html');await expect(page.locator('#revision-centre')).toContainText('Due now (1)');
+ await expect(page.locator('#mistake-notebook article')).toHaveCount(1);
+ await expect(page.locator('#knowledge-retention article').first()).toContainText('4/6');
+ await expect(page.locator('#dashboard .metric').last()).toContainText('26/26');
+ await page.locator('#ro').click();await expect(page.locator('#mistake-notebook')).toContainText('Registrul greșelilor');
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:/Șterge înregistrarea/}).click();
+ await expect(page.locator('#mistake-notebook h2')).toBeFocused();
+ await expect(page.locator('#dashboard-status')).toContainText('ștearsă');
+ await expect(page.locator('#mistake-notebook article')).toHaveCount(0);
+ await expect(page.locator('#dashboard .metric').last()).toContainText('26/26');
+});
