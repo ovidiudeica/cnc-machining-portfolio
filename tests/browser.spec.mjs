@@ -33,3 +33,32 @@ for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
  expect(errors).toEqual([]);await page.close();
  });
 }
+
+for(const viewport of [{width:1920,height:1080},{width:390,height:844}]){
+ test('Adaptive lessons '+viewport.width,async({browser},info)=>{
+ test.setTimeout(120000);
+ const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ for(const id of ['intro-intro','intro-02','intro-03']){
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson='+id);
+ for(const lang of ['en','ro']){
+ await page.evaluate(l=>sessionStorage.setItem('portfolio-language',l),lang);await page.reload();
+ await expect(page.locator('html')).toHaveAttribute('lang',lang);
+ const panels=page.locator('.adaptive-tool');await expect(panels).toHaveCount(id==='intro-intro'?4:5);
+ const map=panels.nth(0);await map.getByRole('button',{name:/^(Add link|Adaugă legătură)$/}).click();
+ const fields=map.locator('fieldset').last().locator('input');await fields.nth(0).fill('CNC');await fields.nth(1).fill('includes');await fields.nth(2).fill('Milling');
+ await expect(map.locator('.concept-link').last()).toContainText('Milling');
+ await page.reload();await expect(map.locator('.concept-link').last()).toContainText('Milling');
+ await map.getByRole('button',{name:/^(Remove link|Elimină legătura)$/}).last().click();
+ const flash=panels.nth(1);await flash.getByRole('button',{name:/^(Reveal|Arată)$/}).click();await flash.getByRole('button',{name:/^(Next|Următorul)$/}).click();
+ const confidence=panels.nth(2);await confidence.locator('input').fill('test answer');await confidence.locator('select').selectOption('3');await confidence.getByRole('button',{name:/^(Compare|Compară)$/}).click();await confidence.getByRole('button',{name:/^(Needs revision|Necesită recapitulare)$/}).click();await expect(confidence).toContainText(/Suggested next review|Recapitulare sugerată/);
+ const data=panels.nth(3).locator('textarea').first();await data.fill('24 mm');await page.reload();await expect(data).toHaveValue('24 mm');
+ if(id==='intro-03'){const formula=panels.nth(4);await expect(formula.locator('output')).toContainText('7 mm');await formula.locator('input').nth(1).fill('20');await expect(formula.locator('output')).toContainText('-2 mm');await formula.locator('input').nth(1).fill('0');await expect(formula.locator('output')).toContainText(/positive diameters|diametre pozitive/)}
+ if(id==='intro-02'){const procedure=panels.nth(4);for(let i=0;i<4;i++)await procedure.locator('select').nth(i).selectOption(String(i));await procedure.getByRole('button',{name:/^(Check sequence|Verifică succesiunea)$/}).click();await expect(procedure).toContainText(/Correct sequence|Succesiune corectă/);await procedure.getByRole('button',{name:/^(Release part|Eliberează piesa)$/}).click();await expect(procedure).toContainText(/Incorrect:|Incorect:/)}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBeTruthy();
+ await panels.first().screenshot({path:info.outputPath(id+'-'+lang+'-map.png')});
+ }
+ }
+ expect(errors).toEqual([]);await page.close();
+ });
+}

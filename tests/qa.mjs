@@ -37,3 +37,13 @@ assert.equal(l3.simulations.length,7);
 assert.equal(lessons.length,192);
 assert.equal(lessons.filter(l=>l.status==='completed').length,3);
 console.log('Lesson 03 simulation construction and control smoke checks passed in both languages');
+
+for(const [id,score] of [['intro-intro',6],['intro-02',10],['intro-03',10]]){
+ const l=lessons.find(x=>x.id===id),a=l.adaptive;
+ assert.equal(l.assessment.score,score);assert.equal(l.status,'completed');
+ for(const x of [a.context,a.task,a.solution,a.synthesis,a.mastery,...a.map,...a.compare.flat()])assert(x.en&&x.ro);
+ assert.equal(a.sessions.length,l.studySections.length);
+ a.sessions.forEach((x,i)=>{assert.equal(x.topic,i);assert.deepEqual(x.title,l.studySections[i].title)});
+ assert(a.recall.every(x=>x.en&&x.ro));assert(a.termBreakdown.every(x=>x.en&&x.ro&&x.parts));
+}
+console.log('Adaptive content integrity and historical assessment checks passed');

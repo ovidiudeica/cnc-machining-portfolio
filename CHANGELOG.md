@@ -1,3 +1,9 @@
+# Version 6.0 — 2026-12-20
+
+- Adaptive bilingual study guides and nine initial learning tools for lessons 01–03.
+- Preserved historical theory assessments and existing simulations.
+- Automated integrity and desktop/mobile Chromium QA passed on development branch.
+
 # Change history
 
 ## 5.8 — Maintenance baseline (2026-12-19)
