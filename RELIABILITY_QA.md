@@ -1,0 +1,23 @@
+# v6.2.3 — Reliability & Quality Assurance
+
+Approved maintenance scope, 2026-12-20. Stable release baseline: `5b6e51cd890cca4fb47555b11d536ff04dfa5a2e` (v6.2.2), curriculum blob `cb722155c2d0e7a03e6779ea8192531f67dcc2ab`. Development branch: `reliability-qa-v623`. No change to learning content, historical assessment, public routes or existing local storage schema during this maintenance release. Baseline: 4 stages, 24 modules, 192 lessons, 3 completed theory lessons (26/26), 117 reference and 72 planned lessons. Lesson 04 content development is a separate learning milestone after maintenance.
+
+## Audit evidence and priorities
+
+The released v6.2.2 integrity, Pages and Chromium local/published workflows passed (50648551586, 50648549714, 50648551456; 47/47 each browser target). Audit inspected pinned source, public asset inventory and curriculum links; a new direct visual browser audit was unavailable. 104 internal curriculum link occurrences (34 distinct) resolved to existing source routes/anchors by static comparison; 34 distinct external destinations have not been tested live. The backup audit reproduced silent partial export using synthetic corrupt storage and identified mismatch between export and restore limits. Dashboard/training absent from sitemap and missing description/canonical metadata. No new critical public-site crash established. Independent CNC validation, real-device usability and full accessibility conformance remain outside the evidence.
+
+| Stage | Scope and acceptance |
+| --- | --- |
+| 01 | Repository and code cleanup: remove confirmed unused code, consistent asset references, automated dependency inventory; retain existing routes and data. |
+| 02 | Data protection: export must not silently omit records or claim success for a backup that restore rejects; preserve schema-1, merge semantics and existing keys; test corrupted/oversized data, storage failure, rollback, valid round-trip and user-facing bilingual status. Avoid automatic deletion or truncation of private records. |
+| 03 | SEO and visibility: sitemap coverage of 12 public landing routes, appropriate canonical/description/title metadata, individual lesson title and truthful reference/planned status; avoid indexing incomplete content as complete coursework. |
+| 04 | Link integrity and performance: static internal routes/anchors, external link checks with timeout and clear distinction between broken and blocked/unverified; measure actual load metrics before deciding whether modular data loading is justified. |
+| 05 | Cross-browser and accessibility QA: retain Chromium suite, add Firefox/WebKit checks (account for unsupported device emulation where relevant), automated accessibility and Lighthouse evidence, keyboard/touch and both languages; do not assert full WCAG compliance. |
+| 06 | Controlled release: all required gates pass on a pinned candidate, exact curriculum blob, PR and merge tree verification, post-publication asset parity and QA, documentation closeout and owner-confirmed branch cleanup. |
+
+## Stage 01 — Repository & Code Cleanup
+
+- Audited all 12 public HTML files, active browser scripts, curriculum, CSS and test files for navigation.js references; none found outside the legacy file itself. Removed obsolete navigation.js (superseded by shell.js); historical Git versions remain available.
+- Removed the unused training.js card helper (only its declaration existed), with no change to lesson rendering or explorer. Retained shared training-grid styles because homepage uses them. Refreshed training.js cache key; aligned dashboard language.js and training adaptive.js query versions with existing references to the identical assets. No dependencies added.
+- Added routine integrity checks for local script/style existence, duplicate loading, shared dependencies, cache-key consistency and orphan top-level browser scripts. Retained original 47 Chromium tests. The release-only exact curriculum comparison now also runs on the v6.2.3 branch/PR, not on future approved study progress in main.
+- QA pending; main and website unchanged. No claims of a completed new live visual audit.

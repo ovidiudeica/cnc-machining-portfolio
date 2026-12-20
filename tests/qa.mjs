@@ -171,3 +171,22 @@ for(const r of publicSearchIndex){
  if(r.type==='vocabulary')assert.equal(u.hash,'#lesson-vocabulary');
 }
 console.log('v6.2.2 exact bilingual ranking and all public search routes passed');
+
+// Public asset inventory: every script/style exists, is declared once per page, and has consistent cache keys.
+const publicPages=fs.readdirSync('docs').filter(p=>p.endsWith('.html'));
+const referencedAssets=new Map();
+for(const page of publicPages){
+ const html=fs.readFileSync('docs/'+page,'utf8'),used=new Set();
+ for(const match of html.matchAll(/(?:src|href)="([^"]+\.(?:js|css)(?:\?[^"]*)?)"/g)){
+  const [file,version]=match[1].split('?');
+  if(/^https?:|^\/\//.test(file))continue;
+  assert(fs.existsSync('docs/'+file),page+' missing asset '+file);
+  assert(!used.has(file),page+' duplicate asset '+file);used.add(file);
+  assert(version?.startsWith('v='),page+' missing asset version '+file);
+  if(referencedAssets.has(file))assert.equal(version,referencedAssets.get(file),page+' inconsistent cache key '+file);
+  else referencedAssets.set(file,version);
+ }
+ for(const file of ['style.css','shell.js','language.js','search.js'])assert(used.has(file),page+' missing shared asset '+file);
+}
+for(const file of fs.readdirSync('docs').filter(p=>p.endsWith('.js')))assert(referencedAssets.has(file),'Unreferenced top-level browser script: '+file);
+console.log('Public script/style inventory, duplicate references and cache-key consistency passed');
