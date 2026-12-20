@@ -291,3 +291,50 @@ for(const width of [320,390,768,1440]){
   }finally{await page.close()}
  });
 }
+
+for(const width of [320,390,768,1440]){
+ test('v6.2.2 training explorer hierarchy '+width,async({browser},info)=>{
+  const page=await browser.newPage({viewport:{width,height:900}});
+  try{
+   await page.goto(base+'/training.html');
+   const tree=page.locator('.training-explorer');await expect(tree).toBeVisible();
+   const data=await page.evaluate(()=>fetch('data/portfolio.json').then(r=>r.json()));
+   const stages=data.trainingStages;
+   const expected=stages.flatMap(s=>s.moduleIds.flatMap(mid=>data.modules.find(m=>m.id===mid).lessons.map(l=>({id:l.id,status:l.status,href:'training.html?'+new URLSearchParams({stage:s.id,module:mid,lesson:l.id})}))));
+   await expect(tree.locator('.explorer-stage')).toHaveCount(4);
+   await expect(tree.locator('.explorer-module')).toHaveCount(24);
+   await expect(tree.locator('.explorer-lesson')).toHaveCount(192);
+   expect(await tree.locator('.explorer-lesson').evaluateAll(es=>es.map(e=>({id:e.dataset.lessonId,status:e.querySelector('.explorer-lesson-status').dataset.status,href:e.querySelector('.explorer-lesson-link').getAttribute('href')})))).toEqual(expected);
+   await expect(tree.locator('.explorer-stage[open]')).toHaveCount(1);
+   await expect(tree.locator('.explorer-module[open]')).toHaveCount(1);
+   await expect(tree.locator('.explorer-stage[data-stage-id="STAGE-01"]')).toHaveJSProperty('open',true);
+   await expect(tree.locator('.explorer-module[data-module-id="intro"]')).toHaveJSProperty('open',true);
+   await expect(tree.locator('.explorer-next a')).toHaveAttribute('href','training.html?stage=STAGE-01&module=intro&lesson=intro-04');
+   for(const lang of ['en','ro']){
+    await page.locator('#'+lang).click();
+    await expect(tree.locator('.explorer-module[data-module-id="intro"] .explorer-lesson-link').first()).toBeVisible();
+    await expect(tree.locator('.explorer-next a')).toHaveText(lang==='en'?'Process planning':'Planificarea procesului');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+    await page.screenshot({path:info.outputPath('explorer-'+lang+'-'+width+'.png')});
+   }
+   const second=tree.locator('.explorer-stage[data-stage-id="STAGE-02"]'),summary=second.locator(':scope > summary');
+   await summary.focus();await page.keyboard.press('Enter');await expect(second).toHaveJSProperty('open',true);
+   await page.locator('#en').click();await expect(second).toHaveJSProperty('open',true);
+   await page.goto(base+'/training.html?stage=STAGE-03');
+   const third=tree.locator('.explorer-stage[data-stage-id="STAGE-03"]');await expect(third).toHaveJSProperty('open',true);
+   await expect(third.locator('a[href="training.html?stage=STAGE-03"][aria-current="page"]')).toBeVisible();
+   const requirements=third.locator(':scope > .explorer-body > .explorer-description').filter({hasText:'Stage requirements and resources'});
+   await requirements.locator('summary').click();await expect(requirements.locator('a[href="programming.html"]')).toBeVisible();
+   expect(await requirements.locator('a[href*="module="]').count()).toBe(stages[2].referenceModuleIds.length);
+   const target=stages[2].moduleIds[0];
+   await page.goto(base+'/training.html?stage=STAGE-03&module='+target);
+   await expect(tree.locator('.explorer-module[data-module-id="'+target+'"]')).toHaveJSProperty('open',true);
+   await expect(tree.locator('a[aria-current="page"][href="training.html?stage=STAGE-03&module='+target+'"]')).toBeVisible();
+   await page.goto(base+'/training.html?stage=STAGE-01&module=intro');
+   await tree.locator('.explorer-lesson[data-lesson-id="intro-04"] .explorer-lesson-link').click();
+   await expect(page.locator('h1')).toHaveText('Process planning');
+   await page.goto(base+'/training.html?stage=STAGE-03&module=intro');
+   await expect(page.locator('h1')).toHaveText('Page not found');
+  }finally{await page.close()}
+ });
+}
