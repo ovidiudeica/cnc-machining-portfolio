@@ -4,7 +4,11 @@ Independent UK professional development portfolio, progressing from logistics an
 
 [Public bilingual learning platform](https://ovidiudeica.github.io/cnc-machining-portfolio/)
 
-## Version 6.2.2 — Navigation & First-Time Visitor UX (current)
+## Version 6.2.3 — Reliability & Quality Assurance (current)
+
+Published and software-validated on 20 December 2026 via [PR #7](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/7), merge commit `49b05c678a4c2575cc49e15c0f65525eaeabd99a`. [integrity](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253545), [local/published Chromium](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253370), [cross-browser/axe/Lighthouse](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253363), [link QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253392) and [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664252108) passed, including published-asset byte comparison. Chromium 53/53 on each target, Firefox 3/3 and WebKit 3/3 locally (112/112 browser tests); axe detected no violations in 11 sampled states, with manual checks outstanding. Schema-1 backup validation and safer merge restoration, public metadata and readiness labels, automated link checks, and measured performance baselines. Exact curriculum blob and historical 26/26 theory results unchanged. See [reliability QA and release evidence](RELIABILITY_QA.md). Automated checks do not constitute full WCAG conformance, real-device testing, search-engine indexing verification or independent CNC competence validation.
+
+## Version 6.2.2 — Navigation & First-Time Visitor UX
 
 Published and software-validated on 20 December 2026. Compact horizontal homepage actions, expandable training explorer, Compact/Focus/Full reading modes, persistent section navigation, accessible contextual shortcuts, bilingual public search and first-visit guidance. [PR #6](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/6) merged as `153f08cdac49497b3cdc35f491f9f45744c91193`; [integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884317), [local/published Chromium QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647884391) (47/47 on each target), [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50647882331) and deployed-asset byte comparison passed. Lesson 03 compact article height was approximately 92.6–92.7% lower than Full at the four tested viewport widths; this is not a curriculum-wide or real-device performance claim. See [navigation UX and release evidence](NAVIGATION_UX.md). Curriculum bytes and historical 26/26 theory scores unchanged. Human visual review, non-Chromium testing and comprehensive accessibility conformance remain unverified.
 
@@ -38,10 +42,11 @@ Current baseline: 24 modules, 192 lessons, three completed theory lessons (6/6, 
 - [Simulation standard](SIMULATION_STANDARD.md)
 - [Technical validation and release evidence](TECHNICAL_VALIDATION.md)
 - [Navigation UX and release evidence](NAVIGATION_UX.md)
+- [Reliability QA and release evidence](RELIABILITY_QA.md)
 - [Change history](CHANGELOG.md)
 - [Automated checks](tests/qa.mjs)
 
-Run `node tests/qa.mjs` from the repository root. GitHub Pages publishes main/docs. Repository documentation is English; website content is English and Romanian. Personal notes and revision results remain local to the browser. Publish only original, non-confidential learning evidence.
+Run `node tests/qa.mjs` and `node tests/link-integrity.mjs` from the repository root. GitHub Pages publishes main/docs. Repository documentation is English; website content is English and Romanian. Personal notes and revision results remain local to the browser. Publish only original, non-confidential learning evidence.
 
 
 ## v6.1.1 — Reliability Patch

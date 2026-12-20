@@ -1,3 +1,12 @@
+# v6.2.3 — Reliability & Quality Assurance (2026-12-20, published and software-validated)
+
+- Remove unused navigation code and validate public asset dependencies.
+- Complete schema-1 backup export, shared 5 MiB UTF-8 limit, bilingual diagnostics, preflight and rollback-aware merge restoration; preserve private data and historical results.
+- Canonical landing metadata and 12-page sitemap, bilingual lesson metadata and incomplete-material readiness labels.
+- Static and rendered link checks, weekly advisory external link QA, measured performance baselines, targeted Firefox/WebKit tests, axe and Lighthouse.
+- Published and software-validated on 20 December 2026 via [PR #7](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/7), merge commit `49b05c678a4c2575cc49e15c0f65525eaeabd99a`. [integrity](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253545), [local/published Chromium](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253370), [cross-browser/axe/Lighthouse](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253363), [link QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253392) and [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664252108) passed, including published-asset byte comparison. Chromium 53/53 on each target, Firefox 3/3 and WebKit 3/3 locally (112/112 browser tests); axe detected no violations in 11 sampled states, with manual checks outstanding. Schema-1 backup validation and safer merge restoration, public metadata and readiness labels, automated link checks, and measured performance baselines. Exact curriculum blob and historical 26/26 theory results unchanged. See [reliability QA and release evidence](RELIABILITY_QA.md). Automated checks do not constitute full WCAG conformance, real-device testing, search-engine indexing verification or independent CNC competence validation.
+- Post-merge link inventory: 308 internal occurrences with no static issues; 38 distinct external URLs (25 reachable, 10 blocked/limited, 3 unverified; zero HTTP 404/410). Published curriculum transfer approximately 92.7 KB including transfer overhead, 552867 decoded bytes. No data split warranted on this evidence alone.
+
 # v6.2.2 — Navigation & First-Time Visitor UX (2026-12-20, published and software-validated)
 
 - Compact horizontal homepage actions; grouped global menu; expandable stage/module/lesson explorer with progress and next lesson.

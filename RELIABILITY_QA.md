@@ -50,3 +50,33 @@ The released v6.2.2 integrity, Pages and Chromium local/published workflows pass
 - Stage 04 integrity and Link QA passed (50660481994, 50660482052): 308 internal occurrences, zero static issues; 38 distinct external URLs: 26 reachable, 10 blocked/limited (Haas/IAQG), two unverified (LinkedIn HTTP 999 and ILAC timeout), zero 404/410. Retain sources; follow up manually. Browser run 50660481968 passed 52/53; the new rendered-link test assumed a navigation response even for fragment-only navigation. Corrected assertion: require HTTP 200 on document navigation, or same-document URL with exact target fragment on null response; still require rendered destination. Extended route traversal timeout.
 - Recorded Stage 04 local Chromium ready times (390/1440 px): home 141/121 ms, dashboard 88/60, explorer 98/75, lesson 03 96/87. Each fresh sample fetched curriculum once (552867 decoded bytes). Local lab only; retain single curriculum file pending published/throttled evidence.
 - Added targeted Firefox and WebKit compatibility suite (three tests per engine: two responsive bilingual study flows, backup/search), using viewport sizing rather than unsupported Firefox mobile emulation. Existing complete Chromium suite remains intact (53 tests). Added axe-core checks across five learning routes in both languages plus desktop navigation dialog; serious/critical findings fail the gate, other findings remain documented. Added Lighthouse mobile lab reports on four representative routes; scores advisory pending review, no claim of field performance or full WCAG compliance. All new QA runs on isolated branch; results pending.
+
+## Stage 06 — Controlled release and post-publication acceptance
+
+- Candidate `ae61ea0c98ccb96004eb63062abb4513106142a6`, tree `5ee8c06cfbb7ab5de98942e6493559a122d3f015`: integrity 50662210081, Chromium 50662210146 (53/53), quality audit 50662210171 (Firefox 3/3, WebKit 3/3, axe 11 states zero detected violations, Lighthouse four reports) passed. PR integrity 50663663978 passed against pinned head/base; PR #7 merged on 2026-12-20 as `49b05c678a4c2575cc49e15c0f65525eaeabd99a`. Main tree exactly matched tested candidate; curriculum blob `cb722155c2d0e7a03e6779ea8192531f67dcc2ab` unchanged (4 stages, 24 modules, 192 lessons, historical 26/26).
+- [integrity](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253545), [local/published Chromium](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253370), [cross-browser/axe/Lighthouse](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253363), [link QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664253392) and [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50664252108) passed. Published asset parity step succeeded (Chromium job 156333691684); local Chromium job 156333692003 passed 53/53, published 53/53, Firefox 3/3 and WebKit 3/3 on local server. Axe: 11 sampled states, zero violations; incomplete manual checks remain. 112 browser tests plus separate axe test. No claim of all engines tested against live URL.
+- Link QA: 308 internal occurrences, 0 static issues; 38 distinct external URLs, 25 reachable, 10 blocked/limited, 3 unverified, 0 HTTP 404/410. Keep sources pending manual review; link availability is not technical validation.
+
+### Published Chromium baseline
+
+| Route | Ready ms 390 px | Ready ms 1440 px |
+|---|---:|---:|
+| Home | 137 | 151 |
+| Dashboard | 186 | 183 |
+| Explorer | 188 | 88 |
+| Lesson 03 | 203 | 181 |
+
+Each fresh sample fetched curriculum once: 552867 decoded bytes, 92747 transfer bytes (including overhead). CI runner measurements without slow-network emulation; not field Core Web Vitals.
+
+### Lighthouse mobile lab results (local server)
+
+| Route | Candidate performance | Main performance | Main LCP (s) |
+|---|---:|---:|---:|
+| Home | 87 | 87 | 4.08 |
+| Dashboard | 91 | 80 | 4.22 |
+| Explorer | 84 | 100 | 1.65 |
+| Lesson 03 | 83 | 100 | 1.65 |
+
+Accessibility 100, best practices 96, SEO 100 on all four in both runs. Variation between runs despite identical site tree warrants caution; do not infer a performance improvement from single-run scores. Preserve current architecture, review repeated throttled/real-device measurements as content grows. No field performance, comprehensive accessibility, independent technical validation or crawler indexing claim.
+
+Documentation-only closeout follows successful published acceptance. Branch cleanup remains pending confirmation of documentation-closeout workflows and owner deletion. Next learning milestone: Lesson 04 — Process planning; full lesson development separate from v6.2.3.
