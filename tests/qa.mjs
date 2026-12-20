@@ -35,7 +35,7 @@ for(const lang of ['en','ro']){
 }
 assert.equal(l3.simulations.length,7);
 assert.equal(lessons.length,192);
-assert.equal(lessons.filter(l=>l.status==='completed').length,3);
+for(const l of lessons.filter(l=>l.status==='completed')){assert(l.assessment);assert(l.assessment.maxScore>0);assert(l.assessment.score>=0&&l.assessment.score<=l.assessment.maxScore);}
 console.log('Lesson 03 simulation construction and control smoke checks passed in both languages');
 
 for(const [id,score] of [['intro-intro',6],['intro-02',10],['intro-03',10]]){
