@@ -1071,7 +1071,7 @@
               "repeatedPractice": true
             }
           ],
-          "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
+          "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; external reference review recorded in TECHNICAL_VALIDATION.md.",
           "objectives": [
             {
               "en": "Define CNC and distinguish milling from turning.",
@@ -1166,17 +1166,87 @@
           "references": [
             {
               "title": {
-                "en": "Haas online operator manuals",
-                "ro": "Manuale online Haas"
+                "en": "JCGM VIM 2.13 — Measurement accuracy",
+                "ro": "JCGM VIM 2.13 — Exactitatea măsurării"
               },
-              "url": "https://www.haascnc.com/service/online-operator-s-manuals.html"
+              "url": "https://jcgm.bipm.org/vim/en/2.13.html"
             },
             {
               "title": {
-                "en": "HSE: work equipment and machinery",
-                "ro": "HSE: echipamente de muncă și mașini"
+                "en": "JCGM VIM 2.14 — Measurement trueness",
+                "ro": "JCGM VIM 2.14 — Justețea măsurării"
               },
-              "url": "https://www.hse.gov.uk/work-equipment-machinery/"
+              "url": "https://jcgm.bipm.org/vim/en/2.14.html"
+            },
+            {
+              "title": {
+                "en": "JCGM VIM 2.15 — Measurement precision",
+                "ro": "JCGM VIM 2.15 — Precizia măsurării"
+              },
+              "url": "https://jcgm.bipm.org/vim/en/2.15.html"
+            },
+            {
+              "title": {
+                "en": "JCGM VIM 2.20 — Repeatability conditions",
+                "ro": "JCGM VIM 2.20 — Condiții de repetabilitate"
+              },
+              "url": "https://jcgm.bipm.org/vim/en/2.20.html"
+            },
+            {
+              "title": {
+                "en": "JCGM VIM 2.21 — Measurement repeatability",
+                "ro": "JCGM VIM 2.21 — Repetabilitatea măsurării"
+              },
+              "url": "https://jcgm.bipm.org/vim/en/2.21.html"
+            },
+            {
+              "title": {
+                "en": "Sandvik Coromant — Milling application guide",
+                "ro": "Sandvik Coromant — Ghid de frezare"
+              },
+              "url": "https://www.sandvik.coromant.com/en-gb/milling-appl-guide"
+            },
+            {
+              "title": {
+                "en": "Sandvik Coromant — External turning",
+                "ro": "Sandvik Coromant — Strunjire exterioară"
+              },
+              "url": "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/external-turning"
+            },
+            {
+              "title": {
+                "en": "Haas Mill — Basic programming",
+                "ro": "Haas Mill — Programare de bază"
+              },
+              "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---basic-programming.html"
+            },
+            {
+              "title": {
+                "en": "LinuxCNC — CNC machine overview",
+                "ro": "LinuxCNC — Prezentare mașină CNC"
+              },
+              "url": "https://www.linuxcnc.org/docs/html/gcode/machining-center.html"
+            },
+            {
+              "title": {
+                "en": "Skills England — Machining technician, ST1305 v1.5",
+                "ro": "Skills England — Tehnician în prelucrări mecanice, ST1305 v1.5"
+              },
+              "url": "https://skillsengland.education.gov.uk/apprenticeship-standards/st1305-v1-5?view=standard"
+            },
+            {
+              "title": {
+                "en": "HSE — PUWER overview",
+                "ro": "HSE — Prezentare PUWER"
+              },
+              "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm"
+            },
+            {
+              "title": {
+                "en": "HSE — Training and competence",
+                "ro": "HSE — Instruire și competență"
+              },
+              "url": "https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm"
             }
           ],
           "contentStandard": "5.2",
@@ -1575,6 +1645,11 @@
               "en": "Explain the core relationships without notes, solve a new scenario and identify safety boundaries. Revision does not replace the recorded assessment.",
               "ro": "Explică relațiile fundamentale fără notițe, rezolvă un scenariu nou și identifică limitele de siguranță. Recapitularea nu înlocuiește evaluarea înregistrată."
             }
+          },
+          "referenceValidation": {
+            "status": "documentary-reviewed",
+            "date": "2026-12-20",
+            "scope": "v6.2.1 introductory lesson source review"
           }
         },
         {
@@ -1948,7 +2023,7 @@
               "repeatedPractice": true
             }
           ],
-          "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
+          "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; external reference review recorded in TECHNICAL_VALIDATION.md.",
           "objectives": [
             {
               "en": "Describe the manufacturing workflow and documentation.",
@@ -2047,17 +2122,52 @@
           "references": [
             {
               "title": {
-                "en": "Haas online operator manuals",
-                "ro": "Manuale online Haas"
+                "en": "Skills England — Machining technician, ST1305 v1.5",
+                "ro": "Skills England — Tehnician în prelucrări mecanice, ST1305 v1.5"
               },
-              "url": "https://www.haascnc.com/service/online-operator-s-manuals.html"
+              "url": "https://skillsengland.education.gov.uk/apprenticeship-standards/st1305-v1-5?view=standard"
             },
             {
               "title": {
-                "en": "HSE: work equipment and machinery",
-                "ro": "HSE: echipamente de muncă și mașini"
+                "en": "HSE — PUWER overview",
+                "ro": "HSE — Prezentare PUWER"
               },
-              "url": "https://www.hse.gov.uk/work-equipment-machinery/"
+              "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm"
+            },
+            {
+              "title": {
+                "en": "Haas Mill — Part setup",
+                "ro": "Haas Mill — Reglajul piesei"
+              },
+              "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---part-setup.html"
+            },
+            {
+              "title": {
+                "en": "Autodesk Fusion — Milling workflow",
+                "ro": "Autodesk Fusion — Fluxul de frezare"
+              },
+              "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-OVERVIEW-MILLING-WORKFLOW.htm"
+            },
+            {
+              "title": {
+                "en": "Autodesk Fusion — Post processing",
+                "ro": "Autodesk Fusion — Postprocesare"
+              },
+              "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-POST-PROCESSING-OVERVIEW.htm"
+            },
+            {
+              "title": {
+                "en": "IAQG — 9102 First Article Inspection Requirement",
+                "ro": "IAQG — Cerințe 9102 pentru inspecția formală FAI"
+              },
+              "url": "https://iaqg.org/standard/9102-first-article-inspection-requirement/"
+            },
+            {
+              "title": {
+                "en": "ILAC G8:09/2019 — Decision rules and statements of conformity (official index)",
+                "ro": "ILAC G8:09/2019 — Reguli de decizie și declarații de conformitate (index oficial)"
+              },
+              "url": "https://ilac.org/publications-and-resources/ilac-guidance-series/"
             }
           ],
           "contentStandard": "5.2",
@@ -2617,6 +2727,11 @@
               "en": "Explain the core relationships without notes, solve a new scenario and identify safety boundaries. Revision does not replace the recorded assessment.",
               "ro": "Explică relațiile fundamentale fără notițe, rezolvă un scenariu nou și identifică limitele de siguranță. Recapitularea nu înlocuiește evaluarea înregistrată."
             }
+          },
+          "referenceValidation": {
+            "status": "documentary-reviewed",
+            "date": "2026-12-20",
+            "scope": "v6.2.1 introductory lesson source review"
           }
         },
         {
@@ -3127,17 +3242,66 @@
           "references": [
             {
               "title": {
-                "en": "Haas operator manuals",
-                "ro": "Manuale operator Haas"
+                "en": "Politecnico di Milano (PoliMill) — Types of machining centres",
+                "ro": "Politecnico di Milano (PoliMill) — Tipuri de centre de prelucrare"
               },
-              "url": "https://www.haascnc.com/service/online-operator-s-manuals.html"
+              "url": "https://www.polimill.polimi.it/en/digital-machining/l1-001/"
             },
             {
               "title": {
-                "en": "HSE work equipment and machinery",
-                "ro": "HSE echipamente și mașini"
+                "en": "LinuxCNC — CNC machine overview",
+                "ro": "LinuxCNC — Prezentare mașină CNC"
               },
-              "url": "https://www.hse.gov.uk/work-equipment-machinery/"
+              "url": "https://www.linuxcnc.org/docs/html/gcode/machining-center.html"
+            },
+            {
+              "title": {
+                "en": "LinuxCNC — G7/G8 diameter and radius modes",
+                "ro": "LinuxCNC — G7/G8, modul diametru și rază"
+              },
+              "url": "https://www.linuxcnc.org/docs/stable/html/gcode/g-code.html"
+            },
+            {
+              "title": {
+                "en": "Haas Mill — Basic programming",
+                "ro": "Haas Mill — Programare de bază"
+              },
+              "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---basic-programming.html"
+            },
+            {
+              "title": {
+                "en": "Haas Mill — Part setup",
+                "ro": "Haas Mill — Reglajul piesei"
+              },
+              "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---part-setup.html"
+            },
+            {
+              "title": {
+                "en": "Haas Lathe — Part setup",
+                "ro": "Haas Lathe — Reglajul piesei"
+              },
+              "url": "https://haascnc.com/service/online-operator-s-manuals/lathe-operator-s-manual/lathe---part-setup.html"
+            },
+            {
+              "title": {
+                "en": "Sandvik Coromant — External turning",
+                "ro": "Sandvik Coromant — Strunjire exterioară"
+              },
+              "url": "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/external-turning"
+            },
+            {
+              "title": {
+                "en": "Sandvik Coromant — Boring",
+                "ro": "Sandvik Coromant — Alezare"
+              },
+              "url": "https://www.sandvik.coromant.com/en-gb/knowledge/boring"
+            },
+            {
+              "title": {
+                "en": "Autodesk — 3-axis versus 5-axis machining",
+                "ro": "Autodesk — Prelucrare pe trei versus cinci axe"
+              },
+              "url": "https://www.autodesk.com/products/fusion-360/blog/3-axis-vs-5-axis-machining/"
             }
           ],
           "simulations": [
@@ -4239,6 +4403,11 @@
               "en": "Explain the core relationships without notes, solve a new scenario and identify safety boundaries. Revision does not replace the recorded assessment.",
               "ro": "Explică relațiile fundamentale fără notițe, rezolvă un scenariu nou și identifică limitele de siguranță. Recapitularea nu înlocuiește evaluarea înregistrată."
             }
+          },
+          "referenceValidation": {
+            "status": "documentary-reviewed",
+            "date": "2026-12-20",
+            "scope": "v6.2.1 introductory lesson source review"
           }
         },
         {

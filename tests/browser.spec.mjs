@@ -220,7 +220,7 @@ test('AUD-001 boring feed stays axial after radial adjustment',async({page})=>{
 
 test('v6.2.1 technical terminology and X diameter-mode clarification in both languages',async({page})=>{
  await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');
- await expect(page.getByText('Accuracy, precision and repeatability',{exact:true}).first()).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Accuracy, precision and repeatability',exact:true})).toBeVisible();
  await page.locator('#ro').click();await expect(page.locator('.training-reading')).toContainText('Justețea');
  await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-02');
  await expect(page.locator('.training-reading')).toContainText('First Article Inspection (FAI)');
@@ -233,4 +233,22 @@ test('v6.2.1 technical terminology and X diameter-mode clarification in both lan
   await expect(question).toContainText(lang==='en'?'not lathe diameter mode':'nu în modul diametru');
   await expect(question).toContainText('+30 mm');
  }
+});
+
+test('AUD-005 reviewed technical sources are rendered bilingually only on audited lessons',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');
+ const data=await page.evaluate(()=>fetch('data/portfolio.json',{cache:'no-cache'}).then(r=>r.json()));
+ const intro=data.modules.find(m=>m.id==='intro');
+ for(const l of intro.lessons.slice(0,3)){
+  await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson='+l.id);
+  for(const lang of ['en','ro']){
+   await page.locator('#'+lang).click();
+   const article=page.locator('.training-reading');
+   await expect(article.getByRole('heading',{name:lang==='en'?'Technical references — documentary review':'Referințe tehnice — verificare documentară',exact:true})).toBeVisible();
+   await expect(article).toContainText(lang==='en'?'independent human and practical validation pending':'validarea umană independentă și practică rămân în așteptare');
+   for(const r of l.references)await expect(article.getByRole('link',{name:r.title[lang],exact:true})).toHaveAttribute('href',r.url);
+  }
+ }
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-04');
+ await expect(page.locator('.training-reading')).toContainText('verificarea independentă a surselor este în așteptare');
 });

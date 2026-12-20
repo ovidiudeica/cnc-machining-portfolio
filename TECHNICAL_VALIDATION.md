@@ -16,11 +16,11 @@ Scope: introduction lessons `intro-intro`, `intro-02`, `intro-03` in [portfolio.
 
 | ID | Priority | Finding | Acceptance criterion | Status |
 | --- | --- | --- | --- | --- |
-| AUD-001 | High | Hole Positioning side view has the tool to the right of stock, but its x coordinate is `275-z`: positive Z moves it toward the stock. | Explicit relative-tool convention: positive Z away from stock, negative Z toward stock; test both signs, zero, slider endpoints, and reset. Preserve already-correct HMC explorer. Clarify that all views are conceptual. | Implemented; QA pending |
+| AUD-001 | High | Hole Positioning side view has the tool to the right of stock, but its x coordinate is `275-z`: positive Z moves it toward the stock. | Explicit relative-tool convention: positive Z away from stock, negative Z toward stock; test both signs, zero, slider endpoints, and reset. Preserve already-correct HMC explorer. Clarify that all views are conceptual. | Stage 02 QA passed |
 | AUD-002 | Medium | Lesson 03 revision quiz question 9 does not distinguish change in X coordinate from physical radial movement in diameter mode. | Specify Cartesian linear coordinate (not diameter-mode X) in both languages; retain stable question ID and correct index; explain 30 mm coordinate change vs 15 mm radial travel in diameter mode. | Implemented; QA pending |
 | AUD-003 | Medium | Inconsistent accuracy/precision and offset/origin terminology in Romanian; “coaxial” versus “parallel to spindle” may be confused. | Align EN/RO text with VIM measurement concepts; distinguish datum, work zero, work offset and tool offset; clarify hole orientation and typical machine conventions. Keep original assessment records. | Implemented; QA pending |
 | AUD-004 | Medium | Some review prompts imply only one permissible machine/process for shafts with flats or complex impellers. | Specify typical candidate, not exclusive solution. Clarify geometry, fixture, equipment and process constraints. Explain routine first-off versus formal FAI where relevant, without assuming a universal release procedure. | Implemented; QA pending |
-| AUD-005 | Medium | Existing reference links are broad; traceability to specific chapters is incomplete. | Add verified, relevant, public technical links to each lesson and source-to-claim mapping; mark scope and manufacturer/controller-specific limits. | Open |
+| AUD-005 | Medium | Existing reference links are broad; traceability to specific chapters is incomplete. | Add verified, relevant, public technical links to each lesson and source-to-claim mapping; mark scope and manufacturer/controller-specific limits. | Sources reviewed; UI QA pending |
 
 ### Documentary reference register
 
@@ -64,3 +64,36 @@ Stage 01 archives the findings; it does not implement or close the corrective ac
 - AUD-004: typical rather than exclusive process routes for impellers and shafts with flats; added planning constraints, routine first-off versus formal FAI, and numerical tolerance interval versus formal conformity decision.
 - Kept all changes to the first three lesson objects; compared the full curriculum with the baseline after masking these objects. Verified all original assessment/attempt records, stable quiz IDs and indices, review IDs and repeated-practice links; lesson 04 and all other data unchanged. Added integrity and bilingual browser regressions.
 - Source basis: JCGM VIM 2.13–2.15 and 2.21; Haas Mill Part Setup/Control Display; LinuxCNC diameter/radius modes; IAQG 9102 overview. Full chapter-level reference verification remains stage 04. No human engineering sign-off or practical qualification implied.
+
+## Stage 04 — Technical reference validation
+
+Verified public web pages/search extracts on 2026-12-20; chapter/article URLs are included in each audited lesson (12 + 7 + 9 = 28 lesson-reference entries; 22 distinct sources). The following traceability matrix records the supported claim and source boundary. The full proprietary standards, actual machine behaviour and independent human sign-off were not assessed. ILAC G8 was checked via its official description, not the full PDF. Links are external and may change. Automated tests validate link metadata and display, not remote availability or technical correctness.
+
+| Source | Claim / scope |
+| --- | --- |
+| [JCGM VIM 2.13 — Measurement accuracy](https://jcgm.bipm.org/vim/en/2.13.html) | L01: measurement accuracy; distinction from precision and trueness. |
+| [JCGM VIM 2.14 — Measurement trueness](https://jcgm.bipm.org/vim/en/2.14.html) | L01: agreement of long-run mean with a reference value. |
+| [JCGM VIM 2.15 — Measurement precision](https://jcgm.bipm.org/vim/en/2.15.html) | L01: agreement under specified conditions. |
+| [JCGM VIM 2.21 — Measurement repeatability](https://jcgm.bipm.org/vim/en/2.21.html) | L01: repeatability as precision under repeatability conditions. |
+| [JCGM VIM 2.20 — Repeatability conditions](https://jcgm.bipm.org/vim/en/2.20.html) | L01: measurement conditions and short time interval. |
+| [HSE — PUWER overview](https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm) | L01/L02: safe work equipment, training and guarding; UK guidance. |
+| [HSE — Training and competence](https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm) | L01: adequate training and supervision; no operational authorisation. |
+| [Skills England — Machining technician, ST1305 v1.5](https://skillsengland.education.gov.uk/apprenticeship-standards/st1305-v1-5?view=standard) | L01/L02: occupational duties, setup, quality, documentation and safety; not proof of qualification. |
+| [Sandvik Coromant — Milling application guide](https://www.sandvik.coromant.com/en-gb/milling-appl-guide) | L01: rotary-tool milling versus turning; application-specific guidance. |
+| [Sandvik Coromant — External turning](https://www.sandvik.coromant.com/en-us/knowledge/general-turning/external-turning) | L01/L03: longitudinal turning and radial facing; tooling examples not universal settings. |
+| [Sandvik Coromant — Boring](https://www.sandvik.coromant.com/en-gb/knowledge/boring) | L03: internal-hole machining and process selection constraints. |
+| [Haas Mill — Basic programming](https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---basic-programming.html) | L01/L03: programmed motion, work/tool offsets, auxiliary functions; Haas examples only. |
+| [Haas Mill — Part setup](https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---part-setup.html) | L02/L03: part zero and tool offsets; Haas-specific procedure, not authorisation. |
+| [Haas Lathe — Part setup](https://haascnc.com/service/online-operator-s-manuals/lathe-operator-s-manual/lathe---part-setup.html) | L03: tool geometry and work offsets; controller-specific. |
+| [LinuxCNC — CNC machine overview](https://www.linuxcnc.org/docs/html/gcode/machining-center.html) | L01/L03: relative tool coordinates, Cartesian axes and rotary conventions; implementation-specific. |
+| [LinuxCNC — G7/G8 diameter and radius modes](https://www.linuxcnc.org/docs/stable/html/gcode/g-code.html) | L03: coordinate change versus physical radial motion; G7/G8 are LinuxCNC examples. |
+| [Politecnico di Milano (PoliMill) — Types of machining centres](https://www.polimill.polimi.it/en/digital-machining/l1-001/) | L03: typical VMC/HMC and multiaxis configurations; actual kinematics depend on machine. |
+| [Autodesk — 3-axis versus 5-axis machining](https://www.autodesk.com/products/fusion-360/blog/3-axis-vs-5-axis-machining/) | L03: indexed 3+2 versus simultaneous motion; geometry/access-dependent choices. |
+| [Autodesk Fusion — Milling workflow](https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-OVERVIEW-MILLING-WORKFLOW.htm) | L02: setup, toolpaths, simulation and NC output; software-specific example. |
+| [Autodesk Fusion — Post processing](https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-POST-PROCESSING-OVERVIEW.htm) | L02: postprocessing converts CAM operations into machine-readable NC code. |
+| [IAQG — 9102 First Article Inspection Requirement](https://iaqg.org/standard/9102-first-article-inspection-requirement/) | L02: official public scope/overview of standardised FAI, especially aerospace; not a full standard audit. |
+| [ILAC G8:09/2019 — Decision rules and statements of conformity (official index)](https://ilac.org/publications-and-resources/ilac-guidance-series/) | L02: official G8 description for laboratories and decision rules; not a universal shop-floor procedure or a review of the full PDF. |
+
+- Replaced broad references with the targeted references above and added date/status only to the three audited lessons. The renderer distinguishes completed AI-assisted documentary review from pending human and practical validation; future lessons retain the pending label. Updated training.js cache identifier.
+- Stage 03 integrity QA passed (50633793821); Browser QA 50633793872 had 21 passes and one failed assertion targeting the hidden contents link. Corrected to select the visible section heading. No regression assertion removed. Stage 02 Browser QA 50633449380 and integrity 50633449384 passed. Stage 03/04 closure remains conditional on the next full run.
+- Preserved all lesson content except reference metadata and the stale reference-pending suffix of studyVersion; historical assessment data, stable IDs, lesson 04 and all other curriculum data unchanged. Added offline metadata and bilingual rendered-link tests.
