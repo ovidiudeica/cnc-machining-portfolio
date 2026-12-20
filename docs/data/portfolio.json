@@ -783,6 +783,26 @@
           "studySections": [
             {
               "title": {
+                "en": "Core idea: input, transformation, output",
+                "ro": "Ideea centrală: intrare, transformare, ieșire"
+              },
+              "body": {
+                "en": "Input: stock, drawing and approved instructions. Transformation: controlled relative motion removes material. Output: a component whose conformity must be checked. CNC controls motion; it does not guarantee conformity.",
+                "ro": "Intrare: semifabricat, desen și instrucțiuni aprobate. Transformare: mișcarea relativă controlată îndepărtează material. Ieșire: o piesă a cărei conformitate trebuie verificată. CNC controlează mișcarea, nu garantează conformitatea."
+              }
+            },
+            {
+              "title": {
+                "en": "Why repeatability differs from accuracy",
+                "ro": "De ce repetabilitatea diferă de precizie"
+              },
+              "body": {
+                "en": "Repeated parts may have similar dimensions yet all differ from the target. Repeatability concerns variation between repetitions; accuracy concerns closeness to the target. Inspect against requirements.",
+                "ro": "Piesele repetate pot avea dimensiuni similare, dar toate diferite de țintă. Repetabilitatea privește variația între repetări; exactitatea privește apropierea de țintă. Verifică cerințele."
+              }
+            },
+            {
+              "title": {
                 "en": "Definition and objectives",
                 "ro": "Definiție și obiective"
               },
@@ -933,6 +953,14 @@
             {
               "en": "Repeatability",
               "ro": "Repetabilitate"
+            },
+            {
+              "en": "Workholding",
+              "ro": "Fixarea piesei"
+            },
+            {
+              "en": "Tool Wear",
+              "ro": "Uzura sculei"
             }
           ],
           "reviewQuestions": [
@@ -995,6 +1023,26 @@
                 "en": "No; multiple factors matter.",
                 "ro": "Nu; depinde de mai mulți factori."
               }
+            },
+            {
+              "question": {
+                "en": "Three parts measure 20.10 mm against a target of 20.00 mm. Does repeatability establish accuracy?",
+                "ro": "Trei piese măsoară 20,10 mm față de ținta de 20,00 mm. Repetabilitatea dovedește exactitatea?"
+              },
+              "answer": {
+                "en": "No. Similar readings can share a systematic deviation.",
+                "ro": "Nu. Valorile similare pot avea aceeași abatere sistematică."
+              }
+            },
+            {
+              "question": {
+                "en": "Explain the difference between a controller and a cutting tool.",
+                "ro": "Explică diferența dintre sistemul de comandă și scula așchietoare."
+              },
+              "answer": {
+                "en": "The controller commands motion; the cutting tool physically removes material.",
+                "ro": "Comanda dirijează mișcarea; scula îndepărtează fizic materialul."
+              }
             }
           ],
           "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
@@ -1053,6 +1101,26 @@
               "answer": {
                 "en": "Follow the safe stop and reporting procedure; do not make unauthorised adjustments.",
                 "ro": "Respectă procedura de oprire sigură și raportare; nu efectua reglaje neautorizate."
+              }
+            },
+            {
+              "question": {
+                "en": "Three parts measure 20.10 mm against a target of 20.00 mm. Does repeatability establish accuracy?",
+                "ro": "Trei piese măsoară 20,10 mm față de ținta de 20,00 mm. Repetabilitatea dovedește exactitatea?"
+              },
+              "answer": {
+                "en": "No. Similar readings can share a systematic deviation.",
+                "ro": "Nu. Valorile similare pot avea aceeași abatere sistematică."
+              }
+            },
+            {
+              "question": {
+                "en": "Explain the difference between a controller and a cutting tool.",
+                "ro": "Explică diferența dintre sistemul de comandă și scula așchietoare."
+              },
+              "answer": {
+                "en": "The controller commands motion; the cutting tool physically removes material.",
+                "ro": "Comanda dirijează mișcarea; scula îndepărtează fizic materialul."
               }
             }
           ],
@@ -1276,7 +1344,7 @@
             "component-3d"
           ],
           "adaptive": {
-            "version": "6.0-draft",
+            "version": "6.0-draft4",
             "context": {
               "en": "A drawing specifies a metal component. CNC machining converts stock into the required geometry through controlled relative tool and workpiece motion.",
               "ro": "Un desen specifică o componentă metalică. Prelucrarea CNC transformă semifabricatul în geometria cerută prin mișcarea relativă controlată a sculei și piesei."
@@ -1341,54 +1409,68 @@
               {
                 "topic": 0,
                 "title": {
+                  "en": "Core idea: input, transformation, output",
+                  "ro": "Ideea centrală: intrare, transformare, ieșire"
+                }
+              },
+              {
+                "topic": 1,
+                "title": {
+                  "en": "Why repeatability differs from accuracy",
+                  "ro": "De ce repetabilitatea diferă de precizie"
+                }
+              },
+              {
+                "topic": 2,
+                "title": {
                   "en": "Definition and objectives",
                   "ro": "Definiție și obiective"
                 }
               },
               {
-                "topic": 1,
+                "topic": 3,
                 "title": {
                   "en": "Conventional versus CNC machining",
                   "ro": "Prelucrare convențională versus CNC"
                 }
               },
               {
-                "topic": 2,
+                "topic": 4,
                 "title": {
                   "en": "Manufacturing principle",
                   "ro": "Principiul fabricației"
                 }
               },
               {
-                "topic": 3,
+                "topic": 5,
                 "title": {
                   "en": "Milling and turning",
                   "ro": "Frezare și strunjire"
                 }
               },
               {
-                "topic": 4,
+                "topic": 6,
                 "title": {
                   "en": "Professional roles",
                   "ro": "Roluri profesionale"
                 }
               },
               {
-                "topic": 5,
+                "topic": 7,
                 "title": {
                   "en": "Transferable industrial experience",
                   "ro": "Experiență industrială transferabilă"
                 }
               },
               {
-                "topic": 6,
+                "topic": 8,
                 "title": {
                   "en": "Machine control and feedback",
                   "ro": "Comandă și reacție de poziție"
                 }
               },
               {
-                "topic": 7,
+                "topic": 9,
                 "title": {
                   "en": "Operator boundaries",
                   "ro": "Limitele responsabilității operatorului"
@@ -1396,6 +1478,22 @@
               }
             ],
             "recall": [
+              {
+                "en": "Workpiece",
+                "ro": "Piesă de prelucrat"
+              },
+              {
+                "en": "Cutting Tool",
+                "ro": "Sculă așchietoare"
+              },
+              {
+                "en": "Workholding",
+                "ro": "Fixarea piesei"
+              },
+              {
+                "en": "Tool Wear",
+                "ro": "Uzura sculei"
+              },
               {
                 "en": "Computer Numerical Control",
                 "ro": "Comandă numerică computerizată"
@@ -1417,21 +1515,39 @@
                 "ro": "Strunjire"
               },
               {
-                "en": "Workpiece",
-                "ro": "Piesă de prelucrat"
-              },
-              {
                 "en": "Raw Material",
                 "ro": "Materie primă"
-              },
-              {
-                "en": "Cutting Tool",
-                "ro": "Sculă așchietoare"
               }
             ],
             "synthesis": {
               "en": "Build your own concept map: identify three key concepts and explain two relationships in your own words.",
               "ro": "Construiește propria hartă conceptuală: identifică trei concepte și explică două relații cu propriile cuvinte."
+            },
+            "termBreakdown": [
+              {
+                "en": "Workpiece",
+                "ro": "Piesă de prelucrat",
+                "parts": "work + piece"
+              },
+              {
+                "en": "Cutting Tool",
+                "ro": "Sculă așchietoare",
+                "parts": "cutting + tool"
+              },
+              {
+                "en": "Workholding",
+                "ro": "Fixarea piesei",
+                "parts": "work + holding"
+              },
+              {
+                "en": "Tool Wear",
+                "ro": "Uzura sculei",
+                "parts": "tool + wear"
+              }
+            ],
+            "mastery": {
+              "en": "Explain the core relationships without notes, solve a new scenario and identify safety boundaries. Revision does not replace the recorded assessment.",
+              "ro": "Explică relațiile fundamentale fără notițe, rezolvă un scenariu nou și identifică limitele de siguranță. Recapitularea nu înlocuiește evaluarea înregistrată."
             }
           }
         },
@@ -1454,6 +1570,26 @@
             "mode": "Theory only"
           },
           "studySections": [
+            {
+              "title": {
+                "en": "Information flow and quality gates",
+                "ro": "Fluxul informațional și punctele de control"
+              },
+              "body": {
+                "en": "For each stage identify input, action, output and release condition. A drawing feeds planning; planning feeds approved setup; inspection feeds a release or escalation decision. A failed check interrupts normal release.",
+                "ro": "Pentru fiecare etapă identifică intrarea, acțiunea, ieșirea și condiția de eliberare. Desenul alimentează planificarea; planificarea alimentează reglajul aprobat; inspecția conduce la eliberare sau escaladare. O verificare nereușită întrerupe eliberarea normală."
+              }
+            },
+            {
+              "title": {
+                "en": "Tolerance calculation method",
+                "ro": "Metoda de calcul a toleranței"
+              },
+              "body": {
+                "en": "For a symmetric tolerance: L = N − t; U = N + t. N is nominal size, t is permitted deviation magnitude, L and U are lower and upper limits, all in mm. Compare measured value M with both limits. Real acceptance follows the inspection decision rule.",
+                "ro": "Pentru toleranță simetrică: L = N − t; U = N + t. N este dimensiunea nominală, t mărimea abaterii admise, L și U limitele inferioară și superioară, toate în mm. Compară valoarea măsurată M cu ambele limite. Acceptarea reală urmează regula de decizie a inspecției."
+              }
+            },
             {
               "title": {
                 "en": "Manufacturing workflow",
@@ -1738,6 +1874,26 @@
                 "en": "Request clarification and correct documentation",
                 "ro": "Solicită clarificare și documentație corectă"
               }
+            },
+            {
+              "question": {
+                "en": "Nominal 40.00 ±0.03 mm; measured 39.96 mm. Organise the data, calculate limits and state the decision.",
+                "ro": "Nominal 40,00 ±0,03 mm; măsurat 39,96 mm. Organizează datele, calculează limitele și precizează decizia."
+              },
+              "answer": {
+                "en": "Limits 39.97–40.03 mm; 0.01 mm below lower limit. Follow nonconformity procedure.",
+                "ro": "Limite 39,97–40,03 mm; cu 0,01 mm sub limita inferioară. Urmează procedura de neconformitate."
+              }
+            },
+            {
+              "question": {
+                "en": "A batch label disagrees with the job card. Can a correct diameter resolve the discrepancy?",
+                "ro": "Eticheta lotului diferă de fișa de lucru. Un diametru corect rezolvă discrepanța?"
+              },
+              "answer": {
+                "en": "No. Identity and dimensional conformity are separate requirements; seek authorised clarification.",
+                "ro": "Nu. Identitatea și conformitatea dimensională sunt cerințe distincte; solicită clarificare autorizată."
+              }
             }
           ],
           "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
@@ -1800,6 +1956,26 @@
               "answer": {
                 "en": "Job card, material batch identification, drawing and program revisions, inspection records.",
                 "ro": "Fișa de lucru, identificarea lotului, reviziile desenului și programului, fișele de inspecție."
+              }
+            },
+            {
+              "question": {
+                "en": "Nominal 40.00 ±0.03 mm; measured 39.96 mm. Organise the data, calculate limits and state the decision.",
+                "ro": "Nominal 40,00 ±0,03 mm; măsurat 39,96 mm. Organizează datele, calculează limitele și precizează decizia."
+              },
+              "answer": {
+                "en": "Limits 39.97–40.03 mm; 0.01 mm below lower limit. Follow nonconformity procedure.",
+                "ro": "Limite 39,97–40,03 mm; cu 0,01 mm sub limita inferioară. Urmează procedura de neconformitate."
+              }
+            },
+            {
+              "question": {
+                "en": "A batch label disagrees with the job card. Can a correct diameter resolve the discrepancy?",
+                "ro": "Eticheta lotului diferă de fișa de lucru. Un diametru corect rezolvă discrepanța?"
+              },
+              "answer": {
+                "en": "No. Identity and dimensional conformity are separate requirements; seek authorised clarification.",
+                "ro": "Nu. Identitatea și conformitatea dimensională sunt cerințe distincte; solicită clarificare autorizată."
               }
             }
           ],
@@ -2155,7 +2331,7 @@
             "workflow-explorer"
           ],
           "adaptive": {
-            "version": "6.0-draft",
+            "version": "6.0-draft4",
             "context": {
               "en": "A batch must meet the current drawing revision and remain traceable from stock to dispatch.",
               "ro": "Un lot trebuie să respecte revizia curentă a desenului și să rămână trasabil de la semifabricat la expediere."
@@ -2234,61 +2410,75 @@
               {
                 "topic": 0,
                 "title": {
+                  "en": "Information flow and quality gates",
+                  "ro": "Fluxul informațional și punctele de control"
+                }
+              },
+              {
+                "topic": 1,
+                "title": {
+                  "en": "Tolerance calculation method",
+                  "ro": "Metoda de calcul a toleranței"
+                }
+              },
+              {
+                "topic": 2,
+                "title": {
                   "en": "Manufacturing workflow",
                   "ro": "Fluxul tehnologic"
                 }
               },
               {
-                "topic": 1,
+                "topic": 3,
                 "title": {
                   "en": "Planning and preparation",
                   "ro": "Planificare și pregătire"
                 }
               },
               {
-                "topic": 2,
+                "topic": 4,
                 "title": {
                   "en": "Production and inspection",
                   "ro": "Producție și inspecție"
                 }
               },
               {
-                "topic": 3,
+                "topic": 5,
                 "title": {
                   "en": "Worked example: flange",
                   "ro": "Exemplu aplicat: flanșă"
                 }
               },
               {
-                "topic": 4,
+                "topic": 6,
                 "title": {
                   "en": "CAD, CAM and CNC",
                   "ro": "CAD, CAM și CNC"
                 }
               },
               {
-                "topic": 5,
+                "topic": 7,
                 "title": {
                   "en": "Production documentation",
                   "ro": "Documentație de producție"
                 }
               },
               {
-                "topic": 6,
+                "topic": 8,
                 "title": {
                   "en": "Nonconformity and traceability",
                   "ro": "Neconformitate și trasabilitate"
                 }
               },
               {
-                "topic": 7,
+                "topic": 9,
                 "title": {
                   "en": "Quality gates and disposition",
                   "ro": "Puncte de control și decizii"
                 }
               },
               {
-                "topic": 8,
+                "topic": 10,
                 "title": {
                   "en": "Revision and batch control",
                   "ro": "Controlul reviziilor și loturilor"
@@ -2296,6 +2486,22 @@
               }
             ],
             "recall": [
+              {
+                "en": "First-off Inspection",
+                "ro": "Inspecția primei piese"
+              },
+              {
+                "en": "Drawing Revision",
+                "ro": "Revizia desenului"
+              },
+              {
+                "en": "Nonconforming Part",
+                "ro": "Piesă neconformă"
+              },
+              {
+                "en": "Traceability",
+                "ro": "Trasabilitate"
+              },
               {
                 "en": "Manufacturing Workflow",
                 "ro": "Flux tehnologic de fabricație"
@@ -2332,6 +2538,32 @@
             "synthesis": {
               "en": "Build your own concept map: identify three key concepts and explain two relationships in your own words.",
               "ro": "Construiește propria hartă conceptuală: identifică trei concepte și explică două relații cu propriile cuvinte."
+            },
+            "termBreakdown": [
+              {
+                "en": "First-off Inspection",
+                "ro": "Inspecția primei piese",
+                "parts": "first-off + inspection"
+              },
+              {
+                "en": "Drawing Revision",
+                "ro": "Revizia desenului",
+                "parts": "drawing + revision"
+              },
+              {
+                "en": "Nonconforming Part",
+                "ro": "Piesă neconformă",
+                "parts": "non + conforming + part"
+              },
+              {
+                "en": "Traceability",
+                "ro": "Trasabilitate",
+                "parts": "trace + ability"
+              }
+            ],
+            "mastery": {
+              "en": "Explain the core relationships without notes, solve a new scenario and identify safety boundaries. Revision does not replace the recorded assessment.",
+              "ro": "Explică relațiile fundamentale fără notițe, rezolvă un scenariu nou și identifică limitele de siguranță. Recapitularea nu înlocuiește evaluarea înregistrată."
             }
           }
         },
@@ -2373,6 +2605,36 @@
             }
           ],
           "studySections": [
+            {
+              "title": {
+                "en": "Identify the spindle before the axes",
+                "ro": "Identifică arborele înaintea axelor"
+              },
+              "body": {
+                "en": "For conventional mills identify Z parallel to the main spindle first. VMC: Z vertical. HMC: Z horizontal and typically Y vertical. For a basic lathe Z is axial and X radial. Identify relative tool motion rather than screen direction.",
+                "ro": "La frezele convenționale identifică întâi Z paralelă cu arborele principal. VMC: Z verticală. HMC: Z orizontală și uzual Y verticală. La strungul de bază Z este axială și X radială. Identifică mișcarea relativă a sculei, nu direcția pe ecran."
+              }
+            },
+            {
+              "title": {
+                "en": "Turning operations: surface and motion",
+                "ro": "Operații de strunjire: suprafață și mișcare"
+              },
+              "body": {
+                "en": "Facing produces an end face with predominantly radial X feed. External cylindrical turning produces an outer cylinder with longitudinal Z feed; boring enlarges an existing internal hole with X setting radial position and Z providing longitudinal feed. These are simplified straight operations.",
+                "ro": "Planarea produce o față frontală cu avans predominant radial X. Strunjirea cilindrică exterioară produce un cilindru exterior cu avans longitudinal Z; alezarea mărește o gaură existentă, X stabilind poziția radială și Z avansul longitudinal. Sunt operații rectilinii simplificate."
+              }
+            },
+            {
+              "title": {
+                "en": "Radius versus diameter",
+                "ro": "Rază versus diametru"
+              },
+              "body": {
+                "en": "D = 2r, where D is diameter and r is radius in mm. Signed radial change Δr = (D₂ − D₁)/2. For an outside diameter reduction the change is negative; the radial removal magnitude is its absolute value. Controller X conventions must be checked.",
+                "ro": "D = 2r, unde D este diametrul și r raza în mm. Variația radială cu semn Δr = (D₂ − D₁)/2. La reducerea diametrului exterior variația este negativă; grosimea radială îndepărtată este valoarea absolută. Convenția X a comenzii trebuie verificată."
+              }
+            },
             {
               "title": {
                 "en": "Machine types",
@@ -2606,6 +2868,26 @@
             {
               "en": "Radius",
               "ro": "Rază"
+            },
+            {
+              "en": "External Turning",
+              "ro": "Strunjire exterioară"
+            },
+            {
+              "en": "Facing",
+              "ro": "Planare frontală"
+            },
+            {
+              "en": "Boring",
+              "ro": "Alezare"
+            },
+            {
+              "en": "Runout",
+              "ro": "Bătaie"
+            },
+            {
+              "en": "Clearance",
+              "ro": "Spațiu liber / joc"
             }
           ],
           "exercises": [
@@ -2737,6 +3019,36 @@
               "answer": {
                 "en": "Yes, depending on machine kinematics.",
                 "ro": "Da, în funcție de cinematica mașinii."
+              }
+            },
+            {
+              "question": {
+                "en": "On a conventional HMC two holes differ only in height. Which axis changes? Which axis controls depth?",
+                "ro": "La un HMC convențional două găuri diferă doar ca înălțime. Ce axă se schimbă? Ce axă controlează adâncimea?"
+              },
+              "answer": {
+                "en": "Y changes height; Z controls axial depth.",
+                "ro": "Y modifică înălțimea; Z controlează adâncimea axială."
+              }
+            },
+            {
+              "question": {
+                "en": "A shaft changes from 54 to 42 mm diameter. Calculate signed radial change and removal magnitude.",
+                "ro": "Un arbore trece de la diametrul 54 la 42 mm. Calculează variația radială cu semn și grosimea îndepărtată."
+              },
+              "answer": {
+                "en": "Δr = −6 mm; removal magnitude 6 mm.",
+                "ro": "Δr = −6 mm; grosimea îndepărtată 6 mm."
+              }
+            },
+            {
+              "question": {
+                "en": "Explain why spindle rotation alone does not prove a controlled C axis.",
+                "ro": "Explică de ce rotația arborelui nu dovedește existența unei axe C controlate."
+              },
+              "answer": {
+                "en": "A controlled rotary positioning axis requires controlled angular positioning or interpolation, not merely spindle speed.",
+                "ro": "O axă rotativă de poziționare necesită poziționare unghiulară controlată sau interpolare, nu doar turație."
               }
             }
           ],
@@ -3357,6 +3669,36 @@
                 "en": "Rotary / Rotativă",
                 "ro": "Rotary / Rotativă"
               }
+            },
+            {
+              "question": {
+                "en": "On a conventional HMC two holes differ only in height. Which axis changes? Which axis controls depth?",
+                "ro": "La un HMC convențional două găuri diferă doar ca înălțime. Ce axă se schimbă? Ce axă controlează adâncimea?"
+              },
+              "answer": {
+                "en": "Y changes height; Z controls axial depth.",
+                "ro": "Y modifică înălțimea; Z controlează adâncimea axială."
+              }
+            },
+            {
+              "question": {
+                "en": "A shaft changes from 54 to 42 mm diameter. Calculate signed radial change and removal magnitude.",
+                "ro": "Un arbore trece de la diametrul 54 la 42 mm. Calculează variația radială cu semn și grosimea îndepărtată."
+              },
+              "answer": {
+                "en": "Δr = −6 mm; removal magnitude 6 mm.",
+                "ro": "Δr = −6 mm; grosimea îndepărtată 6 mm."
+              }
+            },
+            {
+              "question": {
+                "en": "Explain why spindle rotation alone does not prove a controlled C axis.",
+                "ro": "Explică de ce rotația arborelui nu dovedește existența unei axe C controlate."
+              },
+              "answer": {
+                "en": "A controlled rotary positioning axis requires controlled angular positioning or interpolation, not merely spindle speed.",
+                "ro": "O axă rotativă de poziționare necesită poziționare unghiulară controlată sau interpolare, nu doar turație."
+              }
             }
           ],
           "illustrations": [
@@ -3522,7 +3864,7 @@
           },
           "studyVersion": "Reconstructed remedial archive; not a verbatim transcript",
           "adaptive": {
-            "version": "6.0-draft",
+            "version": "6.0-draft4",
             "context": {
               "en": "Choose a machine and interpret its axes before planning a machining operation.",
               "ro": "Alege mașina și interpretează axele înainte de planificarea unei operații."
@@ -3601,75 +3943,96 @@
               {
                 "topic": 0,
                 "title": {
+                  "en": "Identify the spindle before the axes",
+                  "ro": "Identifică arborele înaintea axelor"
+                }
+              },
+              {
+                "topic": 1,
+                "title": {
+                  "en": "Turning operations: surface and motion",
+                  "ro": "Operații de strunjire: suprafață și mișcare"
+                }
+              },
+              {
+                "topic": 2,
+                "title": {
+                  "en": "Radius versus diameter",
+                  "ro": "Rază versus diametru"
+                }
+              },
+              {
+                "topic": 3,
+                "title": {
                   "en": "Machine types",
                   "ro": "Tipuri de mașini"
                 }
               },
               {
-                "topic": 1,
+                "topic": 4,
                 "title": {
                   "en": "Cartesian coordinates",
                   "ro": "Coordonate carteziene"
                 }
               },
               {
-                "topic": 2,
+                "topic": 5,
                 "title": {
                   "en": "Rotary axes",
                   "ro": "Axe rotative"
                 }
               },
               {
-                "topic": 3,
+                "topic": 6,
                 "title": {
                   "en": "Three, four and five axes",
                   "ro": "Trei, patru și cinci axe"
                 }
               },
               {
-                "topic": 4,
+                "topic": 7,
                 "title": {
                   "en": "Turning coordinates",
                   "ro": "Coordonate la strunjire"
                 }
               },
               {
-                "topic": 5,
+                "topic": 8,
                 "title": {
                   "en": "Machine and work coordinates",
                   "ro": "Coordonate mașină și piesă"
                 }
               },
               {
-                "topic": 6,
+                "topic": 9,
                 "title": {
                   "en": "Remedial training 1 — Machine axes and selection",
                   "ro": "Consolidare 1 — Axe și alegerea mașinii"
                 }
               },
               {
-                "topic": 7,
+                "topic": 10,
                 "title": {
                   "en": "Remedial training 2 — Intensive practice",
                   "ro": "Consolidare 2 — Exerciții intensive"
                 }
               },
               {
-                "topic": 8,
+                "topic": 11,
                 "title": {
                   "en": "Remedial training 3 — HMC",
                   "ro": "Consolidare 3 — HMC"
                 }
               },
               {
-                "topic": 9,
+                "topic": 12,
                 "title": {
                   "en": "Remedial training 4 — Linear and rotary axes, turning operations",
                   "ro": "Consolidare 4 — Axe liniare și rotative, operații de strunjire"
                 }
               },
               {
-                "topic": 10,
+                "topic": 13,
                 "title": {
                   "en": "Final remedial review",
                   "ro": "Recapitulare finală"
@@ -3677,6 +4040,26 @@
               }
             ],
             "recall": [
+              {
+                "en": "External Turning",
+                "ro": "Strunjire exterioară"
+              },
+              {
+                "en": "Facing",
+                "ro": "Planare frontală"
+              },
+              {
+                "en": "Boring",
+                "ro": "Alezare"
+              },
+              {
+                "en": "Runout",
+                "ro": "Bătaie"
+              },
+              {
+                "en": "Clearance",
+                "ro": "Spațiu liber / joc"
+              },
               {
                 "en": "Axis",
                 "ro": "Axă"
@@ -3713,6 +4096,37 @@
             "synthesis": {
               "en": "Build your own concept map: identify three key concepts and explain two relationships in your own words.",
               "ro": "Construiește propria hartă conceptuală: identifică trei concepte și explică două relații cu propriile cuvinte."
+            },
+            "termBreakdown": [
+              {
+                "en": "External Turning",
+                "ro": "Strunjire exterioară",
+                "parts": "external + turning"
+              },
+              {
+                "en": "Facing",
+                "ro": "Planare frontală",
+                "parts": "face + ing"
+              },
+              {
+                "en": "Boring",
+                "ro": "Alezare",
+                "parts": "boring"
+              },
+              {
+                "en": "Runout",
+                "ro": "Bătaie",
+                "parts": "runout"
+              },
+              {
+                "en": "Clearance",
+                "ro": "Spațiu liber / joc",
+                "parts": "clearance"
+              }
+            ],
+            "mastery": {
+              "en": "Explain the core relationships without notes, solve a new scenario and identify safety boundaries. Revision does not replace the recorded assessment.",
+              "ro": "Explică relațiile fundamentale fără notițe, rezolvă un scenariu nou și identifică limitele de siguranță. Recapitularea nu înlocuiește evaluarea înregistrată."
             }
           }
         },
