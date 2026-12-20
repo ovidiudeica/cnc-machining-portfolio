@@ -232,3 +232,19 @@ assert.throws(()=>incomplete.api.restore(replacement),e=>e.code==='rollback-inco
 assert.throws(()=>restored.api.validateBackup({...replacement,records:[['last',{id:'intro-03',url:'/\\evil.test/training.html?lesson=intro-03'}]]}));
 assert.throws(()=>restored.api.validateBackup({...replacement,records:[['intro-03:scroll',Infinity]]}));
 console.log('v6.2.3 complete backup, shared UTF-8 limit, corrupt/read/write failure, merge and rollback checks passed');
+
+ // v6.2.3 public landing metadata and canonical sitemap coverage.
+ const publicBaseUrl='https://ovidiudeica.github.io/cnc-machining-portfolio/';
+ const sitemapText=fs.readFileSync('docs/sitemap.xml','utf8'),sitemapUrls=[...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ assert.equal(sitemapUrls.length,publicPages.length);assert.equal(new Set(sitemapUrls).size,publicPages.length);
+ for(const page of publicPages){
+  const url=publicBaseUrl+(page==='index.html'?'':page),html=fs.readFileSync('docs/'+page,'utf8');
+  assert(sitemapUrls.includes(url),page+' missing sitemap URL');
+  assert(html.includes('<link rel="canonical" href="'+url+'">'),page+' canonical mismatch');
+  assert(/<title>[^<]+<\/title>/.test(html),page+' missing title');
+  assert(/<meta name="description" content="[^"]+">/.test(html),page+' missing description');
+  for(const property of ['og:title','og:description','og:url'])assert(html.includes('property="'+property+'"'),page+' missing '+property);
+ }
+ assert(fs.readFileSync('docs/robots.txt','utf8').includes('Sitemap: '+publicBaseUrl+'sitemap.xml'));
+ assert(fs.readFileSync('.github/workflows/browser-qa.yml','utf8').includes('sitemap.xml robots.txt'));
+ console.log('v6.2.3 canonical public landing routes, metadata, sitemap and published parity coverage passed');

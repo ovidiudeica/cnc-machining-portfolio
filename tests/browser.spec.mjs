@@ -555,3 +555,25 @@ test('v6.2.3 backup size limits and invalid restore do not change local records'
  await expect(backup.locator('[role=status]')).toContainText('oversized record');
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('cnc-study-v57:intro-02:notes')).length)).toBe(200001);
 });
+
+test('v6.2.3 public training metadata follows route, language and readiness',async({page})=>{
+ const canonical=page.locator('head link[rel=canonical]'),robots=page.locator('head meta[name=robots]'),desc=page.locator('head meta[name=description]');
+ const publicBase='https://ovidiudeica.github.io/cnc-machining-portfolio/';
+ await page.goto(base+'/training.html');await expect(page).toHaveTitle('CNC Professional Learning Platform | CNC Portfolio');await expect(canonical).toHaveAttribute('href',publicBase+'training.html');await expect(robots).toHaveAttribute('content','index,follow');
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03#topic-0');
+ await expect(page).toHaveTitle('Machine types and axes | CNC Portfolio');
+ await expect(canonical).toHaveAttribute('href',publicBase+'training.html?stage=STAGE-01&module=intro&lesson=intro-03');await expect(robots).toHaveAttribute('content','index,follow');await expect(desc).toHaveAttribute('content',/Completed — theory only/);
+ await page.locator('#ro').click();await expect(page).toHaveTitle('Tipuri de mașini și axe | CNC Portfolio');await expect(desc).toHaveAttribute('content',/Finalizată — doar teorie/);
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-04');
+ await expect(page).toHaveTitle('Planificarea procesului | CNC Portfolio');await expect(robots).toHaveAttribute('content','noindex,follow');await expect(page.locator('.lesson-readiness')).toContainText('lecția completă urmează');
+ await page.goto(base+'/training.html?stage=STAGE-01&module=operator-controls&lesson=operator-controls-01');
+ await expect(page.locator('h1')).toHaveText('Panou și moduri de operare');await expect(robots).toHaveAttribute('content','noindex,follow');
+ await page.goto(base+'/training.html?stage=invalid');await expect(page).toHaveTitle('Pagina nu există | CNC Portfolio');await expect(robots).toHaveAttribute('content','noindex,follow');await expect(canonical).not.toHaveAttribute('href',/.+/);
+});
+test('v6.2.3 next lesson readiness is transparent on home, dashboard and explorer',async({page})=>{
+ for(const route of ['index.html','dashboard.html','training.html']){
+  await page.goto(base+'/'+route);await expect(page.locator('.lesson-readiness').first()).toContainText('full lesson pending',{ignoreCase:true});
+  await page.locator('#ro').click();await expect(page.locator('.lesson-readiness').first()).toContainText('lecția completă urmează',{ignoreCase:true});
+  await page.locator('#en').click();
+ }
+});
