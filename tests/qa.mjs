@@ -78,3 +78,13 @@ assert.equal(s.restore(viewBackup),1);assert.equal(s.get('intro-03:view').sectio
 assert(s.backup().records.some(([k,v])=>k==='intro-03:view'&&v.mode==='focus'));
 for(const v of [{mode:'invalid',section:'topic-0'},{mode:'focus',section:'bad#id'},{mode:'focus',section:'topic-0',extra:true}])assert.throws(()=>s.validateBackup({...viewBackup,records:[['intro-03:view',v]]}));
 console.log('Lesson study view backup validation passed');
+
+const mixedBackup={format:'cnc-study-backup',schema:1,records:[...backup.records,...mistakeBackup.records,...viewBackup.records,['intro-03:history',[{date:'2020-01-01T12:00:00Z',score:4,max:10}]],['intro-03:v6:revision',[{date:'2020-01-01T12:00:00Z',correct:true,confidence:3}]]]};
+assert.equal(s.restore(mixedBackup),mixedBackup.records.length);
+for(const [k,v] of mixedBackup.records)assert.equal(JSON.stringify(s.get(k)),JSON.stringify(v));
+const exported=s.backup();s.validateBackup({...exported,records:exported.records.filter(([k])=>mixedBackup.records.some(([id])=>id===k))});
+assert.equal(dashboardWindow.CNCDashboard.summary(dashboardRows).score,26);
+assert.equal(dashboardWindow.CNCDashboard.summary(dashboardRows).max,26);
+assert.throws(()=>s.validateBackup({...mixedBackup,records:[...mixedBackup.records,['intro-03:view',{mode:'bogus',section:'overview'}]]}));
+for(const name of ['dashboard.html','dashboard.js'])assert(fs.readFileSync('.github/workflows/browser-qa.yml','utf8').includes(name));
+console.log('Mixed legacy/v6.2 backup and published asset coverage passed');
