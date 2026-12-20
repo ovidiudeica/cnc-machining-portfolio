@@ -89,3 +89,25 @@ body[data-section="fundamentals"] .module-index a{font-size:.875rem;min-height:4
 .explorer-next-label{color:var(--accent);font-weight:700}
 .training-explorer [aria-current="page"]{border-width:2px}
 @media(max-width:420px){.explorer-stage>summary,.explorer-module>summary{padding:8px 6px;grid-template-columns:14px minmax(0,1fr) auto}.explorer-body{padding-inline:6px}}
+
+/* v6.2.2 stage 06 — local learning search and visitor orientation. */
+.global-search-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:7px;color:var(--accent);background:var(--panel);font-size:.875rem;line-height:1.4;padding:6px 10px;overflow-wrap:anywhere}
+#navigation-drawer .global-search-trigger{width:100%;margin-top:8px}
+.training-explorer>.global-search-trigger{justify-self:start}
+.home-hero .global-search-trigger{margin-top:8px}
+.visitor-guide{margin-top:10px;font-size:.875rem;color:var(--muted)}
+.visitor-guide summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;color:var(--accent);font-weight:600}
+.visitor-guide p{margin:4px 0 8px}
+.global-search-dialog{width:min(92vw,680px);max-height:85dvh;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);overflow:auto;box-sizing:border-box}
+.global-search-dialog::backdrop{background:#000b}
+.global-search-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.global-search-head h2{font-size:1.2rem;margin:0}
+.global-search-close{min-height:44px;border-radius:6px}
+.global-search-dialog label{display:block;margin:12px 0 6px;color:var(--muted);font-size:.875rem}
+.global-search-dialog input{font:inherit;width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);padding:8px}
+.global-search-status{font-size:.875rem;color:var(--muted)}
+.global-search-results{list-style:none;margin:0;padding:0}
+.global-search-results li{border-top:1px solid var(--line)}
+.global-search-results a{display:block;min-height:44px;padding:10px 4px;font-weight:600;overflow-wrap:anywhere}
+.global-search-context{display:block;color:var(--muted);font-size:.75rem;font-weight:400}
+@media print{.global-search-dialog,.global-search-trigger,.visitor-guide{display:none!important}}

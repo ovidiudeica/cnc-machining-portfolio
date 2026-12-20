@@ -455,3 +455,34 @@ for(const width of [320,390,768,1440]){
   }finally{await page.close()}
  });
 }
+
+for(const width of [320,390,768,1440]){
+ test('v6.2.2 global search and visitor orientation '+width,async({browser},info)=>{
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  try{
+   await page.goto(base+'/index.html');
+   await page.locator('.visitor-guide summary').click();await expect(page.locator('.visitor-guide p')).toBeVisible();
+   const trigger=page.locator('.home-hero [data-global-search]'),dialog=page.locator('#global-search-dialog'),input=dialog.locator('input'),results=dialog.locator('.global-search-results a');
+   await trigger.click();await expect(dialog).toBeVisible();await expect(input).toBeFocused();
+   await input.fill('process planning');await expect(results.filter({hasText:'Process planning'}).first()).toHaveAttribute('href',/lesson=intro-04$/);
+   await input.fill('zzzz-no-such-topic-123');await expect(dialog.locator('[role=status]')).toContainText('No matching');
+   await input.fill('core idea input transformation output');const topic=results.filter({hasText:'Core idea: input, transformation, output'}).first();await expect(topic).toHaveAttribute('href',/lesson=intro-intro#topic-0$/);
+   await page.screenshot({path:info.outputPath('search-en-'+width+'.png')});
+   await topic.click();await expect(page.locator('#topic-0')).toBeVisible();
+   await expect(page).toHaveURL(/lesson=intro-intro#topic-0$/);
+   await page.locator('#ro').click();await page.locator('#menu-toggle').click();const menuSearch=page.locator('#navigation-drawer [data-global-search]');await menuSearch.click();
+   await expect(input).toBeFocused();await input.fill('planificarea procesului');await expect(results.filter({hasText:'Planificarea procesului'}).first()).toBeVisible();
+   await input.fill('tolerante');await expect(results.first()).toBeVisible();expect(await results.count()).toBeLessThanOrEqual(25);
+   await page.screenshot({path:info.outputPath('search-ro-'+width+'.png')});
+   await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(menuSearch).toBeFocused();
+   await page.keyboard.press('Escape');await expect(page.locator('#menu-toggle')).toBeFocused();
+   await page.goto(base+'/training.html');await expect(page.locator('.explorer-next a')).toHaveAttribute('href',/lesson=intro-04$/);
+   await page.locator('.training-explorer [data-global-search]').click();await input.fill('arbore principal');
+   const glossary=results.filter({has:page.locator('.global-search-context',{hasText:'Glosar'})}).first();await expect(glossary).toHaveAttribute('href',/glossary\.html\?record=/);
+   await glossary.click();await expect(page.locator('#section-content .section-record')).toBeVisible();
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
+   expect(errors).toEqual([]);
+  }finally{await page.close()}
+ });
+}

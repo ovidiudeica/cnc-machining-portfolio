@@ -95,3 +95,11 @@ Stage 01 is documentation only; no production assets or curriculum changes. Desi
 - Complete breadcrumb adds Home and current lesson. Previous / Lessons / Next links at top and bottom follow curriculum order across module/stage boundaries; unavailable first/last links omitted. Links retain existing query-string routes and descriptive destination titles.
 - Dynamically measure sticky header/toolbar heights for anchor scrolling; print hides navigation. Cache keys refreshed for study.js and training.js. No curriculum edits.
 - Four new viewport regressions cover EN/RO, focus and hover, shortcut targets, sticky offset, Full-mode selector, missing quiz, first lesson and module boundary, print and no horizontal overflow. New QA pending; no public merge.
+
+## Stage 06 — Global Search & Visitor Orientation
+
+- Stage 05 integrity and browser QA passed (50643837466, 50643837495).
+- Added a dependency-free client-side search index from public portfolio.json: stage/module/lesson titles and descriptions, actual study topic titles/text, lesson vocabulary and glossary definitions. Normalize both languages and diacritics; rank title matches first, cap display to 25, contextual result labels, loading/empty/error states. Search does not read localStorage, notes, quiz/revision answers or backup records; no external search service.
+- Search available from the global menu on every page and directly from homepage/training explorer. A native modal focuses input, closes with Escape, returns focus to launcher, and links to real routes or section anchors. On the same lesson, reveal a hidden hash target and focus it. A vocabulary anchor inside the existing heading preserves the original section ID for saved views.
+- First-visit orientation is a compact expandable explanation of training versus dashboard, keeping the two homepage CTAs horizontal and reducing initial clutter. Explorer keeps its data-derived next lesson link.
+- Updated 12 pages' shared asset versions and included search.js in published byte-parity gate; added index integrity tests and four browser viewport tests for bilingual search, deep links, empty state, focus return, glossary, and visitor orientation. QA pending. No curriculum modification or public deployment.
