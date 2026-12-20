@@ -972,7 +972,8 @@
               "answer": {
                 "en": "Computer Numerical Control",
                 "ro": "Comandă numerică computerizată"
-              }
+              },
+              "id": "intro-intro-review-001"
             },
             {
               "question": {
@@ -982,7 +983,8 @@
               "answer": {
                 "en": "Cutting tool",
                 "ro": "Scula"
-              }
+              },
+              "id": "intro-intro-review-002"
             },
             {
               "question": {
@@ -992,7 +994,8 @@
               "answer": {
                 "en": "Workpiece",
                 "ro": "Piesa"
-              }
+              },
+              "id": "intro-intro-review-003"
             },
             {
               "question": {
@@ -1002,7 +1005,8 @@
               "answer": {
                 "en": "Setter",
                 "ro": "Reglorul"
-              }
+              },
+              "id": "intro-intro-review-004"
             },
             {
               "question": {
@@ -1012,7 +1016,8 @@
               "answer": {
                 "en": "Material removal",
                 "ro": "Îndepărtarea materialului"
-              }
+              },
+              "id": "intro-intro-review-005"
             },
             {
               "question": {
@@ -1022,7 +1027,8 @@
               "answer": {
                 "en": "No; multiple factors matter.",
                 "ro": "Nu; depinde de mai mulți factori."
-              }
+              },
+              "id": "intro-intro-review-006"
             },
             {
               "question": {
@@ -1032,7 +1038,9 @@
               "answer": {
                 "en": "No. Similar readings can share a systematic deviation.",
                 "ro": "Nu. Valorile similare pot avea aceeași abatere sistematică."
-              }
+              },
+              "id": "intro-intro-review-007",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -1042,7 +1050,9 @@
               "answer": {
                 "en": "The controller commands motion; the cutting tool physically removes material.",
                 "ro": "Comanda dirijează mișcarea; scula îndepărtează fizic materialul."
-              }
+              },
+              "id": "intro-intro-review-008",
+              "repeatedPractice": true
             }
           ],
           "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
@@ -1344,7 +1354,7 @@
             "component-3d"
           ],
           "adaptive": {
-            "version": "6.0-draft4",
+            "version": "6.1",
             "context": {
               "en": "A drawing specifies a metal component. CNC machining converts stock into the required geometry through controlled relative tool and workpiece motion.",
               "ro": "Un desen specifică o componentă metalică. Prelucrarea CNC transformă semifabricatul în geometria cerută prin mișcarea relativă controlată a sculei și piesei."
@@ -1783,7 +1793,8 @@
               "answer": {
                 "en": "Geometry and requirements",
                 "ro": "Geometrie și cerințe"
-              }
+              },
+              "id": "intro-02-review-001"
             },
             {
               "question": {
@@ -1793,7 +1804,8 @@
               "answer": {
                 "en": "Computer-Aided Design",
                 "ro": "Proiectare asistată de calculator"
-              }
+              },
+              "id": "intro-02-review-002"
             },
             {
               "question": {
@@ -1803,7 +1815,8 @@
               "answer": {
                 "en": "Plan operations and toolpaths",
                 "ro": "Planificarea operațiilor și traiectoriilor"
-              }
+              },
+              "id": "intro-02-review-003"
             },
             {
               "question": {
@@ -1813,7 +1826,8 @@
               "answer": {
                 "en": "Check first part",
                 "ro": "Verificarea primei piese"
-              }
+              },
+              "id": "intro-02-review-004"
             },
             {
               "question": {
@@ -1823,7 +1837,8 @@
               "answer": {
                 "en": "99.95–100.05 mm",
                 "ro": "99,95–100,05 mm"
-              }
+              },
+              "id": "intro-02-review-005"
             },
             {
               "question": {
@@ -1833,7 +1848,8 @@
               "answer": {
                 "en": "No, 0.03 mm above upper limit",
                 "ro": "Nu, cu 0,03 mm peste limita superioară"
-              }
+              },
+              "id": "intro-02-review-006"
             },
             {
               "question": {
@@ -1843,7 +1859,8 @@
               "answer": {
                 "en": "Stop safely per procedure and report",
                 "ro": "Oprire sigură conform procedurii și raportare"
-              }
+              },
+              "id": "intro-02-review-007"
             },
             {
               "question": {
@@ -1853,7 +1870,8 @@
               "answer": {
                 "en": "Identify part or batch history",
                 "ro": "Identificarea istoricului piesei sau lotului"
-              }
+              },
+              "id": "intro-02-review-008"
             },
             {
               "question": {
@@ -1863,7 +1881,8 @@
               "answer": {
                 "en": "Inspection sheet",
                 "ro": "Fișă de inspecție"
-              }
+              },
+              "id": "intro-02-review-009"
             },
             {
               "question": {
@@ -1873,7 +1892,8 @@
               "answer": {
                 "en": "Request clarification and correct documentation",
                 "ro": "Solicită clarificare și documentație corectă"
-              }
+              },
+              "id": "intro-02-review-010"
             },
             {
               "question": {
@@ -1883,7 +1903,9 @@
               "answer": {
                 "en": "Limits 39.97–40.03 mm; 0.01 mm below lower limit. Follow nonconformity procedure.",
                 "ro": "Limite 39,97–40,03 mm; cu 0,01 mm sub limita inferioară. Urmează procedura de neconformitate."
-              }
+              },
+              "id": "intro-02-review-011",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -1893,7 +1915,9 @@
               "answer": {
                 "en": "No. Identity and dimensional conformity are separate requirements; seek authorised clarification.",
                 "ro": "Nu. Identitatea și conformitatea dimensională sunt cerințe distincte; solicită clarificare autorizată."
-              }
+              },
+              "id": "intro-02-review-012",
+              "repeatedPractice": true
             }
           ],
           "studyVersion": "Expanded reconstructed bilingual study notes; not verbatim; reference links pending independent verification.",
@@ -2331,7 +2355,7 @@
             "workflow-explorer"
           ],
           "adaptive": {
-            "version": "6.0-draft4",
+            "version": "6.1",
             "context": {
               "en": "A batch must meet the current drawing revision and remain traceable from stock to dispatch.",
               "ro": "Un lot trebuie să respecte revizia curentă a desenului și să rămână trasabil de la semifabricat la expediere."
@@ -3388,7 +3412,9 @@
               "answer": {
                 "en": "Turning centre, typically.",
                 "ro": "Centru de strunjire, în mod tipic."
-              }
+              },
+              "id": "intro-03-review-001",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -3398,7 +3424,9 @@
               "answer": {
                 "en": "B.",
                 "ro": "B."
-              }
+              },
+              "id": "intro-03-review-002",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -3408,7 +3436,9 @@
               "answer": {
                 "en": "(+20,−10,+15) mm.",
                 "ro": "(+20,−10,+15) mm."
-              }
+              },
+              "id": "intro-03-review-003",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -3418,7 +3448,9 @@
               "answer": {
                 "en": "6 mm.",
                 "ro": "6 mm."
-              }
+              },
+              "id": "intro-03-review-004",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -3428,7 +3460,8 @@
               "answer": {
                 "en": "Z+",
                 "ro": "Z+"
-              }
+              },
+              "id": "intro-03-review-005"
             },
             {
               "question": {
@@ -3438,7 +3471,8 @@
               "answer": {
                 "en": "Y",
                 "ro": "Y"
-              }
+              },
+              "id": "intro-03-review-006"
             },
             {
               "question": {
@@ -3448,7 +3482,8 @@
               "answer": {
                 "en": "X",
                 "ro": "X"
-              }
+              },
+              "id": "intro-03-review-007"
             },
             {
               "question": {
@@ -3458,7 +3493,8 @@
               "answer": {
                 "en": "Y",
                 "ro": "Y"
-              }
+              },
+              "id": "intro-03-review-008"
             },
             {
               "question": {
@@ -3468,7 +3504,8 @@
               "answer": {
                 "en": "Z",
                 "ro": "Z"
-              }
+              },
+              "id": "intro-03-review-009"
             },
             {
               "question": {
@@ -3478,7 +3515,8 @@
               "answer": {
                 "en": "X",
                 "ro": "X"
-              }
+              },
+              "id": "intro-03-review-010"
             },
             {
               "question": {
@@ -3488,7 +3526,8 @@
               "answer": {
                 "en": "Z",
                 "ro": "Z"
-              }
+              },
+              "id": "intro-03-review-011"
             },
             {
               "question": {
@@ -3498,7 +3537,8 @@
               "answer": {
                 "en": "X",
                 "ro": "X"
-              }
+              },
+              "id": "intro-03-review-012"
             },
             {
               "question": {
@@ -3508,7 +3548,8 @@
               "answer": {
                 "en": "A",
                 "ro": "A"
-              }
+              },
+              "id": "intro-03-review-013"
             },
             {
               "question": {
@@ -3518,7 +3559,8 @@
               "answer": {
                 "en": "B",
                 "ro": "B"
-              }
+              },
+              "id": "intro-03-review-014"
             },
             {
               "question": {
@@ -3528,7 +3570,8 @@
               "answer": {
                 "en": "C",
                 "ro": "C"
-              }
+              },
+              "id": "intro-03-review-015"
             },
             {
               "question": {
@@ -3538,7 +3581,8 @@
               "answer": {
                 "en": "Turning / Strunjire",
                 "ro": "Turning / Strunjire"
-              }
+              },
+              "id": "intro-03-review-016"
             },
             {
               "question": {
@@ -3548,7 +3592,8 @@
               "answer": {
                 "en": "3-axis milling / Frezare 3 axe",
                 "ro": "3-axis milling / Frezare 3 axe"
-              }
+              },
+              "id": "intro-03-review-017"
             },
             {
               "question": {
@@ -3558,7 +3603,8 @@
               "answer": {
                 "en": "Turning / Strunjire",
                 "ro": "Turning / Strunjire"
-              }
+              },
+              "id": "intro-03-review-018"
             },
             {
               "question": {
@@ -3568,7 +3614,8 @@
               "answer": {
                 "en": "Simultaneous 5-axis / 5 axe simultane",
                 "ro": "Simultaneous 5-axis / 5 axe simultane"
-              }
+              },
+              "id": "intro-03-review-019"
             },
             {
               "question": {
@@ -3578,7 +3625,8 @@
               "answer": {
                 "en": "Mill-turn / Strunjire-frezare",
                 "ro": "Mill-turn / Strunjire-frezare"
-              }
+              },
+              "id": "intro-03-review-020"
             },
             {
               "question": {
@@ -3588,7 +3636,8 @@
               "answer": {
                 "en": "3+2",
                 "ro": "3+2"
-              }
+              },
+              "id": "intro-03-review-021"
             },
             {
               "question": {
@@ -3598,7 +3647,8 @@
               "answer": {
                 "en": "Simultaneous 5-axis / 5 axe simultane",
                 "ro": "Simultaneous 5-axis / 5 axe simultane"
-              }
+              },
+              "id": "intro-03-review-022"
             },
             {
               "question": {
@@ -3608,7 +3658,8 @@
               "answer": {
                 "en": "5 mm",
                 "ro": "5 mm"
-              }
+              },
+              "id": "intro-03-review-023"
             },
             {
               "question": {
@@ -3618,7 +3669,8 @@
               "answer": {
                 "en": "7 mm",
                 "ro": "7 mm"
-              }
+              },
+              "id": "intro-03-review-024"
             },
             {
               "question": {
@@ -3628,7 +3680,8 @@
               "answer": {
                 "en": "X",
                 "ro": "X"
-              }
+              },
+              "id": "intro-03-review-025"
             },
             {
               "question": {
@@ -3638,7 +3691,8 @@
               "answer": {
                 "en": "Z",
                 "ro": "Z"
-              }
+              },
+              "id": "intro-03-review-026"
             },
             {
               "question": {
@@ -3648,7 +3702,8 @@
               "answer": {
                 "en": "X",
                 "ro": "X"
-              }
+              },
+              "id": "intro-03-review-027"
             },
             {
               "question": {
@@ -3658,7 +3713,8 @@
               "answer": {
                 "en": "Linear / Liniară",
                 "ro": "Linear / Liniară"
-              }
+              },
+              "id": "intro-03-review-028"
             },
             {
               "question": {
@@ -3668,7 +3724,8 @@
               "answer": {
                 "en": "Rotary / Rotativă",
                 "ro": "Rotary / Rotativă"
-              }
+              },
+              "id": "intro-03-review-029"
             },
             {
               "question": {
@@ -3678,7 +3735,9 @@
               "answer": {
                 "en": "Y changes height; Z controls axial depth.",
                 "ro": "Y modifică înălțimea; Z controlează adâncimea axială."
-              }
+              },
+              "id": "intro-03-review-030",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -3688,7 +3747,9 @@
               "answer": {
                 "en": "Δr = −6 mm; removal magnitude 6 mm.",
                 "ro": "Δr = −6 mm; grosimea îndepărtată 6 mm."
-              }
+              },
+              "id": "intro-03-review-031",
+              "repeatedPractice": true
             },
             {
               "question": {
@@ -3698,7 +3759,9 @@
               "answer": {
                 "en": "A controlled rotary positioning axis requires controlled angular positioning or interpolation, not merely spindle speed.",
                 "ro": "O axă rotativă de poziționare necesită poziționare unghiulară controlată sau interpolare, nu doar turație."
-              }
+              },
+              "id": "intro-03-review-032",
+              "repeatedPractice": true
             }
           ],
           "illustrations": [
@@ -3864,7 +3927,7 @@
           },
           "studyVersion": "Reconstructed remedial archive; not a verbatim transcript",
           "adaptive": {
-            "version": "6.0-draft4",
+            "version": "6.1",
             "context": {
               "en": "Choose a machine and interpret its axes before planning a machining operation.",
               "ro": "Alege mașina și interpretează axele înainte de planificarea unei operații."
