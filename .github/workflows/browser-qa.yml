@@ -25,7 +25,7 @@ jobs:
         run: |
           for i in $(seq 1 30); do
             ok=1
-            for f in dashboard.html dashboard.js index.html roadmap.html journal.html fundamentals.html programming.html projects.html exercises.html glossary.html certificates.html skills.html training.html training.js study.js adaptive.js simulation.js interactive.js portfolio.js language.js shell.js search.js sections.js skills.js style.css data/portfolio.json; do
+            for f in dashboard.html dashboard.js index.html roadmap.html journal.html fundamentals.html programming.html projects.html exercises.html glossary.html certificates.html skills.html training.html training.js study.js adaptive.js simulation.js interactive.js portfolio.js language.js shell.js search.js sections.js skills.js style.css data/portfolio.json sitemap.xml robots.txt; do
               curl -fsS "https://ovidiudeica.github.io/cnc-machining-portfolio/$f?qa=$GITHUB_SHA" -o /tmp/cnc-published || { ok=0; break; }
               cmp -s "docs/$f" /tmp/cnc-published || { ok=0; break; }
             done

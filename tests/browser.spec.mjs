@@ -525,3 +525,103 @@ test('v6.2.2 search Escape and Close preserve the launching context',async({page
  await trigger.click();await dialog.getByRole('button',{name:'Close',exact:true}).click();await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
  await page.keyboard.press('Escape');await expect(drawer).not.toBeVisible();await expect(page.locator('#menu-toggle')).toBeFocused();
 });
+
+test('v6.2.3 backup export refuses corrupted data with bilingual diagnostics',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');await openFull(page);
+ await page.evaluate(()=>{localStorage.setItem('cnc-study-v57:intro-02:notes','{broken');localStorage.setItem('cnc-study-v57:intro-intro:notes',JSON.stringify('preserve me'))});
+ let downloads=0;page.on('download',()=>downloads++);
+ const backup=page.locator('.study-backup');
+ await backup.getByRole('button',{name:'Export study data'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('Damaged local records found');
+ await expect(backup.locator('[role=status]')).toContainText('intro-02:notes');
+ await page.locator('#ro').click();
+ await backup.getByRole('button',{name:'Exportă datele de studiu'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('înregistrări locale deteriorate');
+ expect(await page.evaluate(()=>[localStorage.getItem('cnc-study-v57:intro-02:notes'),localStorage.getItem('cnc-study-v57:intro-intro:notes')])).toEqual(['{broken','"preserve me"']);
+ expect(downloads).toBe(0);
+});
+test('v6.2.3 backup size limits and invalid restore do not change local records',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');await openFull(page);
+ const backup=page.locator('.study-backup'),notes=page.getByRole('textbox',{name:'Personal notes'});
+ await notes.fill('keep my notes');
+ await backup.locator('input[type=file]').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{broken')});
+ await backup.getByRole('button',{name:'Restore selected backup'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('Invalid backup format');await expect(notes).toHaveValue('keep my notes');
+ await backup.locator('input[type=file]').setInputFiles({name:'oversized.json',mimeType:'application/json',buffer:Buffer.alloc(5*1024*1024+1,32)});
+ await backup.getByRole('button',{name:'Restore selected backup'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('5 MiB');await expect(notes).toHaveValue('keep my notes');
+ await page.evaluate(()=>localStorage.setItem('cnc-study-v57:intro-02:notes',JSON.stringify('a'.repeat(200001))));
+ await backup.getByRole('button',{name:'Export study data'}).click();
+ await expect(backup.locator('[role=status]')).toContainText('oversized record');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('cnc-study-v57:intro-02:notes')).length)).toBe(200001);
+});
+
+test('v6.2.3 public training metadata follows route, language and readiness',async({page})=>{
+ const canonical=page.locator('head link[rel=canonical]'),robots=page.locator('head meta[name=robots]'),desc=page.locator('head meta[name=description]');
+ const publicBase='https://ovidiudeica.github.io/cnc-machining-portfolio/';
+ await page.goto(base+'/training.html');await expect(page).toHaveTitle('CNC Professional Learning Platform | CNC Portfolio');await expect(canonical).toHaveAttribute('href',publicBase+'training.html');await expect(robots).toHaveAttribute('content','index,follow');
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03#topic-0');
+ await expect(page).toHaveTitle('Machine types and axes | CNC Portfolio');
+ await expect(canonical).toHaveAttribute('href',publicBase+'training.html?stage=STAGE-01&module=intro&lesson=intro-03');await expect(robots).toHaveAttribute('content','index,follow');await expect(desc).toHaveAttribute('content',/Completed — theory only/);
+ await page.locator('#ro').click();await expect(page).toHaveTitle('Tipuri de mașini și axe | CNC Portfolio');await expect(desc).toHaveAttribute('content',/Finalizată — doar teorie/);
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-04');
+ await expect(page).toHaveTitle('Planificarea procesului | CNC Portfolio');await expect(robots).toHaveAttribute('content','noindex,follow');await expect(page.locator('.lesson-readiness')).toContainText('lecția completă urmează');
+ await page.goto(base+'/training.html?stage=STAGE-01&module=operator-controls&lesson=operator-controls-01');
+ await expect(page.locator('h1')).toHaveText('Panou și moduri de operare');await expect(robots).toHaveAttribute('content','noindex,follow');
+ await page.goto(base+'/training.html?stage=invalid');await expect(page).toHaveTitle('Pagina nu există | CNC Portfolio');await expect(robots).toHaveAttribute('content','noindex,follow');await expect(canonical).not.toHaveAttribute('href',/.+/);
+});
+test('v6.2.3 next lesson readiness is transparent on home, dashboard and explorer',async({page})=>{
+ for(const route of ['index.html','dashboard.html','training.html']){
+  await page.goto(base+'/'+route);await expect(page.locator('.lesson-readiness').first()).toContainText('full lesson pending',{ignoreCase:true});
+  await page.locator('#ro').click();await expect(page.locator('.lesson-readiness').first()).toContainText('lecția completă urmează',{ignoreCase:true});
+  await page.locator('#en').click();
+ }
+});
+
+test('v6.2.3 internal curriculum deep links resolve to actual rendered destinations',async({page})=>{
+ test.setTimeout(120000);
+ const data=await (await page.request.get(base+'/data/portfolio.json')).json();
+ const hrefs=new Set();function collect(x){if(x&&typeof x==='object')for(const [key,v] of Object.entries(x)){if((key==='url'||key==='href')&&typeof v==='string'&&!/^https?:/.test(v))hrefs.add(v);collect(v)}}
+ collect(data);
+ for(const href of hrefs){
+  // A fragment-only navigation can return null; require a successful document load or the exact same document.
+  const before=new URL(page.url()),target=new URL(base+'/'+href);
+  const response=await page.goto(target.href);
+  if(response)expect(response.status(),href).toBe(200);else{before.hash='';const doc=new URL(target);doc.hash='';expect(before.href,href).toBe(doc.href)}
+  await expect(page).toHaveURL(target.href);
+  if(href.startsWith('training.html')){
+   const q=new URL(href,'https://example.invalid/').searchParams;
+   const mod=data.modules.find(m=>m.id===q.get('module')),lesson=mod?.lessons.find(l=>l.id===q.get('lesson'));
+   await expect(page.locator('#training-content h1')).toHaveText(lesson?.title.en||mod.title.en);
+  }else if(href.includes('#')){
+   await expect(page.locator('[id="'+href.split('#')[1]+'"]')).toBeVisible();
+  }else{
+   await expect(page.locator('#section-content')).not.toBeEmpty();
+  }
+ }
+});
+test('v6.2.3 measured performance baseline on eight cold browser contexts',async({browser},testInfo)=>{
+ const results=[];
+ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+  for(const route of [
+   {name:'home',url:'index.html',ready:'.cards .training-grid'},
+   {name:'dashboard',url:'dashboard.html',ready:'#dashboard .metrics'},
+   {name:'explorer',url:'training.html',ready:'.training-explorer'},
+   {name:'lesson03',url:'training.html?stage=STAGE-01&module=intro&lesson=intro-03',ready:'.lesson-view-controls'}
+  ]){
+   const context=await browser.newContext({viewport,reducedMotion:'reduce'});const page=await context.newPage();
+   try{
+    await page.addInitScript(()=>{window.__cncLcp=null;try{new PerformanceObserver(list=>{const e=list.getEntries().at(-1);if(e)window.__cncLcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{}});
+    const response=await page.goto(base+'/'+route.url);expect(response.status()).toBe(200);
+    await expect(page.locator(route.ready).first()).toBeVisible();
+    const metrics=await page.evaluate(()=>{
+     const readyMs=performance.now(),nav=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource'),json=resources.filter(r=>r.name.includes('/data/portfolio.json'));
+     return {readyMs:Math.round(readyMs),domContentLoadedMs:Math.round(nav.domContentLoadedEventEnd),loadMs:Math.round(nav.loadEventEnd),lcpObservedMs:window.__cncLcp===null?null:Math.round(window.__cncLcp),resourceCount:resources.length,dataRequests:json.length,dataDecodedBytes:json.reduce((a,r)=>a+r.decodedBodySize,0),dataTransferBytes:json.reduce((a,r)=>a+r.transferSize,0),domNodes:document.getElementsByTagName('*').length};
+    });
+    expect(metrics.dataRequests).toBeGreaterThan(0);expect(metrics.dataDecodedBytes).toBeGreaterThan(0);expect(metrics.readyMs).toBeGreaterThan(0);
+    const sample={route:route.name,width:viewport.width,...metrics};results.push(sample);console.log('PERF_BASELINE '+JSON.stringify(sample));
+   }finally{await context.close()}
+  }
+ }
+ await testInfo.attach('performance-baseline',{body:JSON.stringify(results,null,2),contentType:'application/json'});
+});
