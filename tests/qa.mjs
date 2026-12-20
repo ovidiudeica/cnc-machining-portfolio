@@ -64,3 +64,5 @@ assert.equal(schedule([first,early,due]).due,Date.parse('2026-12-05T10:00:00Z'))
 assert.equal(schedule([first,due,review('2026-12-03T10:00:00Z',false)]).due,Date.parse('2026-12-04T10:00:00Z'));
 assert.throws(()=>s.validateBackup({format:'cnc-study-backup',schema:1,records:[['last',{id:'intro-03',url:'//example.com/training.html?lesson=intro-03'}]]}));
 console.log('Reliability patch regression checks passed');
+
+const dashboardWindow={};vm.runInNewContext(fs.readFileSync('docs/dashboard.js','utf8'),{window:dashboardWindow,document:{getElementById:()=>null}});const dashboardRows=dashboardWindow.CNCDashboard.records(d),dashboardSummary=dashboardWindow.CNCDashboard.summary(dashboardRows);assert.equal(dashboardSummary.total,lessons.length);assert.equal(dashboardSummary.completed,lessons.filter(l=>l.status==='completed').length);assert.equal(new Set(dashboardRows.map(x=>x.lesson.id)).size,lessons.length);assert.equal(dashboardSummary.score,lessons.filter(l=>l.status==='completed'&&l.assessment?.maxScore>0).reduce((n,l)=>n+l.assessment.score,0));console.log('Dashboard curriculum aggregation passed');
