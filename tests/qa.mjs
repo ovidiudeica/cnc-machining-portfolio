@@ -54,3 +54,13 @@ for(const l of lessons){const ids=new Set();for(const q of l.reviewQuestions||[]
 storage.delete('cnc-study-v57:test'); // isolate legacy smoke-test key
 const backup={format:'cnc-study-backup',schema:1,records:[['intro-03:notes','test backup'],['intro-03:v6:links',[['A','includes','B']]]]};
 assert.equal(s.restore(backup),2);assert.equal(s.get('intro-03:notes'),'test backup');assert(s.backup().records.some(([k,v])=>k==='intro-03:notes'&&v==='test backup'));assert.throws(()=>s.restore({...backup,records:[...backup.records,backup.records[0]]}));assert.throws(()=>s.restore({...backup,records:[['intro-03:history',[{date:'invalid',score:9,max:2}]]]}));assert.equal(s.get('intro-03:notes'),'test backup');console.log('Backup validation and merge restore passed');
+
+const adaptiveWindow={};vm.runInNewContext(fs.readFileSync('docs/adaptive.js','utf8'),{window:adaptiveWindow,Date,Number,Math});
+const schedule=adaptiveWindow.CNCAdaptive.revisionSchedule;
+const review=(date,correct=true)=>({date,correct,confidence:3});
+const first=review('2026-12-01T10:00:00Z'),early=review('2026-12-01T23:00:00Z'),due=review('2026-12-02T10:00:00Z');
+assert.equal(schedule([first,early]).due,Date.parse('2026-12-02T10:00:00Z'));
+assert.equal(schedule([first,early,due]).due,Date.parse('2026-12-05T10:00:00Z'));
+assert.equal(schedule([first,due,review('2026-12-03T10:00:00Z',false)]).due,Date.parse('2026-12-04T10:00:00Z'));
+assert.throws(()=>s.validateBackup({format:'cnc-study-backup',schema:1,records:[['last',{id:'intro-03',url:'//example.com/training.html?lesson=intro-03'}]]}));
+console.log('Reliability patch regression checks passed');
