@@ -47,3 +47,6 @@ for(const [id,score] of [['intro-intro',6],['intro-02',10],['intro-03',10]]){
  assert(a.recall.every(x=>x.en&&x.ro));assert(a.termBreakdown.every(x=>x.en&&x.ro&&x.parts));
 }
 console.log('Adaptive content integrity and historical assessment checks passed');
+
+// Stable review identities and deliberate repetition metadata.
+for(const l of lessons){const ids=new Set();for(const q of l.reviewQuestions||[]){assert(typeof q.id==="string"&&q.id.startsWith(l.id+"-review-"));assert(!ids.has(q.id));ids.add(q.id);if(q.repeatedPractice)assert(l.exercises.some(e=>e.question.en===q.question.en));}if(l.adaptive)assert.equal(l.adaptive.version,"6.1");}
