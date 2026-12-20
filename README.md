@@ -4,9 +4,9 @@ Independent UK professional development portfolio, progressing from logistics an
 
 [Public bilingual learning platform](https://ovidiudeica.github.io/cnc-machining-portfolio/)
 
-## Version 6.1 — Release candidate
+## Version 6.1 — Technical Reliability
 
-Stable review identities, local JSON backup and merge restore, conceptual lathe and boring corrections, native modal illustration views and expanded regression checks. Publication requires successful integrity and browser QA. Backup files are unencrypted; keep them private.
+Stable review identities, local JSON backup and merge restore, conceptual lathe and boring corrections, native modal illustration views and expanded regression checks. Published and validated on 20 December 2026: integrity QA and six Chromium tests each on local and published targets. Backup files are unencrypted; keep them private.
 
 ## Version 6.0 — Adaptive Learning Platform
 
