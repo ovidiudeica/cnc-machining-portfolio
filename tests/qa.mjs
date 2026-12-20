@@ -107,3 +107,22 @@ for(const lang of ['en','ro']){
  const trace=find(turn,'data-turn-feed');assert.equal(trace.attrs.y1,trace.attrs.y2);assert(Number(trace.attrs.x2)<Number(trace.attrs.x1));
 }
 console.log('AUD-001 signed Z geometry, independent XY, reset and axial boring feed passed (EN/RO)');
+
+/* Technical content identity and bilingual clarification gates (v6.2.1). */
+const protectedIntroIds=[["intro-intro",[["intro-intro-quiz-1",0],["intro-intro-quiz-2",1],["intro-intro-quiz-3",2],["intro-intro-quiz-4",3],["intro-intro-quiz-5",1],["intro-intro-quiz-6",2]],["intro-intro-review-001","intro-intro-review-002","intro-intro-review-003","intro-intro-review-004","intro-intro-review-005","intro-intro-review-006","intro-intro-review-007","intro-intro-review-008"]],["intro-02",[["intro-02-quiz-1",0],["intro-02-quiz-2",1],["intro-02-quiz-3",2],["intro-02-quiz-4",3],["intro-02-quiz-5",0],["intro-02-quiz-6",1],["intro-02-quiz-7",2],["intro-02-quiz-8",3],["intro-02-quiz-9",0],["intro-02-quiz-10",1]],["intro-02-review-001","intro-02-review-002","intro-02-review-003","intro-02-review-004","intro-02-review-005","intro-02-review-006","intro-02-review-007","intro-02-review-008","intro-02-review-009","intro-02-review-010","intro-02-review-011","intro-02-review-012"]],["intro-03",[["intro-03-quiz-1",0],["intro-03-quiz-2",1],["intro-03-quiz-3",2],["intro-03-quiz-4",0],["intro-03-quiz-5",2],["intro-03-quiz-6",1],["intro-03-quiz-7",3],["intro-03-quiz-8",1],["intro-03-quiz-9",0],["intro-03-quiz-10",2]],["intro-03-review-001","intro-03-review-002","intro-03-review-003","intro-03-review-004","intro-03-review-005","intro-03-review-006","intro-03-review-007","intro-03-review-008","intro-03-review-009","intro-03-review-010","intro-03-review-011","intro-03-review-012","intro-03-review-013","intro-03-review-014","intro-03-review-015","intro-03-review-016","intro-03-review-017","intro-03-review-018","intro-03-review-019","intro-03-review-020","intro-03-review-021","intro-03-review-022","intro-03-review-023","intro-03-review-024","intro-03-review-025","intro-03-review-026","intro-03-review-027","intro-03-review-028","intro-03-review-029","intro-03-review-030","intro-03-review-031","intro-03-review-032"]]];
+for(const [id,quizKeys,reviewKeys] of protectedIntroIds){
+ const l=lessons.find(x=>x.id===id);
+ assert.deepEqual(l.revisionQuiz.map(q=>[q.id,q.correct]),quizKeys);
+ assert.deepEqual(l.reviewQuestions.map(q=>q.id),reviewKeys);
+}
+const auditL1=lessons.find(l=>l.id==='intro-intro'),auditL2=lessons.find(l=>l.id==='intro-02');
+assert(auditL1.studySections[1].body.en.includes('Trueness'));
+assert(auditL1.studySections[1].body.ro.includes('Justețea'));
+assert(auditL2.studySections[4].body.en.includes('First Article Inspection (FAI)'));
+assert(auditL2.studySections[4].body.ro.includes('First Article Inspection (FAI)'));
+const auditX=l3.revisionQuiz.find(q=>q.id==='intro-03-quiz-9');
+assert.equal(auditX.options[auditX.correct].en,'+30 mm');
+assert(auditX.question.en.includes('not lathe diameter mode'));assert(auditX.question.ro.includes('nu în modul diametru'));
+for(const lang of ['en','ro']){assert(auditX.feedback[lang].includes('+15 mm'));assert(l3.reviewQuestions.find(q=>q.id==='intro-03-review-020').answer[lang].includes(lang==='en'?'separate setup':'reglaj separat'));}
+assert.equal(lessons.find(l=>l.id==='intro-04').status,'reference');
+console.log('AUD-002/003/004 bilingual technical clarifications and stable quiz/review identities passed');

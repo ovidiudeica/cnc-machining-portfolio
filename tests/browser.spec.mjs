@@ -217,3 +217,20 @@ test('AUD-001 boring feed stays axial after radial adjustment',async({page})=>{
  await expect(panel).toContainText('ID 38 mm');
  await panel.getByRole('button',{name:'Reset',exact:true}).click();await expect(panel).toContainText('ID 24 mm');
 });
+
+test('v6.2.1 technical terminology and X diameter-mode clarification in both languages',async({page})=>{
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');
+ await expect(page.getByText('Accuracy, precision and repeatability',{exact:true}).first()).toBeVisible();
+ await page.locator('#ro').click();await expect(page.locator('.training-reading')).toContainText('Justețea');
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-02');
+ await expect(page.locator('.training-reading')).toContainText('First Article Inspection (FAI)');
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');
+ for(const lang of ['en','ro']){
+  await page.locator('#'+lang).click();
+  const article=page.locator('.training-reading');
+  await expect(article).toContainText(lang==='en'?'physical radial travel':'deplasare radială fizică');
+  const question=page.locator('fieldset').filter({has:page.locator('input[name="intro-03-quiz-9"]')});
+  await expect(question).toContainText(lang==='en'?'not lathe diameter mode':'nu în modul diametru');
+  await expect(question).toContainText('+30 mm');
+ }
+});
