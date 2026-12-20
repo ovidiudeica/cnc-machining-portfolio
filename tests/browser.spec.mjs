@@ -513,3 +513,15 @@ test('v6.2.2 touch landscape navigation stays usable',async({browser})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2)).toBe(true);
  }finally{await page.close()}
 });
+
+test('v6.2.2 search Escape and Close preserve the launching context',async({page})=>{
+ await page.goto(base+'/index.html');
+ const dialog=page.locator('#global-search-dialog'),input=dialog.locator('input'),home=page.locator('.home-hero [data-global-search]');
+ await home.click();await input.fill('process planning');await expect(dialog.locator('.global-search-results a').first()).toBeVisible();
+ await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(home).toBeFocused();
+ await page.locator('#menu-toggle').click();const drawer=page.locator('#navigation-drawer'),trigger=drawer.locator('[data-global-search]');
+ await trigger.click();await input.fill('spindle');const first=dialog.locator('.global-search-results a').first();await expect(first).toBeVisible();await first.focus();
+ await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(drawer).toBeVisible();await expect(trigger).toBeFocused();
+ await trigger.click();await dialog.getByRole('button',{name:'Close',exact:true}).click();await expect(dialog).not.toBeVisible();await expect(trigger).toBeFocused();
+ await page.keyboard.press('Escape');await expect(drawer).not.toBeVisible();await expect(page.locator('#menu-toggle')).toBeFocused();
+});

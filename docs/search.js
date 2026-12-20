@@ -66,9 +66,13 @@ function render(){
 }
 function load(){if(index||pending)return;failed=false;pending=fetch("data/portfolio.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("data");return r.json()}).then(d=>{index=buildIndex(d)}).catch(()=>{failed=true}).finally(()=>{pending=null;if(dialog.open)render()})}
 function open(trigger){origin=trigger;failed=false;dialog.showModal();render();load();input.focus()}
-close.onclick=()=>dialog.close();input.addEventListener("input",render);
+// Chromium's search input can consume Escape to clear its value instead of closing a modal.
+function dismiss(){if(!dialog.open)return;const trigger=origin;origin=null;dialog.close();if(trigger?.isConnected)trigger.focus({preventScroll:true});}
+close.onclick=dismiss;input.addEventListener("input",render);
+dialog.addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.isComposing){e.preventDefault();e.stopPropagation();dismiss()}},true);
+dialog.addEventListener("cancel",e=>{e.preventDefault();dismiss()});
 document.addEventListener("click",e=>{const trigger=e.target.closest("[data-global-search]");if(trigger){e.preventDefault();if(!dialog.open)open(trigger)}});
-dialog.addEventListener("close",()=>{if(origin?.isConnected)origin.focus({preventScroll:true});origin=null});
+dialog.addEventListener("close",()=>{if(dialog.open)return;const trigger=origin;origin=null;if(trigger?.isConnected)trigger.focus({preventScroll:true})});
 dialog.addEventListener("click",e=>{
  const link=e.target.closest(".global-search-results a");if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const dest=new URL(link.href),same=dest.pathname===location.pathname&&dest.search===location.search;
