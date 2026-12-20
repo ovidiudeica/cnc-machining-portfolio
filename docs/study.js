@@ -133,7 +133,8 @@ function lessonView(article,key,toc){
  measure();
  if(typeof ResizeObserver!=="undefined"){lessonNavObserver=new ResizeObserver(measure);if(header)lessonNavObserver.observe(header);lessonNavObserver.observe(quick);}
  requestAnimationFrame(measure);
- if(initialTarget&&initialIndex>=0)requestAnimationFrame(()=>{if(article.isConnected)document.getElementById(initialTarget)?.scrollIntoView({block:"start"})});
+ article.addEventListener("focusin",event=>{const target=event.target;if(!target.matches("a,button,input,select,textarea,summary,[tabindex]")||quick.contains(target)||bar.contains(target)||target.closest("dialog"))return;requestAnimationFrame(()=>{if(!target.isConnected||document.activeElement!==target)return;const rect=target.getBoundingClientRect(),top=Math.max(header?.getBoundingClientRect().bottom||0,quick.getBoundingClientRect().bottom);if(rect.top<top&&rect.bottom>0&&rect.top<innerHeight&&getComputedStyle(quick).position==="sticky")target.scrollIntoView({block:"start",behavior:"instant"})})});
+ if(initialTarget&&initialIndex>=0)requestAnimationFrame(()=>{if(article.isConnected){const raw=document.getElementById(initialTarget),target=raw?.closest("h2,h3")||raw;target?.scrollIntoView({block:"start"})}});
 }
 window.addEventListener("hashchange",()=>activeView?.hash());
 window.addEventListener("beforeprint",()=>activeView?.print(true));

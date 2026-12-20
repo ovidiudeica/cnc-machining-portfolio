@@ -153,3 +153,21 @@ assert(searchApi.search(publicSearchIndex,'planificarea procesului').results.som
 assert.equal(searchApi.search(publicSearchIndex,'zzzz-no-such-topic-123').total,0);assert.equal(searchApi.search(publicSearchIndex,' ').total,0);assert(searchApi.search(publicSearchIndex,'CNC').results.length<=25);
 assert(fs.readFileSync('.github/workflows/browser-qa.yml','utf8').includes('search.js'));
 console.log('v6.2.2 public bilingual search index, ranking, bounds and deployed asset coverage passed');
+
+for(const q of ['process planning','planificarea procesului'])assert.equal(searchApi.search(publicSearchIndex,q).results[0].href,'training.html?stage=STAGE-01&module=intro&lesson=intro-04');
+assert.equal(searchApi.search(publicSearchIndex,'spindle').results[0].href,'glossary.html?record=TERM-001');
+assert.equal(searchApi.search(publicSearchIndex,'arbore principal').results[0].href,'glossary.html?record=TERM-001');
+assert.equal(publicSearchIndex.filter(r=>r.type==='vocabulary').length,lessons.reduce((n,l)=>n+(l.vocabulary||[]).length,0));
+assert.equal(publicSearchIndex.filter(r=>r.type==='glossary').length,d.glossary.length);
+for(const r of publicSearchIndex){
+ const u=new URL(r.href,'https://example.invalid/');
+ if(r.type==='glossary'){assert.equal(u.pathname,'/glossary.html');assert(d.glossary.some(g=>g.id===u.searchParams.get('record')));continue;}
+ assert.equal(u.pathname,'/training.html');const stage=d.trainingStages.find(x=>x.id===u.searchParams.get('stage'));assert(stage);
+ if(r.type==='stage')continue;
+ const mid=u.searchParams.get('module');assert(stage.moduleIds.includes(mid));const m=d.modules.find(x=>x.id===mid);assert(m);
+ if(r.type==='module')continue;
+ const l=m.lessons.find(x=>x.id===u.searchParams.get('lesson'));assert(l);
+ if(r.type==='topic')assert(l.studySections[Number(u.hash.slice(7))]);
+ if(r.type==='vocabulary')assert.equal(u.hash,'#lesson-vocabulary');
+}
+console.log('v6.2.2 exact bilingual ranking and all public search routes passed');

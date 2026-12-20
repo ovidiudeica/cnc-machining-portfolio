@@ -5,7 +5,7 @@ const local=(v,lang)=>typeof v==="string"?v:v?.[lang]||v?.en||"";
 const route=(stage,module,lesson)=>"training.html?"+new URLSearchParams(Object.fromEntries(Object.entries({stage,module,lesson}).filter(([,v])=>v)));
 function buildIndex(data){
  const rows=[];
- const add=(type,title,context,href,body)=>{if(!both(title))return;rows.push({type,title,context,href,titleKey:normalize(both(title)),textKey:normalize([both(body),...context.map(both)].join(" "))})};
+ const add=(type,title,context,href,body)=>{if(!both(title))return;rows.push({type,title,context,href,titleVariants:(typeof title==="string"?[title]:[title.en,title.ro]).filter(Boolean).map(normalize),titleKey:normalize(both(title)),textKey:normalize([both(body),...context.map(both)].join(" "))})};
  for(const s of data.trainingStages||[]){
   add("stage",s.title,[],route(s.id),s.body);
   for(const mid of s.moduleIds||[]){
@@ -27,7 +27,10 @@ function search(index,query,limit=25){
  const tokens=q.split(" ").slice(0,12),matches=[];
  for(const r of index){
   if(!tokens.every(t=>r.titleKey.includes(t)||r.textKey.includes(t)))continue;
-  const score=(r.titleKey===q?200:0)+(r.titleKey.includes(q)?100:0)+tokens.filter(t=>r.titleKey.includes(t)).length*20+(r.textKey.includes(q)?5:0);
+  // Exact title in either language wins; a dedicated lesson/glossary outranks a duplicated vocabulary entry.
+  const exact=r.titleVariants.includes(q),phrase=r.titleVariants.some(v=>v.includes(q));
+  const priority={lesson:6,module:5,stage:4,glossary:3,topic:2,vocabulary:1}[r.type]||0;
+  const score=(exact?1000:phrase?400:0)+tokens.filter(t=>r.titleKey.includes(t)).length*20+(r.textKey.includes(q)?5:0)+priority*10;
   matches.push({row:r,score});
  }
  matches.sort((a,b)=>b.score-a.score);
@@ -56,7 +59,7 @@ function render(){
  const found=search(index,input.value);
  status.textContent=found.total?tr("Showing "+found.results.length+" of "+found.total+" matches","Se afișează "+found.results.length+" din "+found.total+" rezultate"):tr("No matching materials. Try a shorter or different term.","Niciun rezultat. Încearcă un termen mai scurt sau diferit.");
  for(const row of found.results){
-  const li=el("li"),link=el("a",local(row.title,lang()));link.href=row.href;
+  const li=el("li"),link=el("a");link.href=row.href;link.dataset.resultType=row.type;link.append(el("span",local(row.title,lang()),"global-search-result-title"));
   const crumb=el("span",[tr(...kinds[row.type]),...row.context.map(v=>local(v,lang()))].join(" / "),"global-search-context");
   link.append(crumb);li.append(link);list.append(li);
  }
@@ -69,7 +72,7 @@ dialog.addEventListener("close",()=>{if(origin?.isConnected)origin.focus({preven
 dialog.addEventListener("click",e=>{
  const link=e.target.closest(".global-search-results a");if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const dest=new URL(link.href),same=dest.pathname===location.pathname&&dest.search===location.search;
- dialog.close();const drawer=document.getElementById("navigation-drawer");if(drawer?.open)drawer.close();
+ origin=null;dialog.close();const drawer=document.getElementById("navigation-drawer");if(drawer?.open)drawer.close();
  if(same&&dest.hash){e.preventDefault();if(location.hash!==dest.hash)location.hash=dest.hash;else window.dispatchEvent(new Event("hashchange"));
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const raw=document.getElementById(decodeURIComponent(dest.hash.slice(1))),target=raw?.closest("h2,h3")||raw;if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"start"})}}));
  }
