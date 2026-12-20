@@ -27,3 +27,9 @@ Current baseline: 24 modules, 192 lessons, three completed theory lessons (6/6, 
 - [Automated checks](tests/qa.mjs)
 
 Run `node tests/qa.mjs` from the repository root. GitHub Pages publishes main/docs. Repository documentation is English; website content is English and Romanian. Personal notes and revision results remain local to the browser. Publish only original, non-confidential learning evidence.
+
+
+## v6.1.1 — Reliability Patch
+
+Published and accepted on 2026-12-20. Merge commit `15560bb9c6ddb537b16d100b86647ce8cb131287`. Integrity QA and local/published Chromium QA passed (runs 50627739162 and 50627739226). Historical assessments unchanged. Temporary exercise state survives language switches, not full reloads; independent technical content validation remains pending.
+
