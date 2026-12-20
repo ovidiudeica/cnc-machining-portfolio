@@ -39,3 +39,75 @@ body[data-section="fundamentals"] .module-index a{font-size:.875rem;min-height:4
 
 /* v6.2 QA: reflow, dashboard focus and accessible controls */
 #dashboard{display:grid;gap:16px;min-width:0;overflow-wrap:anywhere}#dashboard .metrics{margin:12px 0}#dashboard .panel,#dashboard .metric{min-width:0}#dashboard .metric strong{font-size:clamp(1.2rem,5vw,1.75rem);overflow-wrap:anywhere}#dashboard progress{width:100%;accent-color:var(--accent)}#dashboard .matrix-link{max-width:100%;white-space:normal;margin:4px 6px 4px 0;overflow-wrap:anywhere}#dashboard .section-record{border-top:1px solid var(--line);padding-block:12px}#dashboard dt{color:var(--muted)}#dashboard dd{margin:0 0 8px;font-weight:600}#dashboard-status:empty{margin:0}#dashboard h2:focus-visible,main:focus-visible,.training-reading h2:focus-visible,.training-reading h3:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#dashboard h2{scroll-margin-top:110px}#navigation-drawer summary,#navigation-drawer button{min-height:44px}#navigation-drawer a{overflow-wrap:anywhere}.lesson-mode-buttons button,.lesson-section-controls button{max-width:100%;overflow-wrap:anywhere}.lesson-section-controls select,.study-backup input[type=file]{width:100%;max-width:100%;min-width:0}.study-backup input[type=file]{font:inherit}textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:360px){.top .brand{letter-spacing:0}.top .brand,.top button{padding-inline:6px}.training-reading .section-record{padding:10px}.lesson-view-controls{padding:8px}}
+
+/* v6.2.2 stage 02 — compact homepage actions and grouped global navigation. */
+.home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:480px;margin:12px 0 0}
+.home-actions .home-action{justify-content:center;gap:7px;min-width:0;min-height:44px;padding:8px 10px;font-size:clamp(.8rem,3.4vw,1rem);line-height:1.25;text-align:center;overflow-wrap:anywhere}
+.home-action span{min-width:0}
+.nav-icon{flex:none;display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em}
+.home-actions .home-action-primary{background:var(--accent);color:var(--bg)}
+.home-actions .home-action-primary:hover{background:#7dd3fc;border-color:#7dd3fc;color:var(--bg)}
+.hero.home-hero{gap:16px;padding:16px 0 24px}
+.home-hero .hero-copy{padding:8px 0 12px}
+.home-hero .hero-copy .eyebrow{margin-top:0;margin-bottom:8px}
+.home-hero h1{margin-top:8px}
+#navigation-drawer nav>a{gap:8px}
+#navigation-drawer summary .nav-icon{color:var(--accent);margin-inline:4px 8px}
+#navigation-drawer nav>a .nav-icon{color:var(--accent)}
+#navigation-drawer summary{overflow-wrap:anywhere}
+@media(min-width:800px){.hero.home-hero{gap:24px;padding-top:20px}}
+@media(max-width:360px){.home-actions .home-action{gap:5px;padding-inline:6px}}
+
+/* v6.2.2 stage 03 — responsive disclosure-based training explorer. */
+.training-explorer{display:grid;gap:8px;max-width:960px;margin:16px auto;min-width:0}
+.training-explorer details{min-width:0;overflow-wrap:anywhere}
+.explorer-total p,.explorer-next p{margin:0}
+.explorer-total progress{width:100%;height:10px;accent-color:var(--accent)}
+.explorer-next{border:1px solid var(--accent);border-radius:8px;padding:10px 12px;background:var(--panel);display:grid;gap:5px}
+.explorer-next .matrix-link{justify-self:start;max-width:100%;overflow-wrap:anywhere}
+.explorer-context,.explorer-hint{font-size:.875rem;color:var(--muted);margin:4px 0}
+.explorer-stage,.explorer-module{border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.explorer-stage>summary,.explorer-module>summary{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:6px;min-height:44px;padding:9px 12px;cursor:pointer;list-style:none;font-weight:600;line-height:1.4}
+.explorer-stage>summary::-webkit-details-marker,.explorer-module>summary::-webkit-details-marker{display:none}
+.explorer-stage>summary::before,.explorer-module>summary::before{content:"›";color:var(--accent);font-size:1.35rem;line-height:1;transform-origin:center}
+.explorer-stage[open]>summary::before,.explorer-module[open]>summary::before{transform:rotate(90deg)}
+.explorer-count{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.explorer-body{display:grid;gap:6px;padding:0 10px 10px;min-width:0}
+.explorer-body>.matrix-link{justify-self:start;max-width:100%;font-size:.875rem;padding:6px 10px}
+.explorer-body>p{margin:0}
+.explorer-module{background:var(--bg)}
+.explorer-description{font-size:.875rem;color:var(--muted)}
+.explorer-description>summary{cursor:pointer;padding:8px 4px;min-height:36px}
+.explorer-description>p{margin:0 4px 8px}
+.explorer-description .matrix-link{margin:4px;max-width:100%;font-size:.875rem}
+.explorer-lessons{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.explorer-lesson{border-top:1px solid var(--line);padding:4px 4px 6px;min-width:0}
+.explorer-lesson-link{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.explorer-lesson-link:hover{text-decoration:underline}
+.explorer-lesson-status,.explorer-next-label{display:inline-block;font-size:.75rem;color:var(--muted);margin-right:8px}
+.explorer-lesson-status[data-status="completed"]{color:#86efac}
+.explorer-next-label{color:var(--accent);font-weight:700}
+.training-explorer [aria-current="page"]{border-width:2px}
+@media(max-width:420px){.explorer-stage>summary,.explorer-module>summary{padding:8px 6px;grid-template-columns:14px minmax(0,1fr) auto}.explorer-body{padding-inline:6px}}
+
+/* v6.2.2 stage 06 — local learning search and visitor orientation. */
+.global-search-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;border:1px solid var(--line);border-radius:7px;color:var(--accent);background:var(--panel);font-size:.875rem;line-height:1.4;padding:6px 10px;overflow-wrap:anywhere}
+#navigation-drawer .global-search-trigger{width:100%;margin-top:8px}
+.training-explorer>.global-search-trigger{justify-self:start}
+.home-hero .global-search-trigger{margin-top:8px}
+.visitor-guide{margin-top:10px;font-size:.875rem;color:var(--muted)}
+.visitor-guide summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;color:var(--accent);font-weight:600}
+.visitor-guide p{margin:4px 0 8px}
+.global-search-dialog{width:min(92vw,680px);max-height:85dvh;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);overflow:auto;box-sizing:border-box}
+.global-search-dialog::backdrop{background:#000b}
+.global-search-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.global-search-head h2{font-size:1.2rem;margin:0}
+.global-search-close{min-height:44px;border-radius:6px}
+.global-search-dialog label{display:block;margin:12px 0 6px;color:var(--muted);font-size:.875rem}
+.global-search-dialog input{font:inherit;width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);padding:8px}
+.global-search-status{font-size:.875rem;color:var(--muted)}
+.global-search-results{list-style:none;margin:0;padding:0}
+.global-search-results li{border-top:1px solid var(--line)}
+.global-search-results a{display:block;min-height:44px;padding:10px 4px;font-weight:600;overflow-wrap:anywhere}
+.global-search-context{display:block;color:var(--muted);font-size:.75rem;font-weight:400}
+@media print{.global-search-dialog,.global-search-trigger,.visitor-guide{display:none!important}}
