@@ -577,3 +577,46 @@ test('v6.2.3 next lesson readiness is transparent on home, dashboard and explore
   await page.locator('#en').click();
  }
 });
+
+test('v6.2.3 internal curriculum deep links resolve to actual rendered destinations',async({page})=>{
+ const data=await (await page.request.get(base+'/data/portfolio.json')).json();
+ const hrefs=new Set();function collect(x){if(x&&typeof x==='object')for(const [key,v] of Object.entries(x)){if((key==='url'||key==='href')&&typeof v==='string'&&!/^https?:/.test(v))hrefs.add(v);collect(v)}}
+ collect(data);
+ for(const href of hrefs){
+  const response=await page.goto(base+'/'+href);expect(response.status(),href).toBe(200);
+  if(href.startsWith('training.html')){
+   const q=new URL(href,'https://example.invalid/').searchParams;
+   const mod=data.modules.find(m=>m.id===q.get('module')),lesson=mod?.lessons.find(l=>l.id===q.get('lesson'));
+   await expect(page.locator('#training-content h1')).toHaveText(lesson?.title.en||mod.title.en);
+  }else if(href.includes('#')){
+   await expect(page.locator('[id="'+href.split('#')[1]+'"]')).toBeVisible();
+  }else{
+   await expect(page.locator('#section-content')).not.toBeEmpty();
+  }
+ }
+});
+test('v6.2.3 measured performance baseline on four cold browser contexts',async({browser},testInfo)=>{
+ const results=[];
+ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+  for(const route of [
+   {name:'home',url:'index.html',ready:'.cards .training-grid'},
+   {name:'dashboard',url:'dashboard.html',ready:'#dashboard .metrics'},
+   {name:'explorer',url:'training.html',ready:'.training-explorer'},
+   {name:'lesson03',url:'training.html?stage=STAGE-01&module=intro&lesson=intro-03',ready:'.lesson-view-controls'}
+  ]){
+   const context=await browser.newContext({viewport,reducedMotion:'reduce'});const page=await context.newPage();
+   try{
+    await page.addInitScript(()=>{window.__cncLcp=null;try{new PerformanceObserver(list=>{const e=list.getEntries().at(-1);if(e)window.__cncLcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{}});
+    const response=await page.goto(base+'/'+route.url);expect(response.status()).toBe(200);
+    await expect(page.locator(route.ready).first()).toBeVisible();
+    const metrics=await page.evaluate(()=>{
+     const readyMs=performance.now(),nav=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource'),json=resources.filter(r=>r.name.includes('/data/portfolio.json'));
+     return {readyMs:Math.round(readyMs),domContentLoadedMs:Math.round(nav.domContentLoadedEventEnd),loadMs:Math.round(nav.loadEventEnd),lcpObservedMs:window.__cncLcp===null?null:Math.round(window.__cncLcp),resourceCount:resources.length,dataRequests:json.length,dataDecodedBytes:json.reduce((a,r)=>a+r.decodedBodySize,0),dataTransferBytes:json.reduce((a,r)=>a+r.transferSize,0),domNodes:document.getElementsByTagName('*').length};
+    });
+    expect(metrics.dataRequests).toBeGreaterThan(0);expect(metrics.dataDecodedBytes).toBeGreaterThan(0);expect(metrics.readyMs).toBeGreaterThan(0);
+    const sample={route:route.name,width:viewport.width,...metrics};results.push(sample);console.log('PERF_BASELINE '+JSON.stringify(sample));
+   }finally{await context.close()}
+  }
+ }
+ await testInfo.attach('performance-baseline',{body:JSON.stringify(results,null,2),contentType:'application/json'});
+});

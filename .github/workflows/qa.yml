@@ -9,5 +9,6 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/qa.mjs
+      - run: node tests/link-integrity.mjs
       - if: github.ref == 'refs/heads/navigation-ux-v622' || github.head_ref == 'navigation-ux-v622' || github.ref == 'refs/heads/reliability-qa-v623' || github.head_ref == 'reliability-qa-v623'
         run: node tests/navigation-ux-baseline.mjs
