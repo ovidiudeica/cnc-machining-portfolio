@@ -94,3 +94,23 @@ test('Revision centre classifies local review records',async({page})=>{await pag
 test('Mistake notebook records wrong quiz answers and supports deletion',async({page})=>{await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-intro');const form=page.locator('.interactive-panel form');for(const field of await form.locator('fieldset').all())await field.locator('input[type=radio]').first().check();await form.getByRole('button',{name:'Check answers'}).click();const mistakes=await page.evaluate(()=>JSON.parse(localStorage.getItem('cnc-study-v57:intro-intro:mistakes')));expect(Array.isArray(mistakes)).toBeTruthy();await page.goto(base+'/dashboard.html');const notebook=page.locator('#mistake-notebook');await expect(notebook).toBeVisible();if(mistakes.length){await expect(notebook.locator('article')).toHaveCount(mistakes.length);page.once('dialog',d=>d.accept());await notebook.getByRole('button',{name:'Delete record'}).first().click();await expect(notebook.locator('article')).toHaveCount(mistakes.length-1);}});
 
 test('Retention tracking separates local evidence from historical scores',async({page})=>{await page.addInitScript(()=>{localStorage.setItem('cnc-study-v57:intro-intro:history',JSON.stringify([{date:'2020-01-01T00:00:00Z',score:4,max:6},{date:'2020-01-02T00:00:00Z',score:5,max:6}]))});await page.goto(base+'/dashboard.html');const panel=page.locator('#knowledge-retention');await expect(panel).toBeVisible();await expect(panel.locator('article').first()).toContainText('5/6');await expect(panel.locator('article').first()).toContainText('2 / 2');await expect(page.locator('#dashboard .metric').last()).toContainText('26/26');await page.locator('#ro').click();await expect(panel).toContainText('Monitorizarea retenției cunoștințelor');await expect(panel.locator('article').first()).toContainText('5/6');});
+
+test('Lesson navigation, reading modes, state and print',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/training.html?stage=STAGE-01&module=intro&lesson=intro-03');
+ const full=page.getByRole('button',{name:'Full reading'}),focus=page.getByRole('button',{name:'Section by section'});
+ const topic=page.locator('#topic-0'),other=page.locator('#topic-1'),notes=page.getByRole('textbox',{name:'Personal notes'});
+ await expect(full).toHaveAttribute('aria-pressed','true');await expect(topic).toBeVisible();await notes.fill('preserve notes during navigation');
+ await focus.click();await expect(focus).toHaveAttribute('aria-pressed','true');await expect(topic).toBeHidden();
+ const choose=page.getByLabel('Choose section');await choose.selectOption({label:await choose.locator('option').filter({hasText:await topic.textContent()}).first().textContent()});
+ await expect(topic).toBeVisible();await expect(other).toBeHidden();
+ await page.getByRole('button',{name:'Next section',exact:true}).click();await expect(other).toBeVisible();await expect(topic).toBeHidden();await expect(other).toBeFocused();
+ await page.getByRole('button',{name:'Previous section',exact:true}).click();await expect(topic).toBeFocused();
+ await page.locator('.study-toc summary').click();await page.locator('.study-toc a[href="#topic-1"]').click();await expect(other).toBeVisible();
+ await page.locator('#ro').click();await expect(page.getByRole('button',{name:'Secțiune cu secțiune'})).toHaveAttribute('aria-pressed','true');await expect(other).toBeVisible();await expect(topic).toBeHidden();
+ await page.reload();await expect(other).toBeVisible();await expect(topic).toBeHidden();
+ await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));await expect(topic).toBeVisible();await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await expect(topic).toBeHidden();
+ await page.emulateMedia({media:'print'});await expect(topic).toBeVisible();await expect(page.locator('.lesson-view-controls')).toBeHidden();await page.emulateMedia({media:'screen'});
+ await page.getByRole('button',{name:'Lectură integrală'}).click();await expect(topic).toBeVisible();await expect(page.getByRole('textbox',{name:'Notițe personale'})).toHaveValue('preserve notes during navigation');
+ expect(errors).toEqual([]);
+});
