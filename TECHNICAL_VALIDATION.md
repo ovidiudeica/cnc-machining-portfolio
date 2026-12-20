@@ -16,11 +16,11 @@ Scope: introduction lessons `intro-intro`, `intro-02`, `intro-03` in [portfolio.
 
 | ID | Priority | Finding | Acceptance criterion | Status |
 | --- | --- | --- | --- | --- |
-| AUD-001 | High | Hole Positioning side view has the tool to the right of stock, but its x coordinate is `275-z`: positive Z moves it toward the stock. | Explicit relative-tool convention: positive Z away from stock, negative Z toward stock; test both signs, zero, slider endpoints, and reset. Preserve already-correct HMC explorer. Clarify that all views are conceptual. | Stage 04 QA passed; final candidate recheck pending |
-| AUD-002 | Medium | Lesson 03 revision quiz question 9 does not distinguish change in X coordinate from physical radial movement in diameter mode. | Specify Cartesian linear coordinate (not diameter-mode X) in both languages; retain stable question ID and correct index; explain 30 mm coordinate change vs 15 mm radial travel in diameter mode. | Stage 04 QA passed; final candidate recheck pending |
-| AUD-003 | Medium | Inconsistent accuracy/precision and offset/origin terminology in Romanian; “coaxial” versus “parallel to spindle” may be confused. | Align EN/RO text with VIM measurement concepts; distinguish datum, work zero, work offset and tool offset; clarify hole orientation and typical machine conventions. Keep original assessment records. | Stage 04 QA passed; final candidate recheck pending |
-| AUD-004 | Medium | Some review prompts imply only one permissible machine/process for shafts with flats or complex impellers. | Specify typical candidate, not exclusive solution. Clarify geometry, fixture, equipment and process constraints. Explain routine first-off versus formal FAI where relevant, without assuming a universal release procedure. | Stage 04 QA passed; final candidate recheck pending |
-| AUD-005 | Medium | Existing reference links are broad; traceability to specific chapters is incomplete. | Add verified, relevant, public technical links to each lesson and source-to-claim mapping; mark scope and manufacturer/controller-specific limits. | Stage 04 QA passed; final candidate recheck pending |
+| AUD-001 | High | Hole Positioning side view has the tool to the right of stock, but its x coordinate is `275-z`: positive Z moves it toward the stock. | Explicit relative-tool convention: positive Z away from stock, negative Z toward stock; test both signs, zero, slider endpoints, and reset. Preserve already-correct HMC explorer. Clarify that all views are conceptual. | Closed within documentary/software scope — stage 06 QA passed |
+| AUD-002 | Medium | Lesson 03 revision quiz question 9 does not distinguish change in X coordinate from physical radial movement in diameter mode. | Specify Cartesian linear coordinate (not diameter-mode X) in both languages; retain stable question ID and correct index; explain 30 mm coordinate change vs 15 mm radial travel in diameter mode. | Closed within documentary/software scope — stage 06 QA passed |
+| AUD-003 | Medium | Inconsistent accuracy/precision and offset/origin terminology in Romanian; “coaxial” versus “parallel to spindle” may be confused. | Align EN/RO text with VIM measurement concepts; distinguish datum, work zero, work offset and tool offset; clarify hole orientation and typical machine conventions. Keep original assessment records. | Closed within documentary/software scope — stage 06 QA passed |
+| AUD-004 | Medium | Some review prompts imply only one permissible machine/process for shafts with flats or complex impellers. | Specify typical candidate, not exclusive solution. Clarify geometry, fixture, equipment and process constraints. Explain routine first-off versus formal FAI where relevant, without assuming a universal release procedure. | Closed within documentary/software scope — stage 06 QA passed |
+| AUD-005 | Medium | Existing reference links are broad; traceability to specific chapters is incomplete. | Add verified, relevant, public technical links to each lesson and source-to-claim mapping; mark scope and manufacturer/controller-specific limits. | Closed within documentary/software scope — stage 06 QA passed |
 
 ### Documentary reference register
 
@@ -107,3 +107,20 @@ Compared the entire current JSON to the published v6.2 baseline after masking th
 Rechecked selected public source pages (Sandvik, Skills England, HSE, Autodesk, IAQG, LinuxCNC, PoliMill). Replaced the Silent Tools-specific milling reference with Sandvik's general milling knowledge article and the partially rendered Skills England standards page with its occupational map containing duties and KSBs. Updated exact URL assertions and traceability matrix; still 28 entries and 22 distinct sources. No lesson text or assessment changes in stage 05; the only JSON differences from stage 04 are these three reference entries.
 
 AUD-001–005 implemented and the stage 04 candidate passed QA. Final stage 05 commit must also pass both workflows before controlled merge. No publication at this stage. Human engineering review, full proprietary-standard conformance and practical machining validation remain outside this documentary/software acceptance.
+
+## Stage 06 — Controlled merge, publication and closeout
+
+Released on 2026-12-20 via [PR #5](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/5). Development head `64ef2a8b94a66bd1cf96f3f96f1fda040efaa70a` merged into main as `d39931b4e3b7dffe270792ba43c1ff2ae64dde6f`; both have identical Git tree `37fc467d19b1ab48e6aa733a440dfe4c53884334`.
+
+| Evidence | Result |
+| --- | --- |
+| [Final pre-merge integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50634667841) | PASS |
+| [Final pre-merge browser QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50634667719) | 23/23 local |
+| [Pull request integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639382389) | PASS |
+| [Main integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440850) | PASS |
+| [Main browser QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440880) — local job 156256057523 | 23/23 |
+| Main browser QA — published job 156256057228 | 23/23 |
+| Published asset byte comparison | PASS |
+| [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639439254) | PASS |
+
+All five audit findings are closed within documentary/software scope. Independent human engineering review, practical operation and comprehensive standards conformance remain pending. The 26/26 historical theory scores are unchanged. Lesson 04 remains a reference lesson pending actual study. The temporary branch has zero unmerged commits and identical content to the release merge. Documentation-only closeout updates do not change website assets; confirm their workflows and then the repository owner may delete the branch. No history rewrite.

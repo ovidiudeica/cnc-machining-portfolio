@@ -4,7 +4,11 @@ Independent UK professional development portfolio, progressing from logistics an
 
 [Public bilingual learning platform](https://ovidiudeica.github.io/cnc-machining-portfolio/)
 
-## Version 6.2 — Learning Experience (current)
+## Version 6.2.1 — Technical Validation Patch (current)
+
+Published and software-validated on 20 December 2026 via [PR #5](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/5). Corrected conceptual simulator motion, bilingual CNC terminology, coordinate conventions and process-selection guidance; 28 reference entries from 22 distinct public sources across lessons 01–03. [Integrity QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440850), [local and published browser QA](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440880) (23/23 each), and [Pages deployment](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639439254) passed, including published-asset parity. See [technical audit and release evidence](TECHNICAL_VALIDATION.md). AI-assisted documentary review and software QA do not constitute independent human engineering approval or practical competence.
+
+## Version 6.2 — Learning Experience
 
 Published and validated on 20 December 2026 via [PR #4](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/4). [Learning Dashboard](https://ovidiudeica.github.io/cnc-machining-portfolio/dashboard.html), due-based Revision Centre, Mistake Notebook, Knowledge Retention Tracking and bilingual lesson study modes. Local-only study records remain compatible with schema-1 backups. Integrity QA and 19 Chromium tests on each of local and published targets passed; deployed-file equality confirmed. See [release evidence and learning experience guide](LEARNING_EXPERIENCE.md).
 
@@ -28,6 +32,7 @@ Current baseline: 24 modules, 192 lessons, three completed theory lessons (6/6, 
 - [Adaptive learning standard](ADAPTIVE_LEARNING.md)
 - [Learning experience and release evidence](LEARNING_EXPERIENCE.md)
 - [Simulation standard](SIMULATION_STANDARD.md)
+- [Technical validation and release evidence](TECHNICAL_VALIDATION.md)
 - [Change history](CHANGELOG.md)
 - [Automated checks](tests/qa.mjs)
 

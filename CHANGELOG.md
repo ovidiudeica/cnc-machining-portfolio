@@ -1,3 +1,11 @@
+# v6.2.1 — Technical Validation Patch (2026-12-20, published and software-validated)
+
+- AUD-001: signed relative Z and axial boring illustration fixes, tested in EN/RO.
+- AUD-002–004: clarify Cartesian versus diameter-mode X, metrology, datum/work/tool offsets, typical process routes, first-off versus FAI and conformity decisions.
+- AUD-005: 28 targeted lesson-reference entries (22 distinct sources), scoped documentary review metadata and bilingual reference display.
+- [PR #5](https://github.com/ovidiudeica/cnc-machining-portfolio/pull/5) merged as `d39931b4e3b7dffe270792ba43c1ff2ae64dde6f`. Pre-merge integrity and browser QA (23/23) passed; main [integrity](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440850), [local/published Chromium](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639440880) (23/23 each), [Pages](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/50639439254) and deployed-asset comparison passed.
+- All historical scores (26/26), 24 modules, 192 lesson IDs and all other 189 lesson objects unchanged. Schema-1 local backups retained. Documentary and software acceptance only; independent human CNC review and practical validation remain pending.
+
 # v6.2 — Learning Experience (2026-12-20, published and validated)
 
 - Curriculum-derived dashboard and next/last lesson links; historical theory scores separated from private practice evidence.

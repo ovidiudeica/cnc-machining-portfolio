@@ -1,4 +1,4 @@
-# Maintenance — v6.2 baseline
+# Maintenance — v6.2.1 baseline
 
 GitHub Pages publishes main/docs. The website uses native HTML, CSS, JavaScript and JSON without a build dependency.
 
@@ -18,3 +18,10 @@ Run node tests/qa.mjs and confirm GitHub Actions. Check public deployment, deskt
 - Run integrity QA and Chromium local QA before merging a release branch. After merge, verify Pages deployment, local and published browser jobs, and the byte comparison of deployed assets (including dashboard HTML/JS).
 - Review 320/390/768/1440 CSS-pixel layouts, English/Romanian, keyboard focus, modal close, quiz retry, section selection, printing and backup migration. Automated checks do not establish full WCAG conformance.
 - Before deleting a temporary branch, confirm its commits are reachable from main and no unresolved release checks remain. Keep the merge commit and QA evidence links in the changelog.
+
+## v6.2.1 technical validation safeguards
+
+- See [technical audit](TECHNICAL_VALIDATION.md) for the scope, source-to-claim register, corrections and release evidence. Keep documentary review labels scoped to the actual lessons reviewed; do not imply independent human or practical approval.
+- Preserve signed relative tool-axis conventions, stable quiz/review IDs and historical assessments. Run geometry and bilingual regression checks when modifying simulations or content.
+- The release-specific `node tests/technical-patch-baseline.mjs` comparison requires a full-history checkout of the v6.2.1 release. It is not a permanent gate on new approved study milestones.
+- Temporary branch `technical-validation-v621` is fully merged; remove only after documentation-closeout checks complete and the owner confirms deletion. Never delete main.
