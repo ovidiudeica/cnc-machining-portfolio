@@ -4,6 +4,10 @@ Independent UK professional development portfolio, progressing from logistics an
 
 [Public bilingual learning platform](https://ovidiudeica.github.io/cnc-machining-portfolio/)
 
+## Version 6.0 — Adaptive Learning Platform
+
+Bilingual adaptive study guides and nine initial learning tools for introductory lessons 01–03. Automated integrity and Chromium desktop/mobile checks passed on 20 December 2026. See [adaptive learning standard](ADAPTIVE_LEARNING.md).
+
 ## Training
 CNC Operator → CNC Setter → CNC Programmer → CAD/CAM & Advanced Machining.
 
