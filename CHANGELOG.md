@@ -1,9 +1,9 @@
-## v6.1.1 — Reliability Patch (release candidate)
+## v6.1.1 — Reliability Patch (published)
 
 - Due-based review scheduling, safer backup URL validation and review answer migration.
 - Preserve selected exercise inputs during language changes within the page session.
 - Branch-aware browser QA, expanded public page smoke tests and synchronized asset cache identifiers.
-- Publication pending successful QA. Historical assessments unchanged.
+- Published on 2026-12-20; integrity and local/published browser QA passed. Historical assessments unchanged.
 
 # Version 6.1 — 2026-12-20
 
