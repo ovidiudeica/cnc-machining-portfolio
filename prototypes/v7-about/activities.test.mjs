@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {demoActivities,improvementQueue} from './activities.mjs';
+for(const kind of ['assessment','exercise']){test(kind+' separates best and latest',()=>{const r=demoActivities(kind)[0];assert.equal(r.status,'mastered');assert.equal(r.bestCorrect,2);assert.equal(r.latestCorrect,1);assert.equal(r.attempts.length,2);assert.equal(r.practicalMastered,false)});test(kind+' improvement queue excludes mastered and unstarted',()=>{const rows=demoActivities(kind);assert.equal(rows.length,4);assert.deepEqual(improvementQueue(rows).map(r=>r.status),['needs-improvement','not-passed']);assert.equal(rows[3].latestCorrect,null)});}
+test('unknown kind rejected',()=>assert.throws(()=>demoActivities('unknown')));
