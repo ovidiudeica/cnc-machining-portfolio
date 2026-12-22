@@ -1,0 +1,20 @@
+export async function renderContent(panel,section,moduleId,lessonId,lang){
+ if(!['theory','visual-lab'].includes(section))return;
+ const ro=lang==='ro',tr=(a,b)=>ro?b:a,el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
+ const target=el('div');panel.append(target);const placeholder=panel.querySelector('p');
+ try{
+ if(!/^[A-Za-z0-9_-]+$/.test(moduleId))throw Error('Invalid module');
+ const response=await fetch(new URL('./content/'+moduleId+'.json',import.meta.url));if(!response.ok)throw Error('Unavailable');
+ const data=await response.json(),l=data[lessonId];if(!l)throw Error('Unavailable');
+ if(!target.isConnected)return;placeholder?.remove();
+ if(section==='theory'){
+ target.append(el('p',l.body[lang]));
+ if(l.objectives.length){target.append(el('h4',tr('Objectives','Obiective')));const ul=el('ul');for(const o of l.objectives)ul.append(el('li',o[lang]));target.append(ul);}
+ for(const b of [...l.studySections,...l.examples]){const article=el('article');article.append(el('h4',b.title[lang]),el('p',b.body[lang]));target.append(article);}
+ if(!l.studySections.length)target.append(el('p',tr('Reference summary — full theory pending.','Rezumat de referință — teoria completă în așteptare.')));
+ }else{
+ for(const v of l.visuals){const f=el('figure');const img=el('img');img.alt=v.title[lang];img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v.svg);img.style.maxWidth='100%';img.style.height='auto';f.append(img,el('figcaption',v.caption[lang]));target.append(f);}
+ if(!l.visuals.length)target.append(el('p',tr('No static visuals available yet.','Nu există încă materiale vizuale statice.')));
+ }
+ }catch{if(target.isConnected)target.textContent=tr('Content could not be loaded.','Conținutul nu a putut fi încărcat.');}
+}
