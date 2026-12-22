@@ -1,0 +1,15 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validateHistory,inspectRevision,appendRevision} from './versions.mjs';import catalog from '../v7-training/catalog.mjs';
+const stage=catalog.stages[0],mod=catalog.modules.find(m=>m.id===stage.moduleIds[0]);const bi={en:'Synthetic content',ro:'Conținut demonstrativ'};const fixture=(revision='v1',previousRevision=null,index=0)=>structuredClone({schemaVersion:1,kind:'public-lesson',lessonId:mod.lessons[index].id,moduleId:mod.id,stageId:stage.id,revision,previousRevision,title:mod.lessons[index].title,sections:{theory:[{id:'t1',title:bi,body:bi}],'visual-lab':[],exercises:[],assessment:[{id:'a1',question:bi,required:true,evidenceType:'theory'}],revision:[],references:[]},searchTerms:[bi],links:[]});
+test('initial revision accepted',()=>assert.equal(inspectRevision([],fixture()).status,'accepted'));
+test('missing initial predecessor rejected',()=>assert.equal(inspectRevision([],fixture('v2','v1')).status,'predecessor-conflict'));
+test('successor accepted',()=>assert.equal(appendRevision([fixture()],fixture('v2','v1')).history.length,2));
+test('identical replay idempotent',()=>assert.equal(appendRevision([fixture()],fixture()).history.length,1));
+test('key order irrelevant',()=>assert.equal(inspectRevision([fixture()],Object.fromEntries(Object.entries(fixture()).reverse())).status,'duplicate'));
+test('same revision changed content conflict',()=>{const p=fixture();p.sections.theory[0].body.en='Changed';assert.equal(inspectRevision([fixture()],p).status,'revision-conflict');});
+test('stale predecessor rejected',()=>assert.equal(inspectRevision([fixture(),fixture('v2','v1')],fixture('v3','v1')).status,'predecessor-conflict'));
+test('historical replay preserves current head',()=>assert.deepEqual(inspectRevision([fixture(),fixture('v2','v1')],fixture()),{status:'duplicate',currentRevision:'v2'}));
+test('independent lesson chains',()=>assert.equal(validateHistory([fixture(),fixture('v1',null,1)]).heads.size,2));
+test('broken stored chain rejected',()=>assert.throws(()=>validateHistory([fixture('v2','v1')])));
+test('duplicate stored revision rejected',()=>assert.throws(()=>validateHistory([fixture(),fixture()])));
+test('conflict leaves source unchanged',()=>{const h=[fixture()],before=JSON.stringify(h);assert.throws(()=>appendRevision(h,fixture('v3','v2')));assert.equal(JSON.stringify(h),before);});
+test('accepted revision defensively cloned',()=>{const h=[fixture()],p=fixture('v2','v1'),out=appendRevision(h,p);out.history[0].title.en='changed';out.history[1].title.en='changed';assert.notEqual(h[0].title.en,'changed');assert.notEqual(p.title.en,'changed');});
