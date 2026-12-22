@@ -6,3 +6,12 @@ test('localized public destinations only',()=>{for(const r of buildIndex(data))f
 test('missing lesson fails closed',()=>{const d=structuredClone(data);delete d.contents.intro['intro-intro'];assert.throws(()=>buildIndex(d));});
 
 test('every topic destination maps to its own bilingual source section',()=>{const topics=buildIndex(data).filter(r=>r.type==='topic');assert.equal(topics.length,35);for(const r of topics){const {module,lesson}=r.destination.params;const i=Number(r.key.split(':').at(-1));assert.equal(r.destination.anchor,'theory-topic-'+i);assert.deepEqual(r.title,data.contents[module][lesson].studySections[i].title);for(const lang of ['en','ro'])assert.ok(resultHref(r,lang).endsWith('#theory-topic-'+i));}});
+
+import {validateIndex,createKnowledgeLoader} from './index.mjs';
+import {searchIndex} from './engine.mjs';
+import {performance} from 'node:perf_hooks';
+test('index destinations unique and valid',()=>assert.equal(validateIndex(buildIndex(data)),true));
+test('integrity rejects malformed and duplicate destinations',()=>{const a=buildIndex(data);assert.throws(()=>validateIndex([...a,{...a[0],key:'stage:duplicate'}]));assert.throws(()=>validateIndex([{...a[0],destination:{view:'about',params:{},anchor:''}}]));});
+test('concurrent consumers share one load',async()=>{let calls=0;const snapshot={index:[]};const load=createKnowledgeLoader(async()=>{calls++;return snapshot;});const [a,b]=await Promise.all([load(),load()]);assert.equal(a,b);assert.equal(await load(),a);assert.equal(calls,1);});
+test('failed load can retry',async()=>{let calls=0;const load=createKnowledgeLoader(async()=>{if(++calls===1)throw Error('offline');return 42;});await assert.rejects(load());assert.equal(await load(),42);assert.equal(calls,2);});
+test('public corpus performance smoke benchmark',()=>{const a=buildIndex(data),queries=['G01','frezare','workholding','measurement','Vf=fz*z*n','zzzznonexistent'];const timings=[];for(let i=0;i<5;i++)for(const q of queries){const start=performance.now();searchIndex(a,q);timings.push(performance.now()-start);}timings.sort((a,b)=>a-b);const p95=timings[Math.ceil(timings.length*.95)-1];console.log(JSON.stringify({records:a.length,queries:timings.length,p95Ms:p95,maxMs:timings.at(-1),serializedBytes:Buffer.byteLength(JSON.stringify(a))}));assert.ok(p95<1000,'Search p95 exceeds smoke budget');});
