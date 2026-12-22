@@ -1,0 +1,18 @@
+name: V7 privacy prototype QA
+on:
+  push:
+    branches: [architecture-v7]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test prototypes/v7-privacy/*.test.mjs
+      - run: node --input-type=module -e "import {migrate,restore,suite} from './prototypes/v7-privacy/migration.mjs'; const r=suite(migrate,restore); console.log(r); if(!Object.values(r).every(Boolean)) process.exit(1)"
