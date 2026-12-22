@@ -1,0 +1,102 @@
+{
+  "anatomy-intro": {
+    "body": {
+      "en": "The spindle, axes, control, toolholding and workholding systems perform distinct functions.",
+      "ro": "Arborele principal, axele, comanda numerică și sistemele de prindere a sculei și piesei au funcții distincte."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-02": {
+    "body": {
+      "en": "Servo drives move axes under control of position commands. Encoders provide feedback; ballscrews or linear motors transmit motion depending on design. Guideways support and constrain movement. Check: distinguish commanded position from measured position.",
+      "ro": "Servomotoarele deplasează axele conform comenzilor de poziție. Encoderele furnizează reacție; șuruburile cu bile sau motoarele liniare transmit mișcarea în funcție de construcție. Ghidajele susțin și constrâng deplasarea. Verificare: diferențiază poziția comandată de cea măsurată."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-03": {
+    "body": {
+      "en": "The spindle supplies rotational motion. Tool changers, coolant systems, lubrication and chip conveyors support the process. A control alarm indicates a condition requiring interpretation according to the machine manual. Check: name three auxiliary systems and their functions.",
+      "ro": "Arborele principal asigură mișcarea de rotație. Schimbătoarele de scule, răcirea, ungerea și transportoarele de așchii susțin procesul. O alarmă indică o stare ce trebuie interpretată conform manualului mașinii. Verificare: numește trei sisteme auxiliare și funcțiile lor."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-04": {
+    "body": {
+      "en": "Structural compliance permits deflection under load. Rigidity depends on the complete machine, tool and fixture system.",
+      "ro": "Flexibilitatea structurală permite deformarea sub sarcină. Rigiditatea depinde de ansamblul mașină, sculă și dispozitiv."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-05": {
+    "body": {
+      "en": "Spindle tapers and holder interfaces locate and retain tools. Compatibility depends on the exact machine and holder specification.",
+      "ro": "Conurile arborelui și interfețele portsculelor poziționează și rețin sculele. Compatibilitatea depinde de specificația exactă a mașinii și portsculei."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-06": {
+    "body": {
+      "en": "Temperature changes can alter machine and part dimensions. Thermal stability is important in precision machining.",
+      "ro": "Variațiile temperaturii pot modifica dimensiunile mașinii și piesei. Stabilitatea termică este importantă în prelucrarea de precizie."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-07": {
+    "body": {
+      "en": "Travel describes the available axis movement. Software limits and physical protection are distinct; neither guarantees collision avoidance.",
+      "ro": "Cursa descrie deplasarea disponibilă a axei. Limitele software și protecțiile fizice sunt distincte; niciuna nu garantează evitarea coliziunilor."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-08": {
+    "body": {
+      "en": "Referencing establishes a known coordinate relationship according to the machine design. Procedures differ between controls.",
+      "ro": "Referențierea stabilește o relație cunoscută a coordonatelor conform construcției mașinii. Procedurile diferă între comenzi."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-09": {
+    "body": {
+      "en": "Positioning error concerns deviation from a target; repeatability concerns consistency across repeated positioning.",
+      "ro": "Eroarea de poziționare privește abaterea de la țintă; repetabilitatea privește consecvența poziționărilor repetate."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "anatomy-10": {
+    "body": {
+      "en": "Displays, alarms and operating modes communicate machine state. Interpret them using the exact controller manual and training.",
+      "ro": "Afișajele, alarmele și modurile comunică starea mașinii. Interpretează-le folosind manualul exact și instruirea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
