@@ -17,3 +17,13 @@ test('canonical code record outranks incidental mention',()=>{const mention={key
 test('mathematical notation equivalence',()=>{assert.equal(technicalNormalize('Vf = fz × z × n'),technicalNormalize('Vf=fz*z*n'));assert.equal(technicalNormalize('Δr = (D₂ − D₁)/2'),technicalNormalize('Δr=(D2-D1) / 2'));assert.equal(technicalNormalize('10 ÷ 2'),technicalNormalize('10/2'));});
 test('distinct technical symbols remain distinct',()=>{for(const [a,b] of [['±','+'],['Ø','0'],['π','p'],['≤','<'],['G01','G1'],['G01.1','G01']])assert.notEqual(technicalNormalize(a),technicalNormalize(b));});
 test('formula search accepts equivalent notation',()=>{const f={key:'formula:feed',type:'formula',title:{en:'Feed',ro:'Avans'},body:{en:'Vf = fz × z × n',ro:'Vf = fz × z × n'}};assert.equal(searchIndex([f],'Vf=fz*z*n').total,1);});
+
+import {synonymGroups,queryUnits,containsPhrase} from './synonyms.mjs';
+const aliasRecords=[{key:'lesson:workholding',type:'lesson',title:{en:'Workholding',ro:'Fixarea piesei'},body:{en:'Milling setup',ro:'Pregatire frezare'}},{key:'term:clamping',type:'term',title:{en:'Workpiece clamping',ro:'Prinderea piesei'},body:{en:'Setup',ro:'Pregatire'}},{key:'term:cadence',type:'term',title:{en:'Cadence',ro:'Cadenta'},body:{en:'Other',ro:'Altul'}}];
+test('curated aliases unique and nonempty',()=>{assert.equal(new Set(synonymGroups.flat()).size,synonymGroups.flat().length);assert.ok(synonymGroups.every(g=>g.length>=2));});
+test('phrase aliases expand in both languages',()=>{for(const q of ['workholding','workpiece clamping','fixarea piesei','prinderea piesei'])assert.equal(searchIndex(aliasRecords,q).total,2);});
+test('direct result ranks ahead of expanded result',()=>assert.equal(searchIndex(aliasRecords,'workpiece clamping').results[0].key,'term:clamping'));
+test('phrase expansion retains additional constraints',()=>assert.deepEqual(searchIndex(aliasRecords,'prinderea piesei milling').results.map(r=>r.key),['lesson:workholding']));
+test('phrase boundaries prevent acronym substring expansion',()=>{assert.equal(containsPhrase('cadence','cad'),false);assert.equal(containsPhrase('cad/cam','cad'),true);assert.equal(searchIndex(aliasRecords,'computer aided design').total,0);});
+test('no expansion of exact CNC code tokens',()=>{assert.deepEqual(queryUnits('g01'),[{literal:'g01',alternatives:[]}]);assert.equal(searchIndex(codeRecords,'G01').total,1);});
+test('accuracy and repeatability remain distinct',()=>{assert.equal(searchIndex(records,'repeatability').total,0);assert.equal(searchIndex(records,'measurement accuracy').results[0].key,'term:a');});
