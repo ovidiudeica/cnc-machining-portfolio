@@ -53,3 +53,5 @@ jobs:
       - run: node --test prototypes/v7-library/formulas.test.mjs
 
       - run: node --test prototypes/v7-library/metrology.test.mjs
+
+      - run: node --test prototypes/v7-library/cutting-tools.test.mjs
