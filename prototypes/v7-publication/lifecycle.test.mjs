@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {createLifecycle,transition,publicationStatus} from './lifecycle.mjs';
+const start=()=>createLifecycle('lesson1','rev1');const assessment=()=>['in-development','practice','assessment'].reduce((r,s)=>transition(r,s),start());const qa=()=>transition(transition(assessment(),'mastered',{reviewedMastery:true}),'qa');const ready=()=>transition(qa(),'ready-for-publication',{contentReviewed:true,privacyReviewed:true,qaPassed:true});
+test('initial state',()=>assert.equal(start().state,'planned'));
+test('invalid identity',()=>assert.throws(()=>createLifecycle('__proto__','v1')));
+test('no skipped stages',()=>assert.throws(()=>transition(start(),'published')));
+test('assessment retry',()=>assert.equal(transition(transition(assessment(),'improvement'),'assessment').state,'assessment'));
+test('mastery gate required',()=>assert.throws(()=>transition(assessment(),'mastered')));
+test('QA failure returns to development',()=>assert.equal(transition(qa(),'in-development').state,'in-development'));
+test('all three reviews required',()=>{for(const k of ['contentReviewed','privacyReviewed','qaPassed']){const g={contentReviewed:true,privacyReviewed:true,qaPassed:true};g[k]=false;assert.throws(()=>transition(qa(),'ready-for-publication',g));}});
+test('release approval and verification required',()=>{assert.throws(()=>transition(ready(),'published',{releaseApproved:true}));assert.throws(()=>transition(ready(),'published',{deploymentVerified:true}));});
+test('full synthetic lifecycle',()=>assert.equal(publicationStatus(transition(ready(),'published',{releaseApproved:true,deploymentVerified:true})),'published'));
+test('mastery not publication',()=>assert.equal(publicationStatus(transition(assessment(),'mastered',{reviewedMastery:true})),'unpublished'));
+test('published revision immutable',()=>assert.throws(()=>transition(transition(ready(),'published',{releaseApproved:true,deploymentVerified:true}),'qa')));
+test('source unchanged',()=>{const r=start();transition(r,'in-development');assert.equal(r.state,'planned');});
