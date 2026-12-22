@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validateCriteria,evaluateCriteria} from './criteria.mjs';
+const c=(id,required=true,evidenceType='theory')=>({id,required,evidenceType});const model={resourceId:'lesson-1',currentVersion:'v2',versions:[{id:'v1',criteria:[c('a')]},{id:'v2',criteria:[c('a'),c('b'),c('optional',false)]}]};const run=(outcomes,criterionVersion='v2')=>evaluateCriteria(model,{resourceId:'lesson-1',criterionVersion,outcomes});
+test('all mandatory correct in one attempt',()=>assert.equal(run({a:true,b:true}).eligibleForCurrentMastery,true));
+test('optional criterion does not block mastery',()=>assert.equal(run({a:true,b:true,optional:false}).status,'mastered'));
+test('empty and partial outcomes incomplete',()=>{assert.equal(run({}).status,'incomplete');assert.equal(run({a:true}).status,'incomplete');});
+test('complete zero and partial correctness distinct',()=>{assert.equal(run({a:false,b:false}).status,'not-passed');assert.equal(run({a:true,b:false}).status,'needs-improvement');});
+test('historical perfect result preserved but not current mastery',()=>{const r=run({a:true},'v1');assert.equal(r.status,'mastered');assert.equal(r.current,false);assert.equal(r.eligibleForCurrentMastery,false);});
+test('unknown versions and outcomes rejected',()=>{assert.throws(()=>run({a:true},'v3'));assert.throws(()=>run({a:true,b:true,x:true}));assert.throws(()=>run({a:1}));});
+test('invalid criterion definitions rejected',()=>{for(const mutate of [m=>m.currentVersion='missing',m=>m.versions[1].criteria.push(c('a')),m=>m.versions[1].criteria.forEach(c=>c.required=false),m=>m.versions.push(m.versions[0])]){const m=structuredClone(model);mutate(m);assert.throws(()=>validateCriteria(m));}});
+test('practical outcomes do not certify competence',()=>{const m=structuredClone(model);m.versions[1].criteria[0].evidenceType='practical';assert.equal(evaluateCriteria(m,{resourceId:'lesson-1',criterionVersion:'v2',outcomes:{a:true,b:true}}).practicalVerification,'not-verified');});
+test('validation does not mutate source',()=>{const before=JSON.stringify(model);run({a:true,b:true});assert.equal(JSON.stringify(model),before);});
