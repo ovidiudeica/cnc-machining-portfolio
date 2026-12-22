@@ -1,0 +1,102 @@
+{
+  "materials-intro": {
+    "body": {
+      "en": "Material properties such as hardness, toughness and thermal conductivity influence machinability.",
+      "ro": "Proprietățile precum duritatea, tenacitatea și conductivitatea termică influențează prelucrabilitatea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-02": {
+    "body": {
+      "en": "Steels, stainless steels, cast irons, aluminium alloys and titanium alloys differ in strength, thermal behaviour and machinability. Grade and heat treatment matter more than a broad family label. Check: why should cutting data be selected for the actual grade?",
+      "ro": "Oțelurile, oțelurile inoxidabile, fontele, aliajele de aluminiu și titan diferă prin rezistență, comportament termic și prelucrabilitate. Marca și tratamentul termic contează mai mult decât familia generală. Verificare: de ce datele de așchiere trebuie selectate pentru marca reală?"
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-03": {
+    "body": {
+      "en": "Hardness describes resistance to indentation under a specified test. Toughness concerns energy absorption before fracture. Machinability includes tool life, chip control, cutting forces and surface quality. Check: why are hardness and toughness not synonyms?",
+      "ro": "Duritatea descrie rezistența la indentare în condițiile unui test specificat. Tenacitatea privește absorbția energiei înainte de rupere. Prelucrabilitatea include durata de viață a sculei, controlul așchiilor, forțele și calitatea suprafeței. Verificare: de ce duritatea și tenacitatea nu sunt sinonime?"
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-04": {
+    "body": {
+      "en": "Heat treatment can change hardness, strength and microstructure. The specified condition affects machining behaviour.",
+      "ro": "Tratamentul termic poate modifica duritatea, rezistența și microstructura. Starea specificată influențează comportamentul la prelucrare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-05": {
+    "body": {
+      "en": "Plastic deformation can increase local hardness in some alloys. This can affect subsequent cutting and tool wear.",
+      "ro": "Deformarea plastică poate crește duritatea locală a unor aliaje. Aceasta poate influența așchierea ulterioară și uzura sculei."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-06": {
+    "body": {
+      "en": "Grade, batch and material certificates may be required by the job specification. Visual appearance is not sufficient identification.",
+      "ro": "Marca, lotul și certificatele materialului pot fi cerute de specificație. Aspectul vizual nu este suficient pentru identificare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-07": {
+    "body": {
+      "en": "Ferrous alloys are iron-based; non-ferrous alloys include aluminium and copper families. Classification alone does not specify machining behaviour.",
+      "ro": "Aliajele feroase sunt pe bază de fier; cele neferoase includ familiile aluminiului și cuprului. Clasificarea singură nu specifică prelucrabilitatea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-08": {
+    "body": {
+      "en": "Thermal conductivity affects heat transport away from the cutting zone. Tool and workpiece temperatures also depend on process conditions.",
+      "ro": "Conductivitatea termică influențează transportul căldurii din zona de așchiere. Temperaturile sculei și piesei depind și de condițiile procesului."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-09": {
+    "body": {
+      "en": "Residual stresses can redistribute when material is removed, causing distortion. Prior manufacturing and heat treatment influence their distribution.",
+      "ro": "Tensiunile reziduale se pot redistribui la îndepărtarea materialului, provocând deformări. Fabricația anterioară și tratamentul termic influențează distribuția."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "materials-10": {
+    "body": {
+      "en": "Stock allowance is material reserved for subsequent operations. It must account for geometry, prior process variation and final requirements.",
+      "ro": "Adaosul este materialul rezervat operațiilor ulterioare. Trebuie să țină cont de geometrie, variația procesului anterior și cerințele finale."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
