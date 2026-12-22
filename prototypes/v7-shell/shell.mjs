@@ -1,3 +1,4 @@
+import {renderAbout} from '../v7-about/about.mjs';
 import {routes,prototypeHref,switchLanguage,breadcrumbs,normalizeLocation} from './routes.mjs';
 const state=normalizeLocation(location.search,location.hash);const params=state.params;const ro=params.get('lang')==='ro',lang=ro?'ro':'en';const current=routes.find(r=>r.id===params.get('view'))??routes[0];document.documentElement.lang=lang;
 const tr=(en,romanian)=>ro?romanian:en;
@@ -16,3 +17,5 @@ const footer=el('footer');footer.setAttribute('aria-label',tr('Professional link
 if(state.invalid){const warning=el('p',tr('Invalid navigation address. Supported context has been retained.','Adresă de navigare invalidă. Contextul acceptat a fost păstrat.'));warning.setAttribute('role','status');main.append(warning);}
 document.querySelector('.skip').addEventListener('click',()=>main.focus());
 header.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){nav.hidden=true;menu.setAttribute('aria-expanded','false');menu.focus();}});
+
+if(current.id==='about')renderAbout(main,params,lang);
