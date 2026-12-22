@@ -1,0 +1,16 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {importPackage,importBatch} from './import-engine.mjs';import catalog from '../v7-training/catalog.mjs';
+const stage=catalog.stages[0],mod=catalog.modules.find(m=>m.id===stage.moduleIds[0]),bi={en:'Synthetic technical content',ro:'Conținut tehnic demonstrativ'};const fixture=(revision='v1',previousRevision=null)=>structuredClone({schemaVersion:1,kind:'public-lesson',lessonId:mod.lessons[0].id,moduleId:mod.id,stageId:stage.id,revision,previousRevision,title:mod.lessons[0].title,sections:{theory:[{id:'t1',title:bi,body:bi}],'visual-lab':[{id:'v1',title:bi,body:bi}],exercises:[{id:'e1',question:bi,modelAnswer:bi}],assessment:[{id:'a1',question:bi,required:true,evidenceType:'theory'}],revision:[{id:'q1',question:bi,modelAnswer:bi}],references:[{id:'r1',title:bi,url:'https://example.com/reference'}]},searchTerms:[bi],links:[]});
+test('valid package staged not published',()=>{const r=importPackage([],fixture());assert.equal(r.status,'staged');assert.equal(r.published,false);assert.equal(r.manualReviewRequired,true);});
+test('schema gate',()=>assert.equal(importPackage([],{...fixture(),score:100}).status,'blocked-schema'));
+test('privacy gate',()=>{const p=fixture();p.sections.theory[0].body.en='password: synthetic-secret';assert.equal(importPackage([],p).status,'blocked-privacy');});
+test('content gate',()=>{const p=fixture();p.sections.revision=[];assert.equal(importPackage([],p).status,'blocked-content');});
+test('duplicate replay',()=>assert.equal(importPackage([fixture()],fixture()).status,'duplicate'));
+test('changed same revision',()=>{const p=fixture();p.sections.theory[0].body.en='Changed technical content';assert.equal(importPackage([fixture()],p).status,'revision-conflict');});
+test('stale predecessor',()=>assert.equal(importPackage([fixture()],fixture('v3','v2')).status,'predecessor-conflict'));
+test('valid successor',()=>assert.equal(importPackage([fixture()],fixture('v2','v1')).history.length,2));
+test('batch sequential staging',()=>assert.equal(importBatch([],[fixture(),fixture('v2','v1')]).history.length,2));
+test('batch rollback on late failure',()=>{const r=importBatch([],[fixture(),fixture('v3','v2')]);assert.equal(r.status,'blocked');assert.deepEqual(r.history,[]);});
+test('batch replay no duplicate',()=>{const h=[fixture(),fixture('v2','v1')];const r=importBatch(h,h);assert.equal(r.status,'duplicate');assert.deepEqual(r.history,h);});
+test('invalid history rejected',()=>assert.throws(()=>importPackage([fixture('v2','v1')],fixture())));
+test('owner marker policy passed through',()=>assert.equal(importPackage([],fixture(),{privateMarkers:['synthetic technical']}).status,'blocked-privacy'));
+test('input and history unchanged',()=>{const h=[fixture()],p=fixture('v2','v1'),before=JSON.stringify([h,p]);importPackage(h,p);assert.equal(JSON.stringify([h,p]),before);});
