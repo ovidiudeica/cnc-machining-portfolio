@@ -18,7 +18,7 @@ jobs:
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/v7-design-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/prototypes/v7-design/index.html >/dev/null && break; sleep 1; done
-          npx playwright test prototypes/v7-design/browser.spec.mjs --reporter=list
+          npx playwright test prototypes/v7-design/browser.spec.mjs prototypes/v7-shell/browser.spec.mjs --reporter=list
 
       - uses: actions/upload-artifact@v4
         if: always()
