@@ -97,3 +97,5 @@ jobs:
       - run: node --test prototypes/v7-mastery/retention.test.mjs
 
       - run: node --test prototypes/v7-mastery/competency.test.mjs
+
+      - run: node --test prototypes/v7-mastery/private-records.test.mjs
