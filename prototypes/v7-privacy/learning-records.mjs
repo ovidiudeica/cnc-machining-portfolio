@@ -1,0 +1,14 @@
+const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x)&&!['constructor','prototype','__proto__'].includes(x);
+const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join(',')===keys.split(',').sort().join(',');
+const date=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+function unique(a,key){if(!Array.isArray(a)||a.length>20000)throw Error('Invalid list');const s=new Set();for(const x of a){const k=key(x);if(!id(k)||s.has(k))throw Error('Invalid or duplicate ID');s.add(k);}return s;}
+export function validate(m,c){
+ if(!exact(m,'version,curriculumRevision,attempts')||m.version!==3||!id(m.curriculumRevision)||m.curriculumRevision!==c.revision)throw Error('Invalid manifest revision');
+ unique(c.resources,x=>x.id);const resources=new Map(c.resources.map(x=>[x.id,x]));
+ for(const r of c.resources){if(!id(r.criterionVersion)||!Array.isArray(r.required)||!r.required.length||r.required.some(x=>!id(x))||new Set(r.required).size!==r.required.length)throw Error('Invalid criteria');}
+ unique(m.attempts,x=>x.id);
+ for(const a of m.attempts){if(!exact(a,'id,resourceId,criterionVersion,at,evidenceType,outcomes')||!date(a.at)||!['theory','simulation','practical'].includes(a.evidenceType))throw Error('Invalid attempt');const r=resources.get(a.resourceId);if(!r||a.criterionVersion!==r.criterionVersion||!a.outcomes||typeof a.outcomes!=='object'||Array.isArray(a.outcomes)||Object.keys(a.outcomes).some(k=>!r.required.includes(k)||typeof a.outcomes[k]!=='boolean'))throw Error('Invalid outcomes');}
+ return structuredClone(m);
+}
+export function progress(m,c){const v=validate(m,c);return c.resources.map(r=>{const attempts=v.attempts.filter(a=>a.resourceId===r.id).sort((a,b)=>a.at.localeCompare(b.at)||a.id.localeCompare(b.id));const score=a=>r.required.filter(k=>Object.hasOwn(a.outcomes,k)&&a.outcomes[k]===true).length;const best=Math.max(0,...attempts.map(score));const latest=attempts.at(-1);return {id:r.id,status:!latest?'not-started':best===r.required.length?'mastered':best===0?'not-passed':'needs-improvement',bestCorrect:best,latestCorrect:latest?score(latest):null,required:r.required.length,practicalMastered:attempts.some(a=>a.evidenceType==='practical'&&score(a)===r.required.length)};});}
+export function reconcile(before,after,c){const a=validate(before,c),b=validate(after,c);const canon=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);const map=new Map(b.attempts.map(x=>[x.id,x]));let missing=0,changed=0;for(const x of a.attempts){if(!map.has(x.id))missing++;else if(canon(x)!==canon(map.get(x.id)))changed++;}return {before:a.attempts.length,after:b.attempts.length,missing,changed,added:b.attempts.length-a.attempts.length+missing,conserved:missing===0&&changed===0};}
