@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {emptyRecords} from '../v7-mastery/records.mjs';import {createPrivatePackage,validatePrivatePackage,exportPrivatePackage,importPrivatePackage} from './private-package.mjs';
+const pw='synthetic-private-transfer-password';const bundle=()=>({version:5,records:emptyRecords('rev1'),reviews:[],skills:[],evidence:[]});
+test('package creation preserves bundle',()=>assert.deepEqual(createPrivatePackage(bundle()).bundle,bundle()));
+test('unknown wrapper field rejected',()=>assert.throws(()=>validatePrivatePackage({...createPrivatePackage(bundle()),publicContent:'x'})));
+test('public package rejected',()=>assert.throws(()=>validatePrivatePackage({schemaVersion:1,kind:'public-lesson',bundle:bundle()})));
+test('unknown schema rejected',()=>assert.throws(()=>validatePrivatePackage({...createPrivatePackage(bundle()),schemaVersion:2})));
+test('invalid nested bundle rejected',()=>assert.throws(()=>createPrivatePackage({...bundle(),journal:[]})));
+test('encrypted transfer roundtrip',async()=>{const p=createPrivatePackage(bundle());assert.deepEqual(await importPrivatePackage(await exportPrivatePackage(p,pw),pw,'rev1'),p);});
+test('encrypted transfer excludes plaintext revision',async()=>{const raw=await exportPrivatePackage(createPrivatePackage(bundle()),pw);assert.equal(raw.includes('rev1'),false);assert.deepEqual(Object.keys(JSON.parse(raw)).sort(),['ciphertext','iv','salt','version']);});
+test('wrong password rejected',async()=>{const raw=await exportPrivatePackage(createPrivatePackage(bundle()),pw);await assert.rejects(importPrivatePackage(raw,'incorrect-passphrase','rev1'));});
+test('revision mismatch rejected',async()=>{const raw=await exportPrivatePackage(createPrivatePackage(bundle()),pw);await assert.rejects(importPrivatePackage(raw,pw,'rev2'));});
+test('expected revision mandatory',async()=>await assert.rejects(importPrivatePackage('{}',pw,undefined)));
+test('plaintext import rejected',async()=>await assert.rejects(importPrivatePackage(JSON.stringify(createPrivatePackage(bundle())),pw,'rev1')));
+test('defensive clone',()=>{const b=bundle(),p=createPrivatePackage(b);p.bundle.records.curriculumRevision='rev2';assert.equal(b.records.curriculumRevision,'rev1');});
