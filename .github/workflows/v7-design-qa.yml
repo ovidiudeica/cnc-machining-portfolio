@@ -13,3 +13,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --test prototypes/v7-design/grid.test.mjs
+
+      - run: node --test prototypes/v7-shell/routes.test.mjs
