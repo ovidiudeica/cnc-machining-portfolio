@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {trainingTrail,lessonNavigation} from './navigation.mjs';import catalog from './catalog.mjs';
+const p=new URLSearchParams('stage=STAGE-01&module=intro&lesson=intro-04');
+test('localized breadcrumb titles',()=>{assert.equal(trainingTrail(p,'en').at(-1).label,'Process planning');assert.equal(trainingTrail(p,'ro').at(-1).label,'Planificarea procesului');assert.equal(trainingTrail(p,'en').length,5)});
+test('lesson position and adjacent links',()=>{const n=lessonNavigation(p,'en');assert.equal(n.position,4);assert.equal(n.total,10);assert.match(n.previous.href,/lesson=intro-03/);assert.match(n.next.href,/lesson=intro-05/);assert.ok(!n.parent.includes('lesson='))});
+test('all module boundaries and adjacency',()=>{for(const s of catalog.stages)for(const id of s.moduleIds){const m=catalog.modules.find(x=>x.id===id);for(const [i,l] of m.lessons.entries()){const n=lessonNavigation(new URLSearchParams({stage:s.id,module:id,lesson:l.id}),'ro');assert.equal(n.position,i+1);assert.equal(n.previous===null,i===0);assert.equal(n.next===null,i===m.lessons.length-1);}}});
+test('invalid path has safe trail and no navigation',()=>{const p=new URLSearchParams('stage=STAGE-02&module=intro&lesson=intro-04');assert.equal(trainingTrail(p,'en').length,2);assert.equal(lessonNavigation(p,'en'),null)});
