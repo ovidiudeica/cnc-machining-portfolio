@@ -1,3 +1,4 @@
+import {renderTools} from './tools-view.mjs';
 import {renderRevision} from './revision.mjs';
 import {renderActivities} from './assessment.mjs';
 import {renderContent} from './content-view.mjs';
@@ -16,7 +17,7 @@ export function renderLessonSections(parent,lang,moduleId,lessonId){
  for(const a of grid.children){if(a.dataset.section===selected?.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
  if(!selected)return;
  const h=document.createElement('h3');h.id=selected.id;h.tabIndex=-1;h.textContent=selected[lang];panel.setAttribute('aria-labelledby',h.id);
- const p=document.createElement('p');p.textContent=tr('Content integration is pending for this section.','Integrarea conținutului acestei secțiuni este în așteptare.');panel.append(h,p);renderContent(panel,selected.id,moduleId,lessonId,lang);renderActivities(panel,selected.id,lessonId,lang);renderRevision(panel,selected.id,lessonId,lang);h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});
+ const p=document.createElement('p');p.textContent=tr('Content integration is pending for this section.','Integrarea conținutului acestei secțiuni este în așteptare.');panel.append(h,p);renderContent(panel,selected.id,moduleId,lessonId,lang);renderActivities(panel,selected.id,lessonId,lang);renderRevision(panel,selected.id,lessonId,lang);renderTools(panel,selected.id,lessonId,lang);h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});
  }
  window.addEventListener('hashchange',update);update();
 }
