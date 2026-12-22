@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {backup,recover,scanPublic,validateManifest} from './migration-vault.mjs';
+const source={modules:[{id:'m',lessons:[{id:'l',title:{en:'Example',ro:'Exemplu'},assessment:{score:80},recordedAnswers:['synthetic'],adaptive:{evidence:'synthetic nested'}}]}],journal:[{body:'synthetic'}]};
+const p='synthetic passphrase only';
+test('encrypted migration roundtrip',async()=>{const b=await backup(source,p);assert.equal(b.reviewRequired,true);assert.ok(!b.encrypted.includes('synthetic'));assert.deepEqual(await recover(b.encrypted,p),source);});
+test('wrong passphrase',async()=>{const b=await backup(source,p);await assert.rejects(recover(b.encrypted,'wrong passphrase here'));});
+test('tamper',async()=>{const b=await backup(source,p);const e=JSON.parse(b.encrypted);e.ciphertext=(e.ciphertext[0]==='0'?'1':'0')+e.ciphertext.slice(1);await assert.rejects(recover(JSON.stringify(e),p));});
+test('nested public flag',()=>assert.deepEqual(scanPublic({a:[{evidence:'synthetic'}]}),[['a','0','evidence']]));
+test('unsafe nested key',()=>assert.throws(()=>scanPublic(JSON.parse('{"a":{"__proto__":1}}'))));
+test('duplicate evidence',()=>{const e={path:['journal'],value:[],verification:'unverified'};assert.throws(()=>validateManifest({version:2,legacyEvidence:[e,e]}));});
+test('unknown source field',async()=>assert.rejects(backup({...source,unknown:1},p)));
+test('version mismatch',async()=>assert.rejects(recover(JSON.stringify({version:1}),p)));
