@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import catalog from '../v7-training/catalog.mjs';import {buildIndex} from './index.mjs';import {searchIndex} from './engine.mjs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));const index=buildIndex({contents:Object.fromEntries(catalog.modules.map(m=>[m.id,read('../v7-training/content/'+m.id+'.json')])),glossary:read('../v7-library/glossary.json'),programs:read('../v7-library/programs.json'),revision:read('../v7-training/revision.json')});
+const first=(q,options)=>searchIndex(index,q,options).results[0];
+test('actual corpus exact code ranking',()=>{for(const q of ['G00','G01','M03'])assert.equal(first(q).key,'code:HAAS-MILL-'+q);});
+test('actual corpus bilingual glossary retrieval',()=>{for(const q of ['Feed rate','viteza de avans'])assert.equal(first(q,{type:'term'}).key,'term:TERM-003');});
+test('actual corpus formula retrieval',()=>assert.equal(first('Vf=fz*z*n',{type:'formula'}).key,'formula:milling-feed'));
+test('actual corpus lesson retrieval by title',()=>{const l=index.find(r=>r.key==='lesson:intro-04');assert.equal(first(l.title.en,{type:'lesson'}).key,l.key);});
+const rec=(key,title,body,type='lesson')=>({key,type,title:{en:title,ro:title},body:{en:body,ro:body}});
+test('whole word beats substring within same tier',()=>{const a=rec('lesson:a','Tooling setup',''),b=rec('lesson:z','Tool setup','');assert.equal(searchIndex([a,b],'tool').results[0].key,b.key);});
+test('body phrase beats scattered tokens within same tier',()=>{const a=rec('lesson:a','Example','cutting and speed'),b=rec('lesson:z','Example','cutting speed');assert.equal(searchIndex([a,b],'cutting speed').results[0].key,b.key);});
+test('primary tier dominates secondary tie-breakers',()=>{const a=rec('lesson:a','Example','cutting speed'),b=rec('lesson:z','Cutting speed','');assert.equal(searchIndex([a,b],'cutting speed').results[0].key,b.key);});
+test('ranking stable across corpus order',()=>{for(const q of ['G01','frezare','measurement','workholding'])assert.deepEqual(searchIndex(index,q),searchIndex([...index].reverse(),q));});
