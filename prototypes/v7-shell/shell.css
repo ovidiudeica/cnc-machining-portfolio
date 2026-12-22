@@ -3,3 +3,5 @@
 
 /* Constrain intrinsic grid and flex sizes at enlarged text. */
 #shell{grid-template-columns:minmax(0,1fr)}#shell>*{min-width:0;max-width:100%}.top>*,.search>*,nav>*{min-width:0;max-width:100%}.search input{width:100%;flex:1 1 180px}.search label{overflow-wrap:anywhere}.top a,nav a{overflow-wrap:anywhere}footer a{overflow-wrap:anywhere;max-width:100%}
+
+.legacy-tools,.legacy-tools section,.legacy-tools fieldset{min-width:0;max-width:100%;overflow-wrap:anywhere}.legacy-tools svg{display:block;width:100%;max-width:600px;height:auto}.legacy-tools label{display:block;margin:8px 0}.legacy-tools input,.legacy-tools select{max-width:100%;box-sizing:border-box}.legacy-tools input[type=range],.legacy-tools input[type=number],.legacy-tools select{display:block;width:100%}.legacy-tools button{min-height:44px;margin:4px}.legacy-tools .workflow-step-name{min-width:0;overflow-wrap:anywhere}
