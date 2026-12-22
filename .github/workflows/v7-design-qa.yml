@@ -39,3 +39,5 @@ jobs:
       - run: node --test prototypes/v7-training/revision.test.mjs
 
       - run: node --test prototypes/v7-training/tools.test.mjs
+
+      - run: node --test prototypes/v7-training/adaptive.test.mjs
