@@ -123,3 +123,5 @@ jobs:
       - run: node --test prototypes/v7-publication/handover.test.mjs
 
       - run: node --test prototypes/v7-publication/knowledge-update.test.mjs
+
+      - run: node --test prototypes/v7-publication/integration.test.mjs
