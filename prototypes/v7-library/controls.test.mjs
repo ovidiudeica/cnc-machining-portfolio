@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {modules,controlReferences,filterControls} from './controls.mjs';import catalog from '../v7-training/catalog.mjs';
+const data=Object.fromEntries(modules.map(m=>[m,JSON.parse(readFileSync(new URL('../v7-training/content/'+m+'.json',import.meta.url)))]));const records=controlReferences(data);
+test('23 unique references with explicit availability',()=>{assert.equal(records.length,23);assert.equal(new Set(records.map(x=>x.id)).size,23);assert.equal(filterControls(records,'','planned').length,12);assert.equal(filterControls(records,'','reference').length,11);});
+test('source parity and stage mapping',()=>{for(const x of records){assert.deepEqual(x.body,data[x.module][x.id].body);assert.ok(catalog.stages.find(s=>s.id===x.stage).moduleIds.includes(x.module));}});
+test('bilingual search with availability',()=>{assert.ok(filterControls(records,'offset','reference').some(x=>x.id==='coordinates-03'));assert.ok(filterControls(records,'alarme','planned').some(x=>x.id==='operator-controls-03'));assert.equal(filterControls(records,'nonexistent-zzzz').length,0);});
+test('missing source rejected',()=>assert.throws(()=>controlReferences({})));
