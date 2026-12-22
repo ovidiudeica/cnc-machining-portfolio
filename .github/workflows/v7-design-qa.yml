@@ -67,3 +67,5 @@ jobs:
       - run: node --test prototypes/v7-library/tables.test.mjs
 
       - run: node --test prototypes/v7-library/modules.test.mjs
+
+      - run: node --test prototypes/v7-library/documentation.test.mjs
