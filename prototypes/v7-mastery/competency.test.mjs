@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {emptyRecords} from './records.mjs';import {appendBatch} from './attempts.mjs';import {competencyEvidence} from './competency.mjs';
+const types=['theory','simulation','practical'];const fixture=()=>emptyRecords('rev1',types.map(resourceId=>({resourceId,currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'a',required:true,evidenceType:resourceId}]}]})));const skills=[{id:'skill-1',resources:types}];const a=(resourceId,origin='chatgpt-reviewed')=>({id:'a-'+resourceId,resourceId,criterionVersion:'v1',at:'2026-12-22T00:00:00.000Z',origin,outcomes:{a:true}});const e=(kind)=>({id:'e-'+kind,skillId:'skill-1',kind,reference:'synthetic reference',aiAssisted:true});const run=(attempts=[],evidence=[],s=skills)=>competencyEvidence(appendBatch(fixture(),attempts).manifest,s,evidence)[0];
+test('empty skill remains not assessed',()=>assert.equal(run().status,'not-assessed'));
+test('theory does not imply practical',()=>{const r=run([a('theory')]);assert.equal(r.theoryCandidate,true);assert.equal(r.practicalClaim,false);assert.equal(r.practicalVerified,false);});
+test('simulation candidate distinct',()=>{const r=run([a('simulation')]);assert.equal(r.simulationCandidate,true);assert.equal(r.theoryCandidate,false);});
+test('practical candidate never verified automatically',()=>{const r=run([a('practical')]);assert.equal(r.practicalClaim,true);assert.equal(r.practicalVerified,false);});
+test('certificate reference not certification',()=>{const r=run([],[e('certificate')]);assert.equal(r.certificateClaim,true);assert.equal(r.certified,false);});
+test('AI provenance retained',()=>assert.equal(run([],[e('simulation')]).claims[0].aiAssisted,true));
+test('self report not candidate',()=>assert.equal(run([a('theory','self-reported')]).theoryCandidate,false));
+test('all resources candidate still not official',()=>{const r=run(types.map(t=>a(t)));assert.equal(r.allMappedResourcesCandidate,true);assert.equal(r.status,'not-assessed');});
+test('unknown and duplicate mappings rejected',()=>{assert.throws(()=>run([],[],[{id:'s',resources:['unknown']}]));assert.throws(()=>run([],[],[{id:'s',resources:['theory','theory']}]));});
+test('duplicate evidence and forged verification rejected',()=>{assert.throws(()=>run([],[e('practical'),e('practical')]));assert.throws(()=>run([],[{...e('certificate'),verified:true}]));});
+test('private references not projected and inputs unchanged',()=>{const m=fixture(),ev=[e('practical')],before=JSON.stringify([m,ev]);const r=competencyEvidence(m,skills,ev);assert.equal(JSON.stringify(r).includes('synthetic reference'),false);assert.equal(JSON.stringify([m,ev]),before);});
