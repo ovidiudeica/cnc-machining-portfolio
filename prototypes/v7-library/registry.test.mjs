@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {libraryCards,libraryDestination,libraryHref} from './registry.mjs';
+test('twelve unique bilingual collections',()=>{assert.equal(libraryCards.length,12);for(const k of ['id','en','ro'])assert.equal(new Set(libraryCards.map(x=>x[k])).size,12);});
+test('all collection links round trip',()=>{for(const lang of ['en','ro'])for(const item of libraryCards){const p=new URLSearchParams(libraryHref(item.id,lang));assert.equal(p.get('view'),'library');assert.equal(p.get('lang'),lang);assert.equal(libraryDestination(p.get('record')),item);}});
+test('unknown destinations and languages rejected',()=>{assert.equal(libraryDestination('unknown'),null);assert.throws(()=>libraryHref('unknown'));assert.throws(()=>libraryHref('glossary','xx'));});
