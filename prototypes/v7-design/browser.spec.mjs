@@ -15,7 +15,7 @@ for(const ro of [false,true])test('accessibility and text resize '+(ro?'RO':'EN'
  await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
  const results=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}}));
  expect(results.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
- await page.addStyleTag({content:'html{font-size:200%}'});await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.addStyleTag({content:'html{font-size:200%}'});await expect.poll(()=>page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,offenders:[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.scrollWidth>e.clientWidth+1&&e.clientWidth>0).map(e=>e.tagName+'.'+e.className).slice(0,12)}))).toEqual({overflow:0,offenders:[]});
  expect(await page.locator('.card').evaluateAll(cs=>cs.every(c=>c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1))).toBe(true);
  await page.screenshot({path:info.outputPath('mobile-text-200.png'),fullPage:true});
  await page.setViewportSize({width:1440,height:900});await page.addStyleTag({content:'html{font-size:100%}'});await page.screenshot({path:info.outputPath('desktop.png'),fullPage:true});
