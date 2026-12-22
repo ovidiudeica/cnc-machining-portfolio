@@ -1,2 +1,4 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 test('all original tool assignments preserved without personal fields',()=>{const source=JSON.parse(readFileSync(new URL('../../docs/data/portfolio.json',import.meta.url)));const actual=JSON.parse(readFileSync(new URL('./tools.json',import.meta.url)));assert.deepEqual(actual,Object.fromEntries(source.modules.flatMap(m=>m.lessons).filter(l=>l.interactiveTools||l.simulations).map(l=>[l.id,{id:l.id,interactiveTools:l.interactiveTools??[],simulations:l.simulations??[]}])));assert.equal(Object.values(actual).reduce((n,l)=>n+l.interactiveTools.length+l.simulations.length,0),13);});
+
+test('adapter imports in Node without browser globals',async()=>{const m=await import('./tools-view.mjs');assert.equal(typeof m.renderTools,'function');assert.equal(typeof globalThis.window,'undefined');});
