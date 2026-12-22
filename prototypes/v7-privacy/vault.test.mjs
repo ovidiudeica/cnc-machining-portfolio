@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {seal,open,session} from './vault.mjs';
+const d={version:1,records:[{id:'synthetic-1',score:100}]},p='synthetic passphrase only';const raw=await seal(d,p);
+test('roundtrip',async()=>assert.deepEqual(await open(raw,p),d));
+test('wrong password',async()=>assert.rejects(open(raw,'incorrect passphrase')));
+test('tamper',async()=>{let e=JSON.parse(raw);e.ciphertext=(e.ciphertext[0]==='0'?'1':'0')+e.ciphertext.slice(1);await assert.rejects(open(JSON.stringify(e),p));});
+test('randomness',async()=>assert.notEqual(raw,await seal(d,p)));
+test('schema rejection',async()=>assert.rejects(seal({...d,extra:1},p)));
+test('duplicate IDs',async()=>assert.rejects(seal({version:1,records:[...d.records,...d.records]},p)));
+test('invalid score',async()=>assert.rejects(seal({version:1,records:[{id:'x',score:101}]},p)));
+test('envelope rejection',async()=>assert.rejects(open(JSON.stringify({...JSON.parse(raw),version:2}),p)));
+test('locked session',async()=>{let s=session();assert.throws(()=>s.read());await s.unlock(raw,p);assert.deepEqual(s.read(),d);s.lock();assert.throws(()=>s.read());});
+test('cancel pending unlock',async()=>{let s=session();let pending=s.unlock(raw,p);s.lock();await assert.rejects(pending);assert.throws(()=>s.read());});
+test('failed unlock clears prior data',async()=>{let s=session();await s.unlock(raw,p);await assert.rejects(s.unlock(raw,'incorrect passphrase'));assert.throws(()=>s.read());});
