@@ -17,3 +17,5 @@ jobs:
       - run: node --test prototypes/v7-shell/routes.test.mjs
 
       - run: node --test prototypes/v7-about/registry.test.mjs
+
+      - run: node --test prototypes/v7-about/progress.test.mjs
