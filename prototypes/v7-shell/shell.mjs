@@ -1,3 +1,4 @@
+import {trainingTrail} from '../v7-training/navigation.mjs';
 import {renderTraining} from '../v7-training/training.mjs';
 import {renderAbout} from '../v7-about/about.mjs';
 import {routes,prototypeHref,switchLanguage,breadcrumbs,normalizeLocation} from './routes.mjs';
@@ -12,7 +13,7 @@ menu.addEventListener('click',()=>{nav.hidden=!nav.hidden;menu.setAttribute('ari
 const search=el('div',null,'search'),label=el('label',tr('Global Search','Căutare globală'));label.htmlFor='global-search';const input=el('input');input.id='global-search';input.type='search';input.disabled=true;input.placeholder=tr('Available in Stage 09','Disponibil în etapa 09');search.append(label,input);header.append(top,nav,search);
 const main=document.querySelector('#main');main.append(el('h1',current[lang]),el('p',tr('Synthetic navigation prototype — no personal records loaded.','Prototip sintetic de navigare — fără date personale.',''),'notice'));if(current.id==='about')main.append(el('p',tr('Private access — not connected','Acces privat — neconectat')));document.title=current[lang]+' | CNC Portfolio prototype';
 
-const crumb=el('nav');crumb.className='breadcrumbs';crumb.setAttribute('aria-label',tr('Breadcrumb','Traseu de navigare'));const trail=breadcrumbs(params.toString(),lang);trail.forEach((item,i)=>{if(i===trail.length-1){const s=el('span',item.label);s.setAttribute('aria-current','location');crumb.append(s);}else{const a=el('a',item.label);a.href=item.href;crumb.append(a);const sep=el('span','/');sep.setAttribute('aria-hidden','true');crumb.append(sep);}});main.prepend(crumb);
+const crumb=el('nav');crumb.className='breadcrumbs';crumb.setAttribute('aria-label',tr('Breadcrumb','Traseu de navigare'));const trail=current.id==='training'?trainingTrail(params,lang):breadcrumbs(params.toString(),lang);trail.forEach((item,i)=>{if(i===trail.length-1){const s=el('span',item.label);s.setAttribute('aria-current','location');crumb.append(s);}else{const a=el('a',item.label);a.href=item.href;crumb.append(a);const sep=el('span','/');sep.setAttribute('aria-hidden','true');crumb.append(sep);}});main.prepend(crumb);
 const footer=el('footer');footer.setAttribute('aria-label',tr('Professional links','Legături profesionale'));for(const [name,url] of [['LinkedIn','https://www.linkedin.com/in/ovidiudeica/'],['GitHub','https://github.com/ovidiudeica']]){const a=el('a',name);a.href=url;footer.append(a);}document.body.append(footer);
 
 if(state.invalid){const warning=el('p',tr('Invalid navigation address. Supported context has been retained.','Adresă de navigare invalidă. Contextul acceptat a fost păstrat.'));warning.setAttribute('role','status');main.append(warning);}
