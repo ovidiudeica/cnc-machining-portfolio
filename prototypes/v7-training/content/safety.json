@@ -1,0 +1,102 @@
+{
+  "safety-intro": {
+    "body": {
+      "en": "Training, guarding, risk assessment and authorised procedures are essential. Never bypass interlocks or reach into a moving machine.",
+      "ro": "Instruirea, protecțiile, evaluarea riscurilor și procedurile autorizate sunt esențiale. Nu dezactiva interblocările și nu interveni într-o mașină în mișcare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-02": {
+    "body": {
+      "en": "Typical hazards include entanglement, ejected parts, sharp chips, crushing, noise and metalworking fluid exposure. Guards and interlocks reduce exposure; PPE supplements rather than replaces engineering controls. Gloves can create entanglement hazards near rotating machinery. Follow site risk assessments and training. Check: distinguish a guard from PPE.",
+      "ro": "Pericolele tipice includ antrenarea, proiectarea pieselor, așchiile ascuțite, strivirea, zgomotul și expunerea la fluide de prelucrare. Apărătorile și interblocările reduc expunerea; EIP completează, nu înlocuiește protecțiile tehnice. Mănușile pot crea pericol de antrenare lângă elemente rotative. Respectă evaluările de risc și instruirea locală. Verificare: diferențiază o apărătoare de EIP."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-03": {
+    "body": {
+      "en": "An emergency stop is not a substitute for energy isolation. Maintenance, clearing jams and access to hazardous areas require authorised procedures addressing electrical, pneumatic, hydraulic and stored energy. Do not attempt interventions without training. Check: why is a stopped spindle not proof of isolation?",
+      "ro": "Oprirea de urgență nu înlocuiește izolarea energiei. Mentenanța, deblocarea și accesul în zone periculoase necesită proceduri autorizate pentru energia electrică, pneumatică, hidraulică și acumulată. Nu interveni fără instruire. Verificare: de ce un arbore oprit nu dovedește izolarea?"
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-04": {
+    "body": {
+      "en": "Fluid mist and skin contact can cause respiratory and skin problems. Exposure controls and hygiene must follow the workplace assessment.",
+      "ro": "Ceața de fluid și contactul cutanat pot provoca probleme respiratorii și cutanate. Controlul expunerii și igiena trebuie să respecte evaluarea locului de muncă."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-05": {
+    "body": {
+      "en": "Chips can be sharp, hot or entangled. Removal requires approved tools and procedures with hazardous motion controlled.",
+      "ro": "Așchiile pot fi ascuțite, fierbinți sau încâlcite. Îndepărtarea necesită scule și proceduri aprobate, cu mișcarea periculoasă controlată."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-06": {
+    "body": {
+      "en": "Identify hazards, people exposed, existing controls and further measures. Report defects and near misses through site procedures.",
+      "ro": "Identifică pericolele, persoanele expuse, măsurile existente și cele suplimentare. Raportează defectele și incidentele evitate conform procedurilor locale."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-07": {
+    "body": {
+      "en": "UK work equipment requirements address suitability, maintenance, information, training and protective measures. Consult HSE guidance and workplace procedures.",
+      "ro": "Cerințele britanice privind echipamentele de muncă tratează adecvarea, mentenanța, informarea, instruirea și protecțiile. Consultă ghidurile HSE și procedurile locale."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-08": {
+    "body": {
+      "en": "Assess load, posture, environment and individual capability. Use authorised lifting aids and trained assistance where required.",
+      "ro": "Evaluează sarcina, postura, mediul și capacitatea individuală. Utilizează mijloace autorizate de ridicare și ajutor instruit unde este necesar."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-09": {
+    "body": {
+      "en": "Noise risk depends on exposure level and duration. Engineering controls and suitable hearing protection follow the workplace assessment.",
+      "ro": "Riscul zgomotului depinde de nivel și durată. Măsurile tehnice și protecția auditivă adecvată urmează evaluarea locală."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "safety-10": {
+    "body": {
+      "en": "Report unsafe conditions, near misses and injuries promptly through site procedures. Do not restart defective equipment without authorisation.",
+      "ro": "Raportează prompt condițiile nesigure, incidentele evitate și accidentările conform procedurilor. Nu reporni echipamentul defect fără autorizare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
