@@ -101,3 +101,5 @@ jobs:
       - run: node --test prototypes/v7-mastery/private-records.test.mjs
 
       - run: node --test prototypes/v7-mastery/dashboard.test.mjs
+
+      - run: node --test prototypes/v7-mastery/integration.test.mjs
