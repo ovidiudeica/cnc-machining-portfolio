@@ -1,3 +1,4 @@
+import {isTopicAnchor} from './anchors.mjs';
 import {renderAdaptive} from './adaptive-view.mjs';
 import {renderTools} from './tools-view.mjs';
 import {renderRevision} from './revision.mjs';
@@ -8,7 +9,7 @@ import {attachGrid} from '../v7-design/grid.mjs';
 export const lessonSections=Object.freeze([
  ['theory','Theory','Teorie'],['visual-lab','Visual Lab','Laborator vizual'],['exercises','Exercises','Exerciții'],['assessment','Assessment','Evaluare'],['revision','Revision','Recapitulare'],['references','References','Referințe']
 ].map(([id,en,ro])=>Object.freeze({id,en,ro})));
-export function resolveSection(hash){return lessonSections.find(s=>'#'+s.id===hash)??null;}
+export function resolveSection(hash){return lessonSections.find(s=>'#'+s.id===hash||(s.id==='theory'&&isTopicAnchor(hash)))??null;}
 export const readingModes=Object.freeze(['compact','section','full']);
 export function resolveReadingMode(value){return readingModes.includes(value)?value:'compact';}
 export function renderLessonSections(parent,lang,moduleId,lessonId){
