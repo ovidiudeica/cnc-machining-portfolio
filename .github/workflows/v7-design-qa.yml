@@ -119,3 +119,5 @@ jobs:
       - run: node --test prototypes/v7-publication/import-engine.test.mjs
 
       - run: node --test prototypes/v7-publication/atomic-release.test.mjs
+
+      - run: node --test prototypes/v7-publication/handover.test.mjs
