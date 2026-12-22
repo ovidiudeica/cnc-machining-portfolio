@@ -1,3 +1,4 @@
+import {renderTraining} from '../v7-training/training.mjs';
 import {renderAbout} from '../v7-about/about.mjs';
 import {routes,prototypeHref,switchLanguage,breadcrumbs,normalizeLocation} from './routes.mjs';
 const state=normalizeLocation(location.search,location.hash);const params=state.params;const ro=params.get('lang')==='ro',lang=ro?'ro':'en';const current=routes.find(r=>r.id===params.get('view'))??routes[0];document.documentElement.lang=lang;
@@ -19,3 +20,5 @@ document.querySelector('.skip').addEventListener('click',()=>main.focus());
 header.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){nav.hidden=true;menu.setAttribute('aria-expanded','false');menu.focus();}});
 
 if(current.id==='about')renderAbout(main,params,lang);
+
+if(current.id==='training')renderTraining(main,params,lang);
