@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validate,progress,reconcile} from './learning-records.mjs';
+const c={revision:'r1',resources:[{id:'lesson1',criterionVersion:'v1',required:['a','b']}]};
+const a={id:'attempt1',resourceId:'lesson1',criterionVersion:'v1',at:'2026-01-01T00:00:00.000Z',evidenceType:'theory',outcomes:{a:true,b:true}};
+const m=(...attempts)=>({version:3,curriculumRevision:'r1',attempts});
+test('not started',()=>assert.equal(progress(m(),c)[0].status,'not-started'));
+test('partial not mastered',()=>assert.equal(progress(m({...a,outcomes:{a:true}}),c)[0].status,'needs-improvement'));
+test('zero correct',()=>assert.equal(progress(m({...a,outcomes:{a:false}}),c)[0].status,'not-passed'));
+test('perfect theory not practical',()=>{const p=progress(m(a),c)[0];assert.equal(p.status,'mastered');assert.equal(p.practicalMastered,false)});
+test('latest regression retained',()=>{const p=progress(m(a,{...a,id:'attempt2',at:'2026-01-02T00:00:00.000Z',outcomes:{a:false}}),c)[0];assert.equal(p.bestCorrect,2);assert.equal(p.latestCorrect,0)});
+test('no combining partial attempts',()=>assert.equal(progress(m({...a,outcomes:{a:true}},{...a,id:'attempt2',outcomes:{b:true}}),c)[0].status,'needs-improvement'));
+test('duplicate attempt rejected',()=>assert.throws(()=>validate(m(a,a),c)));
+test('unknown criterion rejected',()=>assert.throws(()=>validate(m({...a,outcomes:{z:true}}),c)));
+test('stale criterion version rejected',()=>assert.throws(()=>validate(m({...a,criterionVersion:'old'}),c)));
+test('unknown resource rejected',()=>assert.throws(()=>validate(m({...a,resourceId:'unknown'}),c)));
+test('missing record detected',()=>assert.equal(reconcile(m(a),m(),c).missing,1));
+test('changed record detected',()=>assert.equal(reconcile(m(a),m({...a,outcomes:{a:false}}),c).changed,1));
+test('addition preserves original',()=>assert.deepEqual(reconcile(m(a),m(a,{...a,id:'attempt2'}),c),{before:1,after:2,missing:0,changed:0,added:1,conserved:true}));
