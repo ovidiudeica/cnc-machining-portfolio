@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {demoEvidence,evidenceRecords} from './evidence.mjs';
+const base={id:'x',en:'Demo',ro:'Demo'};
+test('four evidence collections distinct',()=>{assert.deepEqual(['skills','courses','certificates','portfolio'].map(k=>demoEvidence(k).length),[3,3,2,2])});
+test('theory and simulation not practical evidence',()=>assert.deepEqual(demoEvidence('skills').map(r=>r.status),['theory','simulation','not-assessed']));
+test('practical skill requires evidence reference',()=>assert.throws(()=>evidenceRecords('skills',[{...base,status:'practical'}])));
+test('certificate verification requires issuer and reference',()=>assert.throws(()=>evidenceRecords('certificates',[{...base,status:'verified',issuer:'Demo'}])));
+test('course completion does not create certificate',()=>{assert.equal(demoEvidence('courses')[0].status,'completed');assert.ok(demoEvidence('certificates').every(r=>r.status!=='verified'))});
+test('portfolio provenance explicit',()=>{const p=demoEvidence('portfolio')[0];assert.equal(p.mode,'simulation');assert.equal(p.aiAssisted,true);assert.throws(()=>evidenceRecords('portfolio',[{...base,status:'completed'}]))});
+test('duplicate records rejected',()=>assert.throws(()=>evidenceRecords('courses',[{...base,status:'planned'},{...base,status:'planned'}])));
+test('unknown status rejected',()=>assert.throws(()=>evidenceRecords('courses',[{...base,status:'mastered'}])));
