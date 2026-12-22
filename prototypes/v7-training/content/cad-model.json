@@ -1,0 +1,62 @@
+{
+  "cad-model-01": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of sketch constraints in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Constrângeri de schiță» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cad-model-02": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of parametric features in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Caracteristici parametrice» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cad-model-03": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of part modelling in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Modelarea pieselor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cad-model-04": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of drawing generation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Generarea desenelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cad-model-05": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of model revision management in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Gestionarea reviziilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cad-model-06": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of cad project review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea proiectului CAD» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
