@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validateContent} from './content-validation.mjs';import catalog from '../v7-training/catalog.mjs';
+const bi={en:'Synthetic content',ro:'Conținut demonstrativ'};const stage=catalog.stages[0],mod=catalog.modules.find(m=>m.id===stage.moduleIds[0]);const fixture=()=>structuredClone({schemaVersion:1,kind:'public-lesson',lessonId:mod.lessons[0].id,moduleId:mod.id,stageId:stage.id,revision:'v1',previousRevision:null,title:mod.lessons[0].title,sections:{theory:[{id:'t1',title:bi,body:bi}],'visual-lab':[{id:'v1',title:bi,body:bi}],exercises:[{id:'e1',question:bi,modelAnswer:bi}],assessment:[{id:'a1',question:bi,required:true,evidenceType:'theory'}],revision:[{id:'q1',question:bi,modelAnswer:bi}],references:[{id:'r1',title:bi,url:'https://example.com/reference'}]},searchTerms:[bi],links:[]});
+const has=(p,c,t)=>assert.ok(validateContent(p,t).issues.some(x=>x.code===c));
+test('complete synthetic package ready for manual review only',()=>assert.deepEqual(validateContent(fixture()),{valid:true,readyForReview:true,issues:[],manualReviewRequired:true}));
+test('invalid schema fails closed',()=>has({},'invalid-schema'));
+test('catalog title mismatch',()=>{const p=fixture();p.title=bi;has(p,'catalog-title-mismatch');});
+test('empty visual section',()=>{const p=fixture();p.sections['visual-lab']=[];has(p,'empty-section');});
+test('duplicate content',()=>{const p=fixture();p.sections.theory.push({...p.sections.theory[0],id:'t2'});has(p,'duplicate-content');});
+test('missing search terms',()=>{const p=fixture();p.searchTerms=[];has(p,'missing-search-terms');});
+test('duplicate search terms',()=>{const p=fixture();p.searchTerms.push(bi);has(p,'duplicate-search-term');});
+test('self link',()=>{const p=fixture();p.links=[{type:'lesson',targetId:p.lessonId}];has(p,'self-link');});
+test('unknown lesson target',()=>{const p=fixture();p.links=[{type:'lesson',targetId:'missing'}];has(p,'unknown-target');});
+test('missing registry blocks review readiness',()=>{const p=fixture();p.links=[{type:'term',targetId:'TERM-001'}];has(p,'target-registry-unavailable');});
+test('known supplied target accepted',()=>{const p=fixture();p.links=[{type:'term',targetId:'TERM-001'}];assert.equal(validateContent(p,{term:['TERM-001']}).readyForReview,true);});
+test('duplicate link',()=>{const p=fixture();p.links=[{type:'term',targetId:'TERM-001'},{type:'term',targetId:'TERM-001'}];has(p,'duplicate-link',{term:['TERM-001']});});
+test('duplicate reference',()=>{const p=fixture();p.sections.references.push({...p.sections.references[0],id:'r2'});has(p,'duplicate-reference');});
+test('input unchanged',()=>{const p=fixture(),before=JSON.stringify(p);validateContent(p);assert.equal(JSON.stringify(p),before);});
