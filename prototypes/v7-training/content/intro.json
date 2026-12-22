@@ -1,0 +1,673 @@
+{
+  "intro-intro": {
+    "body": {
+      "en": "CNC uses numerical instructions to control machine motion and auxiliary functions. Milling generally rotates the cutting tool; turning generally rotates the workpiece.",
+      "ro": "CNC utilizează instrucțiuni numerice pentru controlul mișcărilor și funcțiilor auxiliare. La frezare se rotește în general scula, iar la strunjire piesa."
+    },
+    "objectives": [
+      {
+        "en": "Define CNC and distinguish milling from turning.",
+        "ro": "Definește CNC și diferențiază frezarea de strunjire."
+      },
+      {
+        "en": "Explain the controller, program and machine relationship.",
+        "ro": "Explică relația dintre comandă, program și mașină."
+      },
+      {
+        "en": "Distinguish operator, setter and programmer responsibilities.",
+        "ro": "Diferențiază responsabilitățile operatorului, reglorului și programatorului."
+      }
+    ],
+    "studySections": [
+      {
+        "title": {
+          "en": "Core idea: input, transformation, output",
+          "ro": "Ideea centrală: intrare, transformare, ieșire"
+        },
+        "body": {
+          "en": "Input: stock, drawing and approved instructions. Transformation: controlled relative motion removes material. Output: a component whose conformity must be checked. CNC controls motion; it does not guarantee conformity.",
+          "ro": "Intrare: semifabricat, desen și instrucțiuni aprobate. Transformare: mișcarea relativă controlată îndepărtează material. Ieșire: o piesă a cărei conformitate trebuie verificată. CNC controlează mișcarea, nu garantează conformitatea."
+        }
+      },
+      {
+        "title": {
+          "en": "Accuracy, precision and repeatability",
+          "ro": "Exactitate, precizie și repetabilitate"
+        },
+        "body": {
+          "en": "For measurement, accuracy concerns closeness to the true quantity value; precision concerns agreement among repeated measurements under specified conditions. Repeatability is precision under repeatability conditions, such as the same measurement procedure, instrument and short time interval. Trueness concerns the agreement of the average of indefinitely many repeated measurements with a reference quantity value. In machining, similar dimensions on separate parts illustrate process consistency, not necessarily measurement repeatability or accuracy. Parts measuring 20.10 mm against a 20.00 mm target may be consistent but displaced from the target; conformity also depends on requirements and the applicable decision rule.",
+          "ro": "În măsurare, exactitatea privește apropierea de valoarea adevărată a mărimii; precizia privește concordanța măsurărilor repetate în condiții specificate. Repetabilitatea este precizia în condiții de repetabilitate, de exemplu aceeași procedură, același instrument și un interval scurt. Justețea privește concordanța mediei unui număr indefinit de măsurări repetate cu o valoare de referință. În prelucrare, dimensiunile similare ale unor piese distincte ilustrează constanța procesului, nu neapărat repetabilitatea sau exactitatea măsurării. Piesele măsurate la 20,10 mm față de ținta de 20,00 mm pot fi constante, dar abătute de la țintă; conformitatea depinde și de cerințe și de regula de decizie aplicabilă."
+        }
+      },
+      {
+        "title": {
+          "en": "Definition and objectives",
+          "ro": "Definiție și obiective"
+        },
+        "body": {
+          "en": "CNC means Computer Numerical Control. A computerised controller interprets programmed instructions to control machine motion and auxiliary functions. Applications include aerospace, automotive, rail, medical equipment and precision engineering.",
+          "ro": "CNC înseamnă Computer Numerical Control — comandă numerică computerizată. Sistemul interpretează instrucțiuni programate pentru a controla mișcările și funcțiile auxiliare. Aplicații: aeronautică, auto, feroviar, echipamente medicale și inginerie de precizie."
+        }
+      },
+      {
+        "title": {
+          "en": "Conventional versus CNC machining",
+          "ro": "Prelucrare convențională versus CNC"
+        },
+        "body": {
+          "en": "Conventional machines rely predominantly on manual control; CNC automates programmed motion, enabling repeatability and complex geometries. Accuracy is not guaranteed: machine condition, tools, setup, temperature, material and program matter.",
+          "ro": "Mașinile convenționale se bazează predominant pe control manual; CNC automatizează mișcările programate, facilitând repetabilitatea și geometriile complexe. Exactitatea nu este garantată: contează starea mașinii, sculele, reglajul, temperatura, materialul și programul."
+        }
+      },
+      {
+        "title": {
+          "en": "Manufacturing principle",
+          "ro": "Principiul fabricației"
+        },
+        "body": {
+          "en": "Engineering drawing → CNC program → controller → machine motion → machined component → inspection. Subtractive manufacturing removes material from raw stock to obtain the specified geometry.",
+          "ro": "Desen tehnic → program CNC → sistem de comandă → mișcarea mașinii → piesă prelucrată → inspecție. Fabricația subtractivă îndepărtează material din semifabricat pentru a obține geometria specificată."
+        }
+      },
+      {
+        "title": {
+          "en": "Milling and turning",
+          "ro": "Frezare și strunjire"
+        },
+        "body": {
+          "en": "Milling generally rotates the cutting tool relative to the workpiece to create faces, slots, holes, pockets and contours. Conventional turning rotates the workpiece relative to the cutting tool to create shafts, bushes, threads and cylindrical features.",
+          "ro": "Frezarea rotește în general scula față de piesă pentru suprafețe, canale, găuri, cavități și contururi. Strunjirea convențională rotește piesa față de sculă pentru arbori, bucșe, filete și forme cilindrice."
+        }
+      },
+      {
+        "title": {
+          "en": "Professional roles",
+          "ro": "Roluri profesionale"
+        },
+        "body": {
+          "en": "An operator runs an approved setup, monitors production, checks parts and reports problems within authorisation. A setter prepares tooling, workholding, offsets and first-off checks. A programmer develops, verifies and optimises instructions. Roles may overlap depending on employer.",
+          "ro": "Operatorul lucrează cu reglajul aprobat, monitorizează producția, verifică piesele și raportează problemele în limitele autorizării. Reglorul pregătește sculele, fixarea, corecțiile și verificarea primei piese. Programatorul dezvoltă, verifică și optimizează instrucțiunile. Rolurile pot fi combinate."
+        }
+      },
+      {
+        "title": {
+          "en": "Transferable industrial experience",
+          "ro": "Experiență industrială transferabilă"
+        },
+        "body": {
+          "en": "STOLL CMS and M1plus experience provides conceptual familiarity with computer-controlled production, programs, setup, quality checks and troubleshooting. Metal cutting, tool geometry, tolerances and precision metrology require new training.",
+          "ro": "Experiența STOLL CMS și M1plus oferă familiaritate conceptuală cu producția computerizată, programele, reglajul, verificările și diagnosticarea. Așchierea metalelor, geometria sculelor, toleranțele și metrologia de precizie necesită formare nouă."
+        }
+      },
+      {
+        "title": {
+          "en": "Machine control and feedback",
+          "ro": "Comandă și reacție de poziție"
+        },
+        "body": {
+          "en": "A CNC controller interprets instructions and commands axis drives and auxiliary systems. Feedback devices can report actual position to the control. The program describes intended motion, but the physical result also depends on the machine, setup and cutting conditions.",
+          "ro": "Comanda CNC interpretează instrucțiunile și comandă acționările axelor și sistemele auxiliare. Traductoarele pot transmite poziția reală către comandă. Programul descrie mișcarea dorită, însă rezultatul fizic depinde și de mașină, reglaj și condițiile de așchiere."
+        }
+      },
+      {
+        "title": {
+          "en": "Operator boundaries",
+          "ro": "Limitele responsabilității operatorului"
+        },
+        "body": {
+          "en": "An approved program and setup do not remove the need for guarding, training and inspection. An operator must follow local procedures, report unexpected behaviour and avoid unauthorised changes. This lesson does not authorise machine operation.",
+          "ro": "Un program și un reglaj aprobate nu elimină necesitatea protecțiilor, instruirii și inspecției. Operatorul respectă procedurile locale, raportează comportamentul neașteptat și evită modificările neautorizate. Lecția nu autorizează operarea mașinii."
+        }
+      }
+    ],
+    "examples": [
+      {
+        "title": {
+          "en": "Example: mounting plate",
+          "ro": "Exemplu: placă de montaj"
+        },
+        "body": {
+          "en": "A rectangular plate with pockets and holes is a typical milling candidate. The rotating cutter removes material along controlled paths; inspection checks the specified features.",
+          "ro": "O placă dreptunghiulară cu cavități și găuri este un exemplu tipic pentru frezare. Scula rotativă îndepărtează material pe traiectorii controlate; inspecția verifică elementele specificate."
+        }
+      },
+      {
+        "title": {
+          "en": "Example: stepped shaft",
+          "ro": "Exemplu: arbore în trepte"
+        },
+        "body": {
+          "en": "A stepped cylindrical shaft is a typical turning candidate. The workpiece rotates and the tool moves relative to it. The actual process depends on the drawing and available equipment.",
+          "ro": "Un arbore cilindric în trepte este un exemplu tipic pentru strunjire. Piesa se rotește și scula se deplasează relativ la ea. Procesul real depinde de desen și echipament."
+        }
+      }
+    ],
+    "visuals": [
+      {
+        "title": {
+          "en": "Machine types",
+          "ro": "Tipuri de mașini"
+        },
+        "caption": {
+          "en": "Milling: rotating tool; turning: rotating workpiece.",
+          "ro": "Frezare: sculă rotativă; strunjire: piesă rotativă."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g stroke=\"#334155\" stroke-width=\"3\"><rect x=\"65\" y=\"180\" width=\"200\" height=\"65\" fill=\"#cbd5e1\"/><rect x=\"135\" y=\"45\" width=\"60\" height=\"115\" fill=\"#94a3b8\"/><path d=\"M135 100l60 25m-60 0l60 25\" /><rect x=\"365\" y=\"100\" width=\"60\" height=\"105\" fill=\"#94a3b8\"/><rect x=\"425\" y=\"125\" width=\"145\" height=\"55\" fill=\"#cbd5e1\"/><path d=\"M510 205l25-30 25 30z\" fill=\"#f59e0b\"/></g><g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#a)\"><path d=\"M115 80Q165 30 215 80\"/><path d=\"M455 110Q500 65 545 110\"/></g><text x=\"165\" y=\"270\" text-anchor=\"middle\">MILL</text><text x=\"480\" y=\"270\" text-anchor=\"middle\">LATHE</text></g></svg>"
+      },
+      {
+        "title": {
+          "en": "Control chain",
+          "ro": "Lanțul de comandă"
+        },
+        "caption": {
+          "en": "Conceptual relationship, not operating instructions.",
+          "ro": "Relație conceptuală, nu instrucțiuni de operare."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 330\"><rect width=\"600\" height=\"330\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0f172a\"><rect x=\"100\" y=\"12\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"39\">Drawing / Desen</text><path d=\"M300 55v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"75\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"102\">Program / Program</text><path d=\"M300 118v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"138\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"165\">Controller / Comandă</text><path d=\"M300 181v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"201\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"228\">Machine / Mașină</text><path d=\"M300 244v17m-5 -5 5 5 5 -5\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><rect x=\"100\" y=\"264\" width=\"400\" height=\"43\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#64748b\"/><text x=\"300\" y=\"291\">Inspection / Inspecție</text></g></svg>"
+      }
+    ]
+  },
+  "intro-02": {
+    "body": {
+      "en": "A typical workflow starts with a drawing and material specification, followed by process planning, programming, setup, verification, machining and inspection. CAD defines geometry; CAM helps generate toolpaths; the CNC control interprets machine-specific instructions. A simulation is not proof of safe physical execution. Check: distinguish CAD, CAM and CNC.",
+      "ro": "Un flux tipic începe cu desenul și specificația materialului, urmate de planificare, programare, reglare, verificare, prelucrare și inspecție. CAD definește geometria; CAM ajută la generarea traiectoriilor; comanda CNC interpretează instrucțiunile specifice mașinii. Simularea nu dovedește siguranța execuției fizice. Verificare: diferențiază CAD, CAM și CNC."
+    },
+    "objectives": [
+      {
+        "en": "Describe the manufacturing workflow and documentation.",
+        "ro": "Descrie fluxul tehnologic și documentația."
+      },
+      {
+        "en": "Distinguish CAD, CAM and CNC.",
+        "ro": "Diferențiază CAD, CAM și CNC."
+      },
+      {
+        "en": "Calculate dimensional limits and identify nonconformity.",
+        "ro": "Calculează limitele dimensionale și identifică neconformitatea."
+      },
+      {
+        "en": "Explain first-off inspection and traceability.",
+        "ro": "Explică inspecția primei piese și trasabilitatea."
+      }
+    ],
+    "studySections": [
+      {
+        "title": {
+          "en": "Information flow and quality gates",
+          "ro": "Fluxul informațional și punctele de control"
+        },
+        "body": {
+          "en": "For each stage identify input, action, output and release condition. A drawing feeds planning; planning feeds approved setup; inspection feeds a release or escalation decision. A failed check interrupts normal release.",
+          "ro": "Pentru fiecare etapă identifică intrarea, acțiunea, ieșirea și condiția de eliberare. Desenul alimentează planificarea; planificarea alimentează reglajul aprobat; inspecția conduce la eliberare sau escaladare. O verificare nereușită întrerupe eliberarea normală."
+        }
+      },
+      {
+        "title": {
+          "en": "Tolerance calculation method",
+          "ro": "Metoda de calcul a toleranței"
+        },
+        "body": {
+          "en": "For a symmetric tolerance: L = N − t; U = N + t. N is nominal size, t is permitted deviation magnitude, L and U are lower and upper limits, all in mm. Compare measured value M with both limits. Real acceptance follows the inspection decision rule. The numerical interval is inclusive in this teaching example: L ≤ M ≤ U. Its total width is U − L = 2t; ±t is the permitted symmetric deviation, not the total tolerance width. A reading inside the interval is not by itself a formal conformity decision; account for measurement uncertainty using the specified decision rule.",
+          "ro": "Pentru toleranță simetrică: L = N − t; U = N + t. N este dimensiunea nominală, t mărimea abaterii admise, L și U limitele inferioară și superioară, toate în mm. Compară valoarea măsurată M cu ambele limite. Acceptarea reală urmează regula de decizie a inspecției. Intervalul numeric este inclusiv în acest exemplu didactic: L ≤ M ≤ U. Lățimea totală este U − L = 2t; ±t este abaterea simetrică admisă, nu lățimea totală a toleranței. O indicație în interval nu constituie singură o decizie formală de conformitate; ia în considerare incertitudinea măsurării conform regulii de decizie specificate."
+        }
+      },
+      {
+        "title": {
+          "en": "Manufacturing workflow",
+          "ro": "Fluxul tehnologic"
+        },
+        "body": {
+          "en": "Requirements and drawing → process planning → material preparation → programming → setup and verified first-part machining → first-off inspection → production → final inspection → packing and dispatch. Activities may overlap; inspection occurs at multiple points.",
+          "ro": "Cerințe și desen → planificare → pregătirea materialului → programare → reglaj și prelucrarea verificată a primei piese → inspecția primei piese → producție → inspecție finală → ambalare și expediere. Activitățile pot fi paralele; inspecțiile au loc în mai multe puncte."
+        }
+      },
+      {
+        "title": {
+          "en": "Planning and preparation",
+          "ro": "Planificare și pregătire"
+        },
+        "body": {
+          "en": "Engineering defines geometry, material, tolerances and quality requirements. Planning selects machines, operations, tooling, workholding and checks. Material preparation verifies stock dimensions, identity and batch. Programming defines motion, tool changes and auxiliary functions; the setter establishes the approved setup. Machine and operation choices depend on material, geometry, tolerances, access, workholding, volume and available equipment; alternative routes may be valid.",
+          "ro": "Ingineria definește geometria, materialul, toleranțele și calitatea. Planificarea selectează mașinile, operațiile, sculele, fixarea și verificările. Pregătirea materialului verifică dimensiunile, identitatea și lotul. Programarea definește mișcări, schimbări de scule și funcții auxiliare; reglorul stabilește configurația aprobată. Alegerea mașinii și a operațiilor depinde de material, geometrie, toleranțe, acces, fixarea piesei, volum și echipamentele disponibile; pot exista trasee tehnologice alternative."
+        }
+      },
+      {
+        "title": {
+          "en": "Production and inspection",
+          "ro": "Producție și inspecție"
+        },
+        "body": {
+          "en": "First-off inspection verifies the first component against requirements before continuation under the applicable procedure. Operators monitor production and record periodic checks within authorisation. Final inspection follows the inspection plan; accepted parts are identified, protected and dispatched. Routine first-off inspection is not automatically a formal First Article Inspection (FAI). When required by contract or quality system, formal FAI (for example IAQG 9102 in aerospace) provides documented evidence that the planned production process can meet applicable design requirements. Follow the specified scope and approval procedure; neither term implies a universal release sequence.",
+          "ro": "Inspecția primei piese verifică cerințele înainte de continuarea producției conform procedurii. Operatorii monitorizează producția și înregistrează verificările periodice în limitele autorizării. Inspecția finală urmează planul; piesele acceptate sunt identificate, protejate și expediate. Inspecția curentă a primei piese (first-off) nu echivalează automat cu inspecția formală First Article Inspection (FAI). Atunci când contractul sau sistemul calității o impune, FAI (de exemplu IAQG 9102 în industria aerospațială) furnizează dovezi documentate că procesul de producție planificat poate satisface cerințele de proiectare aplicabile. Respectă domeniul și procedura de aprobare specificate; niciun termen nu presupune o succesiune universală de eliberare."
+        }
+      },
+      {
+        "title": {
+          "en": "Worked example: flange",
+          "ro": "Exemplu aplicat: flanșă"
+        },
+        "body": {
+          "en": "Fictional order: 100 aluminium 6082-T6 flanges, outside diameter 100 mm, bore 30 mm, thickness 15 mm, six 10 mm holes on a 70 mm pitch circle. Outside diameter tolerance ±0.05 mm gives limits 99.95–100.05 mm. A reading of 100.08 mm exceeds the upper limit by 0.03 mm. This is not a complete manufacturing drawing; measurement uncertainty and other requirements must be considered in real acceptance.",
+          "ro": "Comandă fictivă: 100 flanșe din aluminiu 6082-T6, diametru exterior 100 mm, alezaj 30 mm, grosime 15 mm, șase găuri de 10 mm pe cercul de 70 mm. Toleranța ±0,05 mm dă limitele 99,95–100,05 mm. Valoarea 100,08 mm depășește limita superioară cu 0,03 mm. Nu este un desen complet de fabricație; acceptarea reală ține cont de incertitudine și celelalte cerințe."
+        }
+      },
+      {
+        "title": {
+          "en": "CAD, CAM and CNC",
+          "ro": "CAD, CAM și CNC"
+        },
+        "body": {
+          "en": "CAD (Computer-Aided Design) defines geometry. CAM (Computer-Aided Manufacturing) plans operations and generates toolpaths. Post-processing translates CAM information into controller-specific instructions. CNC interprets those instructions. Simulation does not establish safe physical execution.",
+          "ro": "CAD (proiectare asistată de calculator) definește geometria. CAM (fabricație asistată de calculator) planifică operațiile și generează traiectorii. Postprocesarea transformă informațiile CAM în instrucțiuni specifice comenzii. CNC interpretează instrucțiunile. Simularea nu dovedește siguranța execuției fizice."
+        }
+      },
+      {
+        "title": {
+          "en": "Production documentation",
+          "ro": "Documentație de producție"
+        },
+        "body": {
+          "en": "Engineering drawing: geometry and requirements. Job/route card: job, quantity and operations. Setup sheet: machining configuration. Inspection sheet: dimensional checks. Material certificate: material properties and identification where required. Verify the authorised drawing revision before continuing.",
+          "ro": "Desen tehnic: geometrie și cerințe. Fișă de lucru/parcurs: lucrare, cantitate și operații. Fișă de reglaj: configurație. Fișă de inspecție: verificări dimensionale. Certificat de material: caracteristici și identificare, când este solicitat. Verifică revizia autorizată înainte de continuare."
+        }
+      },
+      {
+        "title": {
+          "en": "Nonconformity and traceability",
+          "ro": "Neconformitate și trasabilitate"
+        },
+        "body": {
+          "en": "If a part is out of tolerance, stop safely according to procedure, isolate affected parts and notify the responsible person. Do not change programs, offsets or parameters without authorisation. Traceability links part number, drawing revision, job, material batch, machine, program revision, operator and inspection records. Logistics and ERP experience is transferable.",
+          "ro": "Dacă piesa este în afara toleranței, oprește în siguranță conform procedurii, izolează piesele afectate și informează responsabilul. Nu modifica programe, corecții sau parametri fără autorizare. Trasabilitatea leagă codul piesei, revizia desenului, lucrarea, lotul, mașina, revizia programului, operatorul și inspecțiile. Experiența logistică și ERP este transferabilă."
+        }
+      },
+      {
+        "title": {
+          "en": "Quality gates and disposition",
+          "ro": "Puncte de control și decizii"
+        },
+        "body": {
+          "en": "A failed check interrupts normal release of affected product. Identify and segregate suspect parts under the local procedure; authorised personnel decide disposition and restart conditions. A dimensional result alone does not establish conformity to all drawing requirements.",
+          "ro": "O verificare nereușită întrerupe eliberarea normală a produsului afectat. Identifică și separă piesele suspecte conform procedurii locale; personalul autorizat decide destinația și condițiile reluării. Un rezultat dimensional nu demonstrează singur conformitatea cu toate cerințele desenului."
+        }
+      },
+      {
+        "title": {
+          "en": "Revision and batch control",
+          "ro": "Controlul reviziilor și loturilor"
+        },
+        "body": {
+          "en": "A job may link a drawing revision, approved program revision, material batch and inspection plan. If identifiers disagree, do not assume the newest-looking file is authorised. Obtain clarification before continuing.",
+          "ro": "O lucrare poate asocia revizia desenului, revizia programului aprobat, lotul materialului și planul de inspecție. Dacă identificatorii nu coincid, nu presupune că fișierul aparent mai nou este autorizat. Solicită clarificări înainte de continuare."
+        }
+      }
+    ],
+    "examples": [
+      {
+        "title": {
+          "en": "Worked tolerance calculation",
+          "ro": "Calculul toleranței"
+        },
+        "body": {
+          "en": "Nominal 100.00 mm; lower limit = 100.00 − 0.05 = 99.95 mm; upper limit = 100.00 + 0.05 = 100.05 mm. A reading of 100.08 mm exceeds the upper limit by 0.03 mm. Apply the inspection decision rule and report the result.",
+          "ro": "Nominal 100,00 mm; limita inferioară = 100,00 − 0,05 = 99,95 mm; limita superioară = 100,00 + 0,05 = 100,05 mm. Valoarea 100,08 mm depășește limita cu 0,03 mm. Aplică regula de decizie a inspecției și raportează rezultatul."
+        }
+      },
+      {
+        "title": {
+          "en": "Example: revision mismatch",
+          "ro": "Exemplu: revizii diferite"
+        },
+        "body": {
+          "en": "The job card calls for drawing revision C but the available drawing is B. Pause the affected work and request authorised documentation; do not select a revision by guesswork.",
+          "ro": "Fișa de lucru cere revizia C, dar desenul disponibil este B. Întrerupe lucrarea afectată și solicită documentația autorizată; nu alege revizia prin presupunere."
+        }
+      }
+    ],
+    "visuals": [
+      {
+        "title": {
+          "en": "Digital manufacturing chain",
+          "ro": "Lanț digital de fabricație"
+        },
+        "caption": {
+          "en": "CAD → CAM → CNC → Inspection",
+          "ro": "CAD → CAM → CNC → Inspecție"
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g fill=\"#dbeafe\" stroke=\"#2563eb\"><rect x=\"20\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/><rect x=\"180\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/><rect x=\"340\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/><rect x=\"500\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/></g><g text-anchor=\"middle\" font-size=\"20\"><text x=\"82\" y=\"142\">CAD</text><text x=\"242\" y=\"142\">CAM</text><text x=\"402\" y=\"142\">CNC</text><text x=\"562\" y=\"142\">QC</text></g><path d=\"M145 135H175 M305 135H335 M465 135H495\" marker-end=\"url(#a)\" stroke=\"#334155\" fill=\"none\"/></g></svg>"
+      },
+      {
+        "title": {
+          "en": "Dimensional limits",
+          "ro": "Limite dimensionale"
+        },
+        "caption": {
+          "en": "100.08 mm is outside the specified dimensional interval.",
+          "ro": "100,08 mm este în afara intervalului dimensional specificat."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 180\"><rect width=\"600\" height=\"180\" rx=\"12\" fill=\"#f8fafc\"/><rect x=\"100\" y=\"65\" width=\"350\" height=\"35\" fill=\"#bbf7d0\"/><path d=\"M65 100H570 M100 55V115 M275 55V115 M450 55V115 M555 55V115\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"555\" cy=\"82\" r=\"8\" fill=\"#dc2626\"/><g font-family=\"Arial\" font-size=\"15\" fill=\"#0f172a\" text-anchor=\"middle\"><text x=\"100\" y=\"137\">99.95</text><text x=\"275\" y=\"137\">100.00</text><text x=\"450\" y=\"137\">100.05</text><text x=\"555\" y=\"137\">100.08</text><text x=\"300\" y=\"30\">Diameter / Diametru (mm)</text></g></svg>"
+      }
+    ]
+  },
+  "intro-03": {
+    "body": {
+      "en": "Identify machine types and understand linear and rotary axes from an operator's perspective. Theory only.",
+      "ro": "Identifică tipurile de mașini și înțelege axele liniare și rotative din perspectiva operatorului. Doar teorie."
+    },
+    "objectives": [
+      {
+        "en": "Identify VMC, HMC, turning and mill-turn centres.",
+        "ro": "Identifică centrele verticale, orizontale, de strunjire și combinate."
+      },
+      {
+        "en": "Explain X, Y, Z and A, B, C.",
+        "ro": "Explică X, Y, Z și A, B, C."
+      },
+      {
+        "en": "Distinguish indexed and simultaneous machining.",
+        "ro": "Diferențiază prelucrarea indexată și simultană."
+      }
+    ],
+    "studySections": [
+      {
+        "title": {
+          "en": "Identify the spindle before the axes",
+          "ro": "Identifică arborele înaintea axelor"
+        },
+        "body": {
+          "en": "For conventional mills identify Z parallel to the main spindle first. VMC: Z vertical. HMC: Z horizontal and typically Y vertical. For a basic lathe Z is axial and X radial. Identify relative tool motion rather than screen direction.",
+          "ro": "La frezele convenționale identifică întâi Z paralelă cu arborele principal. VMC: Z verticală. HMC: Z orizontală și uzual Y verticală. La strungul de bază Z este axială și X radială. Identifică mișcarea relativă a sculei, nu direcția pe ecran."
+        }
+      },
+      {
+        "title": {
+          "en": "Turning operations: surface and motion",
+          "ro": "Operații de strunjire: suprafață și mișcare"
+        },
+        "body": {
+          "en": "Facing produces an end face with predominantly radial X feed. External cylindrical turning produces an outer cylinder with longitudinal Z feed; boring enlarges an existing internal hole with X setting radial position and Z providing longitudinal feed. These are simplified straight operations.",
+          "ro": "Planarea produce o față frontală cu avans predominant radial X. Strunjirea cilindrică exterioară produce un cilindru exterior cu avans longitudinal Z; alezarea mărește o gaură existentă, X stabilind poziția radială și Z avansul longitudinal. Sunt operații rectilinii simplificate."
+        }
+      },
+      {
+        "title": {
+          "en": "Radius versus diameter",
+          "ro": "Rază versus diametru"
+        },
+        "body": {
+          "en": "D = 2r, where D is diameter and r is radius in mm. Signed radial change Δr = (D₂ − D₁)/2. For an outside diameter reduction the change is negative; the radial removal magnitude is its absolute value. Controller X conventions must be checked.",
+          "ro": "D = 2r, unde D este diametrul și r raza în mm. Variația radială cu semn Δr = (D₂ − D₁)/2. La reducerea diametrului exterior variația este negativă; grosimea radială îndepărtată este valoarea absolută. Convenția X a comenzii trebuie verificată."
+        }
+      },
+      {
+        "title": {
+          "en": "Machine types",
+          "ro": "Tipuri de mașini"
+        },
+        "body": {
+          "en": "VMC: vertical spindle, typical faces, pockets and holes. HMC: horizontal spindle, often rotary tables and pallets. Turning centre: rotating workpiece, usually X and Z for basic turning. Mill-turn combines milling and turning. Five-axis centres provide additional orientations using three linear and two rotary axes.",
+          "ro": "VMC: arbore vertical, suprafețe, cavități și găuri. HMC: arbore orizontal, frecvent mese rotative și paleți. Centru de strunjire: piesă rotativă, uzual X și Z. Mill-turn combină frezarea și strunjirea. Centrele cu cinci axe oferă orientări suplimentare prin trei axe liniare și două rotative."
+        }
+      },
+      {
+        "title": {
+          "en": "Cartesian coordinates",
+          "ro": "Coordonate carteziene"
+        },
+        "body": {
+          "en": "Three mutually perpendicular axes describe relative tool-to-workpiece position. On a typical vertical mill X is left/right, Y front/back, Z parallel to the spindle. X × Y = Z defines a right-handed system. Actual table motion may be opposite to relative tool motion. Positive Z normally increases separation in conventional vertical milling. Here X, Y and Z are Cartesian relative-tool coordinates. With a reference face at Z = 0, positive Z is away from the workpiece along the spindle axis; negative Z represents penetration relative to that face in the simplified hole model. Do not equate screen direction or actual table travel with a programmed axis sign.",
+          "ro": "Trei axe reciproc perpendiculare descriu poziția relativă sculă–piesă. La o freză verticală tipică X este stânga/dreapta, Y față/spate, Z paralel cu arborele. X × Y = Z definește un sistem drept. Mișcarea mesei poate fi opusă mișcării relative a sculei. Z pozitiv mărește de regulă distanța la frezarea verticală convențională. Aici X, Y și Z sunt coordonate carteziene ale sculei față de piesă. Cu o față de referință la Z = 0, Z pozitiv este în sensul îndepărtării de piesă de-a lungul axei arborelui; Z negativ reprezintă pătrunderea față de acea suprafață în modelul simplificat al găurii. Nu confunda direcția pe ecran sau deplasarea reală a mesei cu semnul axei programate."
+        }
+      },
+      {
+        "title": {
+          "en": "Rotary axes",
+          "ro": "Axe rotative"
+        },
+        "body": {
+          "en": "A rotates around X, B around Y, C around Z. Positive rotation follows the right-hand rule. Actual machine kinematics and available axes depend on configuration. Spindle rotation alone is not necessarily a controlled rotary positioning axis.",
+          "ro": "A se rotește în jurul X, B în jurul Y, C în jurul Z. Sensul pozitiv urmează regula mâinii drepte. Cinematica și axele disponibile depind de configurație. Rotația arborelui nu este automat o axă rotativă de poziționare."
+        }
+      },
+      {
+        "title": {
+          "en": "Three, four and five axes",
+          "ro": "Trei, patru și cinci axe"
+        },
+        "body": {
+          "en": "Three-axis milling uses X Y Z. Four-axis machines commonly add one rotary axis, for indexed or simultaneous motion depending on capability. Five-axis machines commonly add two rotary axes. In 3+2 machining rotary axes orient the part or tool and remain fixed during a three-axis cut; simultaneous five-axis machining can coordinate all five axes during cutting. More axes do not automatically improve accuracy.",
+          "ro": "Frezarea cu trei axe folosește X Y Z. Mașinile cu patru axe adaugă uzual o axă rotativă, indexată sau simultană în funcție de capacitate. Cele cu cinci axe adaugă uzual două axe rotative. La 3+2 axele rotative orientează piesa sau scula și rămân fixe în timpul prelucrării cu trei axe; prelucrarea simultană poate coordona toate cele cinci axe. Mai multe axe nu garantează exactitate superioară."
+        }
+      },
+      {
+        "title": {
+          "en": "Turning coordinates",
+          "ro": "Coordonate la strunjire"
+        },
+        "body": {
+          "en": "Z is parallel to the spindle; X is perpendicular to it and controls radial position. Many controls display or program X in diameter rather than radius. A diameter change from 40 to 30 mm corresponds to 5 mm radial material removal. Verify the controller convention. Example: X10 → X40 changes the displayed/programmed coordinate by +30 mm. In a Cartesian linear or radius-mode coordinate this corresponds to +30 mm along X; in lathe diameter mode (with the same tool and offsets, on the same side of centre) it represents +15 mm physical radial travel. Check the specific control and mode; this is not a machine command.",
+          "ro": "Z este paralel cu arborele; X este perpendicular și controlează poziția radială. Multe comenzi afișează sau programează X în diametru, nu rază. Reducerea diametrului de la 40 la 30 mm înseamnă îndepărtarea radială a 5 mm. Verifică convenția comenzii. Exemplu: X10 → X40 modifică valoarea coordonatei afișate/programate cu +30 mm. Într-o coordonată carteziană liniară sau în modul rază, aceasta corespunde unei deplasări de +30 mm pe X; în modul diametru al strungului (cu aceeași sculă și aceleași corecții, de aceeași parte a axei de rotație) reprezintă o deplasare radială fizică de +15 mm. Verifică sistemul de comandă și modul activ; acesta nu este un ordin de mișcare."
+        }
+      },
+      {
+        "title": {
+          "en": "Machine and work coordinates",
+          "ro": "Coordonate mașină și piesă"
+        },
+        "body": {
+          "en": "Machine coordinates refer to the machine reference system. A datum is a theoretically exact geometric reference established from a datum feature according to the drawing and applicable specification; it need not be a physical point. Work zero is the selected origin of the programmed work coordinate system. A work offset locates that origin relative to the machine reference system; a tool offset accounts for tool geometry and/or wear as implemented by the control. They are distinct concepts, and coordinate values are not interchangeable. Operators follow approved setup and report unexpected positions; do not change work or tool offsets or jog unfamiliar equipment without authorisation.",
+          "ro": "Coordonatele mașinii se raportează la sistemul de referință al mașinii. O referință geometrică (datum) este o referință teoretic exactă stabilită pornind de la un element de referință conform desenului și specificației aplicabile; nu este neapărat un punct fizic. Originea piesei (work zero) este originea aleasă a sistemului de coordonate programat al piesei. Decalajul originii piesei (work offset) poziționează această origine față de sistemul de referință al mașinii; corecția sculei (tool offset) ține cont de geometria și/sau uzura sculei, conform comenzii. Sunt concepte distincte, iar valorile coordonatelor nu sunt interschimbabile. Operatorii respectă reglajul aprobat și raportează pozițiile neașteptate; nu modifică decalajele originii sau corecțiile sculei și nu deplasează manual echipamente necunoscute fără autorizare."
+        }
+      },
+      {
+        "title": {
+          "en": "Remedial training 1 — Machine axes and selection",
+          "ro": "Consolidare 1 — Axe și alegerea mașinii"
+        },
+        "body": {
+          "en": "Z is parallel to the main spindle axis. Typical VMC: Z vertical; HMC: Y vertical, X transverse, Z axial. Basic lathe: X radial, Z axial. Choose turning for concentric shafts and bushes, milling for pockets and prismatic parts. Indexed 3+2 holds rotary orientation during cutting; simultaneous five-axis coordinates orientation and translation. These are typical choices, not exclusive rules: an impeller may require simultaneous five-axis motion if geometry and access demand it; a shaft with flats may be turned and then milled in a separate setup, or machined on a suitable mill-turn centre. Confirm geometry, tolerances, fixture, access and available equipment.",
+          "ro": "Z este paralelă cu axa arborelui principal. VMC tipic: Z verticală; HMC: Y verticală, X transversală, Z axială. Strung de bază: X radială, Z axială. Alege strunjirea pentru arbori și bucșe concentrice, frezarea pentru buzunare și piese prismatice. La 3+2 orientarea rotativă rămâne fixă în timpul așchierii; la cinci axe simultane se coordonează orientarea și translația. Acestea sunt alegeri tipice, nu reguli exclusive: un rotor poate necesita mișcare simultană pe cinci axe dacă geometria și accesul o impun; un arbore cu fețe plane poate fi strunjit și apoi frezat într-un reglaj separat sau prelucrat pe un centru mill-turn adecvat. Confirmă geometria, toleranțele, fixarea, accesul și echipamentele disponibile."
+        }
+      },
+      {
+        "title": {
+          "en": "Remedial training 2 — Intensive practice",
+          "ro": "Consolidare 2 — Exerciții intensive"
+        },
+        "body": {
+          "en": "Identify axes by relative motion, not screen orientation. On a conventional HMC, holes with axes parallel to the spindle use Z for depth and X/Y for positioning. Separate holes can be parallel without being coaxial. Facing uses radial X; cylindrical turning and boring use longitudinal Z with X setting radial position.",
+          "ro": "Identifică axele după mișcarea relativă, nu orientarea pe ecran. La un HMC convențional, găurile cu axe paralele cu arborele principal folosesc Z pentru adâncime și X/Y pentru poziționare. Găurile distincte pot fi paralele fără a fi coaxiale. Planarea folosește X radial; strunjirea cilindrică și alezarea folosesc Z longitudinal, cu X pentru poziția radială."
+        }
+      },
+      {
+        "title": {
+          "en": "Remedial training 3 — HMC",
+          "ro": "Consolidare 3 — HMC"
+        },
+        "body": {
+          "en": "For a conventional HMC, Z follows the horizontal spindle, Y is vertical and X is horizontal transverse. Two holes at the same height and depth differ in X; vertically aligned holes differ in Y; depth changes along Z.",
+          "ro": "La HMC convențional, Z urmează arborele orizontal, Y este verticală și X transversală orizontală. Două găuri la aceeași înălțime și adâncime diferă pe X; găurile suprapuse vertical diferă pe Y; adâncimea se modifică pe Z."
+        }
+      },
+      {
+        "title": {
+          "en": "Remedial training 4 — Linear and rotary axes, turning operations",
+          "ro": "Consolidare 4 — Axe liniare și rotative, operații de strunjire"
+        },
+        "body": {
+          "en": "X/Y/Z describe translations; A/B/C describe rotations about X/Y/Z respectively. Either tool or workpiece may move. Facing machines an end face using X. External cylindrical turning and boring use Z for longitudinal feed and X for radial positioning. Ordinary spindle rotation is not necessarily a controlled C axis.",
+          "ro": "X/Y/Z descriu translații; A/B/C descriu rotații în jurul X/Y/Z. Scula sau piesa poate executa mișcarea. Planarea prelucrează fața frontală folosind X. Strunjirea cilindrică exterioară și alezarea folosesc Z pentru avans longitudinal și X pentru poziția radială. Rotația obișnuită a arborelui nu implică neapărat o axă C controlată."
+        }
+      },
+      {
+        "title": {
+          "en": "Final remedial review",
+          "ro": "Recapitulare finală"
+        },
+        "body": {
+          "en": "The learner corrected HMC axial identification and boring radial positioning. Final unscored check confirmed Z/Y/X for HMC, X/Z for boring, and 3 mm radial removal for a bore enlarged from 30 to 36 mm.",
+          "ro": "Cursantul a corectat identificarea axei axiale HMC și poziția radială la alezare. Verificarea finală fără punctaj a confirmat Z/Y/X pentru HMC, X/Z pentru alezare și 3 mm îndepărtare radială la mărirea alezajului de la 30 la 36 mm."
+        }
+      }
+    ],
+    "examples": [
+      {
+        "title": {
+          "en": "Plate",
+          "ro": "Placă"
+        },
+        "body": {
+          "en": "A plate with top pockets and holes is a typical three-axis VMC candidate.",
+          "ro": "O placă cu cavități și găuri superioare este un exemplu tipic pentru VMC cu trei axe."
+        }
+      },
+      {
+        "title": {
+          "en": "Four faces",
+          "ro": "Patru fețe"
+        },
+        "body": {
+          "en": "A rotary axis can index a part through 90-degree orientations to present different faces, if the fixture and machine permit.",
+          "ro": "O axă rotativă poate indexa piesa la orientări de 90° pentru acces la fețe diferite, dacă fixarea și mașina permit."
+        }
+      },
+      {
+        "title": {
+          "en": "Complex surface",
+          "ro": "Suprafață complexă"
+        },
+        "body": {
+          "en": "An impeller may benefit from simultaneous five-axis machining, depending on geometry and process planning.",
+          "ro": "Un rotor cu palete poate beneficia de prelucrare simultană cu cinci axe, în funcție de geometrie și planificare."
+        }
+      },
+      {
+        "title": {
+          "en": "Relative displacement",
+          "ro": "Deplasare relativă"
+        },
+        "body": {
+          "en": "A(10,20,50) to B(40,5,30) mm gives ΔX=+30, ΔY=−15, ΔZ=−20 mm. Arithmetic only, not a safe machine path.",
+          "ro": "A(10,20,50) la B(40,5,30) mm produce ΔX=+30, ΔY=−15, ΔZ=−20 mm. Doar aritmetică, nu traiectorie sigură."
+        }
+      }
+    ],
+    "visuals": [
+      {
+        "title": {
+          "en": "Machine types",
+          "ro": "Tipuri de mașini"
+        },
+        "caption": {
+          "en": "Milling: rotating tool; turning: rotating workpiece.",
+          "ro": "Frezare: sculă rotativă; strunjire: piesă rotativă."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g stroke=\"#334155\" stroke-width=\"3\"><rect x=\"65\" y=\"180\" width=\"200\" height=\"65\" fill=\"#cbd5e1\"/><rect x=\"135\" y=\"45\" width=\"60\" height=\"115\" fill=\"#94a3b8\"/><path d=\"M135 100l60 25m-60 0l60 25\" /><rect x=\"365\" y=\"100\" width=\"60\" height=\"105\" fill=\"#94a3b8\"/><rect x=\"425\" y=\"125\" width=\"145\" height=\"55\" fill=\"#cbd5e1\"/><path d=\"M510 205l25-30 25 30z\" fill=\"#f59e0b\"/></g><g fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#a)\"><path d=\"M115 80Q165 30 215 80\"/><path d=\"M455 110Q500 65 545 110\"/></g><text x=\"165\" y=\"270\" text-anchor=\"middle\">MILL</text><text x=\"480\" y=\"270\" text-anchor=\"middle\">LATHE</text></g></svg>"
+      },
+      {
+        "title": {
+          "en": "Turning axes",
+          "ro": "Axe la strunjire"
+        },
+        "caption": {
+          "en": "Conceptual X radial and Z axial directions; work zero at front face centre.",
+          "ro": "Direcții conceptuale X radial și Z axial; originea în centrul feței frontale."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\"><rect width=\"360\" height=\"220\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"55\" width=\"45\" height=\"110\" fill=\"#64748b\"/><rect x=\"65\" y=\"80\" width=\"195\" height=\"60\" fill=\"#94a3b8\"/><path d=\"M10 110H345\" stroke=\"#475569\" stroke-dasharray=\"5 4\"/><path d=\"M260 110H335l-10 -5m10 5 -10 5\" stroke=\"#0284c7\" stroke-width=\"2\" fill=\"none\"/><path d=\"M260 110V22l-5 10m5 -10 5 10\" stroke=\"#dc2626\" stroke-width=\"2\" fill=\"none\"/><path d=\"M190 48L210 80L230 48Z\" fill=\"#eab308\"/><g font-family=\"Arial\" font-size=\"12\" fill=\"#0f172a\"><text x=\"20\" y=\"185\">Chuck / Mandrină</text><text x=\"125\" y=\"160\">Workpiece / Piesă</text><text x=\"270\" y=\"24\">X+</text><text x=\"330\" y=\"100\">Z+</text></g></svg>"
+      },
+      {
+        "title": {
+          "en": "Machine and work origins",
+          "ro": "Origini mașină și piesă"
+        },
+        "caption": {
+          "en": "Two different origins in a conceptual XY plane.",
+          "ro": "Două origini diferite în planul XY conceptual."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 225\"><rect width=\"350\" height=\"225\" fill=\"#f8fafc\"/><rect x=\"25\" y=\"20\" width=\"300\" height=\"180\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><rect x=\"125\" y=\"55\" width=\"155\" height=\"100\" fill=\"#94a3b8\"/><path d=\"M45 180H110M45 180V115\" stroke=\"#dc2626\" stroke-width=\"2\"/><path d=\"M125 155H195M125 155V85\" stroke=\"#0284c7\" stroke-width=\"2\"/><path d=\"M45 180L125 155\" stroke=\"#ca8a04\" stroke-dasharray=\"5 4\"/><g font-family=\"Arial\" font-size=\"12\" fill=\"#0f172a\"><text x=\"30\" y=\"214\">Machine zero</text><text x=\"135\" y=\"173\">Work zero</text><text x=\"170\" y=\"110\">Workpiece / Piesă</text></g></svg>"
+      }
+    ]
+  },
+  "intro-04": {
+    "body": {
+      "en": "A process plan identifies operations, sequence, resources and inspection requirements. Compare alternative routes against drawing requirements.",
+      "ro": "Planul de proces identifică operațiile, succesiunea, resursele și cerințele de inspecție. Compară traseele alternative cu cerințele desenului."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "intro-05": {
+    "body": {
+      "en": "Prototype, batch and mass production differ in repetition, setup cost and flexibility. A fixture investment may be justified by repeated use.",
+      "ro": "Producția de prototipuri, de serie și de masă diferă prin repetitivitate, costul reglajului și flexibilitate. Investiția într-un dispozitiv poate fi justificată prin utilizare repetată."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "intro-06": {
+    "body": {
+      "en": "CAD geometry, CAM operations, postprocessed code and controller execution are separate representations. Revision control prevents mismatches.",
+      "ro": "Geometria CAD, operațiile CAM, codul postprocesat și execuția comenzii sunt reprezentări distincte. Controlul reviziilor previne neconcordanțele."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": [
+      {
+        "title": {
+          "en": "Digital manufacturing chain",
+          "ro": "Lanț digital de fabricație"
+        },
+        "caption": {
+          "en": "CAD → CAM → CNC → Inspection",
+          "ro": "CAD → CAM → CNC → Inspecție"
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g fill=\"#dbeafe\" stroke=\"#2563eb\"><rect x=\"20\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/><rect x=\"180\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/><rect x=\"340\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/><rect x=\"500\" y=\"100\" width=\"125\" height=\"70\" rx=\"8\"/></g><g text-anchor=\"middle\" font-size=\"20\"><text x=\"82\" y=\"142\">CAD</text><text x=\"242\" y=\"142\">CAM</text><text x=\"402\" y=\"142\">CNC</text><text x=\"562\" y=\"142\">QC</text></g><path d=\"M145 135H175 M305 135H335 M465 135H495\" marker-end=\"url(#a)\" stroke=\"#334155\" fill=\"none\"/></g></svg>"
+      }
+    ]
+  },
+  "intro-07": {
+    "body": {
+      "en": "A manufacturing process must consistently satisfy specified requirements; nominal machine accuracy alone does not establish capability.",
+      "ro": "Un proces trebuie să satisfacă consecvent cerințele specificate; exactitatea nominală a mașinii nu stabilește singură capabilitatea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "intro-08": {
+    "body": {
+      "en": "Operators monitor production; setters prepare machines; programmers develop instructions. Responsibilities vary by employer and authorisation.",
+      "ro": "Operatorii monitorizează producția; reglorii pregătesc mașinile; programatorii dezvoltă instrucțiuni. Responsabilitățile diferă după angajator și autorizare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "intro-09": {
+    "body": {
+      "en": "Cycle time includes cutting and non-cutting activities. Compare improvements without compromising quality or safety.",
+      "ro": "Timpul de ciclu include activități de așchiere și auxiliare. Compară îmbunătățirile fără compromiterea calității sau siguranței."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "intro-10": {
+    "body": {
+      "en": "Controlled drawings, setup records, programs and inspection plans must correspond to the correct revision.",
+      "ro": "Desenele controlate, fișele de reglaj, programele și planurile de inspecție trebuie să corespundă reviziei corecte."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
