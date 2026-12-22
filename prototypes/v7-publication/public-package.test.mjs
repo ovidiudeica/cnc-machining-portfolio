@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validatePublicPackage} from './public-package.mjs';import catalog from '../v7-training/catalog.mjs';
+const bi={en:'Synthetic content',ro:'Conținut demonstrativ'};const stage=catalog.stages[0],mod=catalog.modules.find(m=>m.id===stage.moduleIds[0]);const fixture=()=>({schemaVersion:1,kind:'public-lesson',lessonId:mod.lessons[0].id,moduleId:mod.id,stageId:stage.id,revision:'v1',previousRevision:null,title:bi,sections:{theory:[{id:'t1',title:bi,body:bi}],'visual-lab':[],exercises:[{id:'e1',question:bi,modelAnswer:bi}],assessment:[{id:'a1',question:bi,required:true,evidenceType:'theory'}],revision:[],references:[{id:'r1',title:bi,url:'https://example.com/reference'}]},searchTerms:[bi],links:[]});
+test('valid package cloned',()=>{const p=fixture(),r=validatePublicPackage(p);assert.deepEqual(r,p);assert.notEqual(r,p);});
+test('unknown root field rejected',()=>assert.throws(()=>validatePublicPackage({...fixture(),score:100})));
+test('nested personal answer rejected',()=>{const p=fixture();p.sections.exercises[0].personalAnswer=bi;assert.throws(()=>validatePublicPackage(p));});
+test('missing bilingual content rejected',()=>{const p=fixture();p.title={en:'English only'};assert.throws(()=>validatePublicPackage(p));});
+test('unknown curriculum mapping rejected',()=>assert.throws(()=>validatePublicPackage({...fixture(),lessonId:'unknown'})));
+test('six sections mandatory',()=>{const p=fixture();delete p.sections.revision;assert.throws(()=>validatePublicPackage(p));});
+test('duplicate section ids rejected',()=>{const p=fixture();p.sections.theory.push(p.sections.theory[0]);assert.throws(()=>validatePublicPackage(p));});
+test('mandatory criterion required',()=>{const p=fixture();p.sections.assessment[0].required=false;assert.throws(()=>validatePublicPackage(p));});
+test('unsafe reference rejected',()=>{const p=fixture();p.sections.references[0].url='javascript:alert(1)';assert.throws(()=>validatePublicPackage(p));});
+test('same predecessor revision rejected',()=>assert.throws(()=>validatePublicPackage({...fixture(),previousRevision:'v1'})));
+test('unknown link type rejected',()=>{const p=fixture();p.links=[{type:'private',targetId:'x'}];assert.throws(()=>validatePublicPackage(p));});
+test('assessment result rejected',()=>{const p=fixture();p.sections.assessment[0].correct=true;assert.throws(()=>validatePublicPackage(p));});
