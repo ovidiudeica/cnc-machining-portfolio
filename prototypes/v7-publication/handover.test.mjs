@@ -1,0 +1,15 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {buildHandover,restoreHandover,handoverText} from './handover.mjs';import {createPrivatePackage,exportPrivatePackage} from './private-package.mjs';import {emptyRecords} from '../v7-mastery/records.mjs';import catalog from '../v7-training/catalog.mjs';
+const lessonId=catalog.modules[0].lessons[0].id,pw='synthetic-handover-password';
+const fixture=()=>createPrivatePackage({version:5,records:emptyRecords('rev1',[{resourceId:'r1',currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'a',required:true,evidenceType:'theory'}]}]}]),reviews:[],skills:[],evidence:[]});
+test('empty selection requires confirmation',()=>assert.equal(buildHandover(fixture(),{lessonId}).nextAction,'confirm-activities'));
+test('known lesson projected',()=>assert.equal(buildHandover(fixture(),{lessonId}).lesson.id,lessonId));
+test('unknown lesson rejected',()=>assert.throws(()=>buildHandover(fixture(),{lessonId:'missing'})));
+test('unknown activity rejected',()=>assert.throws(()=>buildHandover(fixture(),{lessonId,resourceIds:['missing']})));
+test('duplicate activity rejected',()=>assert.throws(()=>buildHandover(fixture(),{lessonId,resourceIds:['r1','r1']})));
+test('missing attempts not inferred',()=>{const h=buildHandover(fixture(),{lessonId,resourceIds:['r1']});assert.equal(h.results[0].best,null);assert.equal(h.results[0].officialMastery,false);assert.equal(h.nextAction,'practice-or-assessment');});
+test('perfect attempt remains candidate',()=>{const p=fixture();p.bundle.records.attempts.push({id:'a1',resourceId:'r1',criterionVersion:'v1',at:'2026-12-01T00:00:00.000Z',outcomes:{a:true},origin:'chatgpt-reviewed'});const h=buildHandover(p,{lessonId,resourceIds:['r1']});assert.equal(h.results[0].best,100);assert.equal(h.results[0].masteryCandidate,true);assert.equal(h.results[0].officialMastery,false);assert.equal(h.nextAction,'review-mastery-evidence');});
+test('encrypted restoration',async()=>{const p=fixture(),selection={lessonId,resourceIds:['r1']};assert.deepEqual(await restoreHandover(await exportPrivatePackage(p,pw),pw,'rev1',selection),buildHandover(p,selection));});
+test('revision mismatch rejected',async()=>await assert.rejects(restoreHandover(await exportPrivatePackage(fixture(),pw),pw,'rev2',{lessonId})));
+test('handover excludes full records',()=>{const h=buildHandover(fixture(),{lessonId});assert.equal(Object.hasOwn(h,'bundle'),false);assert.equal(Object.hasOwn(h,'evidence'),false);});
+test('bilingual prompt instructions',()=>{const h=buildHandover(fixture(),{lessonId});assert.match(handoverText(h,'ro'),/Confirmă/);assert.match(handoverText(h,'en'),/Confirm lesson/);});
+test('selection explicitly unverified',()=>assert.equal(buildHandover(fixture(),{lessonId}).selectionVerification,'owner-confirmation-required'));
