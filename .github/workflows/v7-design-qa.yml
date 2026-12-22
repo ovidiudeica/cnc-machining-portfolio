@@ -85,3 +85,5 @@ jobs:
       - run: node --test prototypes/v7-mastery/attempts.test.mjs
 
       - run: node --test prototypes/v7-mastery/results.test.mjs
+
+      - run: node --test prototypes/v7-mastery/lesson.test.mjs
