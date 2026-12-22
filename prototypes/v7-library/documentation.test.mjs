@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {documentationIndex,filterDocumentation} from './documentation.mjs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));const revision=read('../v7-training/revision.json'),programs=read('./programs.json'),records=documentationIndex(revision,programs);
+test('unique URLs and source associations',()=>{assert.equal(records.length,24);assert.equal(new Set(records.map(d=>d.url)).size,24);assert.equal(records.reduce((n,d)=>n+d.sources.length,0),78);assert.ok(records.every(d=>d.verification==='pending'));});
+test('bilingual search and domain filter',()=>{assert.ok(filterDocumentation(records,'exactitatea').length>0);assert.ok(filterDocumentation(records,'measurement accuracy').length>0);assert.ok(filterDocumentation(records,'','haascnc.com').length>0);assert.equal(filterDocumentation(records,'nonexistent-zzzz').length,0);});
+test('unsafe links rejected',()=>assert.throws(()=>documentationIndex({'intro-intro':{references:[{url:'javascript:alert(1)',title:{en:'bad',ro:'bad'}}]}},[])));
