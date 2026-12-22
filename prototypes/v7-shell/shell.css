@@ -17,3 +17,5 @@
 #code-reference{display:grid;gap:8px;min-width:0}#code-reference input,#code-reference select{max-width:100%;min-width:0;width:100%}#code-results details{border-bottom:1px solid #647b90;padding:8px 0;overflow-wrap:anywhere}#code-results summary{cursor:pointer;min-height:44px;padding:8px 0}
 
 #engineering-formulas{display:grid;gap:16px;min-width:0}#engineering-formulas section{display:grid;gap:8px;min-width:0;border-bottom:1px solid #647b90;padding-bottom:16px}#engineering-formulas input{width:100%;min-width:0;max-width:100%}#engineering-formulas output{font-weight:600;overflow-wrap:anywhere}
+
+#metrology-reference,#metrology-reference section{display:grid;gap:8px;min-width:0}#metrology-reference input{width:100%;min-width:0;max-width:100%}#metrology-reference details,#metrology-reference section{border-bottom:1px solid #647b90;padding:8px 0;overflow-wrap:anywhere}#metrology-reference summary{cursor:pointer;min-height:44px;padding:8px 0}
