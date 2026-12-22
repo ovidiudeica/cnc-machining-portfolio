@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {tables,filterTables} from './tables.mjs';import catalog from '../v7-training/catalog.mjs';
+test('six tables and 28 rows',()=>{assert.equal(tables.length,6);assert.equal(tables.reduce((n,t)=>n+t.rows.length,0),28);assert.equal(new Set(tables.map(t=>t.id)).size,6);});
+test('all source lessons exist in correct stage',()=>{for(const t of tables)for(const r of t.rows){assert.ok(catalog.modules.find(m=>m.id===r.module).lessons.some(l=>l.id===r.lesson));assert.ok(catalog.stages.find(s=>s.id===(r.module==='parameters'?'STAGE-02':'STAGE-01')).moduleIds.includes(r.module));}});
+test('bilingual search and no matches',()=>{assert.ok(filterTables('surubler').length===0);assert.ok(filterTables('sublere').some(t=>t.id==='instruments'));assert.ok(filterTables('spindle speed').some(t=>t.id==='formulas'));assert.equal(filterTables('nonexistent-zzzz').length,0);});
