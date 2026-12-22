@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {printProjection} from './print-view.mjs';
+const b={en:'English',ro:'Română'},l={body:b,objectives:[b],studySections:[],examples:[],visuals:[],recordedAnswers:'PRIVATE_SENTINEL'},a={exercises:[{question:b,answer:'PRIVATE_SENTINEL'}],quiz:[{question:b,options:[b],correct:0,feedback:'PRIVATE_SENTINEL'}],score:'PRIVATE_SENTINEL'};
+test('print projection allowlists educational fields',()=>{const p=printProjection(l,a,{},'ro');assert.equal(p.body,'Română');assert.deepEqual(p.exercises,['Română']);assert.deepEqual(p.quiz,[{question:'Română',options:['Română']}]);assert.ok(!JSON.stringify(p).includes('PRIVATE_SENTINEL'));});
+test('missing activities and references are supported',()=>{const p=printProjection(l);assert.deepEqual(p.exercises,[]);assert.deepEqual(p.references,[]);});
+test('unsafe reference is excluded',()=>assert.equal(printProjection(l,{}, {references:[{title:b,url:'javascript:alert(1)'}]}).references[0].url,null));
