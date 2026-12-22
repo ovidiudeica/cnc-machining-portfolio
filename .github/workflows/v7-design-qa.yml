@@ -79,3 +79,5 @@ jobs:
       - run: node --test prototypes/v7-search/network.test.mjs
 
       - run: node --test prototypes/v7-mastery/criteria.test.mjs
+
+      - run: node --test prototypes/v7-mastery/records.test.mjs
