@@ -33,3 +33,5 @@ jobs:
       - run: node --test prototypes/v7-training/lesson-sections.test.mjs
 
       - run: node --test prototypes/v7-training/content.test.mjs
+
+      - run: node --test prototypes/v7-training/assessment.test.mjs
