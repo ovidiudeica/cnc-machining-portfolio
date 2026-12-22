@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {emptyRecords} from './records.mjs';import {appendBatch} from './attempts.mjs';import {lessonMastery} from './lesson.mjs';
+const models=['theory','exercise','optional'].map(resourceId=>({resourceId,currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'a',required:true,evidenceType:'theory'},{id:'b',required:true,evidenceType:'theory'}]}]}));const fixture=()=>emptyRecords('rev1',models);const def=()=>({id:'lesson-1',revision:'rev1',activities:models.map(m=>({resourceId:m.resourceId,required:m.resourceId!=='optional',criterionVersion:'v1'}))});const a=(resourceId,outcomes={a:true,b:true},origin='chatgpt-reviewed',id=resourceId)=>({id,resourceId,criterionVersion:'v1',at:'2026-12-22T00:00:00.000Z',outcomes,origin});const run=(...attempts)=>lessonMastery(appendBatch(fixture(),attempts).manifest,def());
+test('no attempts not started',()=>assert.equal(run().status,'not-started'));
+test('all mandatory perfect candidates not official mastery',()=>{const r=run(a('theory'),a('exercise'));assert.equal(r.masteryCandidate,true);assert.equal(r.officialMastery,false);assert.equal(r.masteredCount,0);});
+test('missing mandatory blocks candidate',()=>assert.equal(run(a('theory')).masteryCandidate,false));
+test('partial mandatory blocks candidate',()=>assert.equal(run(a('theory'),a('exercise',{a:true,b:false})).masteryCandidate,false));
+test('incomplete mandatory blocks candidate',()=>assert.equal(run(a('theory'),a('exercise',{a:true})).masteryCandidate,false));
+test('self reported perfect blocks candidate',()=>assert.equal(run(a('theory'),a('exercise',undefined,'self-reported')).masteryCandidate,false));
+test('optional failure does not block candidate',()=>assert.equal(run(a('theory'),a('exercise'),a('optional',{a:false,b:false})).masteryCandidate,true));
+test('all mandatory zero not passed',()=>assert.equal(run(a('theory',{a:false,b:false}),a('exercise',{a:false,b:false})).status,'not-passed'));
+test('missing or stale criteria fail closed',()=>{for(const patch of [{resourceId:'missing'},{criterionVersion:'v2'}]){const d=def();Object.assign(d.activities[0],patch);const r=lessonMastery(fixture(),d);assert.equal(r.activities[0].blocker,'criteria-unavailable');assert.equal(r.masteryCandidate,false);}});
+test('empty mandatory set never masters',()=>{const d=def();d.activities.forEach(a=>a.required=false);assert.equal(lessonMastery(fixture(),d).masteryCandidate,false);});
+test('invalid revision and duplicate activity rejected',()=>{const d=def();d.revision='old';assert.throws(()=>lessonMastery(fixture(),d));const e=def();e.activities.push(e.activities[0]);assert.throws(()=>lessonMastery(fixture(),e));});
+test('separate partial attempts cannot combine',()=>assert.equal(run(a('theory'),a('exercise',{a:true,b:false}),a('exercise',{a:false,b:true},'chatgpt-reviewed','retry')).masteryCandidate,false));
