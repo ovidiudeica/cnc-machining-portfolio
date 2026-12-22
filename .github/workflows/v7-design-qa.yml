@@ -61,3 +61,5 @@ jobs:
       - run: node --test prototypes/v7-library/drawings.test.mjs
 
       - run: node --test prototypes/v7-library/machines.test.mjs
+
+      - run: node --test prototypes/v7-library/controls.test.mjs
