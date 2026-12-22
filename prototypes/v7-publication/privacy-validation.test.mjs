@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {validatePrivacy} from './privacy-validation.mjs';import catalog from '../v7-training/catalog.mjs';
+const stage=catalog.stages[0],mod=catalog.modules.find(m=>m.id===stage.moduleIds[0]);const bi={en:'Synthetic technical content',ro:'Conținut tehnic demonstrativ'};const fixture=()=>structuredClone({schemaVersion:1,kind:'public-lesson',lessonId:mod.lessons[0].id,moduleId:mod.id,stageId:stage.id,revision:'v1',previousRevision:null,title:mod.lessons[0].title,sections:{theory:[{id:'t1',title:bi,body:bi}],'visual-lab':[],exercises:[],assessment:[{id:'a1',question:bi,required:true,evidenceType:'theory'}],revision:[],references:[{id:'r1',title:bi,url:'https://example.com/reference'}]},searchTerms:[bi],links:[]});
+const check=(s,code)=>{const p=fixture();p.sections.theory[0].body.en=s;const r=validatePrivacy(p);assert.equal(r.clearForReview,false);assert.ok(r.issues.some(x=>x.code===code));return r;};
+test('clean synthetic package still requires manual review',()=>assert.deepEqual(validatePrivacy(fixture()),{clearForReview:true,manualReviewRequired:true,issues:[]}));
+test('invalid schema fails closed',()=>assert.equal(validatePrivacy({...fixture(),score:100}).clearForReview,false));
+test('email detected',()=>check('demo@example.com','email'));
+test('phone detected',()=>check('+44 7700 900123','uk-phone'));
+test('private key marker detected',()=>check('-----BEGIN PRIVATE KEY-----','private-key'));
+test('credential marker detected',()=>check('password: synthetic-secret','credential-marker'));
+test('personal result marker detected',()=>check('My score: 100%','personal-result-marker'));
+test('zero width obfuscation detected',()=>check('demo@exam\u200Bple.com','email'));
+test('owner marker case insensitive',()=>{const p=fixture();p.sections.theory[0].body.en='SYNTHETIC OWNER MARKER';assert.ok(validatePrivacy(p,{privateMarkers:['synthetic owner marker']}).issues.some(x=>x.code==='owner-private-marker'));});
+test('invalid marker policy fails closed',()=>assert.equal(validatePrivacy(fixture(),{privateMarkers:['a']}).clearForReview,false));
+test('reference query flagged',()=>{const p=fixture();p.sections.references[0].url='https://example.com/?token=synthetic';assert.ok(validatePrivacy(p).issues.some(x=>x.code==='reference-url-parameters-review'));});
+test('local reference flagged',()=>{const p=fixture();p.sections.references[0].url='https://localhost/reference';assert.ok(validatePrivacy(p).issues.some(x=>x.code==='nonpublic-reference-host'));});
+test('diagnostics exclude matched secret',()=>assert.equal(JSON.stringify(check('password: synthetic-secret','credential-marker')).includes('synthetic-secret'),false));
+test('input unchanged',()=>{const p=fixture(),before=JSON.stringify(p);validatePrivacy(p);assert.equal(JSON.stringify(p),before);});
