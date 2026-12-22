@@ -1,0 +1,10 @@
+import '../../docs/interactive.js';
+import '../../docs/simulation.js';
+export async function renderTools(panel,section,lessonId,lang){
+ if(section!=='visual-lab')return;
+ const target=document.createElement('div');target.className='legacy-tools';panel.append(target);
+ try{const response=await fetch(new URL('./tools.json',import.meta.url));if(!response.ok)throw Error('Unavailable');const data=await response.json();if(!target.isConnected)return;const lesson=data[lessonId];if(!lesson)return;
+ window.CNCInteractive.render(target,{id:lesson.id,interactiveTools:lesson.interactiveTools});
+ window.CNCSimulation.render(target,{id:lesson.id,simulations:lesson.simulations});
+ }catch{if(target.isConnected)target.textContent=lang==='ro'?'Instrumentele interactive nu au putut fi încărcate.':'Interactive tools could not be loaded.';}
+}
