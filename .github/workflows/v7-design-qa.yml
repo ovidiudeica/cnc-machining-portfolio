@@ -105,3 +105,5 @@ jobs:
       - run: node --test prototypes/v7-mastery/integration.test.mjs
 
       - run: node --test prototypes/v7-publication/lifecycle.test.mjs
+
+      - run: node --test prototypes/v7-publication/public-package.test.mjs
