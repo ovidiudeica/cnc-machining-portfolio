@@ -7,3 +7,13 @@ test('mixed language tokens',()=>assert.equal(searchIndex(records,'cutting aschi
 test('type filter and result limit',()=>{assert.equal(searchIndex(records,'measurement',{type:'term',limit:1}).total,2);assert.equal(searchIndex(records,'measurement',{type:'term',limit:1}).results.length,1);});
 test('empty and unmatched queries',()=>{assert.equal(searchIndex(records,'   ').total,0);assert.equal(searchIndex(records,'nonexistent').total,0);assert.throws(()=>searchIndex(records,'x',{limit:0}));});
 test('deterministic ordering without input mutation',()=>{const before=structuredClone(records);assert.deepEqual(searchIndex(records,'measurement'),searchIndex([...records].reverse(),'measurement'));assert.deepEqual(records,before);});
+
+import {technicalNormalize,codeTokens} from './engine.mjs';
+const codeRecords=['G01','G010','G01.1','G10','M03','M030','G00'].map(c=>({key:'code:HAAS-MILL-'+c,type:'code',title:{en:c+' — Reference',ro:c+' — Referință'},body:{en:'Control reference',ro:'Referință comandă'}}));
+test('exact CNC codes do not match longer or decimal codes',()=>{for(const c of ['G01','G010','G01.1','G10','M03','M030','G00'])assert.deepEqual(searchIndex(codeRecords,c.toLowerCase()).results.map(r=>r.key),['code:HAAS-MILL-'+c]);});
+test('code tokens preserve leading zero and decimal precision',()=>assert.deepEqual(codeTokens('G01, G010; G01.1 / M03 (G00) XG01 G01X'),['g01','g010','g01.1','m03','g00']));
+test('mixed technical query respects exact code boundary',()=>assert.equal(searchIndex(codeRecords,'G01 reference').total,1));
+test('canonical code record outranks incidental mention',()=>{const mention={key:'lesson:example',type:'lesson',title:{en:'G01',ro:'G01'},body:{en:'G01',ro:'G01'}};assert.equal(searchIndex([mention,...codeRecords],'G01').results[0].key,'code:HAAS-MILL-G01');});
+test('mathematical notation equivalence',()=>{assert.equal(technicalNormalize('Vf = fz × z × n'),technicalNormalize('Vf=fz*z*n'));assert.equal(technicalNormalize('Δr = (D₂ − D₁)/2'),technicalNormalize('Δr=(D2-D1) / 2'));assert.equal(technicalNormalize('10 ÷ 2'),technicalNormalize('10/2'));});
+test('distinct technical symbols remain distinct',()=>{for(const [a,b] of [['±','+'],['Ø','0'],['π','p'],['≤','<'],['G01','G1'],['G01.1','G01']])assert.notEqual(technicalNormalize(a),technicalNormalize(b));});
+test('formula search accepts equivalent notation',()=>{const f={key:'formula:feed',type:'formula',title:{en:'Feed',ro:'Avans'},body:{en:'Vf = fz × z × n',ro:'Vf = fz × z × n'}};assert.equal(searchIndex([f],'Vf=fz*z*n').total,1);});
