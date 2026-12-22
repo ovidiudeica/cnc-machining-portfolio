@@ -91,3 +91,5 @@ jobs:
       - run: node --test prototypes/v7-mastery/module.test.mjs
 
       - run: node --test prototypes/v7-mastery/stage.test.mjs
+
+      - run: node --test prototypes/v7-mastery/improvement.test.mjs
