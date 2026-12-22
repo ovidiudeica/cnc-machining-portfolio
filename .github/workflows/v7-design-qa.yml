@@ -73,3 +73,5 @@ jobs:
       - run: node --test prototypes/v7-search/index.test.mjs
 
       - run: node --test prototypes/v7-search/engine.test.mjs
+
+      - run: node --test prototypes/v7-search/ranking.test.mjs
