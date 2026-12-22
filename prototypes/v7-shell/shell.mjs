@@ -1,3 +1,4 @@
+import {renderLibrary} from '../v7-library/library.mjs';
 import {trainingTrail} from '../v7-training/navigation.mjs';
 import {renderTraining} from '../v7-training/training.mjs';
 import {renderAbout} from '../v7-about/about.mjs';
@@ -23,3 +24,5 @@ header.addEventListener('keydown',e=>{if(e.key==='Escape'&&!nav.hidden){nav.hidd
 if(current.id==='about')renderAbout(main,params,lang);
 
 if(current.id==='training')renderTraining(main,params,lang);
+
+if(current.id==='library')renderLibrary(main,params,lang);
