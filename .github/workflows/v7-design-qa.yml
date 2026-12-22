@@ -25,3 +25,5 @@ jobs:
       - run: node --test prototypes/v7-about/retention.test.mjs
 
       - run: node --test prototypes/v7-about/evidence.test.mjs
+
+      - run: node --test prototypes/v7-training/curriculum.test.mjs
