@@ -111,3 +111,5 @@ jobs:
       - run: node --test prototypes/v7-publication/private-package.test.mjs
 
       - run: node --test prototypes/v7-publication/content-validation.test.mjs
+
+      - run: node --test prototypes/v7-publication/privacy-validation.test.mjs
