@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {filterPrograms} from './programs.mjs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));const records=read('./programs.json');
+test('all 50 reference records preserve educational content and review caveats',()=>{assert.deepEqual(records,read('../../docs/data/portfolio.json').programs.map(({id,title,control,mode,body,links,sourceReview})=>({id,title,control,mode,body,links,sourceReview})));assert.equal(new Set(records.map(x=>x.id)).size,50);});
+test('exact code search excludes longer code prefixes',()=>{const synthetic={...records[1],id:'synthetic',title:{en:'G010 — Synthetic',ro:'G010 — Sintetic'}};assert.deepEqual(filterPrograms([...records,synthetic],'g01').map(x=>x.id),['HAAS-MILL-G01']);});
+test('bilingual search and control filter',()=>{assert.ok(filterPrograms(records,'pozitionare rapida','Haas Mill').some(x=>x.id==='HAAS-MILL-G00'));assert.equal(filterPrograms(records,'G00','Unknown').length,0);});
