@@ -1,0 +1,1090 @@
+{
+  "intro-intro": {
+    "cards": [
+      {
+        "id": "intro-intro-review-001",
+        "question": {
+          "en": "What does CNC stand for?",
+          "ro": "Ce înseamnă CNC?"
+        },
+        "answer": {
+          "en": "Computer Numerical Control",
+          "ro": "Comandă numerică computerizată"
+        }
+      },
+      {
+        "id": "intro-intro-review-002",
+        "question": {
+          "en": "What rotates in milling?",
+          "ro": "Ce se rotește la frezare?"
+        },
+        "answer": {
+          "en": "Cutting tool",
+          "ro": "Scula"
+        }
+      },
+      {
+        "id": "intro-intro-review-003",
+        "question": {
+          "en": "What rotates in conventional turning?",
+          "ro": "Ce se rotește la strunjirea convențională?"
+        },
+        "answer": {
+          "en": "Workpiece",
+          "ro": "Piesa"
+        }
+      },
+      {
+        "id": "intro-intro-review-004",
+        "question": {
+          "en": "Who typically sets up the machine?",
+          "ro": "Cine reglează mașina?"
+        },
+        "answer": {
+          "en": "Setter",
+          "ro": "Reglorul"
+        }
+      },
+      {
+        "id": "intro-intro-review-005",
+        "question": {
+          "en": "What is subtractive manufacturing?",
+          "ro": "Ce este fabricația subtractivă?"
+        },
+        "answer": {
+          "en": "Material removal",
+          "ro": "Îndepărtarea materialului"
+        }
+      },
+      {
+        "id": "intro-intro-review-006",
+        "question": {
+          "en": "Is accuracy guaranteed?",
+          "ro": "Exactitatea este garantată?"
+        },
+        "answer": {
+          "en": "No; multiple factors matter.",
+          "ro": "Nu; depinde de mai mulți factori."
+        }
+      },
+      {
+        "id": "intro-intro-review-007",
+        "question": {
+          "en": "Three parts measure 20.10 mm against a target of 20.00 mm. Does process consistency establish accuracy or conformity?",
+          "ro": "Trei piese măsoară 20,10 mm față de ținta de 20,00 mm. Constanța procesului demonstrează exactitatea sau conformitatea?"
+        },
+        "answer": {
+          "en": "No. Similar readings may share a deviation from the target. Measurement repeatability is a separate concept; conformity requires the applicable limits and decision rule.",
+          "ro": "Nu. Valorile similare pot prezenta aceeași abatere de la țintă. Repetabilitatea măsurării este un concept distinct; conformitatea necesită limitele și regula de decizie aplicabile."
+        }
+      },
+      {
+        "id": "intro-intro-review-008",
+        "question": {
+          "en": "Explain the difference between a controller and a cutting tool.",
+          "ro": "Explică diferența dintre sistemul de comandă și scula așchietoare."
+        },
+        "answer": {
+          "en": "The controller commands motion; the cutting tool physically removes material.",
+          "ro": "Comanda dirijează mișcarea; scula îndepărtează fizic materialul."
+        }
+      }
+    ],
+    "terms": [
+      {
+        "en": "Computer Numerical Control",
+        "ro": "Comandă numerică computerizată"
+      },
+      {
+        "en": "Machine Tool",
+        "ro": "Mașină-unealtă"
+      },
+      {
+        "en": "Machining",
+        "ro": "Prelucrare mecanică"
+      },
+      {
+        "en": "Milling",
+        "ro": "Frezare"
+      },
+      {
+        "en": "Turning",
+        "ro": "Strunjire"
+      },
+      {
+        "en": "Workpiece",
+        "ro": "Piesă de prelucrat"
+      },
+      {
+        "en": "Raw Material",
+        "ro": "Materie primă"
+      },
+      {
+        "en": "Cutting Tool",
+        "ro": "Sculă așchietoare"
+      },
+      {
+        "en": "Spindle",
+        "ro": "Arbore principal"
+      },
+      {
+        "en": "Controller",
+        "ro": "Sistem de comandă"
+      },
+      {
+        "en": "Machine Setup",
+        "ro": "Pregătirea și reglarea mașinii"
+      },
+      {
+        "en": "Finished Part",
+        "ro": "Piesă finită"
+      },
+      {
+        "en": "Quality Inspection",
+        "ro": "Controlul calității"
+      },
+      {
+        "en": "Tolerance",
+        "ro": "Toleranță"
+      },
+      {
+        "en": "Repeatability",
+        "ro": "Repetabilitate"
+      },
+      {
+        "en": "Workholding",
+        "ro": "Fixarea piesei"
+      },
+      {
+        "en": "Tool Wear",
+        "ro": "Uzura sculei"
+      },
+      {
+        "en": "Measurement accuracy",
+        "ro": "Exactitatea măsurării"
+      },
+      {
+        "en": "Measurement precision",
+        "ro": "Precizia măsurării"
+      },
+      {
+        "en": "Measurement trueness",
+        "ro": "Justețea măsurării"
+      },
+      {
+        "en": "Measurement repeatability",
+        "ro": "Repetabilitatea măsurării"
+      }
+    ],
+    "references": [
+      {
+        "title": {
+          "en": "JCGM VIM 2.13 — Measurement accuracy",
+          "ro": "JCGM VIM 2.13 — Exactitatea măsurării"
+        },
+        "url": "https://jcgm.bipm.org/vim/en/2.13.html"
+      },
+      {
+        "title": {
+          "en": "JCGM VIM 2.14 — Measurement trueness",
+          "ro": "JCGM VIM 2.14 — Justețea măsurării"
+        },
+        "url": "https://jcgm.bipm.org/vim/en/2.14.html"
+      },
+      {
+        "title": {
+          "en": "JCGM VIM 2.15 — Measurement precision",
+          "ro": "JCGM VIM 2.15 — Precizia măsurării"
+        },
+        "url": "https://jcgm.bipm.org/vim/en/2.15.html"
+      },
+      {
+        "title": {
+          "en": "JCGM VIM 2.20 — Repeatability conditions",
+          "ro": "JCGM VIM 2.20 — Condiții de repetabilitate"
+        },
+        "url": "https://jcgm.bipm.org/vim/en/2.20.html"
+      },
+      {
+        "title": {
+          "en": "JCGM VIM 2.21 — Measurement repeatability",
+          "ro": "JCGM VIM 2.21 — Repetabilitatea măsurării"
+        },
+        "url": "https://jcgm.bipm.org/vim/en/2.21.html"
+      },
+      {
+        "title": {
+          "en": "Sandvik Coromant — What is successful milling?",
+          "ro": "Sandvik Coromant — Ce înseamnă frezarea eficientă?"
+        },
+        "url": "https://www.sandvik.coromant.com/en-gb/knowledge/milling"
+      },
+      {
+        "title": {
+          "en": "Sandvik Coromant — External turning",
+          "ro": "Sandvik Coromant — Strunjire exterioară"
+        },
+        "url": "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/external-turning"
+      },
+      {
+        "title": {
+          "en": "Haas Mill — Basic programming",
+          "ro": "Haas Mill — Programare de bază"
+        },
+        "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---basic-programming.html"
+      },
+      {
+        "title": {
+          "en": "LinuxCNC — CNC machine overview",
+          "ro": "LinuxCNC — Prezentare mașină CNC"
+        },
+        "url": "https://www.linuxcnc.org/docs/html/gcode/machining-center.html"
+      },
+      {
+        "title": {
+          "en": "Skills England — Machining technician occupational map (ST1305)",
+          "ro": "Skills England — Harta ocupațională a tehnicianului în prelucrări mecanice (ST1305)"
+        },
+        "url": "https://occupational-maps.skillsengland.education.gov.uk/maps/occupation/OCC1305"
+      },
+      {
+        "title": {
+          "en": "HSE — PUWER overview",
+          "ro": "HSE — Prezentare PUWER"
+        },
+        "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm"
+      },
+      {
+        "title": {
+          "en": "HSE — Training and competence",
+          "ro": "HSE — Instruire și competență"
+        },
+        "url": "https://www.hse.gov.uk/work-equipment-machinery/training-competence.htm"
+      }
+    ]
+  },
+  "intro-02": {
+    "cards": [
+      {
+        "id": "intro-02-review-001",
+        "question": {
+          "en": "Purpose of drawing?",
+          "ro": "Scopul desenului?"
+        },
+        "answer": {
+          "en": "Geometry and requirements",
+          "ro": "Geometrie și cerințe"
+        }
+      },
+      {
+        "id": "intro-02-review-002",
+        "question": {
+          "en": "CAD meaning?",
+          "ro": "Ce înseamnă CAD?"
+        },
+        "answer": {
+          "en": "Computer-Aided Design",
+          "ro": "Proiectare asistată de calculator"
+        }
+      },
+      {
+        "id": "intro-02-review-003",
+        "question": {
+          "en": "CAM purpose?",
+          "ro": "Scopul CAM?"
+        },
+        "answer": {
+          "en": "Plan operations and toolpaths",
+          "ro": "Planificarea operațiilor și traiectoriilor"
+        }
+      },
+      {
+        "id": "intro-02-review-004",
+        "question": {
+          "en": "First-off inspection?",
+          "ro": "Inspecția primei piese?"
+        },
+        "answer": {
+          "en": "Check first part",
+          "ro": "Verificarea primei piese"
+        }
+      },
+      {
+        "id": "intro-02-review-005",
+        "question": {
+          "en": "Limits for 100 ±0.05 mm?",
+          "ro": "Limitele pentru 100 ±0,05 mm?"
+        },
+        "answer": {
+          "en": "99.95–100.05 mm",
+          "ro": "99,95–100,05 mm"
+        }
+      },
+      {
+        "id": "intro-02-review-006",
+        "question": {
+          "en": "Is 100.08 mm within limits?",
+          "ro": "100,08 mm este în limite?"
+        },
+        "answer": {
+          "en": "No, 0.03 mm above upper limit",
+          "ro": "Nu, cu 0,03 mm peste limita superioară"
+        }
+      },
+      {
+        "id": "intro-02-review-007",
+        "question": {
+          "en": "Nonconformity response?",
+          "ro": "Acțiune la neconformitate?"
+        },
+        "answer": {
+          "en": "Stop safely per procedure and report",
+          "ro": "Oprire sigură conform procedurii și raportare"
+        }
+      },
+      {
+        "id": "intro-02-review-008",
+        "question": {
+          "en": "Traceability purpose?",
+          "ro": "Scopul trasabilității?"
+        },
+        "answer": {
+          "en": "Identify part or batch history",
+          "ro": "Identificarea istoricului piesei sau lotului"
+        }
+      },
+      {
+        "id": "intro-02-review-009",
+        "question": {
+          "en": "Dimensional record?",
+          "ro": "Document pentru verificări dimensionale?"
+        },
+        "answer": {
+          "en": "Inspection sheet",
+          "ro": "Fișă de inspecție"
+        }
+      },
+      {
+        "id": "intro-02-review-010",
+        "question": {
+          "en": "Drawing revision mismatch?",
+          "ro": "Revizie necorespunzătoare?"
+        },
+        "answer": {
+          "en": "Request clarification and correct documentation",
+          "ro": "Solicită clarificare și documentație corectă"
+        }
+      },
+      {
+        "id": "intro-02-review-011",
+        "question": {
+          "en": "Nominal 40.00 ±0.03 mm; measured 39.96 mm. Organise the data, calculate limits and state the decision.",
+          "ro": "Nominal 40,00 ±0,03 mm; măsurat 39,96 mm. Organizează datele, calculează limitele și precizează decizia."
+        },
+        "answer": {
+          "en": "Limits 39.97–40.03 mm; 0.01 mm below lower limit. Follow nonconformity procedure.",
+          "ro": "Limite 39,97–40,03 mm; cu 0,01 mm sub limita inferioară. Urmează procedura de neconformitate."
+        }
+      },
+      {
+        "id": "intro-02-review-012",
+        "question": {
+          "en": "A batch label disagrees with the job card. Can a correct diameter resolve the discrepancy?",
+          "ro": "Eticheta lotului diferă de fișa de lucru. Un diametru corect rezolvă discrepanța?"
+        },
+        "answer": {
+          "en": "No. Identity and dimensional conformity are separate requirements; seek authorised clarification.",
+          "ro": "Nu. Identitatea și conformitatea dimensională sunt cerințe distincte; solicită clarificare autorizată."
+        }
+      }
+    ],
+    "terms": [
+      {
+        "en": "Manufacturing Workflow",
+        "ro": "Flux tehnologic de fabricație"
+      },
+      {
+        "en": "Process Planning",
+        "ro": "Planificarea procesului"
+      },
+      {
+        "en": "Engineering Drawing",
+        "ro": "Desen tehnic"
+      },
+      {
+        "en": "Job Card",
+        "ro": "Fișă de lucru"
+      },
+      {
+        "en": "Work Order",
+        "ro": "Ordin de fabricație"
+      },
+      {
+        "en": "Route Card",
+        "ro": "Fișă de parcurs"
+      },
+      {
+        "en": "Setup Sheet",
+        "ro": "Fișă de reglaj"
+      },
+      {
+        "en": "Raw Stock",
+        "ro": "Semifabricat"
+      },
+      {
+        "en": "Batch",
+        "ro": "Lot"
+      },
+      {
+        "en": "First-off Inspection",
+        "ro": "Inspecția primei piese"
+      },
+      {
+        "en": "In-process Inspection",
+        "ro": "Inspecție în timpul producției"
+      },
+      {
+        "en": "Final Inspection",
+        "ro": "Inspecție finală"
+      },
+      {
+        "en": "Conforming Part",
+        "ro": "Piesă conformă"
+      },
+      {
+        "en": "Nonconforming Part",
+        "ro": "Piesă neconformă"
+      },
+      {
+        "en": "Out of Tolerance",
+        "ro": "În afara toleranței"
+      },
+      {
+        "en": "Traceability",
+        "ro": "Trasabilitate"
+      },
+      {
+        "en": "Part Number",
+        "ro": "Codul piesei"
+      },
+      {
+        "en": "Drawing Revision",
+        "ro": "Revizia desenului"
+      },
+      {
+        "en": "Material Certificate",
+        "ro": "Certificatul materialului"
+      },
+      {
+        "en": "Dispatch",
+        "ro": "Expediere"
+      },
+      {
+        "en": "First Article Inspection (FAI)",
+        "ro": "Inspecția formală a primului articol (FAI)"
+      },
+      {
+        "en": "Measurement uncertainty",
+        "ro": "Incertitudinea măsurării"
+      },
+      {
+        "en": "Decision rule",
+        "ro": "Regulă de decizie"
+      }
+    ],
+    "references": [
+      {
+        "title": {
+          "en": "Skills England — Machining technician occupational map (ST1305)",
+          "ro": "Skills England — Harta ocupațională a tehnicianului în prelucrări mecanice (ST1305)"
+        },
+        "url": "https://occupational-maps.skillsengland.education.gov.uk/maps/occupation/OCC1305"
+      },
+      {
+        "title": {
+          "en": "HSE — PUWER overview",
+          "ro": "HSE — Prezentare PUWER"
+        },
+        "url": "https://www.hse.gov.uk/work-equipment-machinery/puwer-overview.htm"
+      },
+      {
+        "title": {
+          "en": "Haas Mill — Part setup",
+          "ro": "Haas Mill — Reglajul piesei"
+        },
+        "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---part-setup.html"
+      },
+      {
+        "title": {
+          "en": "Autodesk Fusion — Milling workflow",
+          "ro": "Autodesk Fusion — Fluxul de frezare"
+        },
+        "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-OVERVIEW-MILLING-WORKFLOW.htm"
+      },
+      {
+        "title": {
+          "en": "Autodesk Fusion — Post processing",
+          "ro": "Autodesk Fusion — Postprocesare"
+        },
+        "url": "https://help.autodesk.com/cloudhelp/ENU/Fusion-CAM/files/MFG-POST-PROCESSING-OVERVIEW.htm"
+      },
+      {
+        "title": {
+          "en": "IAQG — 9102 First Article Inspection Requirement",
+          "ro": "IAQG — Cerințe 9102 pentru inspecția formală FAI"
+        },
+        "url": "https://iaqg.org/standard/9102-first-article-inspection-requirement/"
+      },
+      {
+        "title": {
+          "en": "ILAC G8:09/2019 — Decision rules and statements of conformity (official index)",
+          "ro": "ILAC G8:09/2019 — Reguli de decizie și declarații de conformitate (index oficial)"
+        },
+        "url": "https://ilac.org/publications-and-resources/ilac-guidance-series/"
+      }
+    ]
+  },
+  "intro-03": {
+    "cards": [
+      {
+        "id": "intro-03-review-001",
+        "question": {
+          "en": "Which machine suits a stepped shaft?",
+          "ro": "Ce mașină este potrivită pentru un arbore în trepte?"
+        },
+        "answer": {
+          "en": "Turning centre, typically.",
+          "ro": "Centru de strunjire, în mod tipic."
+        }
+      },
+      {
+        "id": "intro-03-review-002",
+        "question": {
+          "en": "Which axis rotates about Y?",
+          "ro": "Ce axă se rotește în jurul Y?"
+        },
+        "answer": {
+          "en": "B.",
+          "ro": "B."
+        }
+      },
+      {
+        "id": "intro-03-review-003",
+        "question": {
+          "en": "Calculate displacement from (5,10,20) to (25,0,35) mm.",
+          "ro": "Calculează deplasarea de la (5,10,20) la (25,0,35) mm."
+        },
+        "answer": {
+          "en": "(+20,−10,+15) mm.",
+          "ro": "(+20,−10,+15) mm."
+        }
+      },
+      {
+        "id": "intro-03-review-004",
+        "question": {
+          "en": "Diameter decreases from 60 to 48 mm. Radial removal?",
+          "ro": "Diametrul scade de la 60 la 48 mm. Îndepărtare radială?"
+        },
+        "answer": {
+          "en": "6 mm.",
+          "ro": "6 mm."
+        }
+      },
+      {
+        "id": "intro-03-review-005",
+        "question": {
+          "en": "VMC vertical retract",
+          "ro": "Retragere verticală VMC"
+        },
+        "answer": {
+          "en": "Z+",
+          "ro": "Z+"
+        }
+      },
+      {
+        "id": "intro-03-review-006",
+        "question": {
+          "en": "VMC front to back",
+          "ro": "VMC față-spate"
+        },
+        "answer": {
+          "en": "Y",
+          "ro": "Y"
+        }
+      },
+      {
+        "id": "intro-03-review-007",
+        "question": {
+          "en": "VMC lateral",
+          "ro": "VMC lateral"
+        },
+        "answer": {
+          "en": "X",
+          "ro": "X"
+        }
+      },
+      {
+        "id": "intro-03-review-008",
+        "question": {
+          "en": "HMC vertical",
+          "ro": "HMC vertical"
+        },
+        "answer": {
+          "en": "Y",
+          "ro": "Y"
+        }
+      },
+      {
+        "id": "intro-03-review-009",
+        "question": {
+          "en": "HMC spindle parallel",
+          "ro": "HMC paralel cu arborele"
+        },
+        "answer": {
+          "en": "Z",
+          "ro": "Z"
+        }
+      },
+      {
+        "id": "intro-03-review-010",
+        "question": {
+          "en": "HMC transverse",
+          "ro": "HMC transversal"
+        },
+        "answer": {
+          "en": "X",
+          "ro": "X"
+        }
+      },
+      {
+        "id": "intro-03-review-011",
+        "question": {
+          "en": "Lathe axial",
+          "ro": "Strung axial"
+        },
+        "answer": {
+          "en": "Z",
+          "ro": "Z"
+        }
+      },
+      {
+        "id": "intro-03-review-012",
+        "question": {
+          "en": "Lathe radial",
+          "ro": "Strung radial"
+        },
+        "answer": {
+          "en": "X",
+          "ro": "X"
+        }
+      },
+      {
+        "id": "intro-03-review-013",
+        "question": {
+          "en": "Rotation around X",
+          "ro": "Rotație în jurul X"
+        },
+        "answer": {
+          "en": "A",
+          "ro": "A"
+        }
+      },
+      {
+        "id": "intro-03-review-014",
+        "question": {
+          "en": "Rotation around Y",
+          "ro": "Rotație în jurul Y"
+        },
+        "answer": {
+          "en": "B",
+          "ro": "B"
+        }
+      },
+      {
+        "id": "intro-03-review-015",
+        "question": {
+          "en": "Rotation around Z",
+          "ro": "Rotație în jurul Z"
+        },
+        "answer": {
+          "en": "C",
+          "ro": "C"
+        }
+      },
+      {
+        "id": "intro-03-review-016",
+        "question": {
+          "en": "Typical process for: stepped shaft?",
+          "ro": "Proces tipic pentru: arbore în trepte?"
+        },
+        "answer": {
+          "en": "Turning, typically.",
+          "ro": "Strunjire, în mod tipic."
+        }
+      },
+      {
+        "id": "intro-03-review-017",
+        "question": {
+          "en": "Typical process for: pocketed plate?",
+          "ro": "Proces tipic pentru: placă cu buzunar?"
+        },
+        "answer": {
+          "en": "Three-axis milling, if access permits.",
+          "ro": "Frezare pe trei axe, dacă accesul permite."
+        }
+      },
+      {
+        "id": "intro-03-review-018",
+        "question": {
+          "en": "Typical process for: concentric bush?",
+          "ro": "Proces tipic pentru: bucșă concentrică?"
+        },
+        "answer": {
+          "en": "Turning, typically.",
+          "ro": "Strunjire, în mod tipic."
+        }
+      },
+      {
+        "id": "intro-03-review-019",
+        "question": {
+          "en": "What is one suitable machining candidate for an impeller requiring continuously changing tool orientation?",
+          "ro": "Care este o soluție posibilă pentru un rotor care necesită orientarea continuu variabilă a sculei?"
+        },
+        "answer": {
+          "en": "Simultaneous five-axis machining is a typical candidate when geometry and access require it; assess the actual process constraints.",
+          "ro": "Prelucrarea simultană pe cinci axe este o soluție tipică atunci când geometria și accesul o impun; evaluează constrângerile reale ale procesului."
+        }
+      },
+      {
+        "id": "intro-03-review-020",
+        "question": {
+          "en": "What are possible process routes for a shaft with flats?",
+          "ro": "Ce trasee tehnologice sunt posibile pentru un arbore cu fețe plane?"
+        },
+        "answer": {
+          "en": "A suitable mill-turn centre, or turning followed by milling in a separate setup. Choose according to geometry, tolerances, workholding and equipment.",
+          "ro": "Un centru mill-turn adecvat sau strunjire urmată de frezare într-un reglaj separat. Alegerea depinde de geometrie, toleranțe, fixare și echipamente."
+        }
+      },
+      {
+        "id": "intro-03-review-021",
+        "question": {
+          "en": "Fixed rotary orientation during cutting",
+          "ro": "Orientare rotativă fixă în așchiere"
+        },
+        "answer": {
+          "en": "3+2",
+          "ro": "3+2"
+        }
+      },
+      {
+        "id": "intro-03-review-022",
+        "question": {
+          "en": "Continuous coordinated orientation",
+          "ro": "Orientare coordonată continuu"
+        },
+        "answer": {
+          "en": "Simultaneous 5-axis / 5 axe simultane",
+          "ro": "Simultaneous 5-axis / 5 axe simultane"
+        }
+      },
+      {
+        "id": "intro-03-review-023",
+        "question": {
+          "en": "OD 70 to 60: radial removal",
+          "ro": "OD 70 la 60: îndepărtare radială"
+        },
+        "answer": {
+          "en": "5 mm",
+          "ro": "5 mm"
+        }
+      },
+      {
+        "id": "intro-03-review-024",
+        "question": {
+          "en": "ID 24 to 38: radial removal",
+          "ro": "ID 24 la 38: îndepărtare radială"
+        },
+        "answer": {
+          "en": "7 mm",
+          "ro": "7 mm"
+        }
+      },
+      {
+        "id": "intro-03-review-025",
+        "question": {
+          "en": "Facing a flange",
+          "ro": "Planarea unei flanșe"
+        },
+        "answer": {
+          "en": "X",
+          "ro": "X"
+        }
+      },
+      {
+        "id": "intro-03-review-026",
+        "question": {
+          "en": "Boring a longer cylinder",
+          "ro": "Alezarea unui cilindru mai lung"
+        },
+        "answer": {
+          "en": "Z",
+          "ro": "Z"
+        }
+      },
+      {
+        "id": "intro-03-review-027",
+        "question": {
+          "en": "Change bore diameter",
+          "ro": "Modificarea diametrului interior"
+        },
+        "answer": {
+          "en": "X",
+          "ro": "X"
+        }
+      },
+      {
+        "id": "intro-03-review-028",
+        "question": {
+          "en": "Straight table movement",
+          "ro": "Deplasare rectilinie masă"
+        },
+        "answer": {
+          "en": "Linear / Liniară",
+          "ro": "Linear / Liniară"
+        }
+      },
+      {
+        "id": "intro-03-review-029",
+        "question": {
+          "en": "Tilt spindle head",
+          "ro": "Înclinarea capului portsculă"
+        },
+        "answer": {
+          "en": "Rotary / Rotativă",
+          "ro": "Rotary / Rotativă"
+        }
+      },
+      {
+        "id": "intro-03-review-030",
+        "question": {
+          "en": "On a conventional HMC two holes differ only in height. Which axis changes? Which axis controls depth?",
+          "ro": "La un HMC convențional două găuri diferă doar ca înălțime. Ce axă se schimbă? Ce axă controlează adâncimea?"
+        },
+        "answer": {
+          "en": "Y changes height; Z controls axial depth.",
+          "ro": "Y modifică înălțimea; Z controlează adâncimea axială."
+        }
+      },
+      {
+        "id": "intro-03-review-031",
+        "question": {
+          "en": "A shaft changes from 54 to 42 mm diameter. Calculate signed radial change and removal magnitude.",
+          "ro": "Un arbore trece de la diametrul 54 la 42 mm. Calculează variația radială cu semn și grosimea îndepărtată."
+        },
+        "answer": {
+          "en": "Δr = −6 mm; removal magnitude 6 mm.",
+          "ro": "Δr = −6 mm; grosimea îndepărtată 6 mm."
+        }
+      },
+      {
+        "id": "intro-03-review-032",
+        "question": {
+          "en": "Explain why spindle rotation alone does not prove a controlled C axis.",
+          "ro": "Explică de ce rotația arborelui nu dovedește existența unei axe C controlate."
+        },
+        "answer": {
+          "en": "A controlled rotary positioning axis requires controlled angular positioning or interpolation, not merely spindle speed.",
+          "ro": "O axă rotativă de poziționare necesită poziționare unghiulară controlată sau interpolare, nu doar turație."
+        }
+      }
+    ],
+    "terms": [
+      {
+        "en": "Axis",
+        "ro": "Axă"
+      },
+      {
+        "en": "Linear axis",
+        "ro": "Axă liniară"
+      },
+      {
+        "en": "Rotary axis",
+        "ro": "Axă rotativă"
+      },
+      {
+        "en": "Spindle",
+        "ro": "Arbore principal"
+      },
+      {
+        "en": "Worktable",
+        "ro": "Masă de lucru"
+      },
+      {
+        "en": "Vertical machining centre",
+        "ro": "Centru de prelucrare vertical"
+      },
+      {
+        "en": "Horizontal machining centre",
+        "ro": "Centru de prelucrare orizontal"
+      },
+      {
+        "en": "Turning centre",
+        "ro": "Centru de strunjire"
+      },
+      {
+        "en": "Mill-turn",
+        "ro": "Frezare-strunjire"
+      },
+      {
+        "en": "Coordinate system",
+        "ro": "Sistem de coordonate"
+      },
+      {
+        "en": "Origin",
+        "ro": "Origine"
+      },
+      {
+        "en": "Datum",
+        "ro": "Referință geometrică (datum)"
+      },
+      {
+        "en": "Machine coordinates",
+        "ro": "Coordonate mașină"
+      },
+      {
+        "en": "Work coordinates",
+        "ro": "Coordonate piesă"
+      },
+      {
+        "en": "Axis travel",
+        "ro": "Cursă axă"
+      },
+      {
+        "en": "Indexing",
+        "ro": "Indexare"
+      },
+      {
+        "en": "Simultaneous machining",
+        "ro": "Prelucrare simultană"
+      },
+      {
+        "en": "Kinematics",
+        "ro": "Cinematică"
+      },
+      {
+        "en": "Diameter",
+        "ro": "Diametru"
+      },
+      {
+        "en": "Radius",
+        "ro": "Rază"
+      },
+      {
+        "en": "External Turning",
+        "ro": "Strunjire exterioară"
+      },
+      {
+        "en": "Facing",
+        "ro": "Planare frontală"
+      },
+      {
+        "en": "Boring",
+        "ro": "Alezare"
+      },
+      {
+        "en": "Runout",
+        "ro": "Bătaie"
+      },
+      {
+        "en": "Clearance",
+        "ro": "Spațiu liber / joc"
+      },
+      {
+        "en": "Work zero",
+        "ro": "Originea piesei"
+      },
+      {
+        "en": "Work offset",
+        "ro": "Decalajul originii piesei"
+      },
+      {
+        "en": "Tool offset",
+        "ro": "Corecția sculei"
+      },
+      {
+        "en": "Diameter mode",
+        "ro": "Modul diametru"
+      },
+      {
+        "en": "Radius mode",
+        "ro": "Modul rază"
+      }
+    ],
+    "references": [
+      {
+        "title": {
+          "en": "Politecnico di Milano (PoliMill) — Types of machining centres",
+          "ro": "Politecnico di Milano (PoliMill) — Tipuri de centre de prelucrare"
+        },
+        "url": "https://www.polimill.polimi.it/en/digital-machining/l1-001/"
+      },
+      {
+        "title": {
+          "en": "LinuxCNC — CNC machine overview",
+          "ro": "LinuxCNC — Prezentare mașină CNC"
+        },
+        "url": "https://www.linuxcnc.org/docs/html/gcode/machining-center.html"
+      },
+      {
+        "title": {
+          "en": "LinuxCNC — G7/G8 diameter and radius modes",
+          "ro": "LinuxCNC — G7/G8, modul diametru și rază"
+        },
+        "url": "https://www.linuxcnc.org/docs/stable/html/gcode/g-code.html"
+      },
+      {
+        "title": {
+          "en": "Haas Mill — Basic programming",
+          "ro": "Haas Mill — Programare de bază"
+        },
+        "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---basic-programming.html"
+      },
+      {
+        "title": {
+          "en": "Haas Mill — Part setup",
+          "ro": "Haas Mill — Reglajul piesei"
+        },
+        "url": "https://haascnc.com/service/online-operator-s-manuals/mill-operator-s-manual/mill---part-setup.html"
+      },
+      {
+        "title": {
+          "en": "Haas Lathe — Part setup",
+          "ro": "Haas Lathe — Reglajul piesei"
+        },
+        "url": "https://haascnc.com/service/online-operator-s-manuals/lathe-operator-s-manual/lathe---part-setup.html"
+      },
+      {
+        "title": {
+          "en": "Sandvik Coromant — External turning",
+          "ro": "Sandvik Coromant — Strunjire exterioară"
+        },
+        "url": "https://www.sandvik.coromant.com/en-us/knowledge/general-turning/external-turning"
+      },
+      {
+        "title": {
+          "en": "Sandvik Coromant — Boring",
+          "ro": "Sandvik Coromant — Alezare"
+        },
+        "url": "https://www.sandvik.coromant.com/en-gb/knowledge/boring"
+      },
+      {
+        "title": {
+          "en": "Autodesk — 3-axis versus 5-axis machining",
+          "ro": "Autodesk — Prelucrare pe trei versus cinci axe"
+        },
+        "url": "https://www.autodesk.com/products/fusion-360/blog/3-axis-vs-5-axis-machining/"
+      }
+    ]
+  }
+}
