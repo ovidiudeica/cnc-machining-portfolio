@@ -1,3 +1,4 @@
+import {sealSet,readSet} from './backup-set.mjs';
 import {open,mkdir,realpath,stat,rename} from 'node:fs/promises';
 import {resolve,join,relative,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,7 +14,7 @@ export async function readBounded(path,limit=MAX){
 async function exclusive(path,data){const f=await open(path,'wx',0o600);try{await f.writeFile(data,'utf8');await f.sync();}finally{await f.close();}}
 const repoRoot=resolve(fileURLToPath(new URL('../../',import.meta.url)));
 function inside(parent,child){const r=relative(parent,child);return r===''||(!r.startsWith('..'+(process.platform==='win32'?'\\':'/'))&&r!=='..'&&!isAbsolute(r));}
-export async function migrateOwner({repositoryFile,browserFile,outputParent,password,curriculumRevision}){
+export async function migrateOwner({repositoryFile,browserFile,outputParent,password,curriculumRevision}, {afterWrite=async()=>{}}={}){
  const parent=await realpath(outputParent);if(inside(await realpath(repoRoot),parent))throw Error('Output must be outside repository');
  if(!(await stat(parent)).isDirectory())throw Error('Output parent');
  const source=JSON.parse(await readBounded(repositoryFile)),raw=await readBounded(browserFile);
@@ -23,11 +24,13 @@ export async function migrateOwner({repositoryFile,browserFile,outputParent,pass
  const checked=await verifyCompatibility(pair,password,password);
  if(!isDeepStrictEqual(checked.legacy,source)||checked.operational.records.attempts.length!==0)throw Error('Compatibility mismatch');
  const finalDir=join(parent,'cnc-owner-backup-'+crypto.randomUUID());const dir=finalDir+'.incomplete';await mkdir(dir,{mode:0o700});
- await exclusive(join(dir,'repository.v2.json'),repo.encrypted);
+ await exclusive(join(dir,'repository.v2.json'),repo.encrypted);await afterWrite('repository');
  await exclusive(join(dir,'browser.v2.json'),browser);
  await exclusive(join(dir,'learning.v5.json'),pair.operational);
+ await exclusive(join(dir,'backup-set.json'),sealSet({'repository.v2.json':repo.encrypted,'browser.v2.json':browser,'learning.v5.json':pair.operational},password));
  // Verify persisted bytes, not merely in-memory envelopes.
  const readEncrypted=async name=>{const f=await open(join(dir,name),'r');try{return await f.readFile('utf8');}finally{await f.close();}};
+ await readSet(readEncrypted,password);
  const persisted=await verifyCompatibility({...pair,archive:await readEncrypted('repository.v2.json'),operational:await readEncrypted('learning.v5.json')},password,password);
  if(!isDeepStrictEqual(persisted.legacy,source)||!isDeepStrictEqual(persisted.operational,checked.operational)||await restoreBrowserBackup(await readEncrypted('browser.v2.json'),password)!==raw)throw Error('Persisted recovery mismatch');
  const report={version:1,repositoryRecovery:true,browserRecovery:true,operationalRecovery:true,legacyVerification:'unverified',migrationComplete:false,publicReviewRequired:true};
