@@ -36,3 +36,16 @@ test('oversized source fails without output',async t=>{const a=await fixture(t);
 test('invalid password and revision fail before output',async t=>{const a=await fixture(t);await assert.rejects(migrateOwner({...a,password:'short'}));await assert.rejects(migrateOwner({...a,curriculumRevision:'invalid revision'}));assert.deepEqual(await readdir(a.outputParent),[]);});
 test('repository output and missing or non-directory output rejected',async t=>{const a=await fixture(t);await assert.rejects(migrateOwner({...a,outputParent:fileURLToPath(new URL('../../',import.meta.url))}));await assert.rejects(migrateOwner({...a,outputParent:join(a.outputParent,'missing')}));await assert.rejects(migrateOwner({...a,outputParent:a.repositoryFile}));assert.deepEqual(await readdir(a.outputParent),[]);});
 test('noninteractive CLI fails closed without password or output',async t=>{const a=await fixture(t);const r=spawnSync(process.execPath,[fileURLToPath(new URL('./owner-migrate.mjs',import.meta.url)),a.repositoryFile,a.browserFile,a.outputParent,a.curriculumRevision],{input:password+'\n',encoding:'utf8',timeout:10000});assert.equal(r.status,1);assert.ok(!r.stdout.includes(password)&&!r.stderr.includes(password));assert.deepEqual(await readdir(a.outputParent),[]);});
+
+import {verifyOwnerBackup} from './owner-recover.mjs';
+import {rename} from 'node:fs/promises';
+test('independent verifier rejects wrong password, changed originals and incomplete directory',async t=>{
+ const a=await fixture(t),r=await migrateOwner(a),args={...a,directory:r.directory};
+ assert.equal((await verifyOwnerBackup(args)).repositoryRecovery,true);
+ await assert.rejects(verifyOwnerBackup({...args,password:'wrong-synthetic-password'}));
+ await writeFile(a.browserFile,raw+' ');
+ await assert.rejects(verifyOwnerBackup(args));
+ await writeFile(a.browserFile,raw);
+ const incomplete=r.directory+'.incomplete';await rename(r.directory,incomplete);
+ await assert.rejects(verifyOwnerBackup({...args,directory:incomplete}));
+});
