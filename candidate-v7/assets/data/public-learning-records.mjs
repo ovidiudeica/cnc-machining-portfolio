@@ -15,7 +15,7 @@ const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).
 const fail=()=>{throw Error('Invalid learning review contract');};
 // Accept JSON-shaped data only. No getter evaluation, hidden fields, sparse arrays,
 // prototype inheritance or unsafe keys. Parsed JSON is the supported trust boundary.
-function clean(value){
+export function copyReviewJson(value){
  let nodes=0,chars=0;
  function copy(x,depth){
   if(++nodes>150000||depth>32)fail();
@@ -29,7 +29,7 @@ function clean(value){
   const out=a?[]:{};
   const names=a?Array.from({length:x.length},(_,i)=>String(i)):keys;
   for(const k of names){
-   if(typeof k!=='string'||forbidden.has(k))fail();
+   if(typeof k!=='string'||forbidden.has(k)||k.includes(','))fail();
    chars+=k.length;if(chars>5*1024*1024)fail();
    const d=Object.getOwnPropertyDescriptor(x,k);
    if(!d||!d.enumerable||!Object.hasOwn(d,'value'))fail();
@@ -49,7 +49,7 @@ function compatible(category,destination){
  if(!d.allowed||d.publicationAuthorized!==false)fail();
 }
 function validateBundle(bundle){
- const b=clean(bundle);
+ const b=copyReviewJson(bundle);
  // v5 validation reuses the existing v4 criteria, outcome, retention and
  // competency validators. The encrypted format itself is never changed.
  return validatePrivateBundle(b);
@@ -61,7 +61,7 @@ function envelope(b,revision){
   destination:'repository',records:b.records,reviews:b.reviews,skills:b.skills,evidence:b.evidence};
 }
 export function validateLearningReview(input){
- const x=clean(input);
+ const x=copyReviewJson(input);
  if(!exact(x,'schemaVersion,kind,policyVersion,revision,destination,records,reviews,skills,evidence')||
  x.schemaVersion!==LEARNING_SCHEMA_VERSION||x.kind!==kind||x.policyVersion!==POLICY_VERSION||x.destination!=='repository'||!id(x.revision))fail();
  const records=validateRecords(x.records);
@@ -79,7 +79,7 @@ function choose(rows,ids,key='id'){
 // private records, no filtering away broken references, no invented mappings.
 // Selecting a criterion resource includes ALL its versioned definitions.
 export function createLearningReview(bundle,selection,revision){
- const b=validateBundle(bundle),s=clean(selection);
+ const b=validateBundle(bundle),s=copyReviewJson(selection);
  if(!exact(s,selectionKeys))fail();
  const selected={version:5,records:{version:4,curriculumRevision:b.records.curriculumRevision,
   criteria:choose(b.records.criteria,s.criteria,'resourceId'),attempts:choose(b.records.attempts,s.attempts)},
@@ -96,7 +96,7 @@ function resultRow(r){
 // The returned object is not an approved snapshot, and contains no raw
 // outcome maps, detailed attempts, evidence references or journal text.
 export function createWebsiteLearningReview(input,selection,asOf){
- const x=validateLearningReview(input),s=clean(selection);
+ const x=validateLearningReview(input),s=copyReviewJson(selection);
  if(!iso(asOf)||!exact(s,'results,retention,skills')||x.records.attempts.some(a=>a.at>asOf)||x.reviews.some(r=>r.at>asOf))fail();
  compatible('final-results','website');compatible('mastery','website');
  compatible('knowledge-retention','website');compatible('cnc-skills','website');
