@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';for(const lang of ['en','ro'])for(const width of [320,1440])test('candidate navigation '+lang+' '+width,async({page})=>{await page.setViewportSize({width,height:800});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8766/index.html?lang='+lang);await expect(page.locator('html')).toHaveAttribute('lang',lang);await expect(page.locator('.card')).toHaveCount(3);for(const view of ['about','training','library','home']){await page.locator('nav a[href*="view='+view+'&"]').click();await expect(page.locator('nav a[aria-current=page]')).toHaveAttribute('href',new RegExp('view='+view));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();}expect(errors).toEqual([]);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);});test('candidate root excludes legacy data',async({request})=>{expect((await request.get('http://127.0.0.1:8766/data/portfolio.json')).status()).toBe(404);expect((await request.get('http://127.0.0.1:8766/docs/data/portfolio.json')).status()).toBe(404);});
 import {sealPrivateBundle} from './assets/private/private-records.mjs';
 const pw='synthetic-candidate-password';const bundle={version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[],attempts:[]},reviews:[],skills:[],evidence:[]};
-for(const lang of ['en','ro'])test('private session '+lang,async({page})=>{await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang);await expect(page.locator('.about-grid button')).toHaveCount(12);await page.locator('[data-record=dashboard]').click();await expect(page.locator('#private-detail')).not.toContainText(/Recorded attempts|Încercări înregistrate/);const raw=await sealPrivateBundle(bundle,pw);await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(raw)});await page.locator('#private-password').fill(pw);await page.getByRole('button',{name:lang==='ro'?'Deblochează':'Unlock',exact:true}).click();await expect(page.locator('#private-detail')).toContainText(/Recorded attempts: 0|Încercări înregistrate: 0/);await page.getByRole('button',{name:lang==='ro'?'Blochează':'Lock',exact:true}).click();await expect(page.locator('#private-detail')).not.toContainText(/Recorded attempts|Încercări înregistrate/);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);});
+for(const lang of ['en','ro'])test('private session '+lang,async({page})=>{await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang);await expect(page.locator('.about-grid button')).toHaveCount(6);await page.locator('[data-record=dashboard]').click();await expect(page.locator('#private-detail')).not.toContainText(/Recorded attempts|Încercări înregistrate/);const raw=await sealPrivateBundle(bundle,pw);await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(raw)});await page.locator('#private-password').fill(pw);await page.getByRole('button',{name:lang==='ro'?'Deblochează':'Unlock',exact:true}).click();await expect(page.locator('#private-detail')).toContainText(/Recorded attempts: 0|Încercări înregistrate: 0/);await page.getByRole('button',{name:lang==='ro'?'Blochează':'Lock',exact:true}).click();await expect(page.locator('#private-detail')).not.toContainText(/Recorded attempts|Încercări înregistrate/);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);});
 test('wrong password fails closed',async({page})=>{await page.goto('http://127.0.0.1:8766/index.html?view=about');await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(await sealPrivateBundle(bundle,pw))});await page.locator('#private-password').fill('incorrect-password');await page.getByRole('button',{name:'Unlock',exact:true}).click();await expect(page.locator('#private-status')).toHaveText('Unlock failed.');});
 
 import catalog from './assets/v7-training/catalog.mjs';
@@ -145,4 +145,56 @@ test('history traversal with changed query reloads canonical route',async({page}
  await page.goBack();
  await expect(page.locator('nav a[aria-current=page]')).toHaveText('About Me');
  expect(page.url()).not.toContain('PRIVATE_MARKER');
+});
+
+
+// ADR-V7-001: candidate About Me six-section regression.
+for(const lang of ['en','ro'])for(const width of [320,390,768,1440])test('ADR About Me six cards '+lang+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang);
+ const grid=page.locator('.about-grid');
+ await expect(grid.locator(':scope > button')).toHaveCount(6);
+ await expect(grid.locator('.card-icon')).toHaveCount(6);
+ await expect(grid.locator('.card p')).toHaveCount(0);
+ await expect.poll(()=>grid.evaluate(g=>{const cards=[...g.children],cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,rects=cards.map(c=>c.getBoundingClientRect());return [1,2,3].includes(cols)&&6%cols===0&&rects.every(r=>Math.abs(r.width-rects[0].width)<1&&Math.abs(r.height-rects[0].height)<1)&&g.scrollWidth<=g.clientWidth+1;})).toBe(true);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await grid.locator('[data-record=dashboard]').focus();await page.keyboard.press('Enter');
+ await expect(grid.locator('[data-record=dashboard]')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#about-public-detail')).toContainText('192');
+ await expect(page.locator('#private-status')).toHaveText(lang==='ro'?'Date personale blocate.':'Private records locked.');
+});
+for(const lang of ['en','ro'])test('ADR About Me section subviews and historical IDs '+lang,async({page})=>{
+ const mappings={dashboard:['dashboard','progress','roadmap'],assessments:['assessments','exercises'],revision:['revision','retention'],skills:['skills'],courses:['courses','certificates'],portfolio:['portfolio']};
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang);
+ for(const [section,ids] of Object.entries(mappings)){
+  await page.locator('.about-grid [data-record='+section+']').click();
+  await expect(page.locator('.about-grid [data-record='+section+']')).toHaveAttribute('aria-pressed','true');
+  for(const id of ids){
+   if(ids.length>1){await page.locator('[data-subview='+id+']').click();await expect(page.locator('[data-subview='+id+']')).toBeFocused();}
+   if(id==='exercises'||id==='portfolio')await expect(page.locator('#about-public-detail #public-'+(id==='exercises'?'exercises':'projects')+' > details')).toHaveCount(id==='exercises'?50:10);
+   await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang+'&record='+id);
+   await expect(page.locator('.about-grid [data-record='+section+']')).toHaveAttribute('aria-pressed','true');
+   if(ids.length>1)await expect(page.locator('[data-subview='+id+']')).toHaveAttribute('aria-pressed','true');
+   expect(new URL(page.url()).searchParams.get('record')).toBe(id);
+  }
+ }
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang+'&record=journal');
+ await expect(page.locator('.about-grid [aria-pressed=true]')).toHaveCount(0);
+ await expect(page.locator('#about-public-detail')).toContainText(/repository/);
+ await expect(page.locator('#private-status')).toHaveText(lang==='ro'?'Date personale blocate.':'Private records locked.');
+});
+test('ADR About Me public plans independent of encrypted session',async({page})=>{
+ const fixture={version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[{resourceId:'synthetic-private-resource',currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'c1',required:true,evidenceType:'theory'}]}]}],attempts:[{id:'a1',resourceId:'synthetic-private-resource',criterionVersion:'v1',at:'2026-01-01T00:00:00.000Z',outcomes:{c1:true},origin:'chatgpt-reviewed'}]},reviews:[],skills:[],evidence:[]};
+ await page.goto('http://127.0.0.1:8766/exercises.html?record=EX-001');
+ await expect(page.locator('#about-public-detail #public-exercises > details')).toHaveCount(50);
+ await expect(page.locator('#EX-001')).toHaveAttribute('open','');
+ await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(await sealPrivateBundle(fixture,pw))});
+ await page.locator('#private-password').fill(pw);await page.getByRole('button',{name:'Unlock',exact:true}).click();
+ await expect(page.locator('#private-detail')).toContainText('synthetic-private-resource');
+ await expect(page.locator('#about-public-detail')).not.toContainText('synthetic-private-resource');
+ await expect(page.locator('#EX-001')).toHaveAttribute('open','');
+ await page.getByRole('button',{name:'Lock',exact:true}).click();
+ await expect(page.locator('main')).not.toContainText('synthetic-private-resource');
+ await expect(page.locator('#EX-001')).toHaveAttribute('open','');
+ expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
