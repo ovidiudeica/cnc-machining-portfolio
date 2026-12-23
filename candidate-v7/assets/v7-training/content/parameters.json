@@ -1,0 +1,102 @@
+{
+  "parameters-intro": {
+    "body": {
+      "en": "For diameter D in mm and cutting speed Vc in m/min, spindle speed n = 1000 Vc/(πD). This is a theoretical calculation, not a machine setting recommendation.",
+      "ro": "Pentru diametrul D în mm și viteza Vc în m/min, turația n = 1000 Vc/(πD). Este un calcul teoretic, nu o recomandare de reglaj."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-02": {
+    "body": {
+      "en": "Theoretical example: D = 20 mm and Vc = 100 m/min give n = 1000×100/(π×20) ≈ 1592 rpm. Milling feed Vf = fz×z×n, where fz is mm/tooth and z is effective tooth count. With hypothetical fz = 0.05 and z = 4, Vf ≈ 318 mm/min. These are arithmetic examples, not recommended settings. Check: what happens to n when D doubles at constant Vc?",
+      "ro": "Exemplu teoretic: D = 20 mm și Vc = 100 m/min dau n = 1000×100/(π×20) ≈ 1592 rot/min. Avansul la frezare Vf = fz×z×n, unde fz este mm/dinte și z numărul efectiv de dinți. Pentru valorile ipotetice fz = 0,05 și z = 4, Vf ≈ 318 mm/min. Sunt exemple aritmetice, nu reglaje recomandate. Verificare: ce se întâmplă cu n când D se dublează la Vc constant?"
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-03": {
+    "body": {
+      "en": "Axial depth ap and radial width ae describe engagement in milling. Tool limits, machine capability, workholding, material and stability constrain usable cutting data. Turning feed is often expressed in mm/revolution. Check: distinguish mm/tooth, mm/revolution and mm/min.",
+      "ro": "Adâncimea axială ap și lățimea radială ae descriu angajarea la frezare. Limitele sculei, capacitatea mașinii, fixarea, materialul și stabilitatea constrâng datele utilizabile. Avansul la strunjire este adesea exprimat în mm/rotație. Verificare: diferențiază mm/dinte, mm/rotație și mm/min."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-04": {
+    "body": {
+      "en": "Theoretical feed velocity Vf = f × n. For hypothetical f = 0.12 mm/rev and n = 800 rpm, Vf = 96 mm/min. This is not a recommended machine setting.",
+      "ro": "Viteza teoretică de avans Vf = f × n. Pentru f ipotetic = 0,12 mm/rot și n = 800 rot/min, Vf = 96 mm/min. Nu este un reglaj recomandat."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-05": {
+    "body": {
+      "en": "For ideal rectangular milling engagement, Q = ap × ae × Vf in mm³/min when dimensions are in mm. This is a geometric estimate, not a capacity rating.",
+      "ro": "Pentru angajare dreptunghiulară ideală la frezare, Q = ap × ae × Vf în mm³/min când dimensiunile sunt în mm. Este o estimare geometrică, nu o capacitate nominală."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-06": {
+    "body": {
+      "en": "Cutting power depends on cutting force and velocity. Machine input power also includes losses and auxiliary loads. Actual limits require manufacturer data.",
+      "ro": "Puterea de așchiere depinde de forță și viteză. Puterea absorbită include și pierderile și sarcinile auxiliare. Limitele reale necesită datele producătorului."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-07": {
+    "body": {
+      "en": "Convert units before substituting into formulas. For example 0.2 m equals 200 mm; mixing metres and millimetres can introduce a factor of 1000.",
+      "ro": "Convertește unitățile înaintea substituirii în formule. De exemplu 0,2 m înseamnă 200 mm; amestecarea metrilor și milimetrilor poate introduce un factor de 1000."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-08": {
+    "body": {
+      "en": "At constant surface speed, theoretical spindle speed increases as diameter decreases. Physical speed limits and controller behaviour must be respected.",
+      "ro": "La viteză de așchiere constantă, turația teoretică crește când diametrul scade. Limitele fizice și comportamentul comenzii trebuie respectate."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-09": {
+    "body": {
+      "en": "For a hypothetical 120 mm path at constant 60 mm/min, travel time is 2 minutes. Actual cycle time includes acceleration and auxiliary actions.",
+      "ro": "Pentru o traiectorie ipotetică de 120 mm la 60 mm/min constant, timpul este 2 minute. Ciclul real include accelerarea și acțiunile auxiliare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "parameters-10": {
+    "body": {
+      "en": "At fixed diameter, doubling theoretical cutting speed doubles calculated rpm. At fixed rpm and tooth count, doubling feed per tooth doubles calculated feed velocity. These are mathematical relationships, not operating advice.",
+      "ro": "La diametru fix, dublarea vitezei teoretice de așchiere dublează turația calculată. La turație și număr de dinți fixe, dublarea avansului pe dinte dublează viteza de avans calculată. Sunt relații matematice, nu recomandări de operare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
