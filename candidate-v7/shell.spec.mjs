@@ -198,3 +198,73 @@ test('ADR About Me public plans independent of encrypted session',async({page})=
  await expect(page.locator('#EX-001')).toHaveAttribute('open','');
  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
+
+
+// ADR-V7-001: synchronized, allowlisted About Me navigation.
+for(const lang of ['en','ro'])test('ADR navigation URL, focus and history '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang);
+ await page.evaluate(()=>window.__navigationSentinel='synthetic');
+ const record=()=>new URL(page.url()).searchParams.get('record');
+ const grid=page.locator('.about-grid');
+ await grid.locator('[data-record=dashboard]').click();expect(record()).toBe('dashboard');
+ await page.locator('[data-subview=roadmap]').click();expect(record()).toBe('roadmap');
+ await expect(page.locator('[data-subview=roadmap]')).toBeFocused();
+ await grid.locator('[data-record=courses]').click();expect(record()).toBe('courses');
+ await page.locator('[data-subview=certificates]').click();expect(record()).toBe('certificates');
+ await page.goBack();await expect(page.locator('[data-subview=courses]')).toHaveAttribute('aria-pressed','true');expect(record()).toBe('courses');
+ await page.goBack();await expect(page.locator('[data-subview=roadmap]')).toBeFocused();expect(record()).toBe('roadmap');
+ await page.goForward();await expect(page.locator('[data-subview=courses]')).toBeFocused();
+ await page.goForward();await expect(page.locator('[data-subview=certificates]')).toBeFocused();
+ expect(await page.evaluate(()=>window.__navigationSentinel)).toBe('synthetic');
+ const toggle=page.getByRole('link',{name:lang==='en'?'Română':'English',exact:true});
+ await expect(toggle).toHaveAttribute('href',/record=certificates$/);
+ await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang',lang==='en'?'ro':'en');
+ await expect(page.locator('[data-subview=certificates]')).toHaveAttribute('aria-pressed','true');
+});
+for(const [record,target,other] of [['exercises','EX-050','portfolio'],['portfolio','PRJ-010','assessments']])test('ADR navigation preserves public plan deep link '+record,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record='+record+'&legacyRecord='+target);
+ await expect(page.locator('#'+target)).toHaveAttribute('open','');
+ await page.locator('.about-grid [data-record='+other+']').click();
+ expect(new URL(page.url()).searchParams.has('legacyRecord')).toBe(false);
+ await page.goBack();await expect(page.locator('#'+target)).toHaveAttribute('open','');
+ const toggle=page.getByRole('link',{name:'Română',exact:true});await expect(toggle).toHaveAttribute('href',new RegExp('legacyRecord='+target+'$'));
+ await toggle.click();await expect(page.locator('#'+target)).toHaveAttribute('open','');
+ await expect(page.locator('html')).toHaveAttribute('lang','ro');
+});
+test('ADR navigation private query and fragment are not propagated',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=exercises&legacyRecord=EX-001&legacyRecord=PRIVATE_MARKER#EX-002');
+ await expect(page.locator('.about-grid')).toBeVisible();
+ expect(new URL(page.url()).searchParams.has('legacyRecord')).toBe(false);
+ await page.evaluate(()=>{history.pushState(null,'','?view=about&lang=en&record=portfolio&legacyRecord=PRIVATE_MARKER&secret=PRIVATE_MARKER#PRIVATE_MARKER');history.pushState(null,'','?view=about&lang=en&record=exercises');});
+ await page.goBack();await expect(page.locator('.about-grid [data-record=portfolio]')).toHaveAttribute('aria-pressed','true');
+ expect(page.url()).not.toContain('PRIVATE_MARKER');
+ await expect(page.getByRole('link',{name:'Română',exact:true})).not.toHaveAttribute('href',/PRIVATE_MARKER/);
+ await page.locator('.about-grid [data-record=dashboard]').click();
+ expect(new URL(page.url()).search).toBe('?view=about&lang=en&record=dashboard');
+ expect(await page.evaluate(()=>history.state)).toBe(null);
+});
+test('ADR navigation valid plan hash normalizes without reload',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=exercises');
+ await expect(page.locator('#EX-002')).toBeVisible();
+ await page.evaluate(()=>{window.__navigationSentinel='synthetic';location.hash='EX-002';});
+ await expect.poll(()=>new URL(page.url()).searchParams.get('legacyRecord')).toBe('EX-002');
+ await expect(page.locator('#EX-002')).toHaveAttribute('open','');
+ expect(new URL(page.url()).hash).toBe('');
+ expect(await page.evaluate(()=>window.__navigationSentinel)).toBe('synthetic');
+});
+test('ADR navigation Owner Mode session stays local across in-page history',async({page})=>{
+ const fixture={version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[{resourceId:'synthetic-private-resource',currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'c1',required:true,evidenceType:'theory'}]}]}],attempts:[{id:'a1',resourceId:'synthetic-private-resource',criterionVersion:'v1',at:'2026-01-01T00:00:00.000Z',outcomes:{c1:true},origin:'chatgpt-reviewed'}]},reviews:[],skills:[],evidence:[]};
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=assessments');
+ await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(await sealPrivateBundle(fixture,pw))});
+ await page.locator('#private-password').fill(pw);await page.getByRole('button',{name:'Unlock',exact:true}).click();
+ await expect(page.locator('#private-detail')).toContainText('synthetic-private-resource');
+ await page.locator('.about-grid [data-record=skills]').click();
+ await page.goBack();await expect(page.locator('#private-detail')).toContainText('synthetic-private-resource');
+ expect(page.url()).not.toContain('synthetic-private-resource');
+ await expect(page.locator('#about-public-detail')).not.toContainText('synthetic-private-resource');
+ expect(await page.evaluate(()=>history.state)).toBe(null);
+ expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+ await page.getByRole('link',{name:'Română',exact:true}).click();
+ await expect(page.locator('#private-status')).toHaveText('Date personale blocate.');
+ await expect(page.locator('main')).not.toContainText('synthetic-private-resource');
+});

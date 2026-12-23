@@ -6,9 +6,9 @@ import {attachGrid} from './v7-design/grid.mjs';
 import {card} from './v7-design/cards.mjs';
 import catalog from './v7-training/catalog.mjs';
 
-export function mountAbout(main,lang){
+export function mountAbout(main,lang,{route,navigate}){
  const ro=lang==='ro',tr=(en,r)=>ro?r:en,session=privateSession();
- let epoch=0,selected=aboutDestination(new URLSearchParams(location.search).get('record'))?.id??null;
+ let epoch=0,selected=aboutDestination(route.get('record'))?.id??null,legacyRecord=route.get('legacyRecord')??null;
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n;};
  const panel=el('section'),grid=el('div'),publicDetail=el('section'),owner=el('section'),detail=el('section');
  grid.className='about-grid';grid.setAttribute('role','group');grid.setAttribute('aria-label',tr('About Me sections','Secțiuni Despre mine'));
@@ -31,7 +31,7 @@ export function mountAbout(main,lang){
   const visual=card({family:c.family,title:c[lang]});
   const title=el('span',c[lang]);title.className='card-title';
   b.append(visual.querySelector('svg'),title);buttons.set(c.id,b);
-  b.addEventListener('click',()=>{selected=c.id;renderPublic();renderPrivate();});grid.append(b);
+  b.addEventListener('click',()=>navigate(c.id,'card'));grid.append(b);
  }
  panel.append(grid,publicDetail,owner);main.append(panel);
  const stopGrid=attachGrid(grid,{min:220,gap:16,max:3});
@@ -52,7 +52,7 @@ export function mountAbout(main,lang){
    for(const id of section.views){
     const b=el('button',aboutDestination(id)[lang]);b.type='button';b.dataset.subview=id;
     b.setAttribute('aria-pressed',String(selected===id));b.setAttribute('aria-controls','about-public-content');
-    b.addEventListener('click',()=>{selected=id;renderPublic(true);renderPrivate();});nav.append(b);
+    b.addEventListener('click',()=>navigate(id,'subview'));nav.append(b);
    }
    publicDetail.append(nav);
    if(focusSubview)nav.querySelector('[aria-pressed=true]')?.focus();
@@ -66,7 +66,7 @@ export function mountAbout(main,lang){
    content.append(dl);
    if(selected==='roadmap')for(const s of catalog.stages)content.append(el('p',s.title[lang]));
   }
-  if(selected==='exercises'||selected==='portfolio')void renderPlans(content,lang,selected==='exercises'?'exercises':'projects');
+  if(selected==='exercises'||selected==='portfolio')void renderPlans(content,lang,selected==='exercises'?'exercises':'projects',legacyRecord);
  }
  function renderPrivate(){
   const b=session.snapshot();
@@ -94,4 +94,13 @@ export function mountAbout(main,lang){
   catch{if(g===epoch)status.textContent=tr('Export failed. Enter a passphrase of at least 12 characters.','Export eșuat. Introdu o parolă de minimum 12 caractere.');}
  });
  renderPublic();renderPrivate();
+ return {applyRoute(next,focus){
+  const record=aboutDestination(next.get('record'))?.id??null,target=next.get('legacyRecord')??null;
+  if(record!==selected||target!==legacyRecord){selected=record;legacyRecord=target;renderPublic();renderPrivate();}
+  if(focus==='card')buttons.get(aboutSectionFor(selected)?.id)?.focus();
+  if(focus==='subview'||focus==='history'){
+   const section=aboutSectionFor(selected),sub=publicDetail.querySelector('[data-subview][aria-pressed=true]');
+   if(sub)sub.focus();else if(section)buttons.get(section.id)?.focus();else main.focus();
+  }
+ }};
 }

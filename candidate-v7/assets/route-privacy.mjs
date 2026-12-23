@@ -1,5 +1,6 @@
 import catalog from './v7-training/catalog.mjs';
 import {aboutCards} from './about-registry.mjs';
+import {publicRouteIds} from './legacy-routes.mjs';
 import {libraryCards} from './v7-library/registry.mjs';
 import {loadKnowledge} from './v7-search/index.mjs';
 const one=(q,k)=>q.getAll(k).length===1?q.get(k):null;
@@ -9,7 +10,7 @@ export async function sanitizeRoute(search,hash='',knowledge=loadKnowledge){
  const record=one(raw,'record'),h=hash.startsWith('#')?hash.slice(1):'';let anchor='';
  if(view==='about'&&aboutCards.some(c=>c.id===record)){
  q.set('record',record);
- if(['exercises','portfolio'].includes(record)){const target=one(raw,'legacyRecord')||h;if(target){try{const response=await fetch(new URL('./v7-training/plans.json',import.meta.url));if(!response.ok)throw Error('Plans unavailable');const plans=await response.json();if(plans[record==='exercises'?'exercises':'projects'].some(x=>x.id===target))q.set('legacyRecord',target);}catch{}}}
+ if(['exercises','portfolio'].includes(record)){const target=raw.has('legacyRecord')?one(raw,'legacyRecord'):h;if(target&&publicRouteIds[record].includes(target)){try{const response=await fetch(new URL('./v7-training/plans.json',import.meta.url));if(!response.ok)throw Error('Plans unavailable');const plans=await response.json();if(plans[record==='exercises'?'exercises':'projects'].some(x=>x.id===target))q.set('legacyRecord',target);}catch{}}}
  }
  if(view==='training'){
  const lesson=one(raw,'lesson'),module=one(raw,'module'),stage=one(raw,'stage');
