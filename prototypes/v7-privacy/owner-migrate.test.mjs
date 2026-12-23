@@ -20,7 +20,7 @@ async function fixture(t){
 }
 test('persisted encrypted outputs recover independently and originals remain unchanged',async t=>{
  const a=await fixture(t),r=await migrateOwner(a);
- const files=await readdir(r.directory);assert.deepEqual(files.sort(),['browser.v2.json','learning.v5.json','repository.v2.json','validation.json']);
+ const files=await readdir(r.directory);assert.deepEqual(files.sort(),['backup-set.json','browser.v2.json','learning.v5.json','repository.v2.json','validation.json']);
  const read=n=>readFile(join(r.directory,n),'utf8');
  assert.deepEqual(await recover(await read('repository.v2.json'),password),source);
  assert.equal(await restoreBrowserBackup(await read('browser.v2.json'),password),raw);
@@ -68,4 +68,20 @@ test('standalone restoration rejects wrong password and corrupted envelope befor
  await writeFile(join(r.directory,'browser.v2.json'),'{}');
  await assert.rejects(restoreOwner(args));
  assert.deepEqual(await readdir(a.outputParent),[r.directory.split(/[\\/]/).pop()]);
+});
+
+test('mixed authenticated backup sets are rejected by both readers',async t=>{
+ const a=await fixture(t),first=await migrateOwner(a),second=await migrateOwner(a);
+ await writeFile(join(first.directory,'browser.v2.json'),await readFile(join(second.directory,'browser.v2.json')));
+ await assert.rejects(verifyOwnerBackup({...a,directory:first.directory}),/Backup set mismatch/);
+ await assert.rejects(restoreOwner({...a,directory:first.directory}),/Backup set mismatch/);
+ assert.equal((await readdir(a.outputParent)).length,2);
+});
+test('injected failure after first persisted write leaves only incomplete backup and preserves originals',async t=>{
+ const a=await fixture(t);
+ await assert.rejects(migrateOwner(a,{afterWrite:async()=>{throw Error('Injected interruption');}}),/Injected interruption/);
+ const dirs=await readdir(a.outputParent);assert.equal(dirs.length,1);assert.ok(dirs[0].endsWith('.incomplete'));
+ const directory=join(a.outputParent,dirs[0]);assert.deepEqual(await readdir(directory),['repository.v2.json']);
+ assert.equal(await readFile(a.repositoryFile,'utf8'),JSON.stringify(source));assert.equal(await readFile(a.browserFile,'utf8'),raw);
+ await assert.rejects(restoreOwner({...a,directory}),/Incomplete backup/);
 });
