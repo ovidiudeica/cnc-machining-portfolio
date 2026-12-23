@@ -85,3 +85,20 @@ test('injected failure after first persisted write leaves only incomplete backup
  assert.equal(await readFile(a.repositoryFile,'utf8'),JSON.stringify(source));assert.equal(await readFile(a.browserFile,'utf8'),raw);
  await assert.rejects(restoreOwner({...a,directory}),/Incomplete backup/);
 });
+
+test('restoration interruption retains incomplete output and authenticated backup',async t=>{
+ const a=await fixture(t),r=await migrateOwner(a);
+ await assert.rejects(restoreOwner({...a,directory:r.directory},{afterWrite:async()=>{throw Error('Injected restore failure');}}),/Injected restore failure/);
+ const dirs=await readdir(a.outputParent);assert.equal(dirs.length,2);
+ const partial=dirs.find(n=>n.endsWith('.incomplete'));assert.ok(partial);
+ assert.deepEqual(await readdir(join(a.outputParent,partial)),['repository.json']);
+ assert.equal((await verifyOwnerBackup({...a,directory:r.directory})).repositoryRecovery,true);
+});
+test('Unicode passphrase and near-limit source recover or reject safely',async t=>{
+ const a=await fixture(t);a.password='Sintetic-ăîșț-🔐-日本語';
+ await writeFile(a.repositoryFile,JSON.stringify({journal:[{body:'x'.repeat(4*1024*1024)}]}));
+ const r=await migrateOwner(a);assert.equal((await verifyOwnerBackup({...a,directory:r.directory})).repositoryRecovery,true);
+ await writeFile(a.repositoryFile,JSON.stringify({journal:[{body:'x'.repeat(5*1024*1024-40)}]}));
+ await assert.rejects(migrateOwner(a),/Size limit/);
+ assert.equal((await readdir(a.outputParent)).length,1);
+});
