@@ -1,3 +1,4 @@
+import {readSet} from './backup-set.mjs';
 import {open,mkdir,realpath,rename} from 'node:fs/promises';
 import {resolve,join,basename,relative,isAbsolute} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -9,7 +10,8 @@ export async function restoreOwner({directory,outputParent,password}){
  if(basename(resolve(directory)).endsWith('.incomplete'))throw Error('Incomplete backup');
  const parent=await realpath(outputParent),root=await realpath(fileURLToPath(new URL('../../',import.meta.url)));
  const rel=relative(root,parent);if(!rel||(!isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('../')&&!rel.startsWith('..\\')))throw Error('Output inside checkout');
- const read=n=>readBounded(join(directory,n),11*1024*1024);
+ const files=await readSet(n=>readBounded(join(directory,n),11*1024*1024),password);
+ const read=async n=>files[n];
  const repository=JSON.stringify(await recover(await read('repository.v2.json'),password),null,2);
  const browser=await restoreBrowserBackup(await read('browser.v2.json'),password);
  const learning=await read('learning.v5.json');await openPrivateBundle(learning,password);
