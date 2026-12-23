@@ -1,0 +1,5 @@
+# 12.09.4.2 Exhaustive Anchor QA Results
+
+Verified source commit: 198eea2d1cbe78178b01673f448e978570be2c71.
+Candidate workflow: https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51312186509
+All eight push workflows completed successfully. Chromium candidate suite: 40 passed in 40.2 seconds, no failures. Exhaustive indexed destinations EN 555 (9.3s), RO 555 (9.8s); public plan legacy anchors EN 60 (2.0s), RO 60 (2.1s). Total 1230 navigation iterations. Tests check current navigation, unique anchor existence or main heading visibility, and open plan details. These are not semantic equivalence checks, full historical URL inventory, focus/scroll validation, cross-browser tests or privacy proof. No remediation required for tested cases. Prior plan regression remains resolved. Positional topic identifiers and documentation identifiers require stability review; arbitrary legacy private record parameters require privacy review. Visual/adaptive/revision/print parity remains conditional. Production NO-GO. Next: 12.09.5 Content Preservation Sign-off, conditional on documented unresolved gates. No main or deployment changes.
