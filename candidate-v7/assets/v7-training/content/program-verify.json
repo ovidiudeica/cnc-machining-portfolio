@@ -1,0 +1,62 @@
+{
+  "program-verify-01": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of subprograms and repetition in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Subprograme și repetare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "program-verify-02": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of program revision control in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Controlul reviziilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "program-verify-03": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of static code review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Analiza statică a codului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "program-verify-04": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of virtual toolpath verification in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea virtuală a traiectoriei» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "program-verify-05": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of collision and limit checks in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea coliziunilor și limitelor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "program-verify-06": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of reviewed programming assignment in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Lucrare de programare verificată» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
