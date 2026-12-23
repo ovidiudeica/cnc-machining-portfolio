@@ -1,0 +1,62 @@
+{
+  "cam-mill-01": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of stock and setup definition in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Definirea semifabricatului și reglajului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-mill-02": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of tool libraries in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Biblioteci de scule» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-mill-03": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of 2d toolpaths in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Traiectorii 2D» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-mill-04": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of pocket and contour strategies in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Strategii pentru cavități și contururi» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-mill-05": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of 3d toolpath concepts in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Principii de traiectorii 3D» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-mill-06": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of virtual milling project in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Proiect virtual de frezare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
