@@ -114,3 +114,35 @@ test('post-load unknown topic anchor is removed',async({page})=>{
  await expect.poll(()=>new URL(page.url()).hash).toBe('');
  await expect(page.getByRole('link',{name:'Română',exact:true})).not.toHaveAttribute('href',/#theory-topic-/);
 });
+
+test('rapid fragment changes preserve latest valid section',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&lesson=intro-intro#theory');
+ await expect(page.locator('#lesson-section-panel #theory')).toBeVisible();
+ await page.evaluate(()=>{location.hash='PRIVATE_MARKER';location.hash='assessment';location.hash='revision';});
+ await expect(page.locator('#lesson-section-panel #revision')).toBeVisible();
+ await expect(page.getByRole('link',{name:'Română',exact:true})).toHaveAttribute('href',/#revision$/);
+ expect(new URL(page.url()).hash).toBe('#revision');
+});
+test('browser back and forward preserve lesson section context',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&lesson=intro-intro#theory');
+ await expect(page.locator('#lesson-section-panel #theory')).toBeVisible();
+ await page.evaluate(()=>{location.hash='revision';});
+ await expect(page.locator('#lesson-section-panel #revision')).toBeVisible();
+ await page.goBack();await expect(page.locator('#lesson-section-panel #theory')).toBeVisible();
+ await page.goForward();await expect(page.locator('#lesson-section-panel #revision')).toBeVisible();
+ await expect(page.getByRole('link',{name:'Română',exact:true})).toHaveAttribute('href',/#revision$/);
+});
+test('keyboard skip link focuses main without replacing lesson anchor',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&lesson=intro-intro#theory');
+ await expect(page.locator('#lesson-section-panel #theory')).toBeVisible();
+ await page.locator('.skip').focus();await page.keyboard.press('Enter');
+ await expect(page.locator('main')).toBeFocused();expect(new URL(page.url()).hash).toBe('#theory');
+});
+test('history traversal with changed query reloads canonical route',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=home');
+ await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+ await page.evaluate(()=>{history.pushState(null,'','?view=about&record=journal&secret=PRIVATE_MARKER');history.pushState(null,'','?view=home&lang=en');});
+ await page.goBack();
+ await expect(page.locator('nav a[aria-current=page]')).toHaveText('About Me');
+ expect(page.url()).not.toContain('PRIVATE_MARKER');
+});
