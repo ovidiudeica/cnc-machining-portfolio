@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import catalog from '../assets/v7-training/catalog.mjs';
+import {prepareRelease} from '../assets/publication/release-plan.mjs';
+import {rehearse} from './rehearse-release.mjs';
+const pair=(en,ro)=>({en,ro});
+const stage=catalog.stages[0],mod=catalog.modules.find(m=>m.id===stage.moduleIds[0]),lesson=mod.lessons[0];
+const block={id:'b1',title:pair('Synthetic heading','Titlu sintetic'),body:pair('Synthetic educational text','Text didactic sintetic')};
+const exercise={id:'e1',question:pair('Synthetic question','Întrebare sintetică'),modelAnswer:pair('Synthetic answer','Răspuns sintetic')};
+const fixture={schemaVersion:1,kind:'public-lesson',lessonId:lesson.id,moduleId:mod.id,stageId:stage.id,revision:'synthetic-v1',previousRevision:null,title:lesson.title,sections:{theory:[block],'visual-lab':[block],exercises:[exercise],assessment:[{id:'a1',question:exercise.question,required:true,evidenceType:'theory'}],revision:[exercise],references:[{id:'r1',title:pair('Example reference','Referință exemplu'),url:'https://example.org/'}]},searchTerms:[pair('synthetic','sintetic')],links:[]};
+test('synthetic release and rollback',async()=>{const history=[fixture],plan=await prepareRelease(history);const result=await rehearse({history,plan});assert.equal(result.published,false);assert.equal(result.activeRevisions,1);assert.equal(result.rollbackVerified,true);});
+test('changed package rejected',async()=>{const history=[fixture],plan=await prepareRelease(history);const changed=structuredClone(history);changed[0].sections.theory[0].body.en='Changed text';await assert.rejects(rehearse({history:changed,plan}));});
+test('forged publication status rejected',async()=>{const history=[fixture],plan=await prepareRelease(history);await assert.rejects(rehearse({history,plan:{...plan,published:true}}));});
