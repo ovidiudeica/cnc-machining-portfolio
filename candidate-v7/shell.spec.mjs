@@ -44,3 +44,17 @@ test('legacy training derives consistent public context from lesson',async({page
  await page.waitForURL('**/index.html?*');
  const u=new URL(page.url());expect(u.searchParams.get('stage')).toBe('STAGE-01');expect(u.searchParams.get('module')).toBe('intro');expect(u.hash).toBe('#theory');
 });
+
+test('native route removes private parameters before language navigation',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=journal&legacyRecord=PRIVATE_MARKER&secret=PRIVATE_MARKER#PRIVATE_MARKER');
+ await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+ expect(page.url()).not.toContain('PRIVATE_MARKER');
+ await page.getByRole('link',{name:'Română',exact:true}).click();
+ await expect(page.locator('html')).toHaveAttribute('lang','ro');
+ expect(page.url()).not.toContain('PRIVATE_MARKER');
+});
+test('native route rejects unknown anchor and reconciles training context',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&stage=STAGE-04&module=safety&lesson=intro-intro#PRIVATE_MARKER');
+ await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+ const u=new URL(page.url());expect(u.searchParams.get('module')).toBe('intro');expect(u.searchParams.get('stage')).toBe('STAGE-01');expect(u.hash).toBe('');
+});
