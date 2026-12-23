@@ -1,4 +1,3 @@
 import {legacyDestination} from './legacy-routes.mjs';
-import {sanitizeRoute} from './route-privacy.mjs';
-const target=new URL(legacyDestination(location.pathname.split('/').pop(),location.search,location.hash),location.href);
-const clean=await sanitizeRoute(target.search,target.hash);location.replace('./index.html?'+clean.q+clean.hash);
+// Legacy documents intentionally disallow fetch. Native shell validates the public destination again before rendering.
+location.replace(legacyDestination(location.pathname.split('/').pop(),location.search,location.hash));
