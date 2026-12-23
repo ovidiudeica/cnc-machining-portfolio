@@ -1,0 +1,126 @@
+{
+  "drawings-intro": {
+    "body": {
+      "en": "Read dimensions, units, views, tolerances and revision information before interpreting a drawing.",
+      "ro": "Citește dimensiunile, unitățile, vederile, toleranțele și revizia înainte de interpretarea desenului."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "drawings-02": {
+    "body": {
+      "en": "Orthographic views represent a part from different directions. Section views reveal internal features. Dimensions specify size or location; do not infer an unspecified dimension by scaling a drawing. Check: convert 25.4 mm to inches using 1 in = 25.4 mm.",
+      "ro": "Vederile ortogonale reprezintă piesa din direcții diferite. Secțiunile evidențiază elementele interne. Cotele specifică dimensiunea sau poziția; nu deduce o cotă nespecificată prin măsurarea desenului la scară. Verificare: transformă 25,4 mm în inci folosind 1 in = 25,4 mm."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": [
+      {
+        "title": {
+          "en": "Orthographic views",
+          "ro": "Vederi ortogonale"
+        },
+        "caption": {
+          "en": "Aligned front, top and side views of a simple block; third-angle layout.",
+          "ro": "Vederi frontală, de sus și laterală aliniate; dispunere în proiecție de unghiul al treilea."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"><rect x=\"110\" y=\"35\" width=\"230\" height=\"85\"/><rect x=\"110\" y=\"155\" width=\"230\" height=\"100\"/><rect x=\"375\" y=\"155\" width=\"85\" height=\"100\"/></g><path d=\"M110 120V155M340 120V155M340 155H375M340 255H375\" stroke=\"#94a3b8\" stroke-dasharray=\"5 4\"/><text x=\"225\" y=\"85\" text-anchor=\"middle\">TOP</text><text x=\"225\" y=\"210\" text-anchor=\"middle\">FRONT</text><text x=\"418\" y=\"210\" text-anchor=\"middle\">SIDE</text></g></svg>"
+      }
+    ]
+  },
+  "drawings-03": {
+    "body": {
+      "en": "A dimension of 30 ± 0.02 mm permits 29.98–30.02 mm. Geometric tolerances may constrain form, orientation or location independently of size. Datum references establish a reference framework where specified. Check: calculate limits for 12 +0.03/−0.01 mm.",
+      "ro": "Cota 30 ± 0,02 mm permite 29,98–30,02 mm. Toleranțele geometrice pot limita forma, orientarea sau poziția independent de dimensiune. Referințele geometrice stabilesc un cadru de referință unde sunt specificate. Verificare: calculează limitele pentru 12 +0,03/−0,01 mm."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": [
+      {
+        "title": {
+          "en": "Dimensional tolerance",
+          "ro": "Toleranță dimensională"
+        },
+        "caption": {
+          "en": "20 ± 0.05 mm: limits 19.95 and 20.05 mm.",
+          "ro": "20 ± 0,05 mm: limite 19,95 și 20,05 mm."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><rect x=\"150\" y=\"110\" width=\"350\" height=\"65\" fill=\"#bbf7d0\"/><path d=\"M65 142H585M150 95V190M325 95V190M500 95V190\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"150\" y=\"215\" text-anchor=\"middle\">19.95</text><text x=\"325\" y=\"215\" text-anchor=\"middle\">20.00</text><text x=\"500\" y=\"215\" text-anchor=\"middle\">20.05</text><text x=\"325\" y=\"90\" text-anchor=\"middle\">±0.05 mm</text></g></svg>"
+      }
+    ]
+  },
+  "drawings-04": {
+    "body": {
+      "en": "First-angle and third-angle projection arrange views differently. Identify the projection symbol before interpreting the layout.",
+      "ro": "Proiecțiile în primul și al treilea diedru dispun vederile diferit. Identifică simbolul proiecției înainte de interpretare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "drawings-05": {
+    "body": {
+      "en": "Surface texture requirements may specify a parameter such as Ra and additional conditions. Ra is not a dimensional tolerance.",
+      "ro": "Cerințele de textură pot specifica un parametru precum Ra și condiții suplimentare. Ra nu este o toleranță dimensională."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "drawings-06": {
+    "body": {
+      "en": "Hole and thread callouts can specify diameter, depth, pitch and tolerance class. Interpret the complete callout rather than diameter alone.",
+      "ro": "Indicațiile găurilor și filetelor pot specifica diametrul, adâncimea, pasul și clasa de toleranță. Interpretează indicația completă, nu doar diametrul."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "drawings-07": {
+    "body": {
+      "en": "For two independent lengths of 20 ± 0.1 and 30 ± 0.2 mm, the worst-case sum is 50 ± 0.3 mm. Other tolerance methods require assumptions.",
+      "ro": "Pentru două lungimi independente de 20 ± 0,1 și 30 ± 0,2 mm, suma în cazul extrem este 50 ± 0,3 mm. Alte metode necesită ipoteze."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "drawings-08": {
+    "body": {
+      "en": "A 10.02 mm hole and 10.00 mm shaft have 0.02 mm diametral clearance at those actual sizes. Limit sizes determine possible fit conditions.",
+      "ro": "O gaură de 10,02 mm și un arbore de 10,00 mm au joc diametral de 0,02 mm la aceste dimensiuni reale. Dimensiunile limită determină ajustajele posibile."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "drawings-09": {
+    "body": {
+      "en": "Flatness controls a surface within two parallel planes; straightness controls a line element or derived feature according to the specification.",
+      "ro": "Planeitatea controlează suprafața între două plane paralele; rectilinitatea controlează un element liniar sau derivat conform specificației."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "drawings-10": {
+    "body": {
+      "en": "Check part identifier, revision, units, general notes and applicable standards before planning. Resolve conflicting requirements through authorised channels.",
+      "ro": "Verifică identificatorul, revizia, unitățile, notele și standardele aplicabile înaintea planificării. Rezolvă cerințele contradictorii prin canale autorizate."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
