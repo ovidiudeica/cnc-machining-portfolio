@@ -86,3 +86,31 @@ test('duplicate route parameters are not propagated',async({page})=>{
  await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
  expect(new URL(page.url()).search).toBe('?view=home&lang=en');expect(new URL(page.url()).hash).toBe('');
 });
+
+test('post-load private fragment removed and language link stays clean',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=journal');
+ await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+ await page.evaluate(()=>{location.hash='PRIVATE_MARKER';});
+ await expect.poll(()=>new URL(page.url()).hash).toBe('');
+ const toggle=page.getByRole('link',{name:'Română',exact:true});
+ await expect(toggle).not.toHaveAttribute('href',/PRIVATE_MARKER/);
+ await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang','ro');
+ expect(page.url()).not.toContain('PRIVATE_MARKER');
+});
+test('post-load valid lesson section preserved across language switch',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&lesson=intro-intro#theory');
+ await expect(page.locator('#lesson-section-panel #theory')).toBeVisible();
+ await page.evaluate(()=>{location.hash='revision';});
+ await expect(page.locator('#lesson-section-panel #revision')).toBeVisible();
+ const toggle=page.getByRole('link',{name:'Română',exact:true});
+ await expect(toggle).toHaveAttribute('href',/#revision$/);
+ await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang','ro');
+ await expect(page.locator('#lesson-section-panel #revision')).toBeVisible();
+});
+test('post-load unknown topic anchor is removed',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&lesson=intro-intro#theory');
+ await expect(page.locator('#lesson-section-panel #theory')).toBeVisible();
+ await page.evaluate(()=>{location.hash='theory-topic-999999';});
+ await expect.poll(()=>new URL(page.url()).hash).toBe('');
+ await expect(page.getByRole('link',{name:'Română',exact:true})).not.toHaveAttribute('href',/#theory-topic-/);
+});
