@@ -1,0 +1,62 @@
+{
+  "setter-proving-01": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of setup documentation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Documentația de reglaj» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "setter-proving-02": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of work origin verification in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea originii piesei» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "setter-proving-03": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of clearance and collision review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea degajărilor și coliziunilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "setter-proving-04": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of supervised program proving in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Validarea supravegheată a programului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "setter-proving-05": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of first-off acceptance in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Acceptarea primei piese» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "setter-proving-06": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of fault diagnosis and escalation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Diagnosticare și escaladare» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
