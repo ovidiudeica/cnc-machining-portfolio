@@ -18,6 +18,6 @@ export async function archiveBrowserBackup(raw,password){
 }
 export async function restoreBrowserBackup(encrypted,password){
  const b=await recover(encrypted,password);
- if(Object.keys(b).join(',')!=='trainingPhase'||b.trainingPhase?.kind!=='browser-schema1'||Object.keys(b.trainingPhase).sort().join(',')!=='kind,raw')throw Error('Invalid browser archive');
+ if(Object.keys(b).join(',')!=='trainingPhase'||!['browser-schema1','legacy-browser-schema1'].includes(b.trainingPhase?.kind)||Object.keys(b.trainingPhase).sort().join(',')!=='kind,raw')throw Error('Invalid browser archive');
  validateBrowserBackup(b.trainingPhase.raw);return b.trainingPhase.raw;
 }
