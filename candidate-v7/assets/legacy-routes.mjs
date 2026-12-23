@@ -13,7 +13,7 @@ export function legacyDestination(name,search='',hash=''){
  const m=catalog.modules.find(x=>lesson?x.lessons.some(l=>l.id===lesson):x.id===module);
  const s=m?catalog.stages.find(x=>x.moduleIds.includes(m.id)):catalog.stages.find(x=>x.id===stage);
  if(s)q.set('stage',s.id);
- if(m){q.set('module',m.id);if(lesson&&m.lessons.some(l=>l.id===lesson)){q.set('lesson',lesson);if(['theory','visual-lab','exercises','assessment','revision','references'].includes(h)||/^topic-[0-9]{1,3}$/.test(h))anchor='#'+h;}}
+ if(m){q.set('module',m.id);if(lesson&&m.lessons.some(l=>l.id===lesson)){q.set('lesson',lesson);if(['theory','visual-lab','exercises','assessment','revision','references'].includes(h)||/^theory-topic-(0|[1-9][0-9]{0,2})$/.test(h))anchor='#'+h;}}
  if(['compact','section','full'].includes(one(raw,'mode')))q.set('mode',one(raw,'mode'));
  }
  if(view==='library'&&['glossary','gm-code'].includes(record)){const allowed=record==='glossary'?ids.terms:ids.codes;const target=allowed.includes(old)?old:allowed.includes(h)?h:null;if(target)anchor='#'+target;}
