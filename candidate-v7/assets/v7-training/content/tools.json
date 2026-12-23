@@ -1,0 +1,114 @@
+{
+  "tools-intro": {
+    "body": {
+      "en": "Tool geometry, material and coating influence chip formation, wear and surface finish.",
+      "ro": "Geometria, materialul și acoperirea sculei influențează formarea așchiilor, uzura și finisarea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-02": {
+    "body": {
+      "en": "Rake angle influences chip flow and cutting forces; clearance prevents rubbing behind the edge. Carbide and high-speed steel have different wear and toughness characteristics. Coatings can improve performance in appropriate applications. Check: distinguish rake and clearance angles.",
+      "ro": "Unghiul de degajare influențează curgerea așchiei și forțele; unghiul de așezare previne frecarea în spatele muchiei. Carbura și oțelul rapid au caracteristici diferite de uzură și tenacitate. Acoperirile pot îmbunătăți performanța în aplicații adecvate. Verificare: diferențiază unghiurile de degajare și așezare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-03": {
+    "body": {
+      "en": "Flank wear, crater wear, chipping and built-up edge are distinct phenomena. Tool identification should include type, dimensions, grade and holder compatibility. Do not diagnose wear by appearance alone without process context. Check: distinguish gradual wear from edge fracture.",
+      "ro": "Uzura pe fața de așezare, uzura crateriformă, ciobirea și depunerile pe muchie sunt fenomene distincte. Identificarea sculei include tipul, dimensiunile, marca și compatibilitatea portsculei. Nu diagnostica uzura numai vizual fără context. Verificare: diferențiază uzura progresivă de ruperea muchiei."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-04": {
+    "body": {
+      "en": "Indexable inserts provide replaceable cutting edges. Shape, size, grade and geometry must match the holder and application.",
+      "ro": "Plăcuțele amovibile oferă muchii așchietoare înlocuibile. Forma, dimensiunea, marca și geometria trebuie să corespundă portsculei și aplicației."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-05": {
+    "body": {
+      "en": "Greater unsupported length generally increases deflection and vibration susceptibility. The actual response depends on geometry and support.",
+      "ro": "Lungimea nesusținută mai mare crește în general deformarea și susceptibilitatea la vibrații. Răspunsul real depinde de geometrie și susținere."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": [
+      {
+        "title": {
+          "en": "Tool overhang",
+          "ro": "Consola sculei"
+        },
+        "caption": {
+          "en": "L is the unsupported length in this simplified diagram.",
+          "ro": "L este lungimea nesusținută în această schemă simplificată."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><rect x=\"70\" y=\"85\" width=\"190\" height=\"100\" fill=\"#94a3b8\" stroke=\"#334155\"/><rect x=\"260\" y=\"115\" width=\"290\" height=\"40\" fill=\"#cbd5e1\" stroke=\"#334155\"/><path d=\"M480 115l70 40m-70 0l70-40\" stroke=\"#334155\"/><path d=\"M260 190V230M550 165V230M260 215H550\" stroke=\"#2563eb\" fill=\"none\"/><text x=\"405\" y=\"205\" text-anchor=\"middle\">L</text></g></svg>"
+      }
+    ]
+  },
+  "tools-06": {
+    "body": {
+      "en": "Runout describes variation observed during rotation relative to a reference. It can cause unequal cutting-edge loading.",
+      "ro": "Bătaia descrie variația observată în timpul rotației față de o referință. Poate produce încărcarea inegală a muchiilor."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-07": {
+    "body": {
+      "en": "Tool life is the usable cutting duration until a defined criterion is reached. Wear limits depend on quality, application and manufacturer guidance.",
+      "ro": "Durata de viață este timpul util de așchiere până la atingerea unui criteriu definit. Limitele uzurii depind de calitate, aplicație și ghidul producătorului."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-08": {
+    "body": {
+      "en": "Chip breaker geometry influences chip curling and fragmentation within an application range. Chip behaviour also depends on material and engagement.",
+      "ro": "Geometria spărgătorului influențează curbarea și fragmentarea așchiilor într-un domeniu de aplicare. Comportamentul depinde și de material și angajare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-09": {
+    "body": {
+      "en": "Record tool identifier, geometry, holder and relevant manufacturer specification. Keep measured offsets distinct from nominal dimensions.",
+      "ro": "Înregistrează identificatorul, geometria, portscula și specificația producătorului. Separă corecțiile măsurate de dimensiunile nominale."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "tools-10": {
+    "body": {
+      "en": "Edge preparation affects strength and cutting behaviour. Nose radius on a turning insert is a distinct geometric feature from edge rounding.",
+      "ro": "Pregătirea muchiei influențează rezistența și așchierea. Raza la vârful plăcuței de strunjire este distinctă de rotunjirea muchiei."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
