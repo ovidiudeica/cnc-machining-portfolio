@@ -58,3 +58,31 @@ test('native route rejects unknown anchor and reconciles training context',async
  await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
  const u=new URL(page.url());expect(u.searchParams.get('module')).toBe('intro');expect(u.searchParams.get('stage')).toBe('STAGE-01');expect(u.hash).toBe('');
 });
+
+test('legacy allowlist matches public source catalogs exactly',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html');
+ const result=await page.evaluate(async()=>{
+ const {publicRouteIds}=await import('/assets/legacy-routes.mjs');
+ const read=async p=>{const r=await fetch('/assets/'+p);if(!r.ok)throw Error('Unavailable catalog');return r.json();};
+ const [terms,codes,plans]=await Promise.all([read('v7-library/glossary.json'),read('v7-library/programs.json'),read('v7-training/plans.json')]);
+ return {actual:publicRouteIds,expected:{terms:terms.map(x=>x.id),codes:codes.map(x=>x.id),exercises:plans.exercises.map(x=>x.id),portfolio:plans.projects.map(x=>x.id)}};
+ });
+ expect(result.actual).toEqual(result.expected);
+ for(const ids of Object.values(result.actual))expect(new Set(ids).size).toBe(ids.length);
+});
+test('native route fails closed when public anchor index unavailable',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html');
+ const result=await page.evaluate(async()=>{const {sanitizeRoute}=await import('/assets/route-privacy.mjs');const r=await sanitizeRoute('?view=library&record=glossary&secret=PRIVATE_MARKER','#TERM-094',async()=>{throw Error('Unavailable');});return {query:r.q.toString(),hash:r.hash};});
+ expect(result).toEqual({query:'view=library&lang=en&record=glossary',hash:''});
+});
+test('native plan route fails closed when plan catalog unavailable',async({page})=>{
+ await page.route('**/v7-training/plans.json',route=>route.abort());
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=exercises&legacyRecord=EX-001&secret=PRIVATE_MARKER');
+ await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+ const u=new URL(page.url());expect(u.searchParams.get('record')).toBe('exercises');expect(u.searchParams.has('legacyRecord')).toBe(false);expect(u.searchParams.has('secret')).toBe(false);
+});
+test('duplicate route parameters are not propagated',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&view=PRIVATE_MARKER&lang=ro&lang=en&record=journal#PRIVATE_MARKER');
+ await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+ expect(new URL(page.url()).search).toBe('?view=home&lang=en');expect(new URL(page.url()).hash).toBe('');
+});
