@@ -1,3 +1,4 @@
+import {readSet} from './backup-set.mjs';
 import {resolve,join,basename} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
@@ -7,7 +8,8 @@ import {restoreBrowserBackup} from './browser-backup.mjs';
 import {openPrivateBundle} from '../../candidate-v7/assets/private/private-records.mjs';
 export async function verifyOwnerBackup({directory,repositoryFile,browserFile,password,curriculumRevision}){
  if(basename(resolve(directory)).endsWith('.incomplete'))throw Error('Incomplete backup');
- const read=n=>readBounded(join(directory,n),11*1024*1024);
+ const files=await readSet(n=>readBounded(join(directory,n),11*1024*1024),password);
+ const read=async n=>files[n];
  const source=JSON.parse(await readBounded(repositoryFile)),raw=await readBounded(browserFile);
  const repo=await recover(await read('repository.v2.json'),password);
  const browser=await restoreBrowserBackup(await read('browser.v2.json'),password);
