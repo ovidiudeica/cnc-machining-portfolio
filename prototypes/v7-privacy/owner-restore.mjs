@@ -6,7 +6,7 @@ import {readBounded,secret} from './owner-migrate.mjs';
 import {recover} from './migration-vault.mjs';
 import {restoreBrowserBackup} from './browser-backup.mjs';
 import {openPrivateBundle} from '../../candidate-v7/assets/private/private-records.mjs';
-export async function restoreOwner({directory,outputParent,password}){
+export async function restoreOwner({directory,outputParent,password},{afterWrite=async()=>{}}={}){
  if(basename(resolve(directory)).endsWith('.incomplete'))throw Error('Incomplete backup');
  const parent=await realpath(outputParent),root=await realpath(fileURLToPath(new URL('../../',import.meta.url)));
  const rel=relative(root,parent);if(!rel||(!isAbsolute(rel)&&rel!=='..'&&!rel.startsWith('../')&&!rel.startsWith('..\\')))throw Error('Output inside checkout');
@@ -20,6 +20,7 @@ export async function restoreOwner({directory,outputParent,password}){
  for(const [name,data] of [['repository.json',repository],['browser.json',browser],['learning.v5.json',learning]]){
  const f=await open(join(temp,name),'wx',0o600);try{await f.writeFile(data,'utf8');await f.sync();}finally{await f.close();}
  if(await readBounded(join(temp,name),16*1024*1024)!==data)throw Error('Write verification failed');
+ await afterWrite(name);
  }
  await rename(temp,final);return final;
 }
