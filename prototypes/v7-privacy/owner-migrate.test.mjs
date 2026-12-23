@@ -49,3 +49,23 @@ test('independent verifier rejects wrong password, changed originals and incompl
  const incomplete=r.directory+'.incomplete';await rename(r.directory,incomplete);
  await assert.rejects(verifyOwnerBackup({...args,directory:incomplete}));
 });
+
+import {restoreOwner} from './owner-restore.mjs';
+test('standalone restoration works after original sources are removed',async t=>{
+ const a=await fixture(t),r=await migrateOwner(a);
+ await rm(a.repositoryFile);await rm(a.browserFile);
+ const args={directory:r.directory,outputParent:a.outputParent,password};
+ const out=await restoreOwner(args);
+ assert.deepEqual(JSON.parse(await readFile(join(out,'repository.json'),'utf8')),source);
+ assert.equal(await readFile(join(out,'browser.json'),'utf8'),raw);
+ assert.equal(await readFile(join(out,'learning.v5.json'),'utf8'),await readFile(join(r.directory,'learning.v5.json'),'utf8'));
+ const second=await restoreOwner(args);assert.notEqual(second,out);
+ if(process.platform!=='win32')assert.equal((await stat(join(out,'repository.json'))).mode&0o777,0o600);
+});
+test('standalone restoration rejects wrong password and corrupted envelope before output',async t=>{
+ const a=await fixture(t),r=await migrateOwner(a),args={directory:r.directory,outputParent:a.outputParent,password};
+ await assert.rejects(restoreOwner({...args,password:'incorrect-synthetic-password'}));
+ await writeFile(join(r.directory,'browser.v2.json'),'{}');
+ await assert.rejects(restoreOwner(args));
+ assert.deepEqual(await readdir(a.outputParent),[r.directory.split(/[\\/]/).pop()]);
+});
