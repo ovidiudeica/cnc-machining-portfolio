@@ -16,3 +16,9 @@
 .about-subviews{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
 .about-subviews button{min-height:44px;max-width:100%;padding:10px;border:1px solid #647b90;border-radius:8px;background:#16222e;color:#eef5fa;font:inherit;overflow-wrap:anywhere;cursor:pointer}
 .about-owner{border-top:1px solid #647b90;padding-top:16px}
+
+/* Candidate-only synthetic preview, visually distinct from approved evidence. */
+.about-preview-toggle{font:inherit;min-height:44px;margin-top:16px;max-width:100%;white-space:normal;padding:10px;color:#eef5fa;background:#16222e;border:1px solid #647b90;border-radius:8px}
+#synthetic-learning-preview{border:1px dashed #d6b36a;border-radius:8px;padding:12px;margin-block:16px;overflow-wrap:anywhere}
+#synthetic-learning-preview article{border-top:1px solid #647b90;padding-block:8px}
+#synthetic-learning-preview dt{font-weight:600}#synthetic-learning-preview dd{margin-inline-start:0;margin-bottom:8px}

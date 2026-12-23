@@ -268,3 +268,56 @@ test('ADR navigation Owner Mode session stays local across in-page history',asyn
  await expect(page.locator('#private-status')).toHaveText('Date personale blocate.');
  await expect(page.locator('main')).not.toContainText('synthetic-private-resource');
 });
+
+
+// ADR-V7-001: candidate-only synthetic evidence preview; no publication gate.
+for(const lang of ['en','ro'])test('ADR evidence default off and explicit preview '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang+'&record=dashboard&preview=true');
+ const toggle=page.locator('.about-preview-toggle'),panel=page.locator('#synthetic-learning-preview');
+ await expect(panel).toHaveCount(0);await expect(toggle).toHaveAttribute('aria-pressed','false');
+ expect(new URL(page.url()).searchParams.has('preview')).toBe(false);
+ await toggle.click();await expect(panel).toBeVisible();await expect(panel).toContainText(lang==='ro'?'Demonstrație sintetică':'Synthetic demonstration');
+ await expect(panel).toContainText(lang==='ro'?'Mastery oficial':'Official mastery');
+ await expect(page.locator('#private-status')).toHaveText(lang==='ro'?'Date personale blocate.':'Private records locked.');
+ await toggle.click();await expect(panel).toHaveCount(0);await expect(toggle).toHaveAttribute('aria-pressed','false');
+});
+for(const lang of ['en','ro'])test('ADR evidence best latest retention and skills '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang+'&record=assessments');
+ await page.locator('.about-preview-toggle').click();
+ const p=page.locator('#synthetic-learning-preview'),a=p.locator('[data-synthetic-resource=synthetic-learning-a]');
+ await expect(a.locator('[data-result-kind=bestResult]')).toContainText('2/2');
+ await expect(a.locator('[data-result-kind=latestResult]')).toContainText('1/2');
+ await expect(a.locator('[data-result-kind=latestAttempt]')).toContainText(lang==='ro'?'Incomplet':'Incomplete');
+ await expect(p.locator('[data-synthetic-resource=synthetic-learning-b]')).toContainText(lang==='ro'?'Istoric — neverificat':'Legacy — unverified');
+ await page.locator('.about-grid [data-record=revision]').click();
+ await expect(p.locator('[data-synthetic-retention=synthetic-learning-a]')).toContainText(lang==='ro'?'Reținut':'Recalled');
+ await expect(p.locator('[data-synthetic-retention=synthetic-learning-c]')).toContainText(lang==='ro'?'Nerecapitulat':'Not reviewed');
+ await page.locator('.about-grid [data-record=skills]').click();
+ await expect(p.locator('[data-synthetic-skill=synthetic-skill-a]')).toContainText(lang==='ro'?'Practic verificat':'Practical verified');
+ await expect(p.locator('[data-synthetic-skill=synthetic-skill-a] dd').last()).toHaveText(lang==='ro'?'Nu':'No');
+ await expect(p).not.toContainText('SYNTHETIC-REFERENCE-NOT-FOR-WEBSITE');
+ await page.goBack();await expect(p.locator('[data-synthetic-retention=synthetic-learning-a]')).toBeVisible();
+ expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});
+test('ADR evidence all six sections without invented credentials or projects',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=dashboard');
+ await page.locator('.about-preview-toggle').click();
+ const p=page.locator('#synthetic-learning-preview');
+ for(const id of ['dashboard','assessments','revision','skills','courses','portfolio']){
+  await page.locator('.about-grid [data-record='+id+']').click();await expect(p).toBeVisible();
+  if(id==='courses'){await expect(p).toContainText('No credential is inferred');await page.locator('[data-subview=certificates]').click();await expect(p).toContainText('No credential is inferred');}
+  if(id==='portfolio'){await expect(p).toContainText('not evidence of completion');await expect(page.locator('#public-projects > details')).toHaveCount(10);}
+ }
+ await page.locator('.about-grid [data-record=assessments]').click();await page.locator('[data-subview=exercises]').click();await expect(page.locator('#public-exercises > details')).toHaveCount(50);await expect(p).toContainText('not completed exercises');
+ await page.getByRole('link',{name:'Română',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','ro');await expect(p).toHaveCount(0);await expect(page.locator('[data-subview=exercises]')).toHaveAttribute('aria-pressed','true');
+});
+test('ADR evidence synthetic preview isolated from Owner Mode',async({page})=>{
+ const fixture={version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[{resourceId:'synthetic-owner-only',currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'c1',required:true,evidenceType:'theory'}]}]}],attempts:[{id:'a1',resourceId:'synthetic-owner-only',criterionVersion:'v1',at:'2026-01-01T00:00:00.000Z',outcomes:{c1:true},origin:'chatgpt-reviewed'}]},reviews:[],skills:[],evidence:[]};
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&record=assessments');await page.locator('.about-preview-toggle').click();
+ const p=page.locator('#synthetic-learning-preview'),before=await p.innerText();
+ await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(await sealPrivateBundle(fixture,pw))});
+ await page.locator('#private-password').fill(pw);await page.getByRole('button',{name:'Unlock',exact:true}).click();
+ await expect(page.locator('#private-detail')).toContainText('synthetic-owner-only');await expect(p).not.toContainText('synthetic-owner-only');expect(await p.innerText()).toBe(before);
+ await page.getByRole('button',{name:'Lock',exact:true}).click();await expect(page.locator('main')).not.toContainText('synthetic-owner-only');expect(await p.innerText()).toBe(before);
+ expect(page.url()).not.toContain('synthetic-owner-only');expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});

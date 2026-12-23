@@ -5,10 +5,11 @@ import {privateSession,sealPrivateBundle} from './private/private-records.mjs';
 import {attachGrid} from './v7-design/grid.mjs';
 import {card} from './v7-design/cards.mjs';
 import catalog from './v7-training/catalog.mjs';
+import {renderSyntheticLearningPreview} from './data/synthetic-learning-view.mjs';
 
 export function mountAbout(main,lang,{route,navigate}){
  const ro=lang==='ro',tr=(en,r)=>ro?r:en,session=privateSession();
- let epoch=0,selected=aboutDestination(route.get('record'))?.id??null,legacyRecord=route.get('legacyRecord')??null;
+ let preview=false,epoch=0,selected=aboutDestination(route.get('record'))?.id??null,legacyRecord=route.get('legacyRecord')??null;
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n;};
  const panel=el('section'),grid=el('div'),publicDetail=el('section'),owner=el('section'),detail=el('section');
  grid.className='about-grid';grid.setAttribute('role','group');grid.setAttribute('aria-label',tr('About Me sections','Secțiuni Despre mine'));
@@ -33,7 +34,13 @@ export function mountAbout(main,lang,{route,navigate}){
   b.append(visual.querySelector('svg'),title);buttons.set(c.id,b);
   b.addEventListener('click',()=>navigate(c.id,'card'));grid.append(b);
  }
- panel.append(grid,publicDetail,owner);main.append(panel);
+ const previewToggle=el('button',tr('Show synthetic demonstration','Arată demonstrația sintetică'));
+ previewToggle.type='button';previewToggle.className='about-preview-toggle';previewToggle.setAttribute('aria-pressed','false');previewToggle.setAttribute('aria-controls','about-public-detail');
+ previewToggle.addEventListener('click',()=>{
+  preview=!preview;previewToggle.setAttribute('aria-pressed',String(preview));previewToggle.textContent=preview?tr('Hide synthetic demonstration','Ascunde demonstrația sintetică'):tr('Show synthetic demonstration','Arată demonstrația sintetică');
+  renderPublic();
+ });
+ panel.append(grid,previewToggle,publicDetail,owner);main.append(panel);
  const stopGrid=attachGrid(grid,{min:220,gap:16,max:3});
  function renderPublic(focusSubview=false){
   const section=aboutSectionFor(selected);
@@ -66,6 +73,7 @@ export function mountAbout(main,lang,{route,navigate}){
    content.append(dl);
    if(selected==='roadmap')for(const s of catalog.stages)content.append(el('p',s.title[lang]));
   }
+  if(preview)renderSyntheticLearningPreview(content,selected,lang);
   if(selected==='exercises'||selected==='portfolio')void renderPlans(content,lang,selected==='exercises'?'exercises':'projects',legacyRecord);
  }
  function renderPrivate(){
@@ -80,7 +88,10 @@ export function mountAbout(main,lang,{route,navigate}){
  }
  function clear(){epoch++;session.lock();password.value='';file.value='';renderPrivate();}
  lock.addEventListener('click',clear);
- window.addEventListener('pagehide',clear);
+ window.addEventListener('pagehide',()=>{
+  clear();
+  if(preview){preview=false;previewToggle.setAttribute('aria-pressed','false');previewToggle.textContent=tr('Show synthetic demonstration','Arată demonstrația sintetică');publicDetail.querySelector('#synthetic-learning-preview')?.remove();}
+ });
  window.addEventListener('pagehide',e=>{if(!e.persisted)stopGrid();});
  unlock.addEventListener('click',async()=>{
   const f=file.files[0],p=password.value;clear();const g=epoch;
