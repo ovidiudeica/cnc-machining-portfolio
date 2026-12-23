@@ -19,3 +19,10 @@ test('review evidence matches exact revision but is not authentication',async()=
 test('review cannot transfer to another commit',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,review,'b'.repeat(40)));});
 test('missing privacy review blocks rehearsal',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,{...review,privacyReviewed:false},sourceCommit));});
 test('changed digest blocks review',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,{...review,digest:'0'.repeat(64)},sourceCommit));});
+
+import {materialize} from './materialize-release.mjs';
+import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+test('materialize review snapshot without publication',async()=>{const root=await mkdtemp(join(tmpdir(),'cnc-review-'));try{const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit,root);const manifest=JSON.parse(await readFile(join(out.destination,'manifest.json'),'utf8'));const lessons=JSON.parse(await readFile(join(out.destination,'lessons.json'),'utf8'));const knowledge=JSON.parse(await readFile(join(out.destination,'knowledge.json'),'utf8'));assert.equal(manifest.published,false);assert.equal(manifest.authenticatedApproval,false);assert.deepEqual(lessons[fixture.lessonId],fixture);assert.equal(knowledge.activeRevisions[0].revision,fixture.revision);await assert.rejects(materialize(bundle,review,sourceCommit,root));assert.deepEqual(await readdir(root),[out.digest]);}finally{await rm(root,{recursive:true,force:true});}});
+test('invalid review creates no snapshot',async()=>{const root=await mkdtemp(join(tmpdir(),'cnc-review-'));try{const {bundle,review}=await reviewFixture();await assert.rejects(materialize(bundle,{...review,qaPassed:false},sourceCommit,root));assert.deepEqual(await readdir(root),[]);}finally{await rm(root,{recursive:true,force:true});}});
