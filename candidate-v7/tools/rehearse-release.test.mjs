@@ -11,3 +11,11 @@ const fixture={schemaVersion:1,kind:'public-lesson',lessonId:lesson.id,moduleId:
 test('synthetic release and rollback',async()=>{const history=[fixture],plan=await prepareRelease(history);const result=await rehearse({history,plan});assert.equal(result.published,false);assert.equal(result.activeRevisions,1);assert.equal(result.rollbackVerified,true);});
 test('changed package rejected',async()=>{const history=[fixture],plan=await prepareRelease(history);const changed=structuredClone(history);changed[0].sections.theory[0].body.en='Changed text';await assert.rejects(rehearse({history:changed,plan}));});
 test('forged publication status rejected',async()=>{const history=[fixture],plan=await prepareRelease(history);await assert.rejects(rehearse({history,plan:{...plan,published:true}}));});
+
+import {verifyReview} from './review-gate.mjs';
+const sourceCommit='a'.repeat(40);
+async function reviewFixture(){const history=[fixture],plan=await prepareRelease(history);return {bundle:{history,plan},review:{version:1,sourceCommit,digest:plan.digest,contentReviewed:true,privacyReviewed:true,qaPassed:true}};}
+test('review evidence matches exact revision but is not authentication',async()=>{const {bundle,review}=await reviewFixture();const report=await verifyReview(bundle,review,sourceCommit);assert.equal(report.reviewEvidenceMatched,true);assert.equal(report.authenticatedApproval,false);assert.equal(report.published,false);});
+test('review cannot transfer to another commit',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,review,'b'.repeat(40)));});
+test('missing privacy review blocks rehearsal',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,{...review,privacyReviewed:false},sourceCommit));});
+test('changed digest blocks review',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,{...review,digest:'0'.repeat(64)},sourceCommit));});
