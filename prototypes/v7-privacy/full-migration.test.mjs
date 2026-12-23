@@ -12,3 +12,19 @@ test('encrypted roundtrip and random salt/IV',async()=>{const a=await backup(sou
 test('wrong password and tampering rejected',async()=>{const a=await backup(source,pw);await assert.rejects(recover(a.encrypted,'wrong-synthetic-password'));const e=JSON.parse(a.encrypted);e.ciphertext=(e.ciphertext[0]==='0'?'1':'0')+e.ciphertext.slice(1);await assert.rejects(recover(JSON.stringify(e),pw));});
 test('unknown roots and record fields fail closed',async()=>{await assert.rejects(backup({...source,unknown:1},pw));await assert.rejects(backup({...source,skills:[{id:'x',unknown:1}]},pw));});
 test('public projection is not a publication sanitizer',()=>{const b=migrate({...source,sections:[{body:'PRIVATE-SYNTHETIC',score:42}]});assert.ok(scanPublic(b.publicCandidate).length);assert.equal(b.reviewRequired,true);assert.equal(b.publicCandidate.exercisePlans[0].status,'planned');});
+
+import {archiveBrowserBackup,restoreBrowserBackup} from './browser-backup.mjs';
+import {archiveBrowserExport,recoverBrowserExport} from './browser-archive.mjs';
+const browserRaw=JSON.stringify({format:'cnc-study-backup',schema:1,createdAt:'2026-01-01T00:00:00Z',records:[['intro:notes','SYNTHETIC']]},null,2);
+test('both archive readers recover historical kind exactly',async()=>{
+ const old=await backup({trainingPhase:{kind:'legacy-browser-schema1',raw:browserRaw}},pw);
+ assert.equal(await restoreBrowserBackup(old.encrypted,pw),browserRaw);
+ assert.equal(await recoverBrowserExport(old.encrypted,pw),browserRaw);
+});
+test('compatibility writer and canonical writer share verified format',async()=>{
+ for(const writer of [archiveBrowserBackup,archiveBrowserExport]){
+ const encrypted=await writer(browserRaw,pw);
+ assert.equal(await recoverBrowserExport(encrypted,pw),browserRaw);
+ assert.equal(await restoreBrowserBackup(encrypted,pw),browserRaw);
+ }
+});
