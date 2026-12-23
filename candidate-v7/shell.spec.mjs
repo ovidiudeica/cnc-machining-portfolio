@@ -34,13 +34,13 @@ for(const lang of ['en','ro'])test('all public plan legacy anchors '+lang,async(
 
 test('legacy redirects discard arbitrary private identifiers and hashes',async({page})=>{
  for(const route of ['journal','dashboard','skills','exercises','projects','glossary','programming','training']){
- await page.goto('/'+route+'.html?record=PRIVATE_MARKER&lesson=PRIVATE_MARKER&module=PRIVATE_MARKER&stage=PRIVATE_MARKER#PRIVATE_MARKER');
+ await page.goto('http://127.0.0.1:8766/'+route+'.html?record=PRIVATE_MARKER&lesson=PRIVATE_MARKER&module=PRIVATE_MARKER&stage=PRIVATE_MARKER#PRIVATE_MARKER');
  await page.waitForURL('**/index.html?*');
  expect(page.url()).not.toContain('PRIVATE_MARKER');
  }
 });
 test('legacy training derives consistent public context from lesson',async({page})=>{
- await page.goto('/training.html?stage=STAGE-04&module=safety&lesson=intro-intro#theory');
+ await page.goto('http://127.0.0.1:8766/training.html?stage=STAGE-04&module=safety&lesson=intro-intro#theory');
  await page.waitForURL('**/index.html?*');
  const u=new URL(page.url());expect(u.searchParams.get('stage')).toBe('STAGE-01');expect(u.searchParams.get('module')).toBe('intro');expect(u.hash).toBe('#theory');
 });
