@@ -31,3 +31,16 @@ test('legacy lesson-only deep link preserves context and reading mode',async({pa
 
 for(const lang of ['en','ro'])test('all indexed destinations '+lang,async({page})=>{test.setTimeout(240000);await page.goto('http://127.0.0.1:8766/index.html');const entries=await page.evaluate(async lang=>{const m=await import('/assets/v7-search/index.mjs');return (await m.loadIndex()).map(r=>({key:r.key,href:m.resultHref(r,lang),anchor:r.destination.anchor}));},lang);expect(entries.length).toBe(555);for(const e of entries){await test.step(e.key,async()=>{await page.goto('http://127.0.0.1:8766/index.html'+e.href);await expect(page.locator('nav a[aria-current=page]')).toBeVisible();if(e.anchor)await expect(page.locator('[id="'+e.anchor+'"]')).toHaveCount(1);else await expect(page.locator('main h2')).toBeVisible();});}});
 for(const lang of ['en','ro'])test('all public plan legacy anchors '+lang,async({page})=>{test.setTimeout(120000);await page.goto('http://127.0.0.1:8766/index.html');const plans=await page.evaluate(async()=>await (await fetch('/assets/v7-training/plans.json')).json());for(const [kind,route] of [['exercises','exercises'],['projects','projects']])for(const p of plans[kind]){await page.goto('http://127.0.0.1:8766/'+route+'.html?lang='+lang+'&record='+p.id);await expect(page.locator('[id="'+p.id+'"]')).toHaveAttribute('open','');}});
+
+test('legacy redirects discard arbitrary private identifiers and hashes',async({page})=>{
+ for(const route of ['journal','dashboard','skills','exercises','projects','glossary','programming','training']){
+ await page.goto('/'+route+'.html?record=PRIVATE_MARKER&lesson=PRIVATE_MARKER&module=PRIVATE_MARKER&stage=PRIVATE_MARKER#PRIVATE_MARKER');
+ await page.waitForURL('**/index.html?*');
+ expect(page.url()).not.toContain('PRIVATE_MARKER');
+ }
+});
+test('legacy training derives consistent public context from lesson',async({page})=>{
+ await page.goto('/training.html?stage=STAGE-04&module=safety&lesson=intro-intro#theory');
+ await page.waitForURL('**/index.html?*');
+ const u=new URL(page.url());expect(u.searchParams.get('stage')).toBe('STAGE-01');expect(u.searchParams.get('module')).toBe('intro');expect(u.hash).toBe('#theory');
+});
