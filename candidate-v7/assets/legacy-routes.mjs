@@ -7,7 +7,7 @@ export function legacyDestination(name,search='',hash=''){
  if(record)q.set('record',record);
  let anchor=/^#[A-Za-z0-9_-]{1,120}$/.test(hash)?hash:'';
  const old=raw.get('record');
- if(view==='training'){for(const k of ['stage','module','lesson'])if(raw.getAll(k).length===1&&safe(raw.get(k)))q.set(k,raw.get(k));}
+ if(view==='training'){for(const k of ['stage','module','lesson'])if(raw.getAll(k).length===1&&safe(raw.get(k)))q.set(k,raw.get(k));const lesson=q.get('lesson'),module=q.get('module');const m=catalog.modules.find(x=>lesson?x.lessons.some(l=>l.id===lesson):x.id===module);if(m){if(!q.has('module'))q.set('module',m.id);if(!q.has('stage'))q.set('stage',catalog.stages.find(s=>s.moduleIds.includes(m.id)).id);}if(['compact','section','full'].includes(raw.get('mode')))q.set('mode',raw.get('mode'));}
  if(view==='library'&&['glossary','gm-code'].includes(record)&&raw.getAll('record').length===1&&safe(old))anchor='#'+old;
  if(view==='about'&&safe(old)&&raw.getAll('record').length===1)q.set('legacyRecord',old);
  if(record==='modules'&&safe(old)&&raw.getAll('record').length===1){const m=catalog.modules.find(x=>x.id===old),s=catalog.stages.find(x=>x.moduleIds.includes(old));if(m&&s){q.set('view','training');q.delete('record');q.set('stage',s.id);q.set('module',m.id);}}
