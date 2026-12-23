@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,readFile,readdir,rm,stat,mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {migrateOwner} from './owner-migrate.mjs';
+import {recover} from './migration-vault.mjs';
+import {restoreBrowserBackup} from './browser-backup.mjs';
+import {openPrivateBundle} from '../../candidate-v7/assets/private/private-records.mjs';
+const password='synthetic-only-passphrase';
+const source={journal:[{body:'PRIVATE-SYNTHETIC'}]};
+const raw=JSON.stringify({format:'cnc-study-backup',schema:1,createdAt:'2026-01-01T00:00:00Z',records:[['intro:notes','PRIVATE-SYNTHETIC']]},null,2);
+async function fixture(t){
+ const dir=await mkdtemp(join(tmpdir(),'cnc-owner-test-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const repositoryFile=join(dir,'repo.json'),browserFile=join(dir,'browser.json'),outputParent=join(dir,'output');
+ await writeFile(repositoryFile,JSON.stringify(source));await writeFile(browserFile,raw);await mkdir(outputParent);
+ return {repositoryFile,browserFile,outputParent,password,curriculumRevision:'synthetic'};
+}
+test('persisted encrypted outputs recover independently and originals remain unchanged',async t=>{
+ const a=await fixture(t),r=await migrateOwner(a);
+ const files=await readdir(r.directory);assert.deepEqual(files.sort(),['browser.v2.json','learning.v5.json','repository.v2.json','validation.json']);
+ const read=n=>readFile(join(r.directory,n),'utf8');
+ assert.deepEqual(await recover(await read('repository.v2.json'),password),source);
+ assert.equal(await restoreBrowserBackup(await read('browser.v2.json'),password),raw);
+ assert.equal((await openPrivateBundle(await read('learning.v5.json'),password)).records.attempts.length,0);
+ assert.deepEqual(JSON.parse(await read('validation.json')),r.report);assert.equal(r.report.migrationComplete,false);
+ for(const n of files){assert.ok(!(await read(n)).includes('PRIVATE-SYNTHETIC'));if(process.platform!=='win32')assert.equal((await stat(join(r.directory,n))).mode&0o777,0o600);}
+ assert.equal(await readFile(a.repositoryFile,'utf8'),JSON.stringify(source));assert.equal(await readFile(a.browserFile,'utf8'),raw);
+ await assert.rejects(recover(await read('repository.v2.json'),'incorrect-synthetic-password'));
+ const second=await migrateOwner(a);assert.notEqual(second.directory,r.directory);assert.equal((await readdir(a.outputParent)).length,2);
+});
+test('malformed browser input fails without output',async t=>{const a=await fixture(t);await writeFile(a.browserFile,'{}');await assert.rejects(migrateOwner(a));assert.deepEqual(await readdir(a.outputParent),[]);});
+test('oversized source fails without output',async t=>{const a=await fixture(t);await writeFile(a.repositoryFile,Buffer.alloc(5*1024*1024+1));await assert.rejects(migrateOwner(a));assert.deepEqual(await readdir(a.outputParent),[]);});
+test('invalid password and revision fail before output',async t=>{const a=await fixture(t);await assert.rejects(migrateOwner({...a,password:'short'}));await assert.rejects(migrateOwner({...a,curriculumRevision:'invalid revision'}));assert.deepEqual(await readdir(a.outputParent),[]);});
+test('repository output and missing or non-directory output rejected',async t=>{const a=await fixture(t);await assert.rejects(migrateOwner({...a,outputParent:fileURLToPath(new URL('../../',import.meta.url))}));await assert.rejects(migrateOwner({...a,outputParent:join(a.outputParent,'missing')}));await assert.rejects(migrateOwner({...a,outputParent:a.repositoryFile}));assert.deepEqual(await readdir(a.outputParent),[]);});
+test('noninteractive CLI fails closed without password or output',async t=>{const a=await fixture(t);const r=spawnSync(process.execPath,[fileURLToPath(new URL('./owner-migrate.mjs',import.meta.url)),a.repositoryFile,a.browserFile,a.outputParent,a.curriculumRevision],{input:password+'\n',encoding:'utf8',timeout:10000});assert.equal(r.status,1);assert.ok(!r.stdout.includes(password)&&!r.stderr.includes(password));assert.deepEqual(await readdir(a.outputParent),[]);});
