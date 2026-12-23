@@ -1,0 +1,5 @@
+# 12.09.1 Content inventory reconciliation
+Baseline main docs/data/portfolio.json; candidate catalog and public glossary/programs inspected directly. Stage 4/4, module 24/24, glossary 204/204, program 50/50 IDs match with no missing or added IDs. Lesson count baseline 192, candidate 192; missing 0, moved 0, title differences 0. Stage module assignment differences 0.
+Glossary field differences: {"title":0,"definition":0,"category":0}.
+Program field differences: {"title":0,"body":0,"control":0,"mode":0,"links":0,"sourceReview":0}.
+Baseline additional inventory: 50 exercise plans, 10 project plans, 22 skills, 6 courses, 6 journal entries, 5 transferable skills; not reconciled by this check. Private records must not be copied to public candidate or CI. Full lesson field parity, activity definitions, references, anchors, interactive engines, legacy evidence migration remain open. All eight workflows passed on 46e124f6bdf95c7b47d92e91e4b156e3c3a8fc6d. Conditional identifier reconciliation only; production NO-GO.
