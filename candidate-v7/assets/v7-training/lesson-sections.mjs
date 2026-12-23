@@ -31,5 +31,5 @@ export function renderLessonSections(parent,lang,moduleId,lessonId){
  if(mode==='section'){const nav=document.createElement('nav');nav.setAttribute('aria-label',tr('Section navigation','Navigare secțiuni'));const i=lessonSections.indexOf(selected);for(const [j,label] of [[i-1,tr('Previous section','Secțiunea anterioară')],[i+1,tr('Next section','Secțiunea următoare')]]){if(lessonSections[j]){const link=document.createElement('a');link.href='#'+lessonSections[j].id;link.textContent=label;nav.append(link);}}panel.append(nav);}
  h.focus({preventScroll:true});h.scrollIntoView({block:'nearest'});
  }
- window.addEventListener('hashchange',update);update();
+ window.addEventListener('hashchange',update);window.addEventListener('cnc-anchor-normalized',update);update();
 }
