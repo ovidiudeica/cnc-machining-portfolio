@@ -44,3 +44,13 @@ for(const operation of ['chmod','mkdtemp','writeFile','rename','rm'])test('MAT c
  finally{for(const k of ['mkdtemp','chmod','writeFile','rename','rm'])fsPromises[k]=original[k];syncBuiltinESMExports();if(root)await original.rm(root,{recursive:true,force:true});}
 });
 test('MAT effective POSIX permissions', {skip:process.platform==='win32'},async()=>{const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit);try{for(const p of [out.localReviewRoot,out.destination])assert.equal((await fsPromises.stat(p)).mode&0o777,0o700);for(const name of await readdir(out.destination))assert.equal((await fsPromises.stat(join(out.destination,name))).mode&0o777,0o600);}finally{await rm(out.localReviewRoot,{recursive:true,force:true});}});
+
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+test('MAT tracked materialization reference inventory',()=>{
+ const cwd=fileURLToPath(new URL('../../',import.meta.url));
+ const result=spawnSync('git',['grep','-Il','-E','materialize-release|materialize[[:space:]]*\\(','HEAD','--','*.mjs','*.js','*.html','*.yml','*.yaml','*.sh','*.json','*.ts','*.py'],{cwd,encoding:'utf8',maxBuffer:1024*1024,timeout:10000});
+ assert.equal(result.status,0);
+ const paths=result.stdout.trim().split('\n').map(p=>p.replace(/^HEAD:/,'')).sort();
+ assert.deepEqual(paths,['candidate-v7/tools/materialize-release.mjs','candidate-v7/tools/rehearse-release.test.mjs']);
+});
