@@ -1,6 +1,31 @@
-# 12.10.7.7.8 — Architecture Simplification Integration Sign-off (candidate)
-Date: 2026-12-24. Status: **DRAFT — implementation/test increment; CI pending at commit. Production NO-GO.** This document is not authenticated approval or a release sign-off. No real records processed.
+# 12.10.7.7.8 — Architecture Simplification Integration Sign-off
+Date: 2026-12-24. Status: **ACCEPTED — SYNTHETIC INTEGRATION SCOPE ONLY. Production NO-GO.** The project owner explicitly approved this scoped sign-off in the conversation and accepted the 12.10.8 remediation plan. This documentation records that decision; it is not authenticated GitHub approval, authorization to publish, actual data migration approval, or a release sign-off. No real records processed.
 Baseline 2bb02003c52d427dabc9aaa41195f409ba939a00: nine completed successful push workflows. Privacy 170/170 (job 159230920739), full migration Ubuntu 45/45 (159230921407), Windows 45/45 reported (159230921016); BR-01–17 listed in all three. BR-15/17 were early returns on Windows, so only 15 actual BR scenarios there. This increment changes them to explicit skips, not Windows validation.
+## Final CI evidence and scope acceptance
+Validated code SHA: `de449251e37b2c02b2c9058575a9a1fca269e6f8`; main baseline `233e8b89f07181e8d8bc5df05ef203c92e976727`. Audit 2026-12-24 confirmed all nine push workflows completed successfully; rechecked at the start of 12.10.8.1. No new test execution requested for this documentation record. Source links:
+| Workflow | Run | Conclusion |
+|---|---|---|
+| V7 Privacy Prototype QA | [51523914665](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914665) | success |
+| V7 Full Migration Rehearsal | [51523914650](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914650) | success |
+| V7 Candidate QA | [51523914662](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914662) | success |
+| V7 Release Rehearsal | [51523914661](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914661) | success |
+| V7 Synthetic Browser Privacy QA | [51523914637](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914637) | success |
+| V7 Design Foundation QA | [51523914595](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914595) | success |
+| V7 Design Browser QA | [51523914652](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914652) | success |
+| Learning Platform QA | [51523914610](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914610) | success |
+| Browser QA | [51523914663](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914663) | success |
+
+| Suite | Job | Passed / total | Skips | Failures |
+|---|---|---|---|---|
+| Privacy Prototype | [159233932669](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914665/job/159233932669) | 177/177 | 0 | 0 |
+| Candidate Chromium | [159233932337](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914662/job/159233932337) | 83/83 | 0 | 0 |
+| Full Migration Ubuntu | [159233932380](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914650/job/159233932380) | 52/52 | 0 | 0 |
+| Full Migration Windows | [159233932862](https://github.com/ovidiudeica/cnc-machining-portfolio/actions/runs/51523914650/job/159233932862) | 50/52 | 2 expected POSIX | 0 |
+
+ASI-01–07 passed in all three Node suites; all four new Chromium ASI cases passed (plan state EN/RO and preview/Owner Mode/search isolation EN/RO). BR-15/17 explicit skips on Windows only, passed on Ubuntu. Total 362 successful executions and two justified skips across these four suites, not distinct-test counts. Compared to pre-ADR 60 Privacy and 55 Candidate tests, +117 Node and +28 Chromium distinct added cases within those suites. Two integration fixes validated: preview toggle preserves open plan state; incomplete ancestors rejected. No claim of Windows symlink, owner-local ACL, physical device or power-loss validation.
+
+All eight increments 12.10.7.7.1–.8 accepted within synthetic scope. Earlier seven-increment inventory below is preserved. Nine workflow successes do not include candidate Firefox/WebKit, link QA, accessibility/performance or actual Pages parity. Audit found 11 workflow definitions, two not triggered for this branch; main and architecture-v7 reported unprotected, required checks off and empty rulesets response. B29 remains open. Git tree docs/ unchanged between branches (47c6255a6c094ed9f3ce786ffad7281400fe9dc6).
+
 ## Seven-operation integration
 | Increment | Evidence and remaining boundary |
 |---|---|
@@ -105,7 +130,7 @@ Original status carried forward from accepted ADR, not auto-closed.
 | B32 | P | Digest and backup incomplete handling; concurrency/durability/revert pending. |
 | B33 | O | No public activation; end-to-end authority/version lifecycle pending. |
 | B34 | O | Recursive advisory scan and classification; semantic clearance and precommit gate outstanding. |
-| B35 | P | New integration suite pending CI; full candidate/deployed regression not complete. |
+| B35 | P | Integration CI 9/9 verified for the validated SHA; full candidate/deployed regression not complete. |
 | B36 | O | Firefox/WebKit and real-device QA outstanding. |
 | B37 | O | Manual accessibility, performance, print/PDF outstanding. |
 | B38 | O | Reproducible final candidate and explicit release approval outstanding. |
@@ -114,4 +139,4 @@ Original status carried forward from accepted ADR, not auto-closed.
 | B41 | O | Cleanup after validated replacement, release and separate rename approval. |
 Totals unchanged: 6 R, 18 P, 15 O, 2 U including B06 blocked. No new closure.
 ## Sign-off conditions
-Require exact commit CI evidence, all nine workflows and expected platform skips, no failed/unexpected omitted tests. Candidate integration sign-off may be scoped to synthetic implementation only, not production. Remaining critical blockers include B01/B02/B04/B12/B26/B29/B30/B32/B34/B38/B39. Before release: actual classification and conservation with appropriate protected environment if needed; independent project backup; historical exposure disposition; complete content/metadata and criteria mapping; authenticated review and exact approved materialization; privacy-safe rollback; full regression, cross-browser/device, performance/accessibility, reproducible candidate, explicit release approval. No main/docs/deployment/history changes, no LinkedIn changes, no rename. No actual data, no authenticated approval simulation.
+The exact commit CI condition is satisfied and owner has accepted synthetic integration only. No formal historical blocker status is changed. Stage 12.10 as a whole remains open; follow [12.10.8 remediation and traceability](V7_INTEGRATION_READINESS_REMEDIATION.md). No formal 12.11 acceptance until closure decision. Production NO-GO. Remaining critical blockers include B01/B02/B04/B12/B26/B29/B30/B32/B34/B38/B39. Before release: actual classification and conservation with appropriate protected environment if needed; independent project backup; historical exposure disposition; complete content/metadata and criteria mapping; authenticated review and exact approved materialization; privacy-safe rollback; full regression, cross-browser/device, performance/accessibility, reproducible candidate, explicit release approval. No main/docs/deployment/history changes, no LinkedIn changes, no rename. No actual data, no authenticated approval simulation.

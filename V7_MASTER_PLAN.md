@@ -1,41 +1,57 @@
-# v7.0 — Unified CNC Learning & Knowledge Platform
-Status: draft; production implementation blocked until feasibility gates pass.
-Baseline: documented v6.2.3, main/docs, native HTML/CSS/JS/JSON. Existing QA asserts historical personal scores in public JSON; migrate those assertions to synthetic fixtures, not weaken them. Historical public exposure cannot be undone by hiding UI.
-## Requirements
-P01 Three centres: About Me, CNC Training, Technical Library.
-P02 Uniform cards within each family; complete rectangular navigation grids; no filler or curriculum changes. Prefer 12, use exact divisors for other counts, one column for prime counts if necessary; test responsive and filtered results separately.
-P03 Public educational content and LinkedIn/GitHub links; private personal results, journal, roadmap, certificates by default. No personal payload in public repository, search index, logs, assets or caches. Public history remediation requires separate reviewed procedure; no force push.
-P04 Remove personal notes and independent mistake notebook UI only after migration; preserve backup compatibility. No duplicate CV/contact/academic diploma.
-P05 Mastery requires every mandatory criterion correct, not average or mere publication. Missing evidence never green. Unlimited retries, best and latest separate, retention separate; practical competence requires actual evidence.
-P06 No short descriptions on navigation cards; accessible labels and relevant metrics only.
-P07 ChatGPT is primary study workspace; website is durable reference and evidence, not duplicate authoring tool.
-P08 Publish finalized validated lessons/projects individually, public and private packages separated.
-P09 Stable IDs, bilingual content, crosslinks, versioned private learning manifest.
-P10 Global search across public content, EN/RO synonyms, diacritics, codes, formulas, deep links; private search isolated.
+# v7.0 — CNC Learning & Technical Knowledge Platform
+Status: consolidated requirements under accepted ADR-V7-001, 2026-12-24 (12.10.8.1). Synthetic implementation of 12.10.7.7.1–.8 accepted; Stage 12.10 overall remains OPEN; production NO-GO.
+Baseline V6.2.3, main/docs, native HTML/CSS/JS/JSON, main SHA 233e8b89f07181e8d8bc5df05ef203c92e976727. Validated candidate SHA de449251e37b2c02b2c9058575a9a1fca269e6f8. [ADR-V7-001](V7_ADR_001_AND_BLOCKER_RECONCILIATION.md) is normative for architecture; [final synthetic sign-off](V7_ARCHITECTURE_SIMPLIFICATION_SIGNOFF.md) is evidence only within its scope; [remediation plan and traceability](V7_INTEGRATION_READINESS_REMEDIATION.md) is the active work register. Prior versions of this document and historical sign-offs remain evidence, not current instructions. This record does not authorize future mutations or release.
+## Requirements P01–P10
+P01 Three integrated centres as above; preserve curriculum and library, six About Me sections, external profile links.
+
+P02 Uniform responsive cards and complete grids, exact divisors, readable minimum width; test EN/RO and 320/390/768/1440 and real zoom.
+
+P03 Apply D01–07, pre-public approval, no private or unknown content in public surfaces, selective protected archives, independent history review; no mandatory private provider, disk encryption for public use or Owner Mode.
+
+P04 Minimise duplication with LinkedIn; Notes, Mistakes, Journal UI changes only after conservation, replacement and verified recovery; preserve schema-1 compatibility.
+
+P05 All mandatory criteria correct in valid verified attempt, no averaging, unlimited retries, best/latest separate, retention separate, missing/legacy evidence unverified, practical competence and external certification require real evidence; aggregate only if all required children mastered. Publication independent; keep officialMastery false until authority and evidence gate met.
+
+P06 Icons, accessible titles and relevant metrics, no short descriptions or filler; keyboard and manual accessibility validation.
+
+P07 ChatGPT study workspace; CNC durable reference/evidence; GitHub development/QA, Codex as needed.
+
+P08 Incremental approved content and evidence packages, exact digest/source/policy/revision binding, idempotence, coherent renderer/index/anchors/graph, verified approval, atomic/recoverable materialization and rollback. Private archives separate, never public.
+
+P09 Stable IDs, bilingual resources, versioned criteria/attempts/provenance, separate model from encryption and public projection; retain v2/v5/schema1 readers, no invented legacy mapping.
+
+P10 Global search of website-approved allowlisted content, EN/RO synonyms/diacritics/codes/formulas and stable deep links. D03 excluded by default; D06/D07 always excluded from public index.
+
 ## Stages and gates
-00 Inventory baseline files, routes, schema, storage, dependencies, CI and historical exposure; snapshot hashes.
-01 Define route map, data contracts, threat model, requirements traceability.
-02 Test synthetic proof of concept for privacy, mastery, grid, search and import; choose private storage/auth only after feasibility. No real private data in public branch.
-03 Migrate personal data securely, verify backup/restore and authorization, public payload allowlist. If secure destination unavailable, stop.
-04 Shared design tokens and card components; 320/390/768/1440 widths, EN/RO, keyboard and long titles.
-05 Shell/navigation, preserve all existing routes and query IDs.
-06 About Me widget and 12-card centre; public shell no personal metrics; authenticated records only.
-07 Training stage/module/lesson matrices; six lesson sections Theory, Visual Lab, Exercises, Assessment, Revision, References. Preserve interactive tools and print.
-08 Library categories grow from validated content; no fabricated records.
-09 Search index, ranking, bilingual aliases, exact codes, section anchors and related resources.
-10 Mastery and private records, improvement filter, revision and retention; preserve historical evidence without inventing mastery.
-11 Publication package and private manifest, idempotent imports, version checks, validation and rollback.
-12 Full regression, privacy negative tests, accessibility, browser and device checks, performance and link integrity. All mandatory gates pass before merge.
-13 PR review, merge, Pages deploy, published asset parity, smoke tests; rollback to privacy-safe release only.
-14 Remove obsolete code/assets/routes only with verified replacements; preserve history and backups, document QA evidence, delete merged temporary branch only after reachability and checks. Never delete main.
-## QA gates
-- Baseline 4 stages/24 modules/192 lessons; stable IDs and bilingual content unchanged except approved milestones.
-- No public personal data in HTML, JSON, JS, search, direct URLs or CI artifacts. Unauthorized requests denied at data boundary, not CSS. Audit Git history separately; no promise to erase third-party copies.
-- Synthetic mastery tests: missing/partial/failed/100%, mixed criteria, retries, best/latest, practical distinction.
-- Grid tests: exact counts, responsive columns, no clipping, no filler, long EN/RO titles.
-- Search tests: exact title/code, Romanian accents and aliases, section links, no private results, empty queries.
-- Import tests: duplicate, malformed, version conflict, partial failure, rollback, backup migration.
-- Existing node QA, link integrity, Chromium local/published, Firefox/WebKit, axe, Lighthouse, manual keyboard and real-device checks; no full WCAG claim.
-- Release blocked by any failed mandatory test or unverified private storage. Record actual results, not assumed pass.
-## Decisions pending
-Private storage/auth provider and owner setup; historical exposure remediation; exact grid breakpoints and category counts; full baseline inventory. No production changes authorized by this draft alone until gates pass.
+00 Inventory baseline files, routes, schema, storage, dependencies, CI and historical exposure; snapshot hashes. Full history audit remains pending.
+01 Define routes, contracts, threat model, requirements traceability; ADR-V7-001 supersedes conflicting earlier requirements.
+02 Synthetic feasibility QA for classification, privacy, mastery, grids, search, import and recovery; no real restricted data in Git public.
+03 Classify, conserve and reconcile historical data. Independent full project backup and verified recovery required; actual restricted archive handling conditional on validated protection and separate authorization. If a required secure destination is unavailable, stop that activity. Public-only operation does not require an encrypted disk or private provider.
+04 Shared design tokens and cards; 320/390/768/1440 widths, EN/RO, keyboard, long titles, real zoom.
+05 Shell and navigation; existing routes, query IDs, anchors, language and history.
+06 About Me six primary destinations: Learning Progress & Roadmap; Assessments & Exercises; Revision & Retention; Skills Matrix; Courses & Certificates; CNC Portfolio. Preserve twelve historical IDs including journal compatibility. Owner Mode optional; retain verified import/export/recovery until replacements accepted. Normal public use without unlock; only approved projections, not raw attempts or private records.
+07 Training stage/module/lesson matrices; Theory, Visual Lab, Exercises, Assessment, Revision, References. Preserve interactive and print parity.
+08 Technical Library: twelve thematic collections, validated resources, no fabricated records.
+09 Search ranking, bilingual aliases, codes, formulas, stable semantic anchors, related resources and destination-aware index.
+10 Versioned records, mandatory mastery criteria, provenance, revision, retention and skills; separate public review from encryption; no inferred historical mastery.
+11 Incremental release contracts and selected evidence, version checks, idempotence, exact source and digest binding, authenticated review and coherent materialization, privacy-safe rollback. Restricted archives outside public Git.
+12 Integration and final QA. Prior 12.01–12.09 checkpoints retain their unresolved gates. 12.10 privacy, backup, preservation and ADR implementation:
+- 12.10.7.7 Controlled Architecture Simplification accepted in synthetic scope only at de449251e37b2c02b2c9058575a9a1fca269e6f8.
+- 12.10.8 Integration Readiness Remediation & Closure approved as plan; .1 documentation, .2 historical exposure/backup, .3 parity, .4 record contracts, .5 mastery/retention, .6 authenticated review/governance, .7 materialization, .8 CI/regression readiness, .9 closure audit. Exact dependencies and acceptance in [work register](V7_INTEGRATION_READINESS_REMEDIATION.md).
+- 12.11 Full Regression Testing; 12.12 Cross-Browser & Device Validation; 12.13 Accessibility & Performance Validation; 12.14 Release Candidate Preparation; 12.15 Final Release Approval. Formal 12.11 entry after 12.10 closure; synthetic preparatory work may overlap only with explicit scope. Final release requires all applicable gates and separate approval.
+13 Controlled PR review, merge, Pages deployment, published asset parity, smoke tests and privacy-safe rollback; separate authorization.
+14 Cleanup and stabilization only after verified replacements, retained backups, reachability and acceptance. Never delete main or rewrite history. Separate post-stabilization rename to cnc only after RN-01–14 assessment and explicit approval; no assumption of Pages redirect.
+
+## QA and release gates
+- Preserve four stages, 24 modules, 192 lessons, 12 library collections and 534 inventory records; numerical parity not semantic parity. Resolve documented plan metadata differences and verify diagrams, revision cards, tools, adaptive and print.
+- D01–D07 and DP-01–16 / PB-01–16 per ADR. Public approval before first public commit including feature branches, PRs, logs and artifacts; D03 public on GitHub but excluded from Pages and index by default; D06/D07 never public. Secrets never Git/Pages/CI. Actual data classification, historical exposure review and independent full project backup remain outstanding. No promise of erasure from third-party copies.
+- Preserve v2/v5 and browser schema1, independent verified recovery; if needed, encrypted restricted copies outside public Git, protected plaintext handling, documented conditional applicability OL-05/06. No mandatory Drive, VeraCrypt, private backend or Owner Mode for normal public use.
+- Mastery missing/partial/failed/100%, unlimited retries, best/latest complete/latest attempt distinct, historical versions and provenance, retention independent; official mastery/practical/certification require verified authority and evidence.
+- Grid exact counts/divisors, no clipping or filler, keyboard, long bilingual titles. Search exact title/code, accents/aliases, stable section links, D03/D06/D07 excluded from public index, no unapproved evidence.
+- Import/reimport duplicate/conflict checks, bounded recursive validation, exact identity, authenticated approval, coherent renderer/index/graph, independent recovery, concurrency/failure/revert and no unintended publication.
+- Replace historical assertions on personal values with equivalent synthetic assertions; do not weaken coverage. Candidate-root full node/browser/link tests, Firefox/WebKit, axe, Lighthouse, manual keyboard/screen-reader, zoom/print/PDF and real-device QA; no WCAG claim from automated tests alone. Published parity only in separately authorized deployment stage.
+- All 41 historical blockers retain statuses and scoped evidence per ADR. CI success does not close a blocker. No release with unresolved applicable mandatory gates. B29 protection and required checks are currently absent; B40 runtime warnings remain. A conditional N/A requires evidence and documented approval, not assumption.
+- Production release, real-data handling, settings changes, history remediation, cleanup and rename remain separately authorized decisions. No rollback target may republish restricted data; V6.2.3 not assumed safe.
+
+## Current decisions
+Architecture accepted; synthetic integration accepted at exact validated SHA. 12.10.8 plan accepted, only .1 documentation execution authorized here. Stage 12.10 remains open, 12.11 formal entry NO-GO until closure audit. [Traceability register](V7_INTEGRATION_READINESS_REMEDIATION.md) defines work order and evidence. No additional data storage vendor selected or required.

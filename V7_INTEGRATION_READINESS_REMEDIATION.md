@@ -1,0 +1,143 @@
+# 12.10.8 — Integration Readiness Remediation & Closure
+Status: plan accepted by project owner 2026-12-24; .1 documentation-only increment authorized. Remaining operations require separately authorized execution within defined boundaries. Synthetic implementation sign-off accepted at `de449251e37b2c02b2c9058575a9a1fca269e6f8`; Stage 12.10 not closed. Production NO-GO.
+Normative architecture: [ADR-V7-001](V7_ADR_001_AND_BLOCKER_RECONCILIATION.md); [Master Plan](V7_MASTER_PLAN.md); [Architecture Requirements](V7_ARCHITECTURE_REQUIREMENTS.md); evidence [Architecture Simplification Sign-off](V7_ARCHITECTURE_SIMPLIFICATION_SIGNOFF.md). Earlier sign-offs are historical and retain their scope. No status promotion from this document.
+## Approved sequence
+| ID | Operation | Dependencies | Scope | Acceptance evidence | Trace | State |
+|---|---|---|---|---|---|---|
+| 12.10.8.1 | Requirements & Documentation Consolidation | Owner scoped acceptance; exact code CI | Synchronize master/architecture/ADR addendum and final scoped sign-off; preserve register and link evidence | Documentation-only diff, same B and OL status, verified refs; subsequent CI recorded separately | P01–10; DP/PB all; B41 | In this increment |
+| 12.10.8.2 | Historical Exposure & Backup Readiness | .1; no actual records without separate approval | Inventory history/ref/tag/artifact/deployment exposure metadata; establish independent full project backup and recovery plan, record-level classification method and protected destination applicability | Aggregate evidence and coverage gaps; separate approval for actual backup/record review; verified independent recovery before actual migration/deletion; documented OL applicability | B01–12, B34; DP01–04/07/11–15; PB01–07/09–13/15–16; OL | Planned |
+| 12.10.8.3 | Content & Functional Parity | .1; .2 reviewed source selection if legacy mixed data needed | Reconcile 534 IDs, 192 lessons, 12 diagrams/52 cards, adaptive/tools/print, plan metadata, references, stable IDs/routes; only educational or synthetic material | Meaningful differences reconciled or explicitly accepted; stable destination checks; no private value extraction | B15–19, B21, B24; C01–04 | Planned |
+| 12.10.8.4 | Learning Records Contract Completion | .1; .2 disposition contract; .3 canonical IDs | Versioned contracts for courses/certificates/projects/journal/progress/Notes-Mistakes conservation; selective projection and provenance | Exact schemas, negative tests, explicit destinations; no invented mapping or actual data migration | B12, B14, B23, B27; DP01–11/13–15; PB04/08–11 | Planned |
+| 12.10.8.5 | Mastery & Retention Mapping | .3, .4 | Versioned criteria/resource mapping, hierarchy, improvement, retention time/volume, 22 historical skill definitions reconciliation without actual personal evidence | Synthetic truth tables, verified-authority design, incomplete/legacy/unauthorized never official; no practical/certificate inference | B25–28; DP09–10; PB04 | Planned |
+| 12.10.8.6 | Authenticated Review & Repository Governance | .1, .2 policy, .4/.5 contracts | Design trusted exact checkout and approval, pre-public semantic review, required checks/protection feasibility; independent reviewer role | Negative tests reject forged/absent authority; actual settings changes and authenticated reviewer actions require separate approval; no simulated authentication | B29, B34; DP04/14; PB02/15 | Planned |
+| 12.10.8.7 | Unified Publication & Search Materialization | .3–.6 | Synthetic reviewed revision to renderer/index/anchors/graph/approved-view adapter, staging/reimport, concurrent writers/failure and privacy-safe revert; review/remove demonstration before release | Coherent exact revision and hashes, no D03/D06/D07 leakage, no real publication; authority gate fail closed; rollback test | B30–33, B18; P08–10 | Planned |
+| 12.10.8.8 | CI Maintenance & Regression Preparation | .3–.7; .2 privacy boundary | Assess Node actions and punycode, candidate-only link/cross-browser/accessibility readiness and replace historical personal-value assertions with equivalent synthetic tests; RN-01–14 readiness assessment only | Pinned candidate CI plan, test inventory and justified skips; runtime warnings disposition, no weakened coverage; no rename | B35, B40; B22/B36–37 preparations; RN01–14 | Planned |
+| 12.10.8.9 | Final Integration Closure | .2–.8 evidence and applicable approvals | Audit exact candidate, reconcile all mandatory and conditional gates, outstanding dependencies and sign-off proposal | Explicit owner decision on formal 12.11 entry; no automatic status closure, real-data or release authorization | All P/DP/PB/OL/B; B38/39 remain release gates | Planned |
+
+Scope gates: .2 metadata audit/readiness can proceed without reading real values; a full clone or actual backup can contain historical restricted data and needs separate approved protected scope. Real migration/classification of actual values and any destructive remediation remain NO-GO unless independently authorized and validated. .6 design/QA does not grant authority to alter branch settings or represent authenticated approval. .7 synthetic materialization must not activate production or commit actual evidence. .8 no rename; rename impact assessment before final QA, actual rename post-stabilization separately. .9 formal closure requires evidence, recorded applicability and explicit decision; cannot waive open release gates or require premature completion of deployment-stage tests. If a required dependency cannot be verified, record blocker and stop affected activity, continue only independent authorized synthetic work. 12.11/12.12/12.13/12.14/12.15 and stages 13/14 remain distinct gates.
+## P01–P10 traceability
+| Requirement | Policy trace (from ADR) | Historical blockers | Work package | Residual acceptance |
+|---|---|---|---|---|
+| P01 | DP03/05/08 | B13–19, B22, B27 | 12.10.8.3/.4 | Sections and routes validated; content/record parity |
+| P02 | Grid/design | B22, B36/37 | 12.10.8.8; 12.12/13 | Responsive synthetic; devices/zoom |
+| P03 | DP01–04/07/12/16; PB01–03/06–08/13–15 | B01–12, B14, B29, B34 | 12.10.8.2/.6 | Classification and backup synthetic; exposure and authority |
+| P04 | DP03/07/11; PB10–11 | B01, B07, B12, B23, B27 | 12.10.8.2/.4 | Legacy conservation/replacements |
+| P05 | DP09–10; PB04 | B25–28, B33 | 12.10.8.5 | Mapping, hierarchy and verified evidence |
+| P06 | Design/accessibility | B19, B22, B37 | 12.10.8.3/.8; 12.13 | Focus tests; manual access |
+| P07 | DP09/16 | B14, B31 | 12.10.8.4/.7 | Operational handover |
+| P08 | DP04/14–15; PB05/12/16 | B29–34, B39 | 12.10.8.6/.7; 13 | Authenticated and recoverable release |
+| P09 | DP09/11–13; PB04/09–11 | B07–12, B18, B27 | 12.10.8.2/.4/.5 | Complete historical mapping |
+| P10 | DP02/05–06 | B18–21, B30 | 12.10.8.3/.7 | Coherent approved search |
+
+## D01–D07 traceability
+| Class | Destination | Required gate | Work package |
+|---|---|---|---|
+| D01 | Git + Pages reviewed education | semantic parity, classification, exact approval | .3/.6/.7 |
+| D02 | Git + approved website projection | selected evidence, mapping, verified provenance, precommit approval | .4/.5/.6/.7 |
+| D03 | approved repository-only (public, not private) | no automatic Pages/index, exact approval | .4/.6/.7 |
+| D04 | LinkedIn | minimize duplication, no profile modification | .2/.4 |
+| D05 | nonsensitive local state | reconcile relevant historical evidence; temporary preferences not permanent by default | .2/.4 |
+| D06 | restricted outside public Git | validated protected retention if needed; secrets never public | .2/.6 |
+| D07 | no public destination | fail closed until classified | .2/.4/.6/.7 |
+
+## DP/PB acceptance trace
+S = synthetic/structural support; P = partial; O = open; C = conditional not waived. Carried forward unchanged from scoped sign-off, not production acceptance.
+| ID | State | Evidence / remaining requirement | Work package |
+|---|---|---|---|
+| DP-01 | S | 33 categories; actual review outstanding | 12.10.8.2 |
+| DP-02 | S | Exact supported schemas; unsupported denied | 12.10.8.4 |
+| DP-03 | P | External profile policy; actual duplication review | 12.10.8.2 |
+| DP-04 | O | No authenticated precommit approval | 12.10.8.6 |
+| DP-05 | P | Separate projections; final Pages artifact audit | 12.10.8.7 |
+| DP-06 | P | Search isolation; approved materialization pending | 12.10.8.7 |
+| DP-07 | P | Original files excluded by pilot; real review | 12.10.8.2 |
+| DP-08 | P | Textual pilot only, full credential contract pending | 12.10.8.4 |
+| DP-09 | P | Selected statistics only; global progress mapping | 12.10.8.5 |
+| DP-10 | S | Unverified candidates, no official claims | 12.10.8.5 |
+| DP-11 | O | Actual history and records reconciliation | 12.10.8.2 |
+| DP-12 | C | Encrypted path synthetic; actual need and destination | 12.10.8.2 |
+| DP-13 | S | v2/v5/schema1 readers retained | 12.10.8.2 |
+| DP-14 | P | Exact digest match, authentication pending | 12.10.8.6 |
+| DP-15 | S | Synthetic-only new QA | 12.10.8.8 |
+| DP-16 | S | No mandatory Drive in increments | 12.10.8.2 |
+| PB-01 | P | Classification contracts, actual disposition pending | 12.10.8.2 |
+| PB-02 | O | Manual owner/semantic review not performed | 12.10.8.2, 12.10.8.6 |
+| PB-03 | P | D06/D07 denied by adapters; historic exposure pending | 12.10.8.2, 12.10.8.7 |
+| PB-04 | S | IDs, criteria, provenance retained | 12.10.8.4, 12.10.8.5 |
+| PB-05 | O | Full independent project backup not performed | 12.10.8.2 |
+| PB-06 | C | Encrypted restricted set synthetic; actual need pending | 12.10.8.2 |
+| PB-07 | C | Plaintext environment not validated | 12.10.8.2 |
+| PB-08 | S | Owner Mode optional, preserved | 12.10.8.4 |
+| PB-09 | S | v2/v5 compatibility | 12.10.8.2 |
+| PB-10 | S | Exact schema1 compatibility | 12.10.8.2 |
+| PB-11 | P | Synthetic verified recovery; actual backup outstanding | 12.10.8.2 |
+| PB-12 | P | Fault handling; legacy plaintext and power loss residual | 12.10.8.2 |
+| PB-13 | O | Full historical exposure audit outstanding | 12.10.8.2 |
+| PB-14 | S | No mandatory Drive/VeraCrypt | 12.10.8.2 |
+| PB-15 | P | No real credentials; final audit required | 12.10.8.6, 12.10.8.8 |
+| PB-16 | S | No destructive actions authorized/executed | 12.10.8.9 |
+
+## OL owner-local trace
+| ID | Prior status | Remaining evidence |
+|---|---|---|
+| OL-01 | PASS | prior TTY/raw mode evidence; rerun if environment changes |
+| OL-02 | PASS | prior hidden input evidence |
+| OL-03 | PASS | prior Unicode evidence |
+| OL-04 | PASS | prior cancel/mismatch evidence |
+| OL-05 | BLOCKED | .2 encrypted storage/protected environment if required, documented N/A only after scope decision |
+| OL-06 | BLOCKED | .2 effective ACL/access and temporary/paging risks if required |
+| OL-07 | BLOCKED | .2/.4 owner-local applicable migration rehearsal and separate authority for actual values |
+| OL-08 | BLOCKED | .2 independent verified recovery |
+| OL-09 | BLOCKED | .2 standalone recovery/restore on validated destination |
+| OL-10 | BLOCKED | .2 interruption and incomplete handling owner-local |
+4 prior PASS, 6 BLOCKED unchanged; CI Windows not owner device.
+## B01–B41 traceability
+| ID | Formal status | Primary work package / later stage | Remaining evidence |
+|---|---|---|---|
+| B01 | O | 12.10.8.2 | Classification and selected review gates exist; real inventory/disposition unverified. |
+| B02 | P | 12.10.8.2 | Full history/ref/fork/deployment audit not performed. |
+| B03 | P | 12.10.8.2 | Visual and semantic artifact review outstanding. |
+| B04 | O | 12.10.8.2 | Educational copy is not full independent project backup; actual backup outstanding. |
+| B05 | R | 12.10.8.2 | Prior OL01–04 scope retained; no local rerun. |
+| B06 | U/Blocked | 12.10.8.2 | Encrypted/ACL/paging environment not verified; conditional only. |
+| B07 | P | 12.10.8.2 | Schema1 roundtrip synthetic; real browser export not reconciled. |
+| B08 | R | 12.10.8.2 | Readers retained and regression-tested; synthetic scope. |
+| B09 | R | 12.10.8.2 | Encrypted recovery added; actual owner and plaintext restore separate. |
+| B10 | R | 12.10.8.2 | Authenticated set/fault tests retained; no power-loss guarantee. |
+| B11 | P | 12.10.8.2 | Incomplete ancestor rejected; legacy plaintext path still requires protection. |
+| B12 | O | 12.10.8.2, 12.10.8.4 | Selected v1 contract not actual historical mapping. |
+| B13 | R | 12.10.8.3 | Shell remains in regression suite. |
+| B14 | P | 12.10.8.4 | Six sections, optional Owner Mode, synthetic public display; actual data pending. |
+| B15 | P | 12.10.8.3 | Existing interactive engines retained; full parity review pending. |
+| B16 | P | 12.10.8.3 | 192 definitions retained by prior scope; semantic/visual/print parity incomplete. |
+| B17 | P | 12.10.8.3 | 50/10 plans retained; field differences not reconciled. |
+| B18 | P | 12.10.8.3, 12.10.8.7 | Search excludes preview/owner; stable semantic IDs and plan index incomplete. |
+| B19 | P | 12.10.8.3 | Aliases and history tested; full compatibility review remains. |
+| B20 | R | 12.10.8.3, 12.10.8.8 | Scoped Chromium privacy regression retained; no general privacy claim. |
+| B21 | P | 12.10.8.3 | Sanitized route; initial HTTP and arbitrary history mutation residual risks. |
+| B22 | P | 12.10.8.8 | Six-card responsive QA; real zoom/device validation pending. |
+| B23 | O | 12.10.8.4 | Journal compatibility preserved; Notes/Mistakes conservation and replacements pending. |
+| B24 | U | 12.10.8.3 | Independent technical reference review not performed. |
+| B25 | P | 12.10.8.5 | Best/latest and candidate rules tested; mapping and aggregation incomplete. |
+| B26 | O | 12.10.8.5 | Official mastery remains false; criteria/authority/practical evidence outstanding. |
+| B27 | P | 12.10.8.4 | Course/certificate/project/journal contracts and actual evidence missing. |
+| B28 | P | 12.10.8.5 | Retention distinct; full volume/time/performance validation pending. |
+| B29 | O | 12.10.8.6 | Digest matching not authentication; source checkout and required checks pending. |
+| B30 | O | 12.10.8.7 | Preview not production materialized renderer/index; exact approved snapshot pending. |
+| B31 | P | 12.10.8.7 | Review contract and encrypted compatibility; production handover pending. |
+| B32 | P | 12.10.8.7 | Digest and backup incomplete handling; concurrency/durability/revert pending. |
+| B33 | O | 12.10.8.5, 12.10.8.7 | No public activation; end-to-end authority/version lifecycle pending. |
+| B34 | O | 12.10.8.2, 12.10.8.6 | Recursive advisory scan and classification; semantic clearance and precommit gate outstanding. |
+| B35 | P | 12.10.8.8 | New integration suite pending CI; full candidate/deployed regression not complete. |
+| B36 | O | 12.12 | Firefox/WebKit and real-device QA outstanding. |
+| B37 | O | 12.13 | Manual accessibility, performance, print/PDF outstanding. |
+| B38 | O | 12.14/15 | Reproducible final candidate and explicit release approval outstanding. |
+| B39 | O | 13 | Deployment and privacy-safe rollback rehearsal outstanding. |
+| B40 | O | 12.10.8.8 | Runtime warnings and dependency maintenance disposition outstanding. |
+| B41 | O | 14 | Cleanup after validated replacement, release and separate rename approval. |
+
+Status totals 6 R / 18 P / 15 O / 1 U / 1 U/Blocked; no closure. Original severity, applicability and exact acceptance conditions in ADR B01–41 register remain controlling. I01–13, publication P01–08 (distinct from master P01–10) and content C01–07 retain ADR crosswalk. B05/08/09/10/13/20 are scoped historical resolutions only; preserve regression. B35–39 require later applicable QA/release evidence, not closed in .9.
+## Rename readiness RN-01–14
+As accepted ADR: name availability, hardcoded references, base path, Pages configuration, Actions, canonical/sitemap, deep links/search, browser storage, local origin, agent references, external links, smoke/parity, historical links (no assumed Pages redirect), feasible rollback. Assess in .8 before final QA; actual rename separately after stable release with explicit approval. No current name recheck or reservation.
+## Rollback and evidence discipline
+Docs-only changes: revert reviewed documentation commit using a new commit if necessary; never reset/force-push. Source and test changes in future increments require explicit bounded commits and evidence linked to exact tested SHA, not inferred from subsequent docs commit. Reconcile failures before proceeding. No rollback target that republishes restricted data. No main, Pages, repository settings, Git history rewrite, LinkedIn, real-data handling, publication or rename authorized by this record.
