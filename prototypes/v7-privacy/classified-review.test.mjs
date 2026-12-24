@@ -66,3 +66,12 @@ test('EXI candidate lifecycle denies boolean publication',()=>{const r={resource
 
 test('EXI provider sequence invalidates prior digest',async()=>{const x=await exposureFixture();x.state.revision=2;x.claim.revision=2;assert.equal((await inspectIntegratedExposure(x)).reason,'provider-binding-mismatch');});
 test('EXI alphanumeric revision bound independently',async()=>{const x=await exposureFixture();assert.equal(JSON.parse(x.identity).revision,'synthetic-review');assert.equal((await inspectIntegratedExposure(x)).reason,'provider-unavailable');x.identity=Buffer.from(x.identity.toString().replace('synthetic-review','synthetic-v2'));assert.equal((await inspectIntegratedExposure(x)).reason,'identity-mismatch');});
+
+for(const [id,mutate] of [
+ ['IGQ-01 classification and forged authority',x=>{x.request.classification='D01';x.claim.authenticatedApproval=true;}],
+ ['IGQ-02 identity and destination mismatch',x=>{x.identity=Buffer.from(x.identity.toString().replace('"repository"','"website"'));}],
+ ['IGQ-03 self review with matching structural evidence',x=>{x.claim.actorId=x.expected.authorId;}],
+ ['IGQ-04 stale head and replay',x=>{x.claim.head='c'.repeat(40);x.state.usedApprovalIds.push(x.claim.approvalId);}],
+ ['IGQ-05 local evidence cannot substitute provider',x=>{x.claim={localEvidenceVerified:true,authenticatedApproval:true};}],
+ ['IGQ-06 changed content and fresh provider sequence',x=>{x.bytes=Buffer.concat([x.bytes,Buffer.from(' ')]);x.state.revision++;x.claim.revision++;}]
+])test(id,async()=>{const x=await exposureFixture();const baseline=await inspectIntegratedExposure(x);assert.equal(baseline.reason,'provider-unavailable');mutate(x);const result=await inspectIntegratedExposure(x);assert.notEqual(result.reason,'provider-unavailable');for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(result[k],false);const r={resourceId:'synthetic',revision:'1',state:'ready-for-publication'};assert.throws(()=>transition(r,'published',{...result,releaseApproved:true,deploymentVerified:true}));assert.equal(publicationStatus({...r,state:'published'}),'unverified');});
