@@ -167,3 +167,6 @@ Validated predecessor 564e66ada683e95d2a80421a8148c7de5e4161e8: CI 9/9, Node 24/
 
 ## 12.10.8.4.1 — Learning Records Contract Audit & Implementation Plan
 Predecessor f22e59e75518cb7b79711596e6a9007f450fa508 CI 9/9, Node 24/24, Chromium 117/117. Operational GO .8.3 synthetic scope. See [contract audit and proposed increments](V7_LEARNING_RECORDS_CONTRACT_AUDIT.md). B12/B14/B23/B27 unchanged; no actual records accessed or removal. CFP-12 deferred. Implementation requires acceptance and CI.
+
+## 12.10.8.4.2 — Metadata Contract Foundation
+Accepted plan; predecessor CI 9/9. Implemented isolated companion LRC01–03; see [foundation](V7_LEARNING_METADATA_FOUNDATION.md). CI pending; no actual data, persistence or blocker closure.
