@@ -158,3 +158,6 @@ Predecessor 9e9085d49eb64c1921dd86c8cf862d3bdb08a804: 9/9 workflows, EPM01–05 
 
 ### 12.10.8.3.5 — Print & Educational Content Status
 CFP-14/15: explicit study/practice lesson projections; educational status derived from source sections, not learner completion. Practice omits answer keys, retains theory and worked examples. Manual print/PDF and full historical parity remain pending; CFP-12 deferred. No blocker closure. CI pending.
+
+### 12.10.8.3.5.1 — Print & Educational Status Regression Fix
+PES EN/RO failed at missing Theory anchor (113/115 browser; PES Node 3/3). Explicit Theory route preserves Compact default. Added exact bilingual answer/ID and status tests, reading-mode and print DOM isolation/cleanup checks; model answer markers distinguish quiz options from keys. No source data changes. CI pending; CFP-12 deferred; integration remains gated.
