@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {prepareReviewIdentity} from '../../candidate-v7/assets/publication/review-identity.mjs';
+import {verifyLocalReview} from '../../candidate-v7/tools/local-review-verification.mjs';
+const b=s=>Buffer.from(s),h=x=>createHash('sha256').update(x).digest('hex');
+const wire=x=>b(JSON.stringify(Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:a>b?1:0))));
+const q=c=>({version:1,repositoryId:'synthetic-repo',sourceCommit:'a'.repeat(40),sourceTree:'b'.repeat(40),candidateDigest:h(c),policyVersion:'v1',revision:'synthetic-v1',destination:'repository',purpose:'pre-exposure-review',candidateCommit:null,prHead:null});
+test('AGRI-08 fixed NUL vector',async()=>{const c=b('synthetic candidate\n');assert.equal((await prepareReviewIdentity(wire(q(c)),c)).digest,'48467780cf0ed31a6c64a14426e5427cbd4619e75e3d5236310b539c57df31d6');});
+test('AGRI-09 BOM and noncanonical bytes',async()=>{const c=b('x'),w=wire(q(c));for(const r of [Buffer.concat([Buffer.from([239,187,191]),w]),b(JSON.stringify(q(c)))])await assert.rejects(prepareReviewIdentity(r,c));});
+test('AGRI-10 escaped duplicate and version',async()=>{const c=b('x'),w=wire(q(c)).toString();for(const r of [b(w.replace('{','{"ver\\u0073ion":1,')),wire({...q(c),version:2}),b(w.replace('{','{"__proto__":null,'))])await assert.rejects(prepareReviewIdentity(r,c));});
+async function fixture(fn){const d=mkdtempSync(join(tmpdir(),'agr-synthetic-'));try{const g=(...a)=>execFileSync('git',['-C',d,...a],{stdio:['ignore','pipe','pipe']}).toString().trim();g('init','-q','--object-format=sha1');g('config','user.name','Synthetic');g('config','user.email','synthetic@example.invalid');writeFileSync(join(d,'fixture.txt'),'one');g('add','.');g('commit','-qm','source');const source=g('rev-parse','HEAD'),tree=g('rev-parse','HEAD^{tree}');const manifest=()=>b(JSON.stringify({version:1,files:[{path:'fixture.txt',digest:h(b('one'))}]}));const c=manifest(),x={...q(c),repositoryId:'local-'+h(b(source)),sourceCommit:source,sourceTree:tree};await fn({d,g,c,x,run:(y=x,m=c,merge=null)=>verifyLocalReview(d,wire(y),m,m,merge)});}finally{rmSync(d,{recursive:true,force:true});}}
+test('AGRI-11 actual local commit tree and manifest',()=>fixture(async({run})=>{const r=await run();assert.equal(r.localGitVerified,true);assert.equal(r.localManifestVerified,true);}));
+test('AGRI-12 wrong checkout and missing objects',()=>fixture(async({run,x,g})=>{await assert.rejects(run({...x,sourceTree:'c'.repeat(40)}));await assert.rejects(run({...x,sourceCommit:'d'.repeat(40)}));g('commit','--allow-empty','-qm','other');await assert.rejects(run());}));
+test('AGRI-13 exact manifest rejects changed missing extra unsafe paths',()=>fixture(async({d,run,x,c})=>{writeFileSync(join(d,'fixture.txt'),'two');await assert.rejects(run());rmSync(join(d,'fixture.txt'));await assert.rejects(run());writeFileSync(join(d,'fixture.txt'),'one');writeFileSync(join(d,'extra'),'x');await assert.rejects(run());rmSync(join(d,'extra'));const m=b(JSON.stringify({version:1,files:[{path:'../fixture.txt',digest:h(b('one'))}]}));await assert.rejects(run({...x,candidateDigest:h(m)},m));}));
+test('AGRI-14 local repository mismatch provider unavailable',()=>fixture(async({run,x})=>{await assert.rejects(run({...x,repositoryId:'other'}));assert.equal((await run()).providerIdentity,'unavailable');}));
+test('AGRI-15 distinct source candidate head and merge object',()=>fixture(async({g,run,x})=>{g('commit','--allow-empty','-qm','candidate');const head=g('rev-parse','HEAD'),tree=g('rev-parse','HEAD^{tree}');const merge=g('commit-tree',tree,'-p',x.sourceCommit,'-p',head,'-m','synthetic merge');const r={...x,purpose:'release-review',candidateCommit:head,prHead:head};const result=await run(r,undefined,merge);assert.equal(result.mergeSha,merge);assert.notEqual(result.localBindingDigest,(await run(r)).localBindingDigest);await assert.rejects(run(r,undefined,head));await assert.rejects(run({...r,prHead:x.sourceCommit}));}));
+test('AGRI-16 no provider or authority promotion',()=>fixture(async({run})=>{const r=await run();for(const k of ['checkoutVerified','providerVerified','authenticatedApproval','publicationAuthorized','published'])assert.equal(r[k],false);}));

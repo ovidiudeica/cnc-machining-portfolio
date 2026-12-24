@@ -212,3 +212,6 @@ Baseline db3a2dafe85ff03a66976370c1925252cd8ab69d CI 9/9; scoped synthetic GO .8
 
 ## 12.10.8.6.2 — Review Identity & Exact Binding
 Baseline CI 9/9. See V7_REVIEW_IDENTITY_FOUNDATION.md. AGRI01–07 pending CI; AGR03 independent verification unavailable, no authority promotion or blocker closure.
+
+## 12.10.8.6.2.1
+See V7_REVIEW_IDENTITY_HARDENING.md; baseline CI 8/9, corrective implementation pending CI; provider evidence unavailable, B29/B34 OPEN.

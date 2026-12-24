@@ -12,7 +12,8 @@ function bytes(x,max){if(!(x instanceof Uint8Array)||x.byteLength<1||x.byteLengt
 // Canonical wire format intentionally rejects whitespace, duplicate keys, alternate
 // escapes and noncanonical order. Only flat, exact schema is supported.
 function parse(raw,keys){
- const s=decode.decode(bytes(raw,16384)),x=JSON.parse(s);
+ const original=bytes(raw,16384),s=decode.decode(original),x=JSON.parse(s);
+ const rebuilt=enc.encode(s);if(rebuilt.length!==original.length||rebuilt.some((v,i)=>v!==original[i]))fail();
  if(!exact(x,keys)||Object.values(x).some(v=>v!==null&&typeof v!=='string'&&typeof v!=='number')||canonical(x)!==s)fail();
  return x;
 }
@@ -24,7 +25,7 @@ function validate(q){
 }
 export async function prepareReviewIdentity(raw,candidate){
  try{const q=parse(raw,keys);validate(q);if(await hash(bytes(candidate,5*1024*1024))!==q.candidateDigest)fail();
- return {...q,digest:await hash(enc.encode('cnc-v7/review-identity/v1\\0'+canonical(q))),authenticatedApproval:false,publicationAuthorized:false,published:false};
+ return {...q,digest:await hash(enc.encode('cnc-v7/review-identity/v1\0'+canonical(q))),authenticatedApproval:false,publicationAuthorized:false,published:false};
  }catch{fail()}
 }
 // Observations are supplied separately, not trusted merely because they match.
