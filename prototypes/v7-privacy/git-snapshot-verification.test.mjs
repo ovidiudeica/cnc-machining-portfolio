@@ -80,3 +80,28 @@ test('IGQ-07 actual local Git evidence cannot elevate integrated exposure',()=>f
  assert.equal((await inspectIntegratedExposure({...input,claim:authorityClaim(expected)})).reason,'provider-unavailable');
  for(const evidence of [a,c]){const result=await inspectIntegratedExposure({...input,claim:{...authorityClaim(expected),...evidence}});assert.equal(result.reason,'invalid-structure');for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(result[k],false);}
 }));
+
+test('IGQ-08 manifest digest cannot replace classified payload or provider digest',()=>fixture(async({d,x,run,manifest})=>{
+ const m=manifest('100644',1),a=await verifyLocalReview(d,wire({...x,candidateDigest:h(m)}),m,m,null),c=await run();
+ assert.equal(a.localGitVerified,true);assert.equal(c.localSnapshotVerified,true);
+ const payload=createLearningReview({version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[],attempts:[]},reviews:[],skills:[],evidence:[]},{criteria:[],attempts:[],reviews:[],skills:[],evidence:[]},'synthetic-v1');
+ const request={version:1,kind:'learning-records',sourceCommit:x.sourceCommit,revision:'synthetic-v1',destination:'repository',payload};
+ const prepared=await prepareClassifiedReview(request),bytes=b(JSON.stringify(prepared.payload));
+ const q={...x,policyVersion:prepared.plan.policyVersion,candidateDigest:h(bytes)},identity=wire(q),p=await prepareReviewIdentity(identity,bytes);
+ const expected={...authorityInput(q,bytes),digest:h(b(JSON.stringify(['v7-exposure-integration-v1',prepared.plan.digest,p.digest,1])))};
+ const input={request,options:{},bytes,identity,expected,state:authorityState};
+ assert.equal((await inspectIntegratedExposure({...input,claim:authorityClaim(expected)})).reason,'provider-unavailable');
+
+ for(const manifestBytes of [m,manifest()]){
+  assert.notEqual(h(manifestBytes),h(bytes));
+  assert.notEqual(h(manifestBytes),expected.digest);
+  const cases=[
+   {...input,identity:wire({...q,candidateDigest:h(manifestBytes)}),claim:authorityClaim(expected)},
+   {...input,bytes:manifestBytes,claim:authorityClaim(expected)},
+   {...input,expected:{...expected,digest:h(manifestBytes)},claim:authorityClaim({...expected,digest:h(manifestBytes)})},
+   {...input,claim:{...authorityClaim(expected),digest:h(manifestBytes)}}
+  ];
+  const reasons=['invalid-or-unavailable-evidence','payload-bytes-mismatch','provider-binding-mismatch','binding-mismatch'];
+  for(let i=0;i<cases.length;i++){const result=await inspectIntegratedExposure(cases[i]);assert.equal(result.reason,reasons[i]);for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(result[k],false);}
+ }
+}));
