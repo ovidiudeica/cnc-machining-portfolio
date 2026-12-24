@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {projectLearningActivities as project} from '../../candidate-v7/assets/data/learning-activity-review.mjs';
+import {createLearningReview} from '../../candidate-v7/assets/data/public-learning-records.mjs';
+import {POLICY_VERSION} from '../../candidate-v7/assets/data/classification.mjs';
+const at=n=>'2026-01-0'+n+'T00:00:00.000Z';
+const fixture=()=>{
+ const criteria=['a','b','c','d','e'].map(resourceId=>({resourceId,currentVersion:'v2',versions:[{id:'v1',criteria:[{id:'x',required:true,evidenceType:'theory'}]},{id:'v2',criteria:[{id:'x',required:true,evidenceType:'theory'},{id:'y',required:true,evidenceType:'theory'}]}]}));
+ const attempt=(id,resourceId,criterionVersion,n,outcomes)=>({id,resourceId,criterionVersion,at:at(n),outcomes,origin:'chatgpt-reviewed'});
+ const attempts=[attempt('old','a','v1',1,{x:true}),attempt('best','a','v2',2,{x:true,y:true}),attempt('latest','a','v2',3,{x:true,y:false}),attempt('partial','a','v2',4,{x:true}),attempt('baseline','b','v2',2,{x:true,y:true})];
+ const reviews=[{id:'review-a',resourceId:'a',criterionVersion:'v2',at:at(5),outcomes:{x:true,y:true}},{id:'review-c',resourceId:'c',criterionVersion:'v1',at:at(3),outcomes:{x:true}}];
+ const review=createLearningReview({version:5,records:{version:4,curriculumRevision:'curr',criteria,attempts},reviews,skills:[],evidence:[]},{criteria:criteria.map(x=>x.resourceId),attempts:attempts.map(x=>x.id),reviews:reviews.map(x=>x.id),skills:[],evidence:[]},'rev');
+ const definitions=[{id:'lesson-a',kind:'lesson'},{id:'exercise-b',kind:'exercise'},{id:'assessment-c',kind:'assessment'},{id:'revision-d',kind:'revision'},{id:'unused',kind:'lesson'}];
+ const context={review,definitions,definitionRevision:'defs'};
+ const activities=definitions.slice(0,3).map((v,i)=>({id:'meta-'+i,resourceId:criteria[i].resourceId,kind:v.kind,definitionId:v.id,mappingStatus:'declared',origin:'self-reported',verification:'unverified'}));
+ activities.push({id:'meta-d',resourceId:'d',kind:null,definitionId:null,mappingStatus:'unresolved',origin:'unknown',verification:'unverified'});
+ const input={schemaVersion:1,kind:'learning-metadata-companion',policyVersion:POLICY_VERSION,revision:'meta',source:{reviewRevision:'rev',curriculumRevision:'curr',definitionRevision:'defs'},activities,manualReviewRequired:true,publicationAuthorized:false};
+ return {input,context};
+};
+const run=()=>{const {input,context}=fixture();return project(input,context,at(8));};
+test('LRCA-01 definitions separate from selected records and explicit mapping',()=>{const x=run();assert.equal(x.definitions.length,5);assert.equal(x.activities.length,5);assert.deepEqual(x.activities.map(a=>a.kind),['lesson','exercise','assessment',null,null]);assert.equal(x.activities[3].mappingStatus,'unresolved');assert.equal(x.activities[4].mappingStatus,'not-declared');assert.ok(!x.activities.some(a=>a.definitionId==='unused'));});
+test('LRCA-02 preserve best latest incomplete and historical versions',()=>{const a=run().activities[0];assert.deepEqual([a.results.bestResult.id,a.results.latestResult.id,a.results.latestAttempt.id,a.results.latestOverallAttempt.id],['best','latest','partial','partial']);assert.equal(a.results.latestAttempt.complete,false);assert.equal(a.results.historicalResults[0].id,'old');assert.deepEqual(a.criterionVersions,fixture().context.review.records.criteria[0].versions);assert.equal(a.results.history.length,4);assert.equal(a.results.bestResult.status,'criteria-met-unverified');});
+test('LRCA-03 actual review vs baseline and blocked historical review',()=>{const [a,b,c,d]=run().activities;assert.equal(a.revision.scheduleStatus,'review-based');assert.equal(a.revision.reviewedAt,at(5));assert.equal(a.revision.recordedReviews[0].origin,'unknown');assert.equal(b.revision.scheduleStatus,'baseline-only');assert.equal(b.revision.reviewedAt,null);assert.equal(b.revision.baselineAt,at(2));assert.equal(b.revision.reviewCount,0);assert.equal(c.revision.scheduleStatus,'unavailable');assert.equal(c.revision.recordedReviews[0].criterionVersion,'v1');assert.equal(c.revision.recordedReviews[0].current,false);assert.equal(d.revision.reviewedAt,null);});
+test('LRCA-04 no inferred achievement or publication',()=>{const x=run();assert.equal(x.publicationAuthorized,false);assert.equal(x.manualReviewRequired,true);assert.ok(x.activities.every(a=>a.results.officialMastery===false));assert.equal(x.activities[2].results.bestResult,null);assert.ok(!JSON.stringify(x).includes('"outcomes"'));});
+test('LRCA-05 invalid source and future records rejected',()=>{const {input,context}=fixture();assert.throws(()=>project(input,context,at(4)));assert.throws(()=>project(input,context,'invalid'));input.source.reviewRevision='wrong';assert.throws(()=>project(input,context,at(8)));});
+test('LRCA-06 immutable inputs and detached output',()=>{const {input,context}=fixture(),before=JSON.stringify([input,context]);const x=project(input,context,at(8));x.definitions[0].id='changed';x.activities[0].criterionVersions[0].id='changed';assert.equal(JSON.stringify([input,context]),before);});
+test('LRCA-07 empty explicit selection not overall progress',()=>{const {input,context}=fixture();context.review.records.criteria=[];context.review.records.attempts=[];context.review.reviews=[];input.activities=[];const x=project(input,context,at(8));assert.equal(x.scope,'selected-records-only');assert.deepEqual(x.activities,[]);assert.equal(x.definitions.length,5);});

@@ -170,3 +170,6 @@ Predecessor f22e59e75518cb7b79711596e6a9007f450fa508 CI 9/9, Node 24/24, Chromiu
 
 ## 12.10.8.4.2 — Metadata Contract Foundation
 Accepted plan; predecessor CI 9/9. Implemented isolated companion LRC01–03; see [foundation](V7_LEARNING_METADATA_FOUNDATION.md). CI pending; no actual data, persistence or blocker closure.
+
+## 12.10.8.4.3 — Progress, Assessments & Revision Contracts
+Predecessor CI 9/9, LRCF 11/11, privacy 188/188. LRC04–06 implemented in isolated adapter; see [activity contracts](V7_LEARNING_ACTIVITY_CONTRACTS.md). CI pending; no real records or blocker closure.
