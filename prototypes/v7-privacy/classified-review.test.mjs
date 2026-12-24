@@ -43,20 +43,20 @@ import {prepareReviewIdentity} from '../../candidate-v7/assets/publication/revie
 import {transition,publicationStatus} from '../../candidate-v7/assets/publication/lifecycle.mjs';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 async function exposureFixture(){
- const request={...lessonRequest(),revision:'1'},options={};
+ const request=repoRequest(),options={};
  const {plan,payload}=await prepareClassifiedReview(request,options);
  const bytes=Buffer.from(JSON.stringify(payload));
- const q={version:1,repositoryId:'synthetic-repo',sourceCommit,sourceTree:'b'.repeat(40),candidateDigest:hash(bytes),policyVersion:plan.policyVersion,revision:'1',destination:plan.destination,purpose:'pre-exposure-review',candidateCommit:null,prHead:null};
+ const q={version:1,repositoryId:'synthetic-repo',sourceCommit,sourceTree:'b'.repeat(40),candidateDigest:hash(bytes),policyVersion:plan.policyVersion,revision:plan.revision,destination:plan.destination,purpose:'pre-exposure-review',candidateCommit:null,prHead:null};
  const identity=Buffer.from(JSON.stringify(q,Object.keys(q).sort()));
  const p=await prepareReviewIdentity(identity,bytes);
- const expected={issuer:'synthetic',audience:'synthetic',repositoryId:q.repositoryId,purpose:q.purpose,digest:hash(Buffer.from(JSON.stringify(['v7-exposure-integration-v1',plan.digest,p.digest]))),head:sourceCommit,policy:q.policyVersion,destination:q.destination,authorId:'author'};
+ const expected={issuer:'synthetic',audience:'synthetic',repositoryId:q.repositoryId,purpose:q.purpose,digest:hash(Buffer.from(JSON.stringify(['v7-exposure-integration-v1',plan.digest,p.digest,1]))),head:sourceCommit,policy:q.policyVersion,destination:q.destination,authorId:'author'};
  return {request,options,bytes,identity,expected,claim:{...expected,actorId:'reviewer',role:'independent-reviewer',approvalId:'synthetic-id',issuedAt:1,expiresAt:100,revoked:false,revision:1},state:{now:2,revision:1,usedApprovalIds:[]}};
 }
 for(const [name,mutate,reason] of [
  ['provider unavailable',()=>{},'provider-unavailable'],
  ['changed bytes',x=>{x.bytes=Buffer.concat([x.bytes,Buffer.from(' ')]);},'payload-bytes-mismatch'],
  ['unknown classification',x=>{x.request.kind='unknown';},'invalid-or-unavailable-evidence'],
- ['changed revision',x=>{x.request.revision='2';},'identity-mismatch'],
+ ['changed revision',x=>{x.identity=Buffer.from(x.identity.toString().replace('synthetic-review','synthetic-other'));},'identity-mismatch'],
  ['expired',x=>{x.state.now=100;},'freshness-rejected'],
  ['revoked',x=>{x.claim.revoked=true;},'freshness-rejected'],
  ['replay',x=>{x.state.usedApprovalIds=['synthetic-id'];},'replay-or-revision-rejected'],
