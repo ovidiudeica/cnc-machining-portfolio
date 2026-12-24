@@ -218,3 +218,6 @@ See V7_REVIEW_IDENTITY_HARDENING.md; baseline CI 8/9, corrective implementation 
 
 ## 12.10.8.6.2.2
 See V7_GIT_SNAPSHOT_HARDENING.md. Synthetic snapshot v2 and merge tree hardening pending CI; AGR03 partial, B29/B34 OPEN.
+
+## 12.10.8.6.2.3
+Bounded Git evidence implementation; see V7_GIT_EVIDENCE_BOUNDARY.md. CI pending; AGR03 partial.
