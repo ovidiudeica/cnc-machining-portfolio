@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {syntheticPackage,projectSyntheticPackage} from '../../candidate-v7/assets/v7-training/synthetic-review-view.mjs';
+const raw=JSON.stringify(syntheticPackage()),p=(c='D01',l='en',s='practice')=>projectSyntheticPackage(raw,c,l,s);
+test('UPM-RQA-01 pinned fixture revision',()=>{assert.equal(p().revision,syntheticPackage().revision);assert.equal(p('D01','ro','study').revision,p().revision);});
+test('UPM-RQA-02 package mapping preserves criterion and rejects unsupported changes',()=>{assert.equal(p().sections.assessment[0].required,true);assert.equal(p().sections.assessment[0].evidenceType,'theory');const x=syntheticPackage();x.sections['visual-lab'].push(x.sections.theory[0]);assert.throws(()=>projectSyntheticPackage(JSON.stringify(x),'D01','en'));});
+test('UPM-RQA-03 bilingual fixture',()=>{assert.equal(p('D01','ro').title,'Lecție sintetică');assert.equal(p().sections.theory[0].id,p('D01','ro').sections.theory[0].id);});
+test('UPM-RQA-04 practice excludes model answer',()=>{assert.equal(p().sections.exercises[0].answer,undefined);assert.equal(p('D01','en','study').sections.exercises[0].answer,'Synthetic answer');});
+test('UPM-RQA-05 synthetic classification labels only',()=>{for(const c of ['D01','D02']){const v=p(c);assert.equal(v.classification,c);for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(v[k],false);}});
+test('UPM-RQA-06 restricted and unknown labels denied',()=>{for(const c of ['D03','D06','D07','unknown'])assert.throws(()=>p(c));assert.throws(()=>projectSyntheticPackage(raw.replace('Fictional theory','synthetic-private-marker'),'D01','en'));});
