@@ -173,3 +173,6 @@ Accepted plan; predecessor CI 9/9. Implemented isolated companion LRC01–03; se
 
 ## 12.10.8.4.3 — Progress, Assessments & Revision Contracts
 Predecessor CI 9/9, LRCF 11/11, privacy 188/188. LRC04–06 implemented in isolated adapter; see [activity contracts](V7_LEARNING_ACTIVITY_CONTRACTS.md). CI pending; no real records or blocker closure.
+
+## 12.10.8.4.4 — Skills, Courses, Certificates & Portfolio
+Predecessor CI 9/9, LRCA 7/7, privacy 195/195. LRC07–09 isolated achievement metadata; see [contract](V7_ACHIEVEMENT_METADATA_CONTRACTS.md). CI pending; no real records or blocker closure.
