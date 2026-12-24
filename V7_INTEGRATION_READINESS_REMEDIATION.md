@@ -161,3 +161,6 @@ CFP-14/15: explicit study/practice lesson projections; educational status derive
 
 ### 12.10.8.3.5.1 — Print & Educational Status Regression Fix
 PES EN/RO failed at missing Theory anchor (113/115 browser; PES Node 3/3). Explicit Theory route preserves Compact default. Added exact bilingual answer/ID and status tests, reading-mode and print DOM isolation/cleanup checks; model answer markers distinguish quiz options from keys. No source data changes. CI pending; CFP-12 deferred; integration remains gated.
+
+## 12.10.8.3.6 — Content Parity Integration QA
+Validated predecessor 564e66ada683e95d2a80421a8148c7de5e4161e8: CI 9/9, Node 24/24, Chromium 117/117. See [integrated evidence](V7_CONTENT_PARITY_INTEGRATION_QA.md). Scoped synthetic next increment conditional on evidence commit CI; no formal blocker closure or publication. CFP-12 deferred.
