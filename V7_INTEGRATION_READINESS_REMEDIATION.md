@@ -194,3 +194,6 @@ See [foundation](V7_MASTERY_IDENTITY_FOUNDATION.md); MRT01–04 implementation, 
 
 ## 12.10.8.5.3 — Curriculum Hierarchy & Progress Aggregation
 See [hierarchy foundation](V7_CURRICULUM_HIERARCHY_FOUNDATION.md); MRT05–07 implementation, synthetic CI pending. No blocker promotion.
+
+## 12.10.8.5.3.1 — Global Aggregation Hardening
+Baseline 56b33f53de75d6b5d0b04d43c81d8ddd7cd57c1d CI 9/9, MRTH01–05 and Privacy 228/228. Required unavailable nodes and unavailable stage roots block global coverage. No completed current attempt is unavailable, not a failed result; existing candidate semantics retained. MRTH06–10 add fictional activity mappings across all 192 public lesson definitions, missing mapping, missing/incomplete attempts, false authority flags and failed-child propagation. No actual mappings or personal records. Declared coverage remains unauthenticated; optional unavailable nodes may still be conservatively blocked by existing unresolved-resource checks. CI pending; no blocker promotion or .5.4 execution.

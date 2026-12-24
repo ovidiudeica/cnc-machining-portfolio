@@ -67,7 +67,7 @@ export async function aggregateCurriculum(input,metadata,context,identity,asOf){
   const edges=children.get(n.id),required=edges.filter(e=>e.requirement==='required'),unknown=edges.some(e=>e.requirement==='unknown');
   let status='unavailable',missing=0;
   if(n.kind==='activity'){
-   const r=results.get(mapped.get(n.definitionId));status=!r?'unavailable':r.masteryCandidate?'criteria-met-unverified':'not-met';
+   const r=results.get(mapped.get(n.definitionId));status=!r||!r.completedCurrentAttempts?'unavailable':r.masteryCandidate?'criteria-met-unverified':'not-met';
   }else{
    for(const [k,p] of source.parents)if(p===n.kind+':'+n.definitionId&&!present.has(k))missing++;
    for(const e of edges)evaluate(nodes.get(e.childId));
@@ -86,7 +86,9 @@ export async function aggregateCurriculum(input,metadata,context,identity,asOf){
  const selected=activities.filter(a=>mapped.has(a.definitionId));
  const completeStructure=[...source.nodes.keys()].every(k=>present.has(k));
  const completeRegistry=c.definitions.every(d=>activityDefs.has(d.id));
- const completeCoverage=completeStructure&&completeRegistry&&!unresolved.length&&x.edges.every(e=>e.requirement!=='unknown')&&lessons.every(l=>l.requiredChildren>0&&nodes.get(l.id).activityCoverage==='declared-complete')&&all.filter(r=>r.kind!=='activity').every(r=>r.requiredChildren>0);
+ const requiredIds=new Set(x.edges.filter(e=>e.requirement==='required').map(e=>e.childId));
+ const requiredAvailable=all.every(r=>!requiredIds.has(r.id)||r.status!=='unavailable')&&all.filter(r=>r.kind==='stage').every(r=>r.status!=='unavailable');
+ const completeCoverage=requiredAvailable&&completeStructure&&completeRegistry&&!unresolved.length&&x.edges.every(e=>e.requirement!=='unknown')&&lessons.every(l=>l.requiredChildren>0&&nodes.get(l.id).activityCoverage==='declared-complete')&&all.filter(r=>r.kind!=='activity').every(r=>r.requiredChildren>0);
  const global=completeCoverage?{status:'declared-coverage-unverified',lessonDenominator:lessons.length,candidateLessons:lessons.filter(l=>l.status==='criteria-met-unverified').length}: {status:'unavailable',lessonDenominator:null,candidateLessons:null};
  return {schemaVersion:1,kind:'curriculum-progress-review',source:{hierarchyRevision:x.revision,catalogRevision:x.catalogRevision,definitionRevision:x.definitionRevision,reviewRevision:truth.source.reviewRevision},asOf,inventory:curriculumInventory(),rows:all,selected:{scope:'selected-mapped-activities',denominator:selected.length,candidates:selected.filter(a=>a.status==='criteria-met-unverified').length},global,unresolvedResourceIds:[...new Set(unresolved)].sort(),authenticated:false,publicationAuthorized:false,...flags()};
 }

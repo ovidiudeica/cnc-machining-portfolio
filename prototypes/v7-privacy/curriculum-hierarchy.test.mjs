@@ -49,3 +49,41 @@ test('MRTH-05 full structural inventory is not full learning coverage',async()=>
  for(const s of catalog.stages){const sid=add('stage',s.id);for(const mid of s.moduleIds){const m=add('module',mid,sid);for(const l of catalog.modules.find(x=>x.id===mid).lessons)add('lesson',l.id,m);}}
  const r=await run(f);assert.equal(r.rows.length,220);assert.equal(r.global.status,'unavailable');assert.equal(r.selected.denominator,0);assert.deepEqual(r.unresolvedResourceIds,['r0','r1']);
 });
+
+function fullFixture(){
+ const f=fixture(),criteria=[];
+ f.x.nodes=[];f.x.edges=[];f.definitions.length=0;f.attempts.length=0;f.metadata.activities=[];
+ const add=(kind,definitionId,parent)=>{const id=kind+'-'+definitionId;f.x.nodes.push({id,kind,definitionId,activityCoverage:kind==='lesson'?'declared-complete':null});if(parent)f.x.edges.push({parentId:parent,childId:id,requirement:'required'});return id;};
+ for(const s of catalog.stages){const sid=add('stage',s.id);for(const mid of s.moduleIds){const m=add('module',mid,sid);for(const l of catalog.modules.find(x=>x.id===mid).lessons){
+  const lid=add('lesson',l.id,m),i=criteria.length,d='synthetic-full-'+i,r='synthetic-r-'+i;
+  add('activity',d,lid);f.definitions.push({id:d,kind:'exercise'});
+  criteria.push({resourceId:r,currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'c',required:true,evidenceType:'theory'}]}]});
+  f.attempts.push({id:'synthetic-t-'+i,resourceId:r,criterionVersion:'v1',at:'2026-01-01T00:00:00.000Z',outcomes:{c:true},origin:'chatgpt-reviewed'});
+  f.metadata.activities.push({id:'synthetic-map-'+i,resourceId:r,kind:'exercise',definitionId:d,mappingStatus:'declared',origin:'chatgpt-reviewed',verification:'unverified'});
+ }}}
+ f.review=()=>createLearningReview({version:5,records:{version:4,curriculumRevision:'synthetic-c',criteria,attempts:f.attempts},reviews:[],skills:[],evidence:[]},{criteria:criteria.map(r=>r.resourceId),attempts:f.attempts.map(a=>a.id),reviews:[],skills:[],evidence:[]},'synthetic-review');
+ return f;
+}
+test('MRTH-06 positive complete synthetic coverage',async()=>{
+ const f=fullFixture(),r=await run(f);
+ assert.equal(r.rows.length,412);assert.deepEqual(r.global,{status:'declared-coverage-unverified',lessonDenominator:192,candidateLessons:192});assert.equal(r.selected.denominator,192);assert.equal(r.authenticated,false);
+});
+test('MRTH-07 missing required mapping blocks global coverage',async()=>{
+ const f=fullFixture();f.metadata.activities.pop();const r=await run(f);
+ assert.equal(r.global.status,'unavailable');assert.equal(r.global.lessonDenominator,null);assert.equal(r.rows.find(x=>x.definitionId==='synthetic-full-191').status,'unavailable');
+});
+test('MRTH-08 absent or incomplete current attempt is unavailable',async()=>{
+ const f=fixture();f.attempts.pop();assert.equal(lesson(await run(f)).status,'unavailable');
+ f.attempts[0].outcomes={};assert.equal(lesson(await run(f)).status,'unavailable');
+ const g=fullFixture();g.attempts.pop();assert.equal((await run(g)).global.status,'unavailable');
+});
+test('MRTH-09 all required candidates remain unverified',async()=>{
+ const f=fullFixture(),r=await run(f);
+ for(const a of r.rows){assert.equal(a.status,'criteria-met-unverified');assert.deepEqual([a.officialMastery,a.practicalVerified,a.certified],[false,false,false]);}
+ assert.equal(r.publicationAuthorized,false);
+});
+test('MRTH-10 failed required activity propagates without averaging',async()=>{
+ const f=fullFixture();f.attempts[0].outcomes.c=false;const r=await run(f);
+ assert.equal(r.global.candidateLessons,191);assert.equal(r.global.lessonDenominator,192);
+ for(const kind of ['activity','lesson','module','stage'])assert.equal(r.rows.filter(a=>a.kind===kind&&a.status==='not-met').length,1);
+});
