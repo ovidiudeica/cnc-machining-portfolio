@@ -63,3 +63,20 @@ test('AGRA-11 actual v2 evidence cannot authenticate provider',()=>fixture(async
 test('AGRA-12 actual local evidence rejected as provider claim',()=>fixture(async({d,x,run,manifest})=>{const m=manifest('100644',1),a=await verifyLocalReview(d,wire({...x,candidateDigest:h(m)}),m,m,null),b=await run(),e=authorityInput(x,m);for(const v of [a,b]){assertDenied(inspectProviderClaim(e,v,authorityState),'invalid-structure');assertDenied(inspectProviderClaim(e,{...v,providerVerified:true,authenticatedApproval:true},authorityState),'invalid-structure');}}));
 test('AGRA-13 changed manifest rejected by both verifiers and authority binding',()=>fixture(async({d,x,run,manifest})=>{const m=manifest('100644',1),bad=Buffer.from(m);bad[bad.length-1]=0;await assert.rejects(verifyLocalReview(d,wire({...x,candidateDigest:h(m)}),bad,bad,null));await assert.rejects(run(x,bad));const e=authorityInput(x,m);assertDenied(inspectProviderClaim(e,{...authorityClaim(e),digest:h(bad)},authorityState),'binding-mismatch');}));
 test('AGRA-14 real release evidence remains fail closed on replay and stale head',()=>fixture(async({d,x,run,release,merge,manifest})=>{const r=release(),s=merge(r),m=manifest('100644',1),a=await verifyLocalReview(d,wire({...r,candidateDigest:h(m)}),m,m,s),b=await run(r,manifest(),s);assert.equal(a.mergeSha,s);assert.equal(b.mergeSha,s);for(const bytes of [m,manifest()]){const e=authorityInput(r,bytes),c=authorityClaim(e);assertDenied(inspectProviderClaim(e,c,authorityState),'provider-unavailable');assertDenied(inspectProviderClaim(e,c,{...authorityState,usedApprovalIds:[c.approvalId]}),'replay-or-revision-rejected');assertDenied(inspectProviderClaim(e,{...c,head:x.sourceCommit},authorityState),'binding-mismatch');}}));
+
+import {inspectIntegratedExposure} from '../../candidate-v7/tools/exposure-integration.mjs';
+import {prepareClassifiedReview} from '../../candidate-v7/assets/publication/classified-review.mjs';
+import {prepareReviewIdentity} from '../../candidate-v7/assets/publication/review-identity.mjs';
+import {createLearningReview} from '../../candidate-v7/assets/data/public-learning-records.mjs';
+test('IGQ-07 actual local Git evidence cannot elevate integrated exposure',()=>fixture(async({d,x,run,manifest})=>{
+ const m=manifest('100644',1),a=await verifyLocalReview(d,wire({...x,candidateDigest:h(m)}),m,m,null),c=await run();
+ assert.equal(a.localGitVerified,true);assert.equal(c.localSnapshotVerified,true);
+ const payload=createLearningReview({version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[],attempts:[]},reviews:[],skills:[],evidence:[]},{criteria:[],attempts:[],reviews:[],skills:[],evidence:[]},'synthetic-v1');
+ const request={version:1,kind:'learning-records',sourceCommit:x.sourceCommit,revision:'synthetic-v1',destination:'repository',payload};
+ const prepared=await prepareClassifiedReview(request),bytes=b(JSON.stringify(prepared.payload));
+ const q={...x,policyVersion:prepared.plan.policyVersion,candidateDigest:h(bytes)},identity=wire(q),p=await prepareReviewIdentity(identity,bytes);
+ const expected={...authorityInput(q,bytes),digest:h(b(JSON.stringify(['v7-exposure-integration-v1',prepared.plan.digest,p.digest,1])))};
+ const input={request,options:{},bytes,identity,expected,state:authorityState};
+ assert.equal((await inspectIntegratedExposure({...input,claim:authorityClaim(expected)})).reason,'provider-unavailable');
+ for(const evidence of [a,c]){const result=await inspectIntegratedExposure({...input,claim:{...authorityClaim(expected),...evidence}});assert.equal(result.reason,'invalid-structure');for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(result[k],false);}
+}));
