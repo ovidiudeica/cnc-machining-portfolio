@@ -22,9 +22,11 @@ const hash=s=>createHash('sha256').update(s,'utf8').digest('hex');
 const fail=()=>{throw Error('Backup validation failed');};
 const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
 const within=(parent,child)=>{const r=relative(parent,child);return !r||(!isAbsolute(r)&&r!=='..'&&!r.startsWith('../')&&!r.startsWith('..\\'));};
+const incompletePath=p=>resolve(p).split(/[\\/]+/).some(part=>part.endsWith('.incomplete'));
 async function outside(path){
+ if(incompletePath(path))fail();
  const p=await realpath(path),root=await realpath(checkout);
- if(within(root,p)||!(await stat(p)).isDirectory())fail();
+ if(incompletePath(p)||within(root,p)||!(await stat(p)).isDirectory())fail();
  return p;
 }
 async function directory(path){

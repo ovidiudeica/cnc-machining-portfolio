@@ -321,3 +321,34 @@ test('ADR evidence synthetic preview isolated from Owner Mode',async({page})=>{
  await page.getByRole('button',{name:'Lock',exact:true}).click();await expect(page.locator('main')).not.toContainText('synthetic-owner-only');expect(await p.innerText()).toBe(before);
  expect(page.url()).not.toContain('synthetic-owner-only');expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
+
+
+// ADR-V7-001 integration regressions: real candidate DOM, no real evidence.
+for(const lang of ['en','ro'])test('ASI browser plan state survives preview and history '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/exercises.html?lang='+lang+'&record=EX-001');
+ const plans=page.locator('#public-exercises'),open=plans.locator('#EX-002');
+ await expect(plans.locator(':scope > details')).toHaveCount(50);
+ await open.locator(':scope > summary').click();await expect(open).toHaveAttribute('open','');
+ await page.locator('.about-preview-toggle').click();await expect(page.locator('#synthetic-learning-preview')).toBeVisible();
+ await expect(open).toHaveAttribute('open','');await expect(plans.locator('#EX-001')).toHaveAttribute('open','');
+ await page.locator('.about-preview-toggle').click();await expect(page.locator('#synthetic-learning-preview')).toHaveCount(0);await expect(open).toHaveAttribute('open','');
+ await page.locator('.about-grid [data-record=skills]').click();await page.goBack();await expect(plans.locator('#EX-001')).toHaveAttribute('open','');
+ expect(new URL(page.url()).searchParams.get('legacyRecord')).toBe('EX-001');
+});
+for(const lang of ['en','ro'])test('ASI browser preview owner session and global search isolation '+lang,async({page})=>{
+ const fixture={version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[{resourceId:'synthetic-asi-owner-only',currentVersion:'v1',versions:[{id:'v1',criteria:[{id:'c1',required:true,evidenceType:'theory'}]}]}],attempts:[{id:'synthetic-attempt',resourceId:'synthetic-asi-owner-only',criterionVersion:'v1',at:'2026-01-01T00:00:00.000Z',outcomes:{c1:true},origin:'chatgpt-reviewed'}]},reviews:[],skills:[],evidence:[]};
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang+'&record=assessments');
+ await page.locator('.about-preview-toggle').click();await expect(page.locator('#synthetic-learning-preview')).toContainText('synthetic-learning-a');
+ await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(await sealPrivateBundle(fixture,pw))});
+ await page.locator('#private-password').fill(pw);await page.getByRole('button',{name:lang==='ro'?'Deblochează':'Unlock',exact:true}).click();
+ await expect(page.locator('#private-detail')).toContainText('synthetic-asi-owner-only');
+ await expect(page.locator('#about-public-detail')).not.toContainText('synthetic-asi-owner-only');
+ const index=await page.evaluate(async()=>{const m=await import('/assets/v7-search/index.mjs');return await m.loadIndex();});
+ expect(index.length).toBe(555);expect(index.every(r=>['training','library'].includes(r.destination.view))).toBe(true);
+ expect(JSON.stringify(index)).not.toMatch(/synthetic-asi-owner-only|synthetic-learning-a|NOT-FOR-WEBSITE/);
+ await page.locator('#global-search').click();await page.locator('#search-query').fill('G01');await page.locator('#search-type').selectOption('code');
+ await expect(page.locator('#search-results a').first()).toContainText('G01');await page.locator('#search-results a').first().click();
+ await expect(page.locator('#code-reference')).toBeVisible();await page.goBack();await expect(page.locator('#private-status')).toHaveText(lang==='ro'?'Date personale blocate.':'Private records locked.');
+ await expect(page.locator('#synthetic-learning-preview')).toHaveCount(0);await expect(page.locator('main')).not.toContainText('synthetic-asi-owner-only');
+ expect(page.url()).not.toContain('synthetic-asi-owner-only');expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});

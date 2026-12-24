@@ -38,7 +38,12 @@ export function mountAbout(main,lang,{route,navigate}){
  previewToggle.type='button';previewToggle.className='about-preview-toggle';previewToggle.setAttribute('aria-pressed','false');previewToggle.setAttribute('aria-controls','about-public-detail');
  previewToggle.addEventListener('click',()=>{
   preview=!preview;previewToggle.setAttribute('aria-pressed',String(preview));previewToggle.textContent=preview?tr('Hide synthetic demonstration','Ascunde demonstrația sintetică'):tr('Show synthetic demonstration','Arată demonstrația sintetică');
-  renderPublic();
+  // The preview is independent of the existing public plans DOM.
+  // Preserve open plan details, scroll position and in-flight plan loading.
+  const content=publicDetail.querySelector('#about-public-content');
+  if(content){content.querySelector('#synthetic-learning-preview')?.remove();
+   if(preview)renderSyntheticLearningPreview(content,selected,lang);
+  }
  });
  panel.append(grid,previewToggle,publicDetail,owner);main.append(panel);
  const stopGrid=attachGrid(grid,{min:220,gap:16,max:3});
