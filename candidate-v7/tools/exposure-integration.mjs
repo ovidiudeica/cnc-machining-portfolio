@@ -15,7 +15,7 @@ export async function inspectIntegratedExposure({request,options,bytes,identity,
  if(!raw.equals(Buffer.from(JSON.stringify(payload))))return deny('payload-bytes-mismatch');
  const p=await prepareReviewIdentity(wire,raw);
  if(p.purpose!=='pre-exposure-review'||p.sourceCommit!==plan.sourceCommit||p.revision!==plan.revision||p.destination!==plan.destination||p.policyVersion!==plan.policyVersion||p.candidateDigest!==hash(raw))return deny('identity-mismatch');
- const digest=hash(Buffer.from(JSON.stringify(['v7-exposure-integration-v1',plan.digest,p.digest])));
- if(e.digest!==digest||e.repositoryId!==p.repositoryId||e.head!==p.sourceCommit||e.policy!==p.policyVersion||e.destination!==p.destination||e.purpose!==p.purpose||String(s.revision)!==p.revision)return deny('provider-binding-mismatch');
+ const digest=hash(Buffer.from(JSON.stringify(['v7-exposure-integration-v1',plan.digest,p.digest,s.revision])));
+ if(e.digest!==digest||e.repositoryId!==p.repositoryId||e.head!==p.sourceCommit||e.policy!==p.policyVersion||e.destination!==p.destination||e.purpose!==p.purpose||!Number.isSafeInteger(s.revision)||s.revision<0)return deny('provider-binding-mismatch');
  return deny(inspectProviderClaim(e,c,s).reason);
  }catch{return deny('invalid-or-unavailable-evidence')}}
