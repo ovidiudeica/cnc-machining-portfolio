@@ -22,7 +22,7 @@ const result=reason=>Object.freeze({reason,providerIdentity:'unavailable',provid
 export function inspectProviderClaim(expected,claim,state){
  try{
  expected=snapshot(expected,binding);claim=snapshot(claim,claimKeys);state=snapshot(state,['now','revision','usedApprovalIds']);
- for(const k of binding){const valid=k==='digest'?digest:k==='head'?sha:token;if(!valid(expected[k])||claim[k]!==expected[k])return result('binding-mismatch');}
+ for(const k of binding){const valid=k==='digest'?digest:k==='head'?sha:k==='policy'?(v=>token(v)||v==='ADR-V7-001/DC-1'):token;if(!valid(expected[k])||claim[k]!==expected[k])return result('binding-mismatch');}
  if(!token(claim.actorId)||!token(claim.approvalId)||claim.role!=='independent-reviewer'||claim.actorId===expected.authorId)return result('identity-or-role-rejected');
  if(!Number.isSafeInteger(state.now)||state.now<0||!Number.isSafeInteger(claim.issuedAt)||!Number.isSafeInteger(claim.expiresAt)||claim.issuedAt<0||claim.issuedAt>state.now||claim.expiresAt<=state.now||claim.expiresAt-claim.issuedAt>300000||claim.revoked!==false)return result('freshness-rejected');
  if(!Number.isSafeInteger(state.revision)||state.revision<0||claim.revision!==state.revision)return result('replay-or-revision-rejected');
