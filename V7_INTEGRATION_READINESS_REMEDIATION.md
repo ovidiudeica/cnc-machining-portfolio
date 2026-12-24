@@ -176,3 +176,6 @@ Predecessor CI 9/9, LRCF 11/11, privacy 188/188. LRC04–06 implemented in isola
 
 ## 12.10.8.4.4 — Skills, Courses, Certificates & Portfolio
 Predecessor CI 9/9, LRCA 7/7, privacy 195/195. LRC07–09 isolated achievement metadata; see [contract](V7_ACHIEVEMENT_METADATA_CONTRACTS.md). CI pending; no real records or blocker closure.
+
+## 12.10.8.4.5 — Historical Records & Journal Conservation
+Predecessor CI 9/9, LRCE 8/8, privacy 203/203. LRC10–12 synthetic conservation and reconciliation; see [contract](V7_HISTORICAL_RECORDS_CONSERVATION.md). CI pending; no actual records or blocker closure.
