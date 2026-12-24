@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildSnapshot} from '../../candidate-v7/tools/unified-snapshot.mjs';
+import {createReviewRenderer} from '../../candidate-v7/tools/review-renderer.mjs';
+const c=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(c).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+c(v[k])).join(',')+'}';
+const b={sourceCommit:'a'.repeat(40),baseDigest:'b'.repeat(64),policy:'ADR-V7-001/DC-1',revision:'synthetic-renderer',generation:1};
+const fixture=(token='synthetic-renderer-v1')=>buildSnapshot(c(b),c(Object.fromEntries(['graph','index','lessons','projection'].map(kind=>[kind,c({version:1,kind,binding:b,data:[token]})]))));
+const renderer=()=>createReviewRenderer(fixture(),c(b));
+test('UPM-07 verified snapshot adapter',()=>{const s=fixture();assert.equal(renderer().lesson('en').digest,JSON.parse(s).digest);assert.throws(()=>createReviewRenderer(s.replace('synthetic-renderer-v1','synthetic-other'),c(b)));assert.throws(()=>createReviewRenderer(s,c({...b,generation:2})));});
+test('UPM-08 coherent title theory sections and isolated copies',()=>{const r=renderer(),p=r.lesson('en');assert.equal(p.title,'Synthetic machining lesson');assert.equal(p.sections.theory[0].body,'Fictional theory example.');assert.equal(Object.keys(p.sections).length,6);p.sections.theory[0].body='changed';assert.equal(r.lesson('en').sections.theory[0].body,'Fictional theory example.');});
+test('UPM-09 print pinned revision and practice answer exclusion',()=>{const r=renderer();for(const lang of ['en','ro']){assert.deepEqual(r.print(lang),r.lesson(lang));assert.equal(r.print(lang).sections.exercises[0].answer,undefined);assert.ok(r.print(lang,'study').sections.exercises[0].answer);}});
+test('UPM-10 unsupported mappings and profiles denied',()=>{assert.throws(()=>createReviewRenderer(fixture('synthetic-other'),c(b)));assert.throws(()=>renderer().lesson('fr'));assert.throws(()=>renderer().print('en','other'));assert.deepEqual(renderer().lesson('en').sections.assessment,[]);});
+test('UPM-11 synthetic bilingual parity',()=>{const r=renderer(),en=r.lesson('en'),ro=r.lesson('ro');assert.notEqual(en.title,ro.title);assert.equal(ro.title,'Lecție sintetică de prelucrare');assert.deepEqual(en.binding,ro.binding);assert.equal(en.digest,ro.digest);assert.equal(en.sections.theory[0].id,ro.sections.theory[0].id);});
+test('UPM-12 review-only allowlist and authority denial',()=>{for(const marker of ['synthetic-D03','synthetic-d03','synthetic-d06','synthetic-d07'])assert.throws(()=>createReviewRenderer(fixture(marker),c(b)));const p=renderer().lesson('en');assert.equal(p.classification,'D01');for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(p[k],false);});
