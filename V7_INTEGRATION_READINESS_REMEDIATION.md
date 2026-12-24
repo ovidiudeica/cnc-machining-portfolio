@@ -155,3 +155,6 @@ Predecessor c8d56cdb3ef824a48230cb76c489aa9b35af0830: 9/9 workflows, VRC 5/5, IA
 
 ## 12.10.8.3.4 — Stable IDs, References & Navigation
 Predecessor 9e9085d49eb64c1921dd86c8cf862d3bdb08a804: 9/9 workflows, EPM01–05 5/5, 3/3 new Chromium cases, 109/109 Candidate. CFP10/11/13 candidate implementation; see [reference and identity reconciliation](V7_STABLE_REFERENCE_NAVIGATION.md). 35 topics and 24 documents with stable IDs and frozen historical aliases, 555 index destinations, 24 URL review outcomes (22 retrieved, one official alternate, one indexed-only). CFP12 deferred .8.7. CI pending; B18/B19/B21/B24 and all other formal statuses unchanged.
+
+### 12.10.8.3.5 — Print & Educational Content Status
+CFP-14/15: explicit study/practice lesson projections; educational status derived from source sections, not learner completion. Practice omits answer keys, retains theory and worked examples. Manual print/PDF and full historical parity remain pending; CFP-12 deferred. No blocker closure. CI pending.

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import catalog from './assets/v7-training/catalog.mjs';
+import {printProjection,educationalStatus} from './assets/v7-training/print-view.mjs';
+const read=async p=>JSON.parse(await readFile(new URL('./assets/v7-training/'+p,import.meta.url),'utf8'));
+const a=await read('activities.json'),r=await read('revision.json');
+const lessons=Object.assign({},...await Promise.all(catalog.modules.map(m=>read('content/'+m.id+'.json'))));
+test('PES-01 all 192 educational statuses derive from content',()=>{assert.equal(Object.keys(lessons).length,192);assert.equal(Object.values(lessons).filter(l=>educationalStatus(l)==='developed-theory').length,3);});
+test('PES-02 both profiles preserve educational resources and omit practice keys',()=>{for(const [id,l] of Object.entries(lessons))for(const lang of ['en','ro']){const s=printProjection(l,a[id],r[id],lang),p=printProjection(l,a[id],r[id],lang,'practice');for(const k of ['body','objectives','theory','visuals','terms','references','status'])assert.deepEqual(p[k],s[k]);for(const k of ['exercises','quiz','revision']){assert.equal(p[k].length,s[k].length);for(const [i,q] of p[k].entries()){assert.equal(q.question,s[k][i].question);assert.equal('answer' in q,false);assert.equal('feedback' in q,false);}}}});
+test('PES-03 synthetic personal fields excluded and unknown profile rejected',()=>{const l=structuredClone(lessons['intro-intro']);l.personal='SYNTHETIC-PRIVATE';const activity=structuredClone(a['intro-intro']);activity.exercises[0].personal='SYNTHETIC-PRIVATE';assert.ok(!JSON.stringify(printProjection(l,activity,r['intro-intro'])).includes('SYNTHETIC-PRIVATE'));assert.throws(()=>printProjection(l,activity,{},'en','unknown'));});
