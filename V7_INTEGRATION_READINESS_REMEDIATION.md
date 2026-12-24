@@ -185,3 +185,6 @@ Predecessor CI 9/9, LRCH 8/8, Privacy 211/211. Fixed synthetic count projection 
 
 ## 12.10.8.4.7 — Learning Records Integration QA
 Predecessor CI 9/9, Privacy 216/216, Chromium 119/119. LRC01–16 evidence and residuals in V7_LEARNING_RECORDS_INTEGRATION_QA.md; new integration tests pending. No blocker closure or start .8.5.
+
+## 12.10.8.5.1 — Mastery & Retention Contract Audit & Implementation Plan
+Baseline CI 9/9 at d55cd7ef22ddf80a6c24e3c9142bb4b7f29dfc53. See [audit and proposed MRT01–16](V7_MASTERY_RETENTION_CONTRACT_AUDIT.md). Documentation only; implementation requires acceptance; no blocker promotion.
