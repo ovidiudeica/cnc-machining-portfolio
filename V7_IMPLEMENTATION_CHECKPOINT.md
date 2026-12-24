@@ -23,3 +23,9 @@ AGR03 PARTIAL; AGR-G13 UNAVAILABLE; B29/B34 OPEN; RET-G05–08 unchanged; CFP12 
 - Reconstructed AGRI38/43/45 added at 89cb7ea210f160d1f31d07118c3f306f359c078d; CI pending at inspection.
 - Bounded v1 descriptor reads, metadata comparison and final content/status recheck at 88f4e3e1d4a33ef2da28dd37d4d169d3bc1b891b; unvalidated. POSIX trusted fixture only; no atomic snapshot or hostile filesystem guarantee. No independent precommit execution.
 - Next: verify CI for these increments, implement deterministic concurrent mutation tests AGRI39/40/41/42 (reconstructed numbering), and document residual limits. B29/B34 OPEN; production NO-GO.
+
+## Final QA checkpoint (pending closure)
+- Privacy QA 292/292 confirmed for 747d71a5cfe0031681e97c3fc9552f0d0f28068a, run 51646645404, job 159642113348. This validates bounded v1 reads against existing suite.
+- AGRI39/40/41/42 added at 05d608200b695c8b89ad6993ce6e8f31890efdf7. All ten reconstructed tests implemented; six validated, four pending. Mutation hooks act after command/read/open returns, not inside subprocess/syscall. No atomic snapshot claim.
+- Reconstructed coverage: REC01 object integrity (36/37), REC02 file stability (41/42), REC03 portable paths (43), REC04 repository structure (44), REC05 actual timeout (38), REC06 HEAD/config stability and authority boundary (39/40/45). This is not an authoritative historical AGR-G20–25 mapping.
+- Closure remains pending exact-source CI 9/9 and Privacy 296/296, review of residual limitations and formal register reconciliation. B29/B34 OPEN; no publication or authority promotion.
