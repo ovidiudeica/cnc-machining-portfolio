@@ -1,0 +1,32 @@
+# 12.10.8.4.1 — Learning Records Contract Audit & Implementation Plan
+Baseline f22e59e75518cb7b79711596e6a9007f450fa508. Nine push workflows completed success, including design browser run 51570692809 job 159388429463; candidate run 51570692429 job 159388429146: Node 24/24 and Chromium 117/117. Operational GO for .8.3 synthetic scope only; historical residuals and CFP-12 (.8.7) retained.
+
+## Source audit (code and contracts only)
+Read pinned about-registry.mjs, about.mjs, private/{private-records,views,records,dashboard,retention,competency}.mjs, data/{public-learning-records,synthetic-learning-view,classification}.mjs, prototypes/v7-privacy/{learning-records,migration}.mjs and ADR, owner migration, six-section and public review documentation. No mixed source, browser export, actual bundle or personal values read.
+
+| Section / historical views | Current contract | Gap |
+|---|---|---|
+| dashboard/progress/roadmap | catalog definitions; v4 attempts and dashboard; selected v1 review | private definitions deliberately empty; no approved lesson mapping or aggregate progress |
+| assessments/exercises | v4 criteria versions, attempts, origin; best/latest; 50 educational plans | no activity-kind mapping, same generic records in both views; no exercise completion inference |
+| revision/retention | v5 reviews, current criterion version, provisional schedule | baseline not actual review; no explicit review origin in existing exact schema; mapping/retention validation .8.5 |
+| skills | v5 skill IDs/resources and evidence kind/reference/aiAssisted | no authoritative mapping or verified practical/certificate claims; .8.5 |
+| courses/certificates | explicit unavailable notice; classification pilot certificate | no canonical course/certificate metadata, issuer/date/provenance contract |
+| portfolio | ten educational project plans | no completed project evidence contract |
+| journal compatibility (not seventh card) | repository-only notice; classification pilot summary | no canonical journal evidence contract; Notes/Mistakes conservation unresolved |
+
+v5 exact envelope version,records,reviews,skills,evidence; v4 exact records version,curriculumRevision,criteria,attempts. Existing encrypted v5 AES-GCM/PBKDF2 format and lock generation guard unchanged. v1 repository review exact selected dependencies, website selected results/retention/skills only, no publication authorization. Legacy v3 prototype progress can label mastered without authority: do not use for current projections. v2 migration stores legacy path/value unverified; schema1 recovery is exact per existing documented procedure, not actual migration. No new fields in existing exact envelopes. New versioned companion metadata contract proposed, separately validated and bound to source revision; do not claim it is already stored by Owner Mode. Any future persistence requires explicit compatibility design and authorization.
+
+## Proposed increments and acceptance gates
+| Operation | Scope | Acceptance |
+|---|---|---|
+| .8.4.2 | Companion contract foundation, resource/activity identity and provenance | LRC01 exact bounded JSON, reject unknown/unsafe/duplicate fields/IDs; LRC02 explicit source revision and referential closure, unknown mapping remains unresolved; LRC03 no mutation of v4/v5/v1 or implicit migration |
+| .8.4.3 | Progress/roadmap, assessment/exercise and revision metadata adapters | LRC04 definitions separate from attempts, explicit activity type, no fabricated mapping; LRC05 best/latest/latest attempt and version history conserved; LRC06 actual review vs baseline, no inferred mastery; aggregation/criterion authority deferred .8.5 |
+| .8.4.4 | Skill evidence, courses/certificates and portfolio metadata | LRC07 stable IDs, issuer/title/date/status/provenance only where evidenced, unknown explicit; LRC08 plan vs completed project and evidence references separate; LRC09 practicalVerified/certified/officialMastery false absent independent authority; original documents excluded |
+| .8.4.5 | Journal/Notes/Mistakes and historical mapping contract | LRC10 synthetic v2 path and schema1 conservation/recovery, unresolved fields retained without coercion; LRC11 journal repository-only, confidential notes restricted, no removal or publication; LRC12 deterministic mapping report with missing/changed/added counts and explicit incomplete status |
+| .8.4.6 | Six-section review projections and Owner Mode compatibility | LRC13 explicit allowlisted selections and destination checks, no raw outcomes/evidence refs/private text in website/search; LRC14 EN/RO fixed synthetic preview, unavailable vs empty distinct, no unlock required for public definitions; LRC15 lock/pagehide/reload/export and v2/v5/schema1 regression, no private storage/URL/logs; no production loader |
+| .8.4.7 | Integrated QA and evidence decision | LRC16 all new and previous suites pass, exact SHA, source conservation, no auto closure; document residuals and gate .8.5 |
+
+Proposed fields subject to implementation review: stable metadata ID, resource/plan reference, kind, source revision, origin, evidence reference (repository review only if eligible), explicit unknown/unverified state, version. Dates only when known; no invented issuer, achievement or completion. Course category must be explicitly classified: CNC training definition D01 vs actual achievement D02 only if applicable; general credentials D04, originals D06, unknown D07 denied. No expansion of destination eligibility by inference. Journal D03 repository-only is not private; confidential notes D06, no public commit of actual data. All examples synthetic. Review envelopes always manualReviewRequired true/publicationAuthorized false. No actual data, passwords, migration, backup, publication, settings, main/docs, history rewrite, LinkedIn, rename or removal. New tests use synthetic fixtures and existing CI, no reduction of regression. Each increment requires pinned head and 9/9 before next. No automatic start of .8.5.
+
+## Blockers
+B12 O: mapping design only, actual historical mapping depends B01/B04/B07/B26. B14 P: current public/private separation retained, approved evidence and compatibility work outstanding. B23 O: no deletion until conservation, replacement and verified recovery with separate authority. B27 P: missing canonical metadata coverage and actual evidence. Formal totals 6R/18P/15O/2U unchanged. .8.4.1 audit complete; plan proposed for owner acceptance, implementation not started. CFP-12 deferred .8.7. Production NO-GO.

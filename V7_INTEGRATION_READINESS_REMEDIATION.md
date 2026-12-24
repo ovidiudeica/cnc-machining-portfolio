@@ -164,3 +164,6 @@ PES EN/RO failed at missing Theory anchor (113/115 browser; PES Node 3/3). Expli
 
 ## 12.10.8.3.6 — Content Parity Integration QA
 Validated predecessor 564e66ada683e95d2a80421a8148c7de5e4161e8: CI 9/9, Node 24/24, Chromium 117/117. See [integrated evidence](V7_CONTENT_PARITY_INTEGRATION_QA.md). Scoped synthetic next increment conditional on evidence commit CI; no formal blocker closure or publication. CFP-12 deferred.
+
+## 12.10.8.4.1 — Learning Records Contract Audit & Implementation Plan
+Predecessor f22e59e75518cb7b79711596e6a9007f450fa508 CI 9/9, Node 24/24, Chromium 117/117. Operational GO .8.3 synthetic scope. See [contract audit and proposed increments](V7_LEARNING_RECORDS_CONTRACT_AUDIT.md). B12/B14/B23/B27 unchanged; no actual records accessed or removal. CFP-12 deferred. Implementation requires acceptance and CI.
