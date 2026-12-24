@@ -77,7 +77,18 @@
           "en": "Illustrative interval crosses upper specification limit.",
           "ro": "Intervalul ilustrativ traversează limita superioară a specificației."
         },
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><rect x=\"65\" y=\"100\" width=\"400\" height=\"80\" fill=\"#dcfce7\"/><path d=\"M465 65V220\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M380 140H530M380 125V155M530 125V155\" stroke=\"#2563eb\" stroke-width=\"4\"/><circle cx=\"455\" cy=\"140\" r=\"7\" fill=\"#2563eb\"/><text x=\"465\" y=\"245\" text-anchor=\"middle\">USL</text><text x=\"455\" y=\"115\" text-anchor=\"middle\">x ± U</text></g></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><rect x=\"65\" y=\"100\" width=\"400\" height=\"80\" fill=\"#dcfce7\"/><path d=\"M465 65V220\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M380 140H530M380 125V155M530 125V155\" stroke=\"#2563eb\" stroke-width=\"4\"/><circle cx=\"455\" cy=\"140\" r=\"7\" fill=\"#2563eb\"/><text x=\"465\" y=\"245\" text-anchor=\"middle\">USL</text><text x=\"455\" y=\"115\" text-anchor=\"middle\">x ± U</text></g></svg>",
+        "id": "VIS-metrology-07-uncertainty",
+        "labels": {
+          "USL": {
+            "en": "USL",
+            "ro": "USL (limita sup.)"
+          },
+          "x ± U": {
+            "en": "x ± U",
+            "ro": "x ± U"
+          }
+        }
       }
     ]
   },

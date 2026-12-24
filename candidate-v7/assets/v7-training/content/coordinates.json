@@ -27,7 +27,42 @@
           "en": "A=(20,10), B=(60,40); Δ=(40,30).",
           "ro": "A=(20,10), B=(60,40); Δ=(40,30)."
         },
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 340\"><rect width=\"650\" height=\"340\" rx=\"12\" fill=\"#f8fafc\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M80 30V280H610\"/><path d=\"M200 220H440V40\" stroke=\"#64748b\" stroke-dasharray=\"6 5\"/><path d=\"M200 220L440 40\" stroke=\"#2563eb\" stroke-width=\"3\"/></g><g fill=\"#2563eb\"><circle cx=\"200\" cy=\"220\" r=\"6\"/><circle cx=\"440\" cy=\"40\" r=\"6\"/></g><g font-family=\"Arial\" font-size=\"16\" fill=\"#0f172a\"><text x=\"190\" y=\"245\">A (20,10)</text><text x=\"450\" y=\"40\">B (60,40)</text><text x=\"300\" y=\"245\">ΔX = 40</text><text x=\"450\" y=\"140\">ΔY = 30</text><text x=\"615\" y=\"285\">X</text><text x=\"65\" y=\"25\">Y</text><text x=\"60\" y=\"300\">0</text><text x=\"220\" y=\"320\">Equal axis scale / Scară egală</text></g></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 340\"><rect width=\"650\" height=\"340\" rx=\"12\" fill=\"#f8fafc\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M80 30V280H610\"/><path d=\"M200 220H440V40\" stroke=\"#64748b\" stroke-dasharray=\"6 5\"/><path d=\"M200 220L440 40\" stroke=\"#2563eb\" stroke-width=\"3\"/></g><g fill=\"#2563eb\"><circle cx=\"200\" cy=\"220\" r=\"6\"/><circle cx=\"440\" cy=\"40\" r=\"6\"/></g><g font-family=\"Arial\" font-size=\"16\" fill=\"#0f172a\"><text x=\"190\" y=\"245\">A (20,10)</text><text x=\"450\" y=\"40\">B (60,40)</text><text x=\"300\" y=\"245\">ΔX = 40</text><text x=\"450\" y=\"140\">ΔY = 30</text><text x=\"615\" y=\"285\">X</text><text x=\"65\" y=\"25\">Y</text><text x=\"60\" y=\"300\">0</text><text x=\"220\" y=\"320\">Equal axis scale / Scară egală</text></g></svg>",
+        "id": "VIS-coordinates-02-positions",
+        "labels": {
+          "0": {
+            "en": "0",
+            "ro": "0"
+          },
+          "A (20,10)": {
+            "en": "A (20,10)",
+            "ro": "A (20,10)"
+          },
+          "B (60,40)": {
+            "en": "B (60,40)",
+            "ro": "B (60,40)"
+          },
+          "ΔX = 40": {
+            "en": "ΔX = 40",
+            "ro": "ΔX = 40"
+          },
+          "ΔY = 30": {
+            "en": "ΔY = 30",
+            "ro": "ΔY = 30"
+          },
+          "X": {
+            "en": "X",
+            "ro": "X"
+          },
+          "Y": {
+            "en": "Y",
+            "ro": "Y"
+          },
+          "Equal axis scale / Scară egală": {
+            "en": "Equal axis scale",
+            "ro": "Scară egală"
+          }
+        }
       }
     ]
   },
@@ -59,7 +94,26 @@
           "en": "Schematic right-handed coordinate system.",
           "ro": "Sistem cartezian cu orientare de dreapta, reprezentat schematic."
         },
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g stroke-width=\"4\" fill=\"none\" marker-end=\"url(#a)\"><path d=\"M300 190H535\" stroke=\"#dc2626\"/><path d=\"M300 190L180 260\" stroke=\"#16a34a\"/><path d=\"M300 190V40\" stroke=\"#2563eb\"/></g><circle cx=\"300\" cy=\"190\" r=\"5\"/><text x=\"550\" y=\"195\">+X</text><text x=\"140\" y=\"280\">+Y</text><text x=\"310\" y=\"40\">+Z</text><text x=\"310\" y=\"210\">O</text></g></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g stroke-width=\"4\" fill=\"none\" marker-end=\"url(#a)\"><path d=\"M300 190H535\" stroke=\"#dc2626\"/><path d=\"M300 190L180 260\" stroke=\"#16a34a\"/><path d=\"M300 190V40\" stroke=\"#2563eb\"/></g><circle cx=\"300\" cy=\"190\" r=\"5\"/><text x=\"550\" y=\"195\">+X</text><text x=\"140\" y=\"280\">+Y</text><text x=\"310\" y=\"40\">+Z</text><text x=\"310\" y=\"210\">O</text></g></svg>",
+        "id": "VIS-coordinates-04-cartesian",
+        "labels": {
+          "+X": {
+            "en": "+X",
+            "ro": "+X"
+          },
+          "+Y": {
+            "en": "+Y",
+            "ro": "+Y"
+          },
+          "+Z": {
+            "en": "+Z",
+            "ro": "+Z"
+          },
+          "O": {
+            "en": "O",
+            "ro": "O"
+          }
+        }
       }
     ]
   },
@@ -111,7 +165,30 @@
           "en": "Straight segment AB; quarter-circle BC, centre O.",
           "ro": "Segment drept AB; sfert de cerc BC, centru O."
         },
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><path d=\"M80 210H280A140 140 0 0 0 420 70\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"5\"/><path d=\"M280 70V210M280 70H420\" stroke=\"#64748b\" stroke-dasharray=\"6 4\" fill=\"none\"/><g fill=\"#0f172a\"><circle cx=\"80\" cy=\"210\" r=\"5\"/><circle cx=\"280\" cy=\"210\" r=\"5\"/><circle cx=\"420\" cy=\"70\" r=\"5\"/><circle cx=\"280\" cy=\"70\" r=\"5\"/></g><text x=\"65\" y=\"235\">A</text><text x=\"280\" y=\"235\">B</text><text x=\"430\" y=\"65\">C</text><text x=\"260\" y=\"60\">O</text><text x=\"295\" y=\"145\">R</text></g></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><path d=\"M80 210H280A140 140 0 0 0 420 70\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"5\"/><path d=\"M280 70V210M280 70H420\" stroke=\"#64748b\" stroke-dasharray=\"6 4\" fill=\"none\"/><g fill=\"#0f172a\"><circle cx=\"80\" cy=\"210\" r=\"5\"/><circle cx=\"280\" cy=\"210\" r=\"5\"/><circle cx=\"420\" cy=\"70\" r=\"5\"/><circle cx=\"280\" cy=\"70\" r=\"5\"/></g><text x=\"65\" y=\"235\">A</text><text x=\"280\" y=\"235\">B</text><text x=\"430\" y=\"65\">C</text><text x=\"260\" y=\"60\">O</text><text x=\"295\" y=\"145\">R</text></g></svg>",
+        "id": "VIS-coordinates-08-geometry",
+        "labels": {
+          "A": {
+            "en": "A",
+            "ro": "A"
+          },
+          "B": {
+            "en": "B",
+            "ro": "B"
+          },
+          "C": {
+            "en": "C",
+            "ro": "C"
+          },
+          "O": {
+            "en": "O",
+            "ro": "O"
+          },
+          "R": {
+            "en": "R",
+            "ro": "R"
+          }
+        }
       }
     ]
   },

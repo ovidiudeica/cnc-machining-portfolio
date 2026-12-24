@@ -1,3 +1,4 @@
+import {projectVisual} from './visuals.mjs';
 import {topicAnchor,isTopicAnchor} from './anchors.mjs';
 export async function renderContent(panel,section,moduleId,lessonId,lang){
  if(!['theory','visual-lab'].includes(section))return;
@@ -14,7 +15,7 @@ export async function renderContent(panel,section,moduleId,lessonId,lang){
  for(const [i,b] of [...l.studySections,...l.examples].entries()){const article=el('article'),h=el('h4',b.title[lang]);if(i<l.studySections.length){h.id=topicAnchor(i);h.tabIndex=-1;}article.append(h,el('p',b.body[lang]));target.append(article);}if(isTopicAnchor(location.hash)){const h=document.getElementById(location.hash.slice(1));if(h&&target.contains(h)){h.focus({preventScroll:true});h.scrollIntoView({block:'start'});}else{const warning=el('p',tr('Topic unavailable. Showing lesson theory.','Subiect indisponibil. Se afișează teoria lecției.'));warning.setAttribute('role','status');target.prepend(warning);}}
  if(!l.studySections.length)target.append(el('p',tr('Reference summary — full theory pending.','Rezumat de referință — teoria completă în așteptare.')));
  }else{
- for(const v of l.visuals){const f=el('figure');const img=el('img');img.alt=v.title[lang];img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v.svg);img.style.maxWidth='100%';img.style.height='auto';f.append(img,el('figcaption',v.caption[lang]));target.append(f);}
+ for(const source of l.visuals){const v=projectVisual(source,lang),f=el('figure');f.dataset.visualId=v.id;const img=el('img');img.alt=v.title;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v.svg);img.style.maxWidth='100%';img.style.height='auto';f.append(img,el('figcaption',v.caption));target.append(f);}
  if(!l.visuals.length)target.append(el('p',tr('No static visuals available yet.','Nu există încă materiale vizuale statice.')));
  }
  }catch{if(target.isConnected)target.textContent=tr('Content could not be loaded.','Conținutul nu a putut fi încărcat.');}

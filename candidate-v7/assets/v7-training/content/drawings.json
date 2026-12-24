@@ -27,7 +27,22 @@
           "en": "Aligned front, top and side views of a simple block; third-angle layout.",
           "ro": "Vederi frontală, de sus și laterală aliniate; dispunere în proiecție de unghiul al treilea."
         },
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"><rect x=\"110\" y=\"35\" width=\"230\" height=\"85\"/><rect x=\"110\" y=\"155\" width=\"230\" height=\"100\"/><rect x=\"375\" y=\"155\" width=\"85\" height=\"100\"/></g><path d=\"M110 120V155M340 120V155M340 155H375M340 255H375\" stroke=\"#94a3b8\" stroke-dasharray=\"5 4\"/><text x=\"225\" y=\"85\" text-anchor=\"middle\">TOP</text><text x=\"225\" y=\"210\" text-anchor=\"middle\">FRONT</text><text x=\"418\" y=\"210\" text-anchor=\"middle\">SIDE</text></g></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><g fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"><rect x=\"110\" y=\"35\" width=\"230\" height=\"85\"/><rect x=\"110\" y=\"155\" width=\"230\" height=\"100\"/><rect x=\"375\" y=\"155\" width=\"85\" height=\"100\"/></g><path d=\"M110 120V155M340 120V155M340 155H375M340 255H375\" stroke=\"#94a3b8\" stroke-dasharray=\"5 4\"/><text x=\"225\" y=\"85\" text-anchor=\"middle\">TOP</text><text x=\"225\" y=\"210\" text-anchor=\"middle\">FRONT</text><text x=\"418\" y=\"210\" text-anchor=\"middle\">SIDE</text></g></svg>",
+        "id": "VIS-drawings-02-orthographic",
+        "labels": {
+          "TOP": {
+            "en": "TOP",
+            "ro": "SUS"
+          },
+          "FRONT": {
+            "en": "FRONT",
+            "ro": "FAȚĂ"
+          },
+          "SIDE": {
+            "en": "SIDE",
+            "ro": "LATERAL"
+          }
+        }
       }
     ]
   },
@@ -49,7 +64,26 @@
           "en": "20 ± 0.05 mm: limits 19.95 and 20.05 mm.",
           "ro": "20 ± 0,05 mm: limite 19,95 și 20,05 mm."
         },
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><rect x=\"150\" y=\"110\" width=\"350\" height=\"65\" fill=\"#bbf7d0\"/><path d=\"M65 142H585M150 95V190M325 95V190M500 95V190\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"150\" y=\"215\" text-anchor=\"middle\">19.95</text><text x=\"325\" y=\"215\" text-anchor=\"middle\">20.00</text><text x=\"500\" y=\"215\" text-anchor=\"middle\">20.05</text><text x=\"325\" y=\"90\" text-anchor=\"middle\">±0.05 mm</text></g></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><rect x=\"150\" y=\"110\" width=\"350\" height=\"65\" fill=\"#bbf7d0\"/><path d=\"M65 142H585M150 95V190M325 95V190M500 95V190\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"150\" y=\"215\" text-anchor=\"middle\">19.95</text><text x=\"325\" y=\"215\" text-anchor=\"middle\">20.00</text><text x=\"500\" y=\"215\" text-anchor=\"middle\">20.05</text><text x=\"325\" y=\"90\" text-anchor=\"middle\">±0.05 mm</text></g></svg>",
+        "id": "VIS-drawings-03-tolerance",
+        "labels": {
+          "19.95": {
+            "en": "19.95",
+            "ro": "19,95"
+          },
+          "20.00": {
+            "en": "20.00",
+            "ro": "20,00"
+          },
+          "20.05": {
+            "en": "20.05",
+            "ro": "20,05"
+          },
+          "±0.05 mm": {
+            "en": "±0.05 mm",
+            "ro": "±0,05 mm"
+          }
+        }
       }
     ]
   },

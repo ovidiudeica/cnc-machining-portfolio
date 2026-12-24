@@ -352,3 +352,29 @@ for(const lang of ['en','ro'])test('ASI browser preview owner session and global
  await expect(page.locator('#synthetic-learning-preview')).toHaveCount(0);await expect(page.locator('main')).not.toContainText('synthetic-asi-owner-only');
  expect(page.url()).not.toContain('synthetic-asi-owner-only');expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
+
+// CFP-01–03: all candidate visual placements and card identities, EN/RO.
+for(const lang of ['en','ro'])test('VRC visual labels and print projection '+lang,async({page})=>{
+ const lessons=[['intro','intro-intro'],['intro','intro-02'],['intro','intro-03'],['intro','intro-06'],['drawings','drawings-02'],['drawings','drawings-03'],['metrology','metrology-07'],['tools','tools-05'],['coordinates','coordinates-02'],['coordinates','coordinates-04'],['coordinates','coordinates-08'],['workholding','workholding-02']];
+ const seen=[];
+ for(const [module,lesson] of lessons){await page.goto('http://127.0.0.1:8766/index.html?view=training&lang='+lang+'&module='+module+'&lesson='+lesson+'#visual-lab');
+ const expected=await page.evaluate(async({module,lesson,lang})=>{const data=await(await fetch('/assets/v7-training/content/'+module+'.json')).json(),{projectVisual}=await import('/assets/v7-training/visuals.mjs');return data[lesson].visuals.map(v=>projectVisual(v,lang));},{module,lesson,lang});
+ const figures=page.locator('#lesson-section-panel figure[data-visual-id]');await expect(figures).toHaveCount(expected.length);
+ for(const [i,v] of expected.entries()){const f=figures.nth(i);await expect(f).toHaveAttribute('data-visual-id',v.id);await expect(f.locator('img')).toHaveAttribute('alt',v.title);await expect(f.locator('figcaption')).toHaveText(v.caption);expect(await f.locator('img').evaluate(async img=>{await img.decode();return decodeURIComponent(img.src.split(',')[1]);})).toBe(v.svg);seen.push(v.id);}
+ }
+ expect(new Set(seen).size).toBe(16);
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&lang='+lang+'&lesson=intro-03#visual-lab');
+ await page.evaluate(()=>{window.print=()=>{window.__vrcPrint=[...document.querySelectorAll('#lesson-print-sheet figure[data-visual-id]')].map(f=>({id:f.dataset.visualId,src:f.querySelector('img').src}));};});
+ await page.locator('.lesson-print-button').click();await expect.poll(()=>page.evaluate(()=>window.__vrcPrint?.length??0)).toBe(3);
+ const printed=await page.evaluate(()=>window.__vrcPrint);expect(printed.map(x=>x.id)).toEqual(['VIS-intro-03-machine-types','VIS-intro-03-turning-axes','VIS-intro-03-origins']);
+ expect(decodeURIComponent(printed[2].src.split(',')[1])).toContain(lang==='ro'?'>Origine mașină<':'>Machine zero<');await expect(page.locator('#lesson-print-sheet')).toHaveCount(0);
+});
+for(const lang of ['en','ro'])test('VRC all revision card IDs and model answers '+lang,async({page})=>{
+ let count=0;for(const lesson of ['intro-intro','intro-02','intro-03']){
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&lang='+lang+'&lesson='+lesson+'#revision');
+ const expected=await page.evaluate(async id=>(await(await fetch('/assets/v7-training/revision.json')).json())[id].cards,lesson);
+ const box=page.locator('#revision-flashcard'),answer=box.locator('#flashcard-answer');
+ for(const [i,c] of expected.entries()){await expect(box).toHaveAttribute('data-card-id',c.id);await expect(box.locator('h4')).toHaveText(c.question[lang]);await expect(answer).toBeHidden();await box.getByRole('button',{name:lang==='ro'?'Arată răspunsul':'Show answer',exact:true}).click();await expect(answer).toHaveText(c.answer[lang]);count++;if(i<expected.length-1)await box.getByRole('button',{name:lang==='ro'?'Următor':'Next',exact:true}).click();}
+ await expect(box.getByRole('button',{name:lang==='ro'?'Următor':'Next',exact:true})).toBeDisabled();
+ }expect(count).toBe(52);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});

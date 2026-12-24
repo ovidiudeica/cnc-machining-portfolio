@@ -27,7 +27,38 @@
           "en": "Separate views of three mutually perpendicular datum planes: three non-collinear primary contacts, two separated secondary contacts and one tertiary contact. Locators require appropriate restraint; not a fixture design.",
           "ro": "Vederi separate ale celor trei plane de referință reciproc perpendiculare: trei contacte primare necoliniare, două contacte secundare separate și un contact terțiar. Poziționarea necesită fixare adecvată; nu este proiect de dispozitiv."
         },
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 300\"><rect width=\"650\" height=\"300\" rx=\"12\" fill=\"#f8fafc\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"#e2e8f0\"><rect x=\"25\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"235\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"445\" y=\"65\" width=\"180\" height=\"155\"/></g><g fill=\"#2563eb\"><circle cx=\"60\" cy=\"95\" r=\"9\"/><circle cx=\"175\" cy=\"95\" r=\"9\"/><circle cx=\"110\" cy=\"190\" r=\"9\"/></g><g fill=\"#16a34a\"><circle cx=\"270\" cy=\"145\" r=\"9\"/><circle cx=\"385\" cy=\"145\" r=\"9\"/></g><circle cx=\"535\" cy=\"145\" r=\"9\" fill=\"#dc2626\"/><g font-family=\"Arial\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"117\" y=\"40\">XY — primary / primar</text><text x=\"327\" y=\"40\">XZ — secondary / secundar</text><text x=\"535\" y=\"40\">YZ — tertiary / terțiar</text><text x=\"117\" y=\"250\">3 non-collinear points</text><text x=\"327\" y=\"250\">2 separated points</text><text x=\"535\" y=\"250\">1 point</text><text x=\"325\" y=\"280\">Three perpendicular datum planes / Trei plane de referință perpendiculare</text></g></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 300\"><rect width=\"650\" height=\"300\" rx=\"12\" fill=\"#f8fafc\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"#e2e8f0\"><rect x=\"25\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"235\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"445\" y=\"65\" width=\"180\" height=\"155\"/></g><g fill=\"#2563eb\"><circle cx=\"60\" cy=\"95\" r=\"9\"/><circle cx=\"175\" cy=\"95\" r=\"9\"/><circle cx=\"110\" cy=\"190\" r=\"9\"/></g><g fill=\"#16a34a\"><circle cx=\"270\" cy=\"145\" r=\"9\"/><circle cx=\"385\" cy=\"145\" r=\"9\"/></g><circle cx=\"535\" cy=\"145\" r=\"9\" fill=\"#dc2626\"/><g font-family=\"Arial\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"117\" y=\"40\">XY — primary / primar</text><text x=\"327\" y=\"40\">XZ — secondary / secundar</text><text x=\"535\" y=\"40\">YZ — tertiary / terțiar</text><text x=\"117\" y=\"250\">3 non-collinear points</text><text x=\"327\" y=\"250\">2 separated points</text><text x=\"535\" y=\"250\">1 point</text><text x=\"325\" y=\"280\">Three perpendicular datum planes / Trei plane de referință perpendiculare</text></g></svg>",
+        "id": "VIS-workholding-02-location",
+        "labels": {
+          "XY — primary / primar": {
+            "en": "XY — primary",
+            "ro": "XY — primar"
+          },
+          "XZ — secondary / secundar": {
+            "en": "XZ — secondary",
+            "ro": "XZ — secundar"
+          },
+          "YZ — tertiary / terțiar": {
+            "en": "YZ — tertiary",
+            "ro": "YZ — terțiar"
+          },
+          "3 non-collinear points": {
+            "en": "3 non-collinear points",
+            "ro": "3 puncte necoliniare"
+          },
+          "2 separated points": {
+            "en": "2 separated points",
+            "ro": "2 puncte separate"
+          },
+          "1 point": {
+            "en": "1 point",
+            "ro": "1 punct"
+          },
+          "Three perpendicular datum planes / Trei plane de referință perpendiculare": {
+            "en": "Three perpendicular datum planes",
+            "ro": "Trei plane de referință perpendiculare"
+          }
+        }
       }
     ]
   },
