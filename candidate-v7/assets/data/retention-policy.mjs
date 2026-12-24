@@ -31,7 +31,9 @@ export function evaluateRetentionPolicy(input,records){
   for(let i=0;i<eligible.length;){let j=i+1;while(j<eligible.length&&eligible[j].at===eligible[i].at)j++;lastFailed=eligible.slice(i,j).some(r=>r.correct!==r.required);streak=lastFailed?0:Math.min(4,streak+1);i=j;}
   const last=eligible.at(-1),base=last?.at??anchor?.at??null;
   let due=null;if(base!==null){due=new Date(Date.parse(base)+intervals[streak]*86400000).toISOString();if(!iso(due))fail();}
-  const reasons=[];if(latest&&!latest.complete)reasons.push('incomplete-attempt');if(latest?.complete&&latest.correct!==latest.required)reasons.push('failed-attempt');if(lastFailed)reasons.push('failed-review');if(due!==null&&due<=p.asOf)reasons.push('due-review');
+  const reasons=[];if(latest&&!latest.complete)reasons.push('incomplete-attempt');if(latest?.complete&&latest.correct!==latest.required)reasons.push('failed-attempt');if(lastFailed)reasons.push('failed-review');
+  // Without a baseline, current-version review failures still require improvement, not scheduling.
+  if(!anchor){const currentReviews=history.filter(r=>r.current),lastAt=currentReviews.at(-1)?.at;if(currentReviews.some(r=>r.at===lastAt&&r.correct!==r.required))reasons.push('failed-review');}if(due!==null&&due<=p.asOf)reasons.push('due-review');
   for(const reason of reasons)queue.push({resourceId,reason,due:reason==='due-review'?due:null});
   rows.push({resourceId,currentVersion:models.get(resourceId).currentVersion,status:!anchor?'unavailable':last?'reviewed-unverified':'baseline-only',baselineAt:anchor?.at??null,reviewedAt:last?.at??null,due,streak,intervalDays:anchor?intervals[streak]:null,reviewCount:eligible.length,history,masteryCandidate:!!anchor,...flags()});
  }
