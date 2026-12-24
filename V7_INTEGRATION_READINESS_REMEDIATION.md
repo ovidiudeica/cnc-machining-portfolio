@@ -209,3 +209,6 @@ Baseline a923c7b05fd28bf9320f7101339fb68a092e9d91 CI 9/9, Privacy 245/245. RET-G
 
 ## 12.10.8.6.1 — Authenticated Review & Governance Audit
 Baseline db3a2dafe85ff03a66976370c1925252cd8ab69d CI 9/9; scoped synthetic GO .8.5. See [audit and proposed AGR01–16](V7_AUTHENTICATED_REVIEW_GOVERNANCE_AUDIT.md). Both branches unprotected, required checks off, repository rulesets empty; inherited controls unverified. B29/B34 OPEN. Documentation only, no authority or settings changes; implementation pending acceptance and CI.
+
+## 12.10.8.6.2 — Review Identity & Exact Binding
+Baseline CI 9/9. See V7_REVIEW_IDENTITY_FOUNDATION.md. AGRI01–07 pending CI; AGR03 independent verification unavailable, no authority promotion or blocker closure.

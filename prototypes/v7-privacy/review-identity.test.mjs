@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {prepareReviewIdentity,compareReviewObservation} from '../../candidate-v7/assets/publication/review-identity.mjs';
+const b=s=>new TextEncoder().encode(s);
+const wire=x=>b(JSON.stringify(Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:a>b?1:0))));
+const candidate=b('synthetic candidate\n');
+const q=()=>({version:1,repositoryId:'synthetic-repo',sourceCommit:'a'.repeat(40),sourceTree:'b'.repeat(40),candidateDigest:createHash('sha256').update(candidate).digest('hex'),policyVersion:'v1',revision:'synthetic-v1',destination:'repository',purpose:'pre-exposure-review',candidateCommit:null,prHead:null});
+const obs=x=>Object.fromEntries(['version','repositoryId','sourceCommit','sourceTree','candidateCommit','prHead'].map(k=>[k,x[k]]));
+test('AGRI-01 canonical exact bytes and domain separated digest',async()=>{const x=q(),p=await prepareReviewIdentity(wire(x),candidate);assert.equal(p.digest,createHash('sha256').update('cnc-v7/review-identity/v1\0').update(wire(x)).digest('hex'));assert.deepEqual(p,await prepareReviewIdentity(wire(x),candidate));});
+test('AGRI-02 rejects duplicate unknown noncanonical and malformed wire',async()=>{const s=new TextDecoder().decode(wire(q()));for(const raw of [b(s.replace('{','{"version":1,')),b(' '+s),wire({...q(),unknown:true}),b('{'),new Uint8Array([255]),b(' '.repeat(16385)),wire({...q(),repositoryId:'__proto__'})])await assert.rejects(prepareReviewIdentity(raw,candidate));});
+test('AGRI-03 exact candidate bytes and bounded input',async()=>{for(const c of [b('synthetic candidate'),b('synthetic candidate\r\n'),new Uint8Array(0),new Uint8Array(5242881)])await assert.rejects(prepareReviewIdentity(wire(q()),c));});
+test('AGRI-04 identity mutations change digest',async()=>{const x=q(),p=await prepareReviewIdentity(wire(x),candidate);for(const [k,v] of Object.entries({repositoryId:'other',sourceCommit:'c'.repeat(40),sourceTree:'d'.repeat(40),policyVersion:'v2',revision:'v2',destination:'website'}))assert.notEqual((await prepareReviewIdentity(wire({...x,[k]:v}),candidate)).digest,p.digest);});
+test('AGRI-05 distinct source and release head, purpose bound',async()=>{const x=q(),r={...x,purpose:'release-review',candidateCommit:'c'.repeat(40),prHead:'c'.repeat(40)};assert.notEqual((await prepareReviewIdentity(wire(r),candidate)).digest,(await prepareReviewIdentity(wire(x),candidate)).digest);for(const y of [{...r,prHead:x.sourceCommit},{...x,candidateCommit:r.candidateCommit},{...r,prHead:null}])await assert.rejects(prepareReviewIdentity(wire(y),candidate));});
+test('AGRI-06 observation mismatch and absence rejected',async()=>{const x=q();for(const o of [undefined,wire({...obs(x),sourceTree:'c'.repeat(40)}),wire({...obs(x),repositoryId:'other'}),wire({...obs(x),authenticated:true})])await assert.rejects(compareReviewObservation(wire(x),candidate,o));});
+test('AGRI-07 structural match never verifies checkout or authority',async()=>{const x=q(),r=await compareReviewObservation(wire(x),candidate,wire(obs(x)));assert.equal(r.structuralMatch,true);assert.equal(r.status,'independent-evidence-unavailable');for(const k of ['checkoutVerified','providerVerified','authenticatedApproval','publicationAuthorized','published'])assert.equal(r[k],false);});
