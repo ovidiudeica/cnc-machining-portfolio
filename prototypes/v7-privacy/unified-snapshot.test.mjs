@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {buildSnapshot,verifySnapshot} from '../../candidate-v7/tools/unified-snapshot.mjs';
+const c=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(c).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+c(v[k])).join(',')+'}';
+const b={sourceCommit:'a'.repeat(40),baseDigest:'b'.repeat(64),policy:'ADR-V7-001/DC-1',revision:'synthetic-one',generation:1};
+const a=Object.fromEntries(['graph','index','lessons','projection'].map(kind=>[kind,c({version:1,kind,binding:b,data:['synthetic-item']})]));
+const build=()=>buildSnapshot(c(b),c(a));
+test('UPM-01 deterministic snapshot and exact artifact hashes',()=>{const s=build(),p=JSON.parse(s);assert.equal(s,build());assert.equal(verifySnapshot(s,c(b)),s);for(const [n,v] of Object.entries(a)){assert.equal(p.manifest.files[n].sha256,createHash('sha256').update(v).digest('hex'));assert.equal(p.manifest.files[n].bytes,Buffer.byteLength(v));}assert.equal(p.digest,createHash('sha256').update('cnc-v7-synthetic-snapshot-v1\0'+c(p.manifest)).digest('hex'));});
+test('UPM-02 tampered artifact or manifest denied',()=>{for(const change of [p=>p.artifacts.index=p.artifacts.index.replace('synthetic-item','synthetic-other'),p=>p.manifest.files.index.bytes++,p=>p.digest='0'.repeat(64)]){const p=JSON.parse(build());change(p);assert.throws(()=>verifySnapshot(c(p),c(b)));}});
+test('UPM-03 mixed binding denied',()=>{for(const [k,v] of Object.entries({sourceCommit:'c'.repeat(40),baseDigest:'d'.repeat(64),policy:'other',revision:'synthetic-two',generation:2})){const p=JSON.parse(a.index);p.binding[k]=v;assert.throws(()=>buildSnapshot(c(b),c({...a,index:c(p)})));assert.throws(()=>verifySnapshot(build(),c({...b,[k]:v})));}});
+test('UPM-04 unknown duplicate noncanonical and oversized input denied',()=>{assert.throws(()=>buildSnapshot(c({...b,extra:true}),c(a)));assert.throws(()=>buildSnapshot(c(b),c({...a,extra:'x'})));assert.throws(()=>buildSnapshot(c(b).replace('{','{"generation":1,'),c(a)));assert.throws(()=>buildSnapshot(' '.repeat(4097),c(a)));assert.throws(()=>buildSnapshot(c(b),c({...a,index:' '.repeat(1048577)})));assert.throws(()=>buildSnapshot(c(b),c({...a,index:c({...JSON.parse(a.index),extra:true})})));});
+test('UPM-05 authority cannot be asserted',()=>{for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published']){const p=JSON.parse(build());assert.equal(p.manifest[k],false);p.manifest[k]=true;assert.throws(()=>verifySnapshot(c(p),c(b)));}assert.throws(()=>buildSnapshot(c(b),c({...a,index:c({...JSON.parse(a.index),data:['private-content']})})));});
+test('UPM-06 serialized snapshot copy isolation',()=>{const s=build(),p=JSON.parse(s);p.manifest.binding.generation=99;p.artifacts.index='changed';assert.equal(verifySnapshot(s,c(b)),s);assert.equal(JSON.parse(s).manifest.binding.generation,1);});
