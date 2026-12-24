@@ -102,3 +102,23 @@ test('Unicode passphrase and near-limit source recover or reject safely',async t
  await assert.rejects(migrateOwner(a),/Size limit/);
  assert.equal((await readdir(a.outputParent)).length,1);
 });
+
+import {assessDestination,inspectRecord} from '../../candidate-v7/assets/data/classification.mjs';
+test('IGQ-10 journal and notes exact recovery and compartment isolation',async t=>{
+ const a=await fixture(t),journal='SYNTHETIC-JOURNAL-ONLY-IGQ10',notes='SYNTHETIC-NOTES-ONLY-IGQ10';
+ const j={journal:[{body:journal}]},n=JSON.stringify({...JSON.parse(raw),records:[['intro:notes',notes]]},null,2);
+ await writeFile(a.repositoryFile,JSON.stringify(j));await writeFile(a.browserFile,n);
+ const r=await migrateOwner(a),read=name=>readFile(join(r.directory,name),'utf8');
+ const recovered=await recover(await read('repository.v2.json'),password),browser=await restoreBrowserBackup(await read('browser.v2.json'),password);
+ assert.deepEqual(recovered,j);assert.equal(browser,n);
+ assert.ok(!JSON.stringify(recovered).includes(notes));assert.ok(!browser.includes(journal));
+ const learning=JSON.stringify(await openPrivateBundle(await read('learning.v5.json'),password));
+ for(const marker of [journal,notes]){assert.ok(!learning.includes(marker));for(const name of await readdir(r.directory))assert.ok(!(await read(name)).includes(marker));}
+ assert.equal(await readFile(a.repositoryFile,'utf8'),JSON.stringify(j));assert.equal(await readFile(a.browserFile,'utf8'),n);
+});
+test('IGQ-11 journal and confidential notes destination denial',()=>{
+ for(const destination of ['website','search-index','linkedin','browser']){const r=assessDestination('technical-journal',destination);assert.equal(r.allowed,false);assert.equal(r.publicationAuthorized,false);}
+ for(const destination of ['repository','website','search-index','linkedin','browser']){const r=assessDestination('confidential-notes',destination);assert.equal(r.allowed,false);assert.equal(r.publicationAuthorized,false);}
+ const r=inspectRecord('technical-journal','repository',{id:'synthetic',summary:{en:'Synthetic',ro:'Sintetic'},body:'SYNTHETIC-PRIVATE'});
+ assert.equal(r.eligibleForReview,false);assert.equal(r.publicationAuthorized,false);
+});
