@@ -149,3 +149,6 @@ Owner accepted .2 metadata/proposed procedure only, and .3 audit plus CFP-01–1
 Predecessor 953021859db6a6bc16b723f4b4e8a66c9abdb5f2: all nine workflows successful, VRC 5/5 and Chromium 87/87. See [interactive/adaptive reconciliation](V7_INTERACTIVE_ADAPTIVE_RECONCILIATION.md). CFP04–07 implementation and QA pending at commit; CFP01/03 historical residuals and all blocker statuses unchanged.
 
 12.10.8.3.2.1 regression remediation: predecessor 33a4e96581e5124db2a96ab150cf94d1fe5afaa8 Candidate 101/104 (three failures), eight other workflows success; IAF01–04 passed. Corrective changes and additional EN/RO lifecycle cases, see V7_INTERACTIVE_ADAPTIVE_RECONCILIATION.md. CFP08/09 not started; full CI pending. No formal blocker status change.
+
+## 12.10.8.3.3 — Exercise & Project Metadata
+Predecessor c8d56cdb3ef824a48230cb76c489aa9b35af0830: 9/9 workflows, VRC 5/5, IAF01–04 4/4, Candidate 106/106, all three corrected and two IAR cases passed, 3 tools and 10 simulations passed. CFP08/09: [metadata gap reconciliation](V7_EXERCISE_PROJECT_METADATA_RECONCILIATION.md). 60 original plans unchanged; 55 affected plans / 136 documented missing-field associations registered, actual original values unavailable in separated sources. No invented or recovered values, B17 partial, no status closure. CI pending for new increment.

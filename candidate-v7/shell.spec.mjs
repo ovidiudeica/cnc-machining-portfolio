@@ -464,3 +464,29 @@ for(const lang of ['en','ro'])test('IAR workflow reset and lesson session lifecy
  await move();await page.reload();await expect(names).toHaveText(initial);
  expect(errors).toEqual([]);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
+
+
+// EPM: all public definitions remain available, metadata absence is explicit.
+for(const lang of ['en','ro'])test('EPM all plan metadata and preserved definitions '+lang,async({page})=>{
+ for(const [kind,route,id] of [['exercises','exercises','EX-050'],['projects','projects','PRJ-010']]){
+ await page.goto('http://127.0.0.1:8766/'+route+'.html?lang='+lang+'&record='+id);
+ const root=page.locator('#public-'+kind),cards=root.locator(':scope > details');
+ const expected=await page.evaluate(async({kind,lang})=>{const [p,m]=await Promise.all(['plans.json','plan-metadata-gaps.json'].map(x=>fetch('/assets/v7-training/'+x).then(r=>r.json())));return p[kind].map(x=>({id:x.id,title:x.title[lang],mode:x.mode[lang],body:x.body?.[lang]??'',solution:x.solution?.[lang]??null,objective:x.objective?.[lang]??null,difficulty:kind==='projects'?x.difficulty[lang]:null,gaps:m.gaps[kind].find(g=>g.id===x.id)?.fields??[]}));},{kind,lang});
+ await expect(cards).toHaveCount(expected.length);await expect(root.locator('[data-plan-metadata-unavailable]')).toHaveCount(0);
+ const actual=await cards.evaluateAll(xs=>xs.map(d=>({id:d.id,title:d.querySelector(':scope > summary').textContent,paragraphs:[...d.querySelectorAll(':scope > p')].map(p=>p.textContent),solution:d.querySelector(':scope > details > p')?.textContent??null,fields:[...d.querySelectorAll('dd[data-metadata-field]')].map(e=>({field:e.dataset.metadataField,status:e.dataset.metadataStatus,text:e.textContent})),links:d.querySelectorAll('a').length})));
+ for(const [i,p] of expected.entries()){
+ const a=actual[i];expect(a.id).toBe(p.id);expect(a.title).toBe(p.id+' · '+p.title);expect(a.paragraphs).toEqual([p.mode,p.body,...(kind==='projects'?[p.objective]:[])]);expect(a.solution).toBe(p.solution);expect(a.links).toBe(0);
+ expect(a.fields).toEqual((kind==='exercises'?['category','difficulty','links']:['difficulty','links']).map(field=>{const preserved=kind==='projects'&&field==='difficulty',gap=p.gaps.includes(field);return {field,status:preserved?'preserved':gap?'historical-gap':'not-documented',text:preserved?p.difficulty:gap?(lang==='ro'?'Diferență istorică documentată; valoare indisponibilă în sursele separate.':'Documented historical difference; value unavailable in separate sources.'):(lang==='ro'?'Nedocumentat în auditul de paritate; nicio valoare dedusă.':'Not documented in the parity audit; no value inferred.')};}));
+ }
+ await expect(root.locator('[data-metadata-status=historical-gap]')).toHaveCount(kind==='exercises'?128:8);
+ await expect(root.locator('[id="'+id+'"]')).toHaveAttribute('open','');
+ await expect(page.locator('#private-status')).toHaveText(lang==='ro'?'Date personale blocate.':'Private records locked.');
+ }
+ expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});
+test('EPM malformed metadata registry fails closed without losing base plans',async({page})=>{
+ await page.route('**/plan-metadata-gaps.json',route=>route.fulfill({json:{schemaVersion:1,kind:'educational-plan-metadata-gaps',source:{},gaps:{},injected:'SYNTHETIC-UNREVIEWED'}}));
+ await page.goto('http://127.0.0.1:8766/exercises.html?record=EX-004');
+ const root=page.locator('#public-exercises');await expect(root.locator(':scope > details')).toHaveCount(50);
+ await expect(root.locator('[data-plan-metadata-unavailable]')).toBeVisible();await expect(root.locator('[data-metadata-field]')).toHaveCount(0);await expect(root).not.toContainText('SYNTHETIC-UNREVIEWED');await expect(root.locator('#EX-004')).toHaveAttribute('open','');await expect(root.locator('#EX-004 > details')).toHaveCount(1);
+});
