@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFileSync,lstatSync,readdirSync,realpathSync} from 'node:fs';
-import {join,resolve} from 'node:path';
+import {join} from 'node:path';
 import {prepareReviewIdentity} from '../assets/publication/review-identity.mjs';
 const fail=()=>{throw Error('Local Git evidence rejected')};
 const sha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
@@ -12,8 +12,8 @@ const safe=p=>typeof p==='string'&&p.length<=240&&p.split('/').every(s=>/^[A-Za-
 export async function verifyLocalReview(root,raw,candidate,manifestRaw,mergeSha){
  const p=await prepareReviewIdentity(raw,candidate);
  const dir=realpathSync(root);
- const env={PATH:process.env.PATH,HOME:dir,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_NO_REPLACE_OBJECTS:'1',GIT_OPTIONAL_LOCKS:'0'};
- const git=(...args)=>execFileSync('git',['-C',dir,...args],{env,maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
+ const env={PATH:process.env.PATH,HOME:dir,GIT_CONFIG_NOSYSTEM:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_NO_REPLACE_OBJECTS:'1',GIT_OPTIONAL_LOCKS:'0',GIT_TERMINAL_PROMPT:'0',GIT_CONFIG_COUNT:'0'};
+ const git=(...args)=>execFileSync('git',['-C',dir,'-c','core.fsmonitor=false','-c','core.hooksPath=/dev/null',...args],{env,timeout:10000,maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
  const line=(...a)=>git(...a).toString().trim();
  if(realpathSync(line('rev-parse','--show-toplevel'))!==dir||line('rev-parse','--show-object-format')!=='sha1')fail();
  if(line('rev-parse','HEAD')!==(p.candidateCommit??p.sourceCommit)||line('cat-file','-t',p.sourceCommit)!=='commit'||line('rev-parse',p.sourceCommit+'^{tree}')!==p.sourceTree)fail();
@@ -35,6 +35,7 @@ export async function verifyLocalReview(root,raw,candidate,manifestRaw,mergeSha)
  const tree=git('ls-tree','-rz','HEAD').toString('utf8').split('\0').filter(Boolean);
  if(tree.length!==actual.length)fail();
  for(const entry of tree){const match=/^100(?:644|755) blob ([a-f0-9]{40})\t(.+)$/.exec(entry);if(!match||!safe(match[2])||actual.find(x=>x.path===match[2])?.digest!==hash(git('cat-file','blob',match[1])))fail();}
+ if(mergeSha!==null&&line('rev-parse',mergeSha+'^{tree}')!==line('rev-parse',p.candidateCommit+'^{tree}'))fail();
  if(line('rev-parse','HEAD')!==(p.candidateCommit??p.sourceCommit))fail();
  return {localGitVerified:true,localManifestVerified:true,localRepositoryId:localId,sourceCommit:p.sourceCommit,candidateCommit:p.candidateCommit,prHead:p.prHead,mergeSha,localBindingDigest:hash(wire(['cnc-v7/local-git/v1',p.digest,mergeSha])),providerIdentity:'unavailable',checkoutVerified:false,providerVerified:false,authenticatedApproval:false,publicationAuthorized:false,published:false};
 }

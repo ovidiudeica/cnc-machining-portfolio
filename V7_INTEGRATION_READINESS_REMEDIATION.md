@@ -215,3 +215,6 @@ Baseline CI 9/9. See V7_REVIEW_IDENTITY_FOUNDATION.md. AGRI01–07 pending CI; A
 
 ## 12.10.8.6.2.1
 See V7_REVIEW_IDENTITY_HARDENING.md; baseline CI 8/9, corrective implementation pending CI; provider evidence unavailable, B29/B34 OPEN.
+
+## 12.10.8.6.2.2
+See V7_GIT_SNAPSHOT_HARDENING.md. Synthetic snapshot v2 and merge tree hardening pending CI; AGR03 partial, B29/B34 OPEN.
