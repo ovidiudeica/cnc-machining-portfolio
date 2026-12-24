@@ -191,3 +191,6 @@ Baseline CI 9/9 at d55cd7ef22ddf80a6c24e3c9142bb4b7f29dfc53. See [audit and prop
 
 ## 12.10.8.5.2 — Criteria Identity & Mastery Truth
 See [foundation](V7_MASTERY_IDENTITY_FOUNDATION.md); MRT01–04 implementation, synthetic CI pending. No blocker promotion.
+
+## 12.10.8.5.3 — Curriculum Hierarchy & Progress Aggregation
+See [hierarchy foundation](V7_CURRICULUM_HIERARCHY_FOUNDATION.md); MRT05–07 implementation, synthetic CI pending. No blocker promotion.
