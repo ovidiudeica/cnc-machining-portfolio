@@ -1,7 +1,7 @@
 import {boundedBytes,boundedGit,verifyObject,pathInventory,configStamp,validateConfig} from './git-evidence-boundary.mjs';
 // Node-only synthetic local Git verification; no provider or authorization.
 import {createHash} from 'node:crypto';
-import {readFileSync,lstatSync,readdirSync,realpathSync} from 'node:fs';
+import {lstatSync,readdirSync,realpathSync,openSync,closeSync,fstatSync,constants,readSync} from 'node:fs';
 import {join} from 'node:path';
 import {prepareReviewIdentity} from '../assets/publication/review-identity.mjs';
 const fail=()=>{throw Error('Local Git evidence rejected')};
@@ -32,7 +32,9 @@ export async function verifyLocalReview(root,raw,candidate,manifestRaw,mergeSha)
  const m=JSON.parse(Buffer.from(manifestRaw).toString('utf8'));
  if(!m||m.version!==1||!Array.isArray(m.files)||m.files.length<1||m.files.length>1000||!wire(m).equals(Buffer.from(manifestRaw)))fail();
  const actual=[];let total=0;
- function walk(d,prefix=''){for(const name of readdirSync(d).sort()){if(!prefix&&name==='.git')continue;const path=prefix+name;if(!safe(path))fail();const f=join(d,name),s=lstatSync(f);if(s.isSymbolicLink())fail();if(s.isDirectory())walk(f,path+'/');else if(s.isFile()){total+=s.size;if(total>5*1024*1024||actual.length>=1000)fail();actual.push({path,digest:hash(readFileSync(f))});}else fail();}}
+ const same=(a,b)=>['dev','ino','mode','size','mtimeNs','ctimeNs'].every(k=>a[k]===b[k]);
+ function stableRead(f){const before=lstatSync(f,{bigint:true});if(!before.isFile()||before.size>5242880n)fail();const fd=openSync(f,constants.O_RDONLY|constants.O_NOFOLLOW|constants.O_NONBLOCK);try{const opened=fstatSync(fd,{bigint:true});if(!same(before,opened))fail();const bytes=Buffer.alloc(Number(opened.size)+1);let n=0;while(n<bytes.length){const got=readSync(fd,bytes,n,bytes.length-n,null);if(!got)break;n+=got;}if(BigInt(n)!==opened.size||!same(opened,fstatSync(fd,{bigint:true}))||!same(opened,lstatSync(f,{bigint:true})))fail();return bytes.subarray(0,n);}finally{closeSync(fd);}}
+ function walk(d,prefix=''){for(const name of readdirSync(d).sort()){if(!prefix&&name==='.git')continue;const path=prefix+name;if(!safe(path))fail();const f=join(d,name),s=lstatSync(f);if(s.isSymbolicLink())fail();if(s.isDirectory())walk(f,path+'/');else if(s.isFile()){total+=s.size;if(total>5*1024*1024||actual.length>=1000)fail();actual.push({path,digest:hash(stableRead(f))});}else fail();}}
  walk(dir);pathInventory(actual.map(x=>x.path));actual.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
  if(!wire({version:1,files:actual}).equals(Buffer.from(manifestRaw)))fail();
  if(line('status','--porcelain=v1','--untracked-files=all','--ignored')!=='')fail();
@@ -41,6 +43,8 @@ export async function verifyLocalReview(root,raw,candidate,manifestRaw,mergeSha)
  if(tree.length!==actual.length)fail();
  for(const entry of tree){const match=/^100(?:644|755) blob ([a-f0-9]{40})\t(.+)$/.exec(entry);if(!match||!safe(match[2])||actual.find(x=>x.path===match[2])?.digest!==hash(verifyObject(git,'blob',match[1])))fail();}
  if(mergeSha!==null&&line('rev-parse',mergeSha+'^{tree}')!==line('rev-parse',p.candidateCommit+'^{tree}'))fail();
+ for(const entry of actual){if(hash(stableRead(join(dir,entry.path)))!==entry.digest)fail();}
+ if(line('status','--porcelain=v1','--untracked-files=all','--ignored')!=='')fail();
  if(configStamp(dir)!==stamp||line('rev-parse','HEAD')!==(p.candidateCommit??p.sourceCommit))fail();
  return {localGitVerified:true,localManifestVerified:true,localRepositoryId:localId,sourceCommit:p.sourceCommit,candidateCommit:p.candidateCommit,prHead:p.prHead,mergeSha,localBindingDigest:hash(wire(['cnc-v7/local-git/v1',p.digest,mergeSha])),providerIdentity:'unavailable',checkoutVerified:false,providerVerified:false,authenticatedApproval:false,publicationAuthorized:false,published:false};
 }
