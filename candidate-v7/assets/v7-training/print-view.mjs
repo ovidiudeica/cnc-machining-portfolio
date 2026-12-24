@@ -28,3 +28,6 @@ export function mountPrint(parent,lang,moduleId,lessonId,title){
  }catch{status.textContent=tr('Document could not be prepared.','Documentul nu a putut fi pregătit.');}finally{document.body.classList.remove('lesson-printing');sheet?.remove();button.disabled=false;select.disabled=false;}
  };
 }
+
+// Separate document for synthetic review printing; no parent DOM copied.
+export function printIsolatedReview(parent,make){const frame=parent.ownerDocument.createElement('iframe');frame.dataset.syntheticPrintFrame='true';frame.title='Synthetic review print';parent.append(frame);try{const doc=frame.contentDocument;doc.body.replaceChildren(make(doc));frame.contentWindow.print();}finally{frame.remove();}}

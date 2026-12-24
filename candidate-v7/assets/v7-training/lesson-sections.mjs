@@ -36,3 +36,6 @@ export function renderLessonSections(parent,lang,moduleId,lessonId){
  }
  window.addEventListener('hashchange',update);window.addEventListener('cnc-anchor-normalized',update);update();
 }
+
+// Isolated review projection; never fetch legacy lesson data.
+export function renderReviewSections(doc,article,p){for(const {id} of lessonSections){const section=doc.createElement('section');section.dataset.section=id;const heading=doc.createElement('h2');heading.textContent=lessonSections.find(s=>s.id===id)[p.lang];section.append(heading);for(const x of p.sections[id]){for(const k of ['title','body','question','answer'])if(x[k]!==undefined){const n=doc.createElement('p');n.textContent=x[k];section.append(n);}if(id==='assessment'){const n=doc.createElement('p');n.textContent=String(x.required)+' / '+x.evidenceType;section.append(n);}}article.append(section);}}
