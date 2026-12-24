@@ -8,7 +8,7 @@ test('mastery gate required',()=>assert.throws(()=>transition(assessment(),'mast
 test('QA failure returns to development',()=>assert.equal(transition(qa(),'in-development').state,'in-development'));
 test('all three reviews required',()=>{for(const k of ['contentReviewed','privacyReviewed','qaPassed']){const g={contentReviewed:true,privacyReviewed:true,qaPassed:true};g[k]=false;assert.throws(()=>transition(qa(),'ready-for-publication',g));}});
 test('release approval and verification required',()=>{assert.throws(()=>transition(ready(),'published',{releaseApproved:true}));assert.throws(()=>transition(ready(),'published',{deploymentVerified:true}));});
-test('full synthetic lifecycle',()=>assert.equal(publicationStatus(transition(ready(),'published',{releaseApproved:true,deploymentVerified:true})),'published'));
+test('full synthetic lifecycle denies unauthenticated publication',()=>assert.throws(()=>transition(ready(),'published',{releaseApproved:true,deploymentVerified:true})));
 test('mastery not publication',()=>assert.equal(publicationStatus(transition(assessment(),'mastered',{reviewedMastery:true})),'unpublished'));
-test('published revision immutable',()=>assert.throws(()=>transition(transition(ready(),'published',{releaseApproved:true,deploymentVerified:true}),'qa')));
+test('published revision immutable',()=>assert.throws(()=>transition({...ready(),state:'published'},'qa')));
 test('source unchanged',()=>{const r=start();transition(r,'in-development');assert.equal(r.state,'planned');});
