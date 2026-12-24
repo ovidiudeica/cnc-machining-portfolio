@@ -19,6 +19,6 @@ export async function sanitizeRoute(search,hash='',knowledge=loadKnowledge){
  if(['compact','section','full'].includes(one(raw,'mode')))q.set('mode',one(raw,'mode'));
  }
  if(view==='library'&&libraryCards.some(c=>c.id===record))q.set('record',record);
- if(h&&!anchor&&['training','library'].includes(view)){try{const {index}=await knowledge();if(index.some(x=>x.destination.view===view&&x.destination.anchor===h&&Object.entries(x.destination.params).every(([k,val])=>q.get(k)===val)))anchor=h;}catch{}}
+ if(h&&!anchor&&['training','library'].includes(view)){try{const {index}=await knowledge();const match=index.find(x=>x.destination.view===view&&(x.destination.anchor===h||x.anchorAliases?.includes(h))&&Object.entries(x.destination.params).every(([k,val])=>q.get(k)===val));if(match)anchor=match.destination.anchor;}catch{}}
  return {q,hash:anchor?'#'+anchor:''};
 }

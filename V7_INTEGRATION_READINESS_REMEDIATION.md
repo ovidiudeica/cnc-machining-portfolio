@@ -152,3 +152,6 @@ Predecessor 953021859db6a6bc16b723f4b4e8a66c9abdb5f2: all nine workflows success
 
 ## 12.10.8.3.3 — Exercise & Project Metadata
 Predecessor c8d56cdb3ef824a48230cb76c489aa9b35af0830: 9/9 workflows, VRC 5/5, IAF01–04 4/4, Candidate 106/106, all three corrected and two IAR cases passed, 3 tools and 10 simulations passed. CFP08/09: [metadata gap reconciliation](V7_EXERCISE_PROJECT_METADATA_RECONCILIATION.md). 60 original plans unchanged; 55 affected plans / 136 documented missing-field associations registered, actual original values unavailable in separated sources. No invented or recovered values, B17 partial, no status closure. CI pending for new increment.
+
+## 12.10.8.3.4 — Stable IDs, References & Navigation
+Predecessor 9e9085d49eb64c1921dd86c8cf862d3bdb08a804: 9/9 workflows, EPM01–05 5/5, 3/3 new Chromium cases, 109/109 Candidate. CFP10/11/13 candidate implementation; see [reference and identity reconciliation](V7_STABLE_REFERENCE_NAVIGATION.md). 35 topics and 24 documents with stable IDs and frozen historical aliases, 555 index destinations, 24 URL review outcomes (22 retrieved, one official alternate, one indexed-only). CFP12 deferred .8.7. CI pending; B18/B19/B21/B24 and all other formal statuses unchanged.

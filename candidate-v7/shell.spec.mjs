@@ -490,3 +490,30 @@ test('EPM malformed metadata registry fails closed without losing base plans',as
  const root=page.locator('#public-exercises');await expect(root.locator(':scope > details')).toHaveCount(50);
  await expect(root.locator('[data-plan-metadata-unavailable]')).toBeVisible();await expect(root.locator('[data-metadata-field]')).toHaveCount(0);await expect(root).not.toContainText('SYNTHETIC-UNREVIEWED');await expect(root.locator('#EX-004')).toHaveAttribute('open','');await expect(root.locator('#EX-004 > details')).toHaveCount(1);
 });
+
+// SRN: historical aliases resolve to exact semantic resources in both languages.
+for(const lang of ['en','ro'])test('SRN all 59 legacy aliases and canonical targets '+lang,async({page})=>{
+ test.setTimeout(120000);await page.goto('http://127.0.0.1:8766/index.html');
+ const entries=await page.evaluate(async lang=>{const m=await import('/assets/v7-search/index.mjs');return (await m.loadIndex()).filter(x=>x.anchorAliases).map(x=>({type:x.type,title:x.title[lang],anchor:x.destination.anchor,alias:x.anchorAliases[0],href:m.resultHref(x,lang).split('#')[0]}));},lang);
+ expect(entries.length).toBe(59);
+ for(const x of entries){await page.goto('http://127.0.0.1:8766/index.html'+x.href+'#'+x.alias);await expect.poll(()=>new URL(page.url()).hash).toBe('#'+x.anchor);const target=page.locator('[id="'+x.anchor+'"]');await expect(target).toHaveCount(1);if(x.type==='topic'){await expect(target).toHaveText(x.title);await expect(target).toBeFocused();}else{await expect(target).toHaveAttribute('open','');await expect(target.locator('summary')).toHaveText(x.title);}await expect(page.getByRole('link',{name:lang==='en'?'Română':'English',exact:true})).toHaveAttribute('href',new RegExp('#'+x.anchor+'$'));}
+ expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});
+test('SRN same-page alias history and wrong context fail closed',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/training.html?lesson=intro-02&lang=en#theory-topic-2');
+ const a='theory-topic-intro-02-manufacturing-workflow',b='theory-topic-intro-02-planning-preparation';await expect(page.locator('#'+a)).toBeFocused();
+ await page.evaluate(()=>{location.hash='theory-topic-3';});await expect.poll(()=>new URL(page.url()).hash).toBe('#'+b);await expect(page.locator('#'+b)).toBeFocused();
+ await page.goBack();await expect(page.locator('#'+a)).toBeFocused();
+ await page.evaluate(()=>{location.hash='theory-topic-intro-03-machine-types';});await expect.poll(()=>new URL(page.url()).hash).toBe('');await expect(page.locator('#theory-topic-intro-03-machine-types')).toHaveCount(0);
+ await page.goto('http://127.0.0.1:8766/library.html?record=documentation&lang=en#DOC-001');await expect(page.locator('#documentation-results details[open]')).toHaveCount(1);
+ const id=await page.locator('#documentation-results details[open]').getAttribute('id');expect(id).toMatch(/^DOC-[a-z]/);
+ await page.evaluate(()=>{location.hash='DOC-002';});await expect.poll(()=>new URL(page.url()).hash).toMatch(/^#DOC-[a-z]/);await expect(page.locator('[id="'+(new URL(page.url()).hash.slice(1))+'"]')).toHaveAttribute('open','');
+});
+test('SRN reference review preserves sources and distinguishes alternate and indexed-only',async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=library&record=documentation&lang=en#DOC-haas-mill-m-codes-ro');
+ const list=page.locator('#documentation-results'),haas=list.locator('#DOC-haas-mill-m-codes-ro');
+ await expect(list.locator('[data-reference-availability=retrieved]')).toHaveCount(22);await expect(haas).toHaveAttribute('data-reference-availability','alternate-retrieved');
+ await expect(haas.getByRole('link',{name:'Checked official alternate'})).toHaveAttribute('href','https://www.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html');
+ await expect(haas.getByRole('link',{name:'Original documentation'})).toHaveAttribute('href','https://legacy-aem.haascnc.com/ro/service/online-operator-s-manuals/mill-operator-s-manual/mill---m-codes.html');
+ await expect(list.locator('#DOC-ilac-g8')).toHaveAttribute('data-reference-availability','indexed-only');await expect(haas).toContainText('Full technical verification pending');
+});

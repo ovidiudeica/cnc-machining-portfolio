@@ -19,7 +19,7 @@ test('VRC-01 192 lesson records and all 16 stable visual placement IDs',async()=
  assert.equal(total,192);assert.equal(withVisuals,12);assert.deepEqual(seen.sort(),expected);assert.equal(new Set(seen).size,16);assert.equal(new Set((await visuals()).map(v=>v.svg)).size,14);
 });
 test('VRC-02 exact six baseline source blobs reconstructed without new metadata',async()=>{
- for(const [m,hash] of Object.entries(baseline)){const data=await json('content/'+m+'.json');for(const l of Object.values(data))for(const v of l.visuals){delete v.id;delete v.labels;}assert.equal(gitBlob(JSON.stringify(data,null,2)),hash,m);}
+ for(const [m,hash] of Object.entries(baseline)){const data=await json('content/'+m+'.json');for(const l of Object.values(data)){for(const v of l.visuals){delete v.id;delete v.labels;}for(const t of l.studySections){delete t.id;delete t.legacyAnchor;}}assert.equal(gitBlob(JSON.stringify(data,null,2)),hash,m);}
 });
 test('VRC-03 EN/RO label projection preserves every geometry and matches print',async()=>{
  const all=await inventory();for(const m of Object.values(all))for(const l of Object.values(m))for(const lang of ['en','ro']){
