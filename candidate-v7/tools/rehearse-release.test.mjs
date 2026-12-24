@@ -29,3 +29,18 @@ test('invalid review rejected',async()=>{const {bundle,review}=await reviewFixtu
 test('caller destination and traversal rejected',async()=>{const {bundle,review}=await reviewFixture();for(const p of ['docs','../docs',tmpdir(),undefined])await assert.rejects(materialize(bundle,review,sourceCommit,p),/Caller destination forbidden/);});
 test('symlink destination rejected without write',async()=>{const {symlink}=await import('node:fs/promises');const root=await mkdtemp(join(tmpdir(),'cnc-boundary-'));try{const {bundle,review}=await reviewFixture();await symlink(root,join(root,'alias'),'junction');await assert.rejects(materialize(bundle,review,sourceCommit,join(root,'alias')),/Caller destination forbidden/);assert.deepEqual(await readdir(root),['alias']);}finally{await rm(root,{recursive:true,force:true});}});
 test('forged authority rejected before materialization',async()=>{const {bundle,review}=await reviewFixture();for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])await assert.rejects(materialize(bundle,{...review,[k]:true},sourceCommit));});
+
+import fsPromises from 'node:fs/promises';
+import {syncBuiltinESMExports} from 'node:module';
+for(const operation of ['chmod','mkdtemp','writeFile','rename','rm'])test('MAT cleanup fault '+operation,async()=>{
+ const {bundle,review}=await reviewFixture();
+ const original={...fsPromises};let root,triggered=false;
+ const fault=new Error('synthetic '+operation),cleanup=new Error('synthetic cleanup');
+ fsPromises.mkdtemp=async (...args)=>{if(operation==='mkdtemp'&&root){triggered=true;throw fault;}const p=await original.mkdtemp(...args);if(!root)root=p;return p;};
+ if(operation!=='mkdtemp'&&operation!=='rm')fsPromises[operation]=async()=>{triggered=true;throw fault;};
+ if(operation==='rm'){fsPromises.writeFile=async()=>{triggered=true;throw fault;};fsPromises.rm=async()=>{throw cleanup;};}
+ syncBuiltinESMExports();
+ try{await assert.rejects(materialize(bundle,review,sourceCommit),e=>operation==='rm'?e instanceof AggregateError&&e.errors[0]===fault&&e.errors[1]===cleanup:e===fault);assert.ok(triggered);assert.ok(root);if(operation!=='rm')await assert.rejects(original.lstat(root),{code:'ENOENT'});}
+ finally{for(const k of ['mkdtemp','chmod','writeFile','rename','rm'])fsPromises[k]=original[k];syncBuiltinESMExports();if(root)await original.rm(root,{recursive:true,force:true});}
+});
+test('MAT effective POSIX permissions', {skip:process.platform==='win32'},async()=>{const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit);try{for(const p of [out.localReviewRoot,out.destination])assert.equal((await fsPromises.stat(p)).mode&0o777,0o700);for(const name of await readdir(out.destination))assert.equal((await fsPromises.stat(join(out.destination,name))).mode&0o777,0o600);}finally{await rm(out.localReviewRoot,{recursive:true,force:true});}});
