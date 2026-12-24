@@ -20,7 +20,7 @@ function parse(raw,keys){
 const keys=['version','repositoryId','sourceCommit','sourceTree','candidateDigest','policyVersion','revision','destination','purpose','candidateCommit','prHead'];
 const observedKeys=['version','repositoryId','sourceCommit','sourceTree','candidateCommit','prHead'];
 function validate(q){
- if(q.version!==1||!id(q.repositoryId)||!sha(q.sourceCommit)||!sha(q.sourceTree)||!hex(q.candidateDigest)||!id(q.policyVersion)||!id(q.revision)||!['repository','website'].includes(q.destination)||!['pre-exposure-review','release-review'].includes(q.purpose))fail();
+ if(q.version!==1||!id(q.repositoryId)||!sha(q.sourceCommit)||!sha(q.sourceTree)||!hex(q.candidateDigest)||!(id(q.policyVersion)||q.policyVersion==='ADR-V7-001/DC-1')||!id(q.revision)||!['repository','website'].includes(q.destination)||!['pre-exposure-review','release-review'].includes(q.purpose))fail();
  if(q.purpose==='pre-exposure-review'?(q.candidateCommit!==null||q.prHead!==null):(!sha(q.candidateCommit)||!sha(q.prHead)||q.candidateCommit!==q.prHead))fail();
 }
 export async function prepareReviewIdentity(raw,candidate){
