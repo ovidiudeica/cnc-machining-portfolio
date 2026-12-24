@@ -179,3 +179,6 @@ Predecessor CI 9/9, LRCA 7/7, privacy 195/195. LRC07–09 isolated achievement m
 
 ## 12.10.8.4.5 — Historical Records & Journal Conservation
 Predecessor CI 9/9, LRCE 8/8, privacy 203/203. LRC10–12 synthetic conservation and reconciliation; see [contract](V7_HISTORICAL_RECORDS_CONSERVATION.md). CI pending; no actual records or blocker closure.
+
+## 12.10.8.4.6 — Six-Section Projections & Owner Compatibility
+Predecessor CI 9/9, LRCH 8/8, Privacy 211/211. Fixed synthetic count projection and bilingual preview; see V7_SIX_SECTION_PROJECTIONS.md. CI pending; no blocker closure.

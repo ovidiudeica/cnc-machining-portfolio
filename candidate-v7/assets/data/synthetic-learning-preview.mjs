@@ -8,7 +8,7 @@ const model=id=>({resourceId:id,currentVersion:'v2',versions:[
  {id:'v2',criteria:[{id:'c1',required:true,evidenceType:'theory'},{id:'c2',required:true,evidenceType:'simulation'}]}
 ]});
 const attempt=(id,resourceId,criterionVersion,day,outcomes,origin='chatgpt-reviewed')=>({id,resourceId,criterionVersion,at:at(day),outcomes,origin});
-export function syntheticWebsiteReview(){
+export function syntheticReviewFixture(){
  const a='synthetic-learning-a',b='synthetic-learning-b',c='synthetic-learning-c';
  const bundle={version:5,records:{version:4,curriculumRevision:'synthetic-curriculum',criteria:[model(a),model(b),model(c)],attempts:[
   attempt('synthetic-old',a,'v1',1,{c1:true}),
@@ -22,5 +22,7 @@ export function syntheticWebsiteReview(){
  evidence:[{id:'synthetic-practical-claim',skillId:'synthetic-skill-a',kind:'practical',reference:'SYNTHETIC-REFERENCE-NOT-FOR-WEBSITE',aiAssisted:true},
  {id:'synthetic-certificate-claim',skillId:'synthetic-skill-b',kind:'certificate',reference:'SYNTHETIC-CERTIFICATE-NOT-FOR-WEBSITE',aiAssisted:false}]};
  const review=createLearningReview(bundle,{criteria:[a,b,c],attempts:bundle.records.attempts.map(x=>x.id),reviews:['synthetic-review'],skills:['synthetic-skill-a','synthetic-skill-b'],evidence:bundle.evidence.map(x=>x.id)},'synthetic-preview-v1');
- return createWebsiteLearningReview(review,{results:[a,b,c],retention:[a,b,c],skills:['synthetic-skill-a','synthetic-skill-b']},at(8));
+ return {review,asOf:at(8),selection:{results:[a,b,c],retention:[a,b,c],skills:['synthetic-skill-a','synthetic-skill-b']}};
 }
+
+export function syntheticWebsiteReview(){const {review,selection,asOf}=syntheticReviewFixture();return createWebsiteLearningReview(review,selection,asOf);}

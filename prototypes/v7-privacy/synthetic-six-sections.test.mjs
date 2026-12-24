@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {syntheticSections as run} from '../../candidate-v7/assets/data/synthetic-six-sections.mjs';
+const ids=['dashboard','assessments','revision','skills','courses','portfolio'];
+test('LRCS-01 six explicit sections',()=>{assert.deepEqual(run('website',ids).sections.map(s=>s.id),ids);assert.deepEqual(run('website',[]).sections,[]);});
+test('LRCS-02 deny destinations and unknown selections',()=>{for(const d of ['search-index','repository','linkedin','browser','restricted-archive'])assert.throws(()=>run(d,ids));for(const s of [['journal'],['skills','skills'],['notes'],['mistakes']])assert.throws(()=>run('website',s));});
+test('LRCS-03 unavailable distinct from empty',()=>{const x=run('website',ids);assert.equal(x.sections[4].rows[1].status,'unavailable');assert.equal(x.sections[5].rows[1].status,'empty');assert.equal(x.sections[5].rows[0].count,1);});
+test('LRCS-04 no raw evidence or private fields',()=>{const x=run('website',ids);assert.equal(x.publicationAuthorized,false);assert.equal(x.manualReviewRequired,true);assert.doesNotMatch(JSON.stringify(x),/outcomes|reference|evidenceIds|synthetic-general|journal|notes|mistakes/i);});
+test('LRCS-05 fixed deterministic detached fixture',()=>{const a=run('website',ids),b=run('website',ids);assert.deepEqual(a,b);a.sections[0].rows[0].count=99;assert.deepEqual(run('website',ids),b);});

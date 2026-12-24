@@ -1,3 +1,5 @@
+import {syntheticSections} from './synthetic-six-sections.mjs';
+import {aboutSectionFor} from '../about-registry.mjs';
 import {syntheticWebsiteReview} from './synthetic-learning-preview.mjs';
 // Render only the fixed, locally generated contract projection. No exported
 // renderer accepting arbitrary objects, private bundle or user input.
@@ -9,6 +11,7 @@ export function renderSyntheticLearningPreview(parent,view,lang){
  root.append(h,el('p',tr('Selected fictional records only. Not approved for publication. No official mastery, practical competence or certification is established.','Exclusiv înregistrări fictive selectate. Neaprobate pentru publicare. Nu confirmă Mastery oficial, competență practică sau certificare.')));
  parent.append(root);
  try{
+  const section=aboutSectionFor(view);if(section){const summary=syntheticSections('website',[section.id]).sections[0];const block=el('div');block.dataset.syntheticContract='v1';const labels={"mapped-activities":["Mapped example activities","Activități demonstrative mapate"],"assessment-records":["Assessment records","Înregistrări evaluări"],"exercise-records":["Exercise records","Înregistrări exerciții"],"actual-reviews":["Actual review schedules","Programări cu recapitulare efectivă"],"baseline-only":["Baseline-only schedules","Programări doar cu referință inițială"],"skill-metadata":["Skill metadata","Metadate competențe"],"course-definitions":["Course definitions","Definiții cursuri"],"certificate-records":["Certificate records","Înregistrări certificate"],"plan-definitions":["Plan definitions","Definiții planuri"],"project-records":["Project records","Înregistrări proiecte"]};for(const r of summary.rows){const line=el('p',labels[r.kind][lang==='ro'?1:0]+': '+(r.status==='unavailable'?tr('Unavailable','Indisponibil'):r.status==='empty'?tr('Empty selection','Selecție goală'):String(r.count)));line.dataset.selectionStatus=r.status;block.append(line);}root.append(block);}
   const p=syntheticWebsiteReview();
   if(p.publicationAuthorized!==false||p.manualReviewRequired!==true||p.scope!=='selected-records-only')throw Error('Invalid preview');
   const yn=v=>v?tr('Yes — unverified','Da — neverificat'):tr('No','Nu');
