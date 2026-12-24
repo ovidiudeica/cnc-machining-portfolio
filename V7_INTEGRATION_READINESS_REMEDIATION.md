@@ -147,3 +147,5 @@ Owner accepted .2 metadata/proposed procedure only, and .3 audit plus CFP-01–1
 
 ## 12.10.8.3.2 interactive and adaptive increment
 Predecessor 953021859db6a6bc16b723f4b4e8a66c9abdb5f2: all nine workflows successful, VRC 5/5 and Chromium 87/87. See [interactive/adaptive reconciliation](V7_INTERACTIVE_ADAPTIVE_RECONCILIATION.md). CFP04–07 implementation and QA pending at commit; CFP01/03 historical residuals and all blocker statuses unchanged.
+
+12.10.8.3.2.1 regression remediation: predecessor 33a4e96581e5124db2a96ab150cf94d1fe5afaa8 Candidate 101/104 (three failures), eight other workflows success; IAF01–04 passed. Corrective changes and additional EN/RO lifecycle cases, see V7_INTERACTIVE_ADAPTIVE_RECONCILIATION.md. CFP08/09 not started; full CI pending. No formal blocker status change.

@@ -400,12 +400,17 @@ for(const lang of ['en','ro'])test('IAF adaptive draft comparison and clear '+la
  await page.goto('http://127.0.0.1:8766/index.html?view=training&stage=STAGE-01&module=intro&lesson=intro-03&lang='+lang+'#revision');
  const p=page.locator('.adaptive-tools'),answer=p.getByLabel(lang==='ro'?'Răspunsul tău':'Your answer'),confidence=p.getByLabel(lang==='ro'?'Certitudine':'Confidence',{exact:true});
  await p.getByRole('button',{name:lang==='ro'?'Adaugă legătură':'Add link'}).click();await p.getByLabel('Concept A',{exact:true}).fill('SYNTHETIC-CONCEPT');
+ await expect(confidence).toHaveCount(1);await expect(confidence).toHaveAccessibleName(lang==='ro'?'Certitudine':'Confidence');await expect(confidence).toHaveAttribute('id','adaptive-confidence-intro-03');
+ await expect(p.locator('label[for="adaptive-confidence-intro-03"]')).toHaveText(lang==='ro'?'Certitudine':'Confidence');
  await answer.fill('SYNTHETIC-PRACTICE');await confidence.selectOption('3');await p.locator('textarea').first().fill('SYNTHETIC-DATA');
  await p.getByRole('button',{name:lang==='ro'?'Compară':'Compare',exact:true}).click();await p.getByRole('button',{name:lang==='ro'?'Necesită recapitulare':'Needs revision',exact:true}).click();
  await page.locator('[data-section=theory]').click();await page.locator('[data-section=revision]').click();
  await expect(answer).toHaveValue('SYNTHETIC-PRACTICE');await expect(answer).toBeDisabled();await expect(confidence).toHaveValue('3');await expect(p.getByLabel('Concept A',{exact:true})).toHaveValue('SYNTHETIC-CONCEPT');await expect(p.locator('textarea').first()).toHaveValue('SYNTHETIC-DATA');
  await expect(p.getByRole('button',{name:lang==='ro'?'Necesită recapitulare':'Needs revision',exact:true})).toBeDisabled();
- await page.getByRole('button',{name:lang==='ro'?'Șterge practica temporară':'Clear temporary practice',exact:true}).click();await expect(answer).toHaveValue('');await expect(answer).toBeEnabled();await expect(p.getByLabel('Concept A',{exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:lang==='ro'?'Lectură completă':'Full Reading',exact:true}).click();await expect(answer).toHaveValue('SYNTHETIC-PRACTICE');await expect(confidence).toHaveValue('3');
+ await page.getByRole('button',{name:'Compact',exact:true}).click();await expect(answer).toHaveValue('SYNTHETIC-PRACTICE');
+ await p.getByRole('button',{name:lang==='ro'?'Reîncearcă sarcina':'Retry task',exact:true}).click();await expect(answer).toHaveValue('');await expect(answer).toBeEnabled();await expect(confidence).toHaveValue('1');await expect(confidence).toBeEnabled();await expect(p.getByLabel('Concept A',{exact:true})).toHaveValue('SYNTHETIC-CONCEPT');await expect(p.locator('textarea').first()).toHaveValue('SYNTHETIC-DATA');
+ await answer.fill('SYNTHETIC-SECOND');await page.getByRole('button',{name:lang==='ro'?'Șterge practica temporară':'Clear temporary practice',exact:true}).click();await expect(answer).toHaveValue('');await expect(answer).toBeEnabled();await expect(confidence).toHaveValue('1');await expect(p.getByLabel('Concept A',{exact:true})).toHaveCount(0);await expect(p.locator('textarea').first()).toHaveValue('');
  await answer.fill('SYNTHETIC-RESET');await page.reload();await expect(answer).toHaveValue('');expect(await page.evaluate(()=>({storage:localStorage.length+sessionStorage.length,study:typeof window.CNCStudy}))).toEqual({storage:0,study:'undefined'});
 });
 const iafCases=[
@@ -419,7 +424,7 @@ for(const [lesson,id,kind] of iafCases)test('IAF individual '+id,async({page})=>
  const range=async(i,v)=>p.locator('input[type=range]').nth(i).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));},v);
  if(id==='process-selector'){await p.locator('select').selectOption('shaft');await expect(status).toContainText('turning');await p.locator('select').selectOption('plate');await expect(status).toContainText('milling');}
  else if(id==='tolerance-calculator'){await p.locator('input').nth(2).fill('100.02');await expect(status).toContainText('Within dimensional limits');await p.locator('input').nth(2).fill('100.08');await expect(status).toContainText('Outside dimensional limits');}
- else if(id==='workflow-sequence'){const before=await p.locator('.workflow-step-name').allTextContents();await p.locator('.workflow-order li').nth(1).getByRole('button',{name:/Move up/}).click();expect(await p.locator('.workflow-step-name').allTextContents()).not.toEqual(before);await p.getByRole('button',{name:'Check sequence',exact:true}).click();await expect(status).toContainText('Not yet correct');await p.getByRole('button',{name:'Reset',exact:true}).click();expect(await p.locator('.workflow-step-name').allTextContents()).toEqual(before);}
+ else if(id==='workflow-sequence'){const initial=["1. Setup and first-part machining","2. Requirements and drawing","3. Final inspection","4. Material preparation","5. Packing and dispatch","6. Process planning","7. First-off inspection","8. Programming","9. Production"];await expect(p.locator('.workflow-step-name')).toHaveText(initial);const before=await p.locator('.workflow-step-name').allTextContents();await p.locator('.workflow-order li').nth(1).getByRole('button',{name:/Move up/}).click();expect(await p.locator('.workflow-step-name').allTextContents()).not.toEqual(before);await p.getByRole('button',{name:'Check sequence',exact:true}).click();await expect(status).toContainText('Not yet correct');await p.getByRole('button',{name:'Reset',exact:true}).click();await expect(p.locator('.workflow-step-name')).toHaveText(initial);expect(await p.locator('.workflow-step-name').allTextContents()).toEqual(before);await expect(status).toBeEmpty();}
  else if(id==='cutting-animation'){await p.locator('select').selectOption('turn');await expect(p.locator('svg')).toContainText('Workpiece rotates');await p.getByRole('button',{name:'Play',exact:true}).click();await expect(status).toHaveText('Playing');await p.getByRole('button',{name:'Pause',exact:true}).click();await expect(status).toHaveText('Paused');await p.getByRole('button',{name:'Reset',exact:true}).click();await expect(status).toHaveText('Reset');}
  else if(id==='component-3d'){await p.locator('select').selectOption('cylinder');await range(0,60);await expect(status).toContainText('60°');await p.getByRole('button',{name:'Reset view'}).click();await expect(status).toContainText('35°');}
  else if(id==='workflow-explorer'){await p.getByRole('button',{name:'Next',exact:true}).click();await expect(status).toContainText('2/9');await range(0,9);await expect(status).toContainText('9/9');await expect(p.getByRole('button',{name:'Next',exact:true})).toBeDisabled();}
@@ -431,4 +436,31 @@ for(const [lesson,id,kind] of iafCases)test('IAF individual '+id,async({page})=>
  else if(id==='remedial-turn'){await p.locator('select').selectOption('Boring');await range(1,7);await expect(status).toContainText('ID 38 mm');await range(0,50);await expect(status).toContainText('Z 50%');}
  else if(id==='remedial-diameter'){await range(0,80);await range(1,30);await expect(status).toContainText('Wall 25 mm');}
  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});
+
+
+// Regression: same fixed sequence, mutable copy, exact reset and lesson-owned state.
+for(const lang of ['en','ro'])test('IAR workflow reset and lesson session lifecycle '+lang,async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&stage=STAGE-01&module=intro&lesson=intro-02&lang='+lang+'#visual-lab');
+ const p=page.locator('[data-tool-id="workflow-sequence"]'),names=p.locator('.workflow-step-name'),status=p.locator('[role=status]'),tolerance=page.locator('[data-tool-id="tolerance-calculator"] input').nth(2);
+ const initial=(lang==='ro'?['Reglaj și prelucrarea primei piese','Cerințe și desen','Inspecție finală','Pregătire material','Ambalare și expediere','Planificare','Inspecția primei piese','Programare','Producție']:["Setup and first-part machining","Requirements and drawing","Final inspection","Material preparation","Packing and dispatch","Process planning","First-off inspection","Programming","Production"]).map((s,i)=>(i+1)+'. '+s);
+ await expect(names).toHaveText(initial);
+ const move=()=>p.locator('.workflow-order li').nth(1).getByRole('button',{name:lang==='ro'?/^Mută sus:/:/^Move up:/}).click();
+ const reset=p.getByRole('button',{name:lang==='ro'?'Resetează':'Reset',exact:true});
+ const check=p.getByRole('button',{name:lang==='ro'?'Verifică ordinea':'Check sequence',exact:true});
+ await move();const changed=[...initial];changed[0]='1. '+initial[1].slice(3);changed[1]='2. '+initial[0].slice(3);await expect(names).toHaveText(changed);
+ await tolerance.fill('100.02');
+ await page.locator('[data-section=theory]').click();await page.locator('[data-section=visual-lab]').click();
+ await expect(names).toHaveText(changed);await expect(tolerance).toHaveValue('100.02');
+ await check.click();await expect(status).toContainText(lang==='ro'?'Ordinea nu este încă corectă':'Not yet correct');await reset.click();await expect(names).toHaveText(initial);await expect(status).toBeEmpty();
+ await move();await reset.click();await reset.click();await expect(names).toHaveText(initial);
+ // The correct order is checked by the existing engine after moves, not bypassed.
+ const correct=(lang==='ro'?['Cerințe și desen','Planificare','Pregătire material','Programare','Reglaj și prelucrarea primei piese','Inspecția primei piese','Producție','Inspecție finală','Ambalare și expediere']:['Requirements and drawing','Process planning','Material preparation','Programming','Setup and first-part machining','First-off inspection','Production','Final inspection','Packing and dispatch']);
+ for(let i=0;i<correct.length;i++){for(let guard=0;guard<9;guard++){const values=(await names.allTextContents()).map(s=>s.replace(/^\d+\. /,''));const j=values.indexOf(correct[i]);expect(j).toBeGreaterThanOrEqual(i);if(j===i)break;await p.locator('.workflow-order li').nth(j).getByRole('button',{name:lang==='ro'?/^Mută sus:/:/^Move up:/}).click();}}
+ await expect(names).toHaveText(correct.map((s,i)=>(i+1)+'. '+s));await check.click();await expect(status).toHaveText(lang==='ro'?'Ordine corectă.':'Correct sequence.');
+ await page.getByRole('button',{name:lang==='ro'?'Șterge practica temporară':'Clear temporary practice',exact:true}).click();
+ await expect(names).toHaveText(initial);await expect(tolerance).toHaveValue('100.08');await expect(status).toBeEmpty();
+ await move();await page.reload();await expect(names).toHaveText(initial);
+ expect(errors).toEqual([]);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
