@@ -15,3 +15,11 @@ Acceptance: bounded changes, preserve existing assertions, negative tests, exact
 
 ## Restrictions and remaining gates
 AGR03 PARTIAL; AGR-G13 UNAVAILABLE; B29/B34 OPEN; RET-G05–08 unchanged; CFP12 deferred. Synthetic scope only. No actual restricted data, main changes, settings changes, authority promotion, history rewrite, deployment or rename. Stage 12.10 remains OPEN; formal 12.11 and production NO-GO. Follow .6 completion, .7, .8, .9, 12.11–15, 13, 14 and separate rename approval. Update checkpoint after each verified increment; distinguish source SHA from documentation commit and historical evidence from current CI.
+
+## Incremental progress — 2026-12-24
+- Checkpoint baseline d242f2f480bf5e7df6abecd0e6ba83af317d8e70: CI 9/9 confirmed.
+- v1 object integrity and repository boundary: 454bfe486393c99652761359a418ad9f02ff5924.
+- Physical corruption fixture permission fix: b74561ff28478458f23649f91938dcdebd654491; Privacy QA 289/289 confirmed from run 51646177563; AGRI36/37/44 pass. Seven of nine workflows successful at inspection, two unresolved.
+- Reconstructed AGRI38/43/45 added at 89cb7ea210f160d1f31d07118c3f306f359c078d; CI pending at inspection.
+- Bounded v1 descriptor reads, metadata comparison and final content/status recheck at 88f4e3e1d4a33ef2da28dd37d4d169d3bc1b891b; unvalidated. POSIX trusted fixture only; no atomic snapshot or hostile filesystem guarantee. No independent precommit execution.
+- Next: verify CI for these increments, implement deterministic concurrent mutation tests AGRI39/40/41/42 (reconstructed numbering), and document residual limits. B29/B34 OPEN; production NO-GO.
