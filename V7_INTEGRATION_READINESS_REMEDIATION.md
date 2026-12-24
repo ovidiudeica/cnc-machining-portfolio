@@ -144,3 +144,6 @@ Docs-only changes: revert reviewed documentation commit using a new commit if ne
 
 ## 12.10.8.2 and .3 audit acceptance (2026-12-24)
 Owner accepted .2 metadata/proposed procedure only, and .3 audit plus CFP-01–15 remediation plan. See [audit records and CFP sequence](V7_HISTORICAL_EXPOSURE_AND_CONTENT_PARITY_AUDITS.md) and [CFP-01–03 implementation evidence](V7_VISUAL_REVISION_RECONCILIATION.md). No actual data handling, full backup, publication, settings change or blocker closure authorized. .3.1 is implemented in the current increment, CI pending at creation; .3.2–.6 require bounded execution. CFP-12 coordinated with .7.
+
+## 12.10.8.3.2 interactive and adaptive increment
+Predecessor 953021859db6a6bc16b723f4b4e8a66c9abdb5f2: all nine workflows successful, VRC 5/5 and Chromium 87/87. See [interactive/adaptive reconciliation](V7_INTERACTIVE_ADAPTIVE_RECONCILIATION.md). CFP04–07 implementation and QA pending at commit; CFP01/03 historical residuals and all blocker statuses unchanged.

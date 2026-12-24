@@ -378,3 +378,57 @@ for(const lang of ['en','ro'])test('VRC all revision card IDs and model answers 
  await expect(box.getByRole('button',{name:lang==='ro'?'Următor':'Next',exact:true})).toBeDisabled();
  }expect(count).toBe(52);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
+
+
+// IAF: practice data is synthetic, source definitions are separate D01.
+for(const lang of ['en','ro'])test('IAF quiz randomized feedback and ephemeral retry '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&stage=STAGE-01&module=intro&lesson=intro-intro&lang='+lang+'#assessment');
+ const form=page.locator('form[data-practice-quiz]'),fields=form.locator('fieldset');
+ await expect(fields).toHaveCount(6);
+ const source=await page.evaluate(async()=> (await(await fetch('/assets/v7-training/activities.json')).json())['intro-intro'].quiz);
+ const order=await fields.evaluateAll(xs=>xs.map(x=>x.dataset.questionId));
+ expect(order.slice().sort()).toEqual(source.map(x=>x.id).sort());
+ await form.getByRole('button',{name:lang==='ro'?'Verifică răspunsurile':'Check answers'}).click();await expect(form.locator('[data-quiz-feedback]:visible')).toHaveCount(0);
+ for(const q of source){const fs=form.locator('fieldset[data-question-id="'+q.id+'"]');await fs.locator('input[value="'+q.correct+'"]').check();}
+ await form.getByRole('button',{name:lang==='ro'?'Verifică răspunsurile':'Check answers'}).click();await expect(form.locator('[data-quiz-feedback]:visible')).toHaveCount(6);
+ for(const q of source)await expect(form.locator('fieldset[data-question-id="'+q.id+'"] [data-quiz-feedback]')).toContainText(q.feedback[lang]);
+ await page.locator('[data-section=theory]').click();await page.locator('[data-section=assessment]').click();await expect(form.locator('[data-quiz-feedback]:visible')).toHaveCount(6);
+ await form.getByRole('button',{name:lang==='ro'?'Reîncearcă':'Retry',exact:true}).click();await expect(form.locator('input:checked')).toHaveCount(0);
+ await expect(form.locator('[data-quiz-feedback]:visible')).toHaveCount(0);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});
+for(const lang of ['en','ro'])test('IAF adaptive draft comparison and clear '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&stage=STAGE-01&module=intro&lesson=intro-03&lang='+lang+'#revision');
+ const p=page.locator('.adaptive-tools'),answer=p.getByLabel(lang==='ro'?'Răspunsul tău':'Your answer'),confidence=p.getByLabel(lang==='ro'?'Certitudine':'Confidence',{exact:true});
+ await p.getByRole('button',{name:lang==='ro'?'Adaugă legătură':'Add link'}).click();await p.getByLabel('Concept A',{exact:true}).fill('SYNTHETIC-CONCEPT');
+ await answer.fill('SYNTHETIC-PRACTICE');await confidence.selectOption('3');await p.locator('textarea').first().fill('SYNTHETIC-DATA');
+ await p.getByRole('button',{name:lang==='ro'?'Compară':'Compare',exact:true}).click();await p.getByRole('button',{name:lang==='ro'?'Necesită recapitulare':'Needs revision',exact:true}).click();
+ await page.locator('[data-section=theory]').click();await page.locator('[data-section=revision]').click();
+ await expect(answer).toHaveValue('SYNTHETIC-PRACTICE');await expect(answer).toBeDisabled();await expect(confidence).toHaveValue('3');await expect(p.getByLabel('Concept A',{exact:true})).toHaveValue('SYNTHETIC-CONCEPT');await expect(p.locator('textarea').first()).toHaveValue('SYNTHETIC-DATA');
+ await expect(p.getByRole('button',{name:lang==='ro'?'Necesită recapitulare':'Needs revision',exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:lang==='ro'?'Șterge practica temporară':'Clear temporary practice',exact:true}).click();await expect(answer).toHaveValue('');await expect(answer).toBeEnabled();await expect(p.getByLabel('Concept A',{exact:true})).toHaveCount(0);
+ await answer.fill('SYNTHETIC-RESET');await page.reload();await expect(answer).toHaveValue('');expect(await page.evaluate(()=>({storage:localStorage.length+sessionStorage.length,study:typeof window.CNCStudy}))).toEqual({storage:0,study:'undefined'});
+});
+const iafCases=[
+ ['intro-intro','process-selector','tool'],['intro-02','tolerance-calculator','tool'],['intro-02','workflow-sequence','tool'],
+ ['intro-intro','cutting-animation','simulation'],['intro-intro','component-3d','simulation'],['intro-02','workflow-explorer','simulation'],
+ ...['linear-axes','rotary-axes','remedial-compare','remedial-hmc','remedial-holes','remedial-turn','remedial-diameter'].map(id=>['intro-03',id,'simulation'])
+];
+for(const [lesson,id,kind] of iafCases)test('IAF individual '+id,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&stage=STAGE-01&module=intro&lesson='+lesson+'&lang=en#visual-lab');
+ const p=page.locator('[data-'+kind+'-id="'+id+'"]'),status=p.locator('[role=status]');await expect(p).toBeVisible();
+ const range=async(i,v)=>p.locator('input[type=range]').nth(i).evaluate((e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ if(id==='process-selector'){await p.locator('select').selectOption('shaft');await expect(status).toContainText('turning');await p.locator('select').selectOption('plate');await expect(status).toContainText('milling');}
+ else if(id==='tolerance-calculator'){await p.locator('input').nth(2).fill('100.02');await expect(status).toContainText('Within dimensional limits');await p.locator('input').nth(2).fill('100.08');await expect(status).toContainText('Outside dimensional limits');}
+ else if(id==='workflow-sequence'){const before=await p.locator('.workflow-step-name').allTextContents();await p.locator('.workflow-order li').nth(1).getByRole('button',{name:/Move up/}).click();expect(await p.locator('.workflow-step-name').allTextContents()).not.toEqual(before);await p.getByRole('button',{name:'Check sequence',exact:true}).click();await expect(status).toContainText('Not yet correct');await p.getByRole('button',{name:'Reset',exact:true}).click();expect(await p.locator('.workflow-step-name').allTextContents()).toEqual(before);}
+ else if(id==='cutting-animation'){await p.locator('select').selectOption('turn');await expect(p.locator('svg')).toContainText('Workpiece rotates');await p.getByRole('button',{name:'Play',exact:true}).click();await expect(status).toHaveText('Playing');await p.getByRole('button',{name:'Pause',exact:true}).click();await expect(status).toHaveText('Paused');await p.getByRole('button',{name:'Reset',exact:true}).click();await expect(status).toHaveText('Reset');}
+ else if(id==='component-3d'){await p.locator('select').selectOption('cylinder');await range(0,60);await expect(status).toContainText('60°');await p.getByRole('button',{name:'Reset view'}).click();await expect(status).toContainText('35°');}
+ else if(id==='workflow-explorer'){await p.getByRole('button',{name:'Next',exact:true}).click();await expect(status).toContainText('2/9');await range(0,9);await expect(status).toContainText('9/9');await expect(p.getByRole('button',{name:'Next',exact:true})).toBeDisabled();}
+ else if(id==='linear-axes'){await range(0,20);await range(1,-10);await expect(status).toContainText('X 20 / Y -10');}
+ else if(id==='rotary-axes'){await p.locator('select').selectOption('B');await range(0,45);await expect(status).toHaveText('B = 45°');}
+ else if(id==='remedial-compare'){await p.locator('select').selectOption('Lathe');await expect(p.locator('input[type=range]').nth(1)).toBeDisabled();await range(0,15);await expect(status).toContainText('X 15 / Z 0');}
+ else if(id==='remedial-hmc'){await range(0,15);await range(2,-10);await expect(status).toContainText('X 15 / Y 0 / Z -10');}
+ else if(id==='remedial-holes'){await range(0,10);await range(2,-10);await expect(p.locator('[data-hole-target]')).toHaveAttribute('cx','120');await expect(p.locator('[data-hole-tool]')).toHaveAttribute('x','250');}
+ else if(id==='remedial-turn'){await p.locator('select').selectOption('Boring');await range(1,7);await expect(status).toContainText('ID 38 mm');await range(0,50);await expect(status).toContainText('Z 50%');}
+ else if(id==='remedial-diameter'){await range(0,80);await range(1,30);await expect(status).toContainText('Wall 25 mm');}
+ expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+});
