@@ -206,3 +206,6 @@ Baseline abf15f1b995a87129ef06dd0b7f741b8f94e7ffe CI 9/9. Isolated v1 policy acc
 
 ## 12.10.8.5.5.1 — Retention & Improvement Queue Hardening
 Baseline a923c7b05fd28bf9320f7101339fb68a092e9d91 CI 9/9, Privacy 245/245. RET-G01: latest current-version review timestamp group without baseline can trigger failed-review with failure precedence; later successful group clears reason; historical versions excluded from queue, all review history retained. No baseline, schedule or mastery fabricated. MRTR07–10 cover no baseline, permutations, post-reset progression, mixed benchmark standard and extended five runs each. Existing tests retained. Benchmark results pending CI; snapshots not peak, no end-to-end claim. RET-G05–08 remain limitations. No blocker closure or publication.
+
+## 12.10.8.6.1 — Authenticated Review & Governance Audit
+Baseline db3a2dafe85ff03a66976370c1925252cd8ab69d CI 9/9; scoped synthetic GO .8.5. See [audit and proposed AGR01–16](V7_AUTHENTICATED_REVIEW_GOVERNANCE_AUDIT.md). Both branches unprotected, required checks off, repository rulesets empty; inherited controls unverified. B29/B34 OPEN. Documentation only, no authority or settings changes; implementation pending acceptance and CI.
