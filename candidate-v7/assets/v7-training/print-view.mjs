@@ -30,4 +30,4 @@ export function mountPrint(parent,lang,moduleId,lessonId,title){
 }
 
 // Separate document for synthetic review printing; no parent DOM copied.
-export function printIsolatedReview(parent,make){const frame=parent.ownerDocument.createElement('iframe');frame.dataset.syntheticPrintFrame='true';frame.title='Synthetic review print';parent.append(frame);try{const doc=frame.contentDocument;doc.body.replaceChildren(make(doc));frame.contentWindow.print();}finally{frame.remove();}}
+export function printIsolatedReview(parent,make){const frame=parent.ownerDocument.createElement('iframe');frame.dataset.syntheticPrintFrame='true';frame.title='Synthetic review print';try{parent.append(frame);const doc=frame.contentDocument;doc.body.replaceChildren(make(doc));frame.contentWindow.print();}finally{frame.remove();}}
