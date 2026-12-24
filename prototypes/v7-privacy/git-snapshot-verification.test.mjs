@@ -105,3 +105,14 @@ test('IGQ-08 manifest digest cannot replace classified payload or provider diges
   for(let i=0;i<cases.length;i++){const result=await inspectIntegratedExposure(cases[i]);assert.equal(result.reason,reasons[i]);for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(result[k],false);}
  }
 }));
+
+import {sealPrivateBundle,openPrivateBundle} from '../../candidate-v7/assets/private/private-records.mjs';
+test('IGQ-09 v4 records preserved inside encrypted v5 bundle',async()=>{
+ const bundle={version:5,records:{version:4,curriculumRevision:'synthetic',criteria:[],attempts:[]},reviews:[],skills:[],evidence:[]};
+ const password='synthetic-v4-regression-only';
+ const encrypted=await sealPrivateBundle(bundle,password);
+ assert.equal(JSON.parse(encrypted).version,5);
+ const recovered=await openPrivateBundle(encrypted,password);
+ assert.equal(recovered.records.version,4);assert.deepEqual(recovered,bundle);
+ await assert.rejects(sealPrivateBundle({...bundle,records:{...bundle.records,version:99}},password));
+});
