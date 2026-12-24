@@ -531,3 +531,18 @@ for(const lang of ['en','ro'])test('PESR exact print model answers and reading m
 });
 
 for(const lang of ['en','ro'])test('LRCS six-section preview lifecycle '+lang,async({page})=>{await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang);await page.locator('.about-preview-toggle').click();for(const id of ['dashboard','assessments','revision','skills','courses','portfolio']){await page.locator('[data-record='+id+']').click();await expect(page.locator('[data-synthetic-contract=v1]')).toBeVisible();}await expect(page.locator('[data-selection-status=empty]')).toContainText(lang==='ro'?'Selecție goală':'Empty selection');await page.locator('[data-record=courses]').click();await expect(page.locator('[data-selection-status=unavailable]')).toContainText(lang==='ro'?'Indisponibil':'Unavailable');await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));await expect(page.locator('#synthetic-learning-preview')).toHaveCount(0);await page.reload();await expect(page.locator('#synthetic-learning-preview')).toHaveCount(0);expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);});
+
+for(const lang of ['en','ro'])test('LRCI encrypted export and preview isolation '+lang,async({page})=>{
+ const {openPrivateBundle}=await import('./assets/private/private-records.mjs');
+ const fixture={version:5,records:{version:4,curriculumRevision:'synthetic-export',criteria:[],attempts:[]},reviews:[],skills:[],evidence:[]};
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang+'&record=dashboard');
+ await page.locator('.about-preview-toggle').click();await expect(page.locator('[data-synthetic-contract=v1]')).toBeVisible();
+ await page.locator('#private-file').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(await sealPrivateBundle(fixture,pw))});
+ await page.locator('#private-password').fill(pw);await page.getByRole('button',{name:lang==='ro'?'Deblochează':'Unlock',exact:true}).click();
+ const save=page.getByRole('button',{name:lang==='ro'?'Exportă copia criptată':'Export encrypted backup',exact:true});await expect(save).toBeEnabled();
+ await page.locator('#private-password').fill(pw);const pending=page.waitForEvent('download');await save.click();const download=await pending;
+ const stream=await download.createReadStream(),chunks=[];for await(const chunk of stream)chunks.push(chunk);const raw=Buffer.concat(chunks).toString('utf8');{expect(raw).not.toContain('synthetic-export');expect(await openPrivateBundle(raw,pw)).toEqual(fixture);}
+ await page.getByRole('button',{name:lang==='ro'?'Blochează':'Lock',exact:true}).click();await expect(save).toBeDisabled();
+ await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));await expect(page.locator('#synthetic-learning-preview')).toHaveCount(0);await page.reload();await expect(save).toBeDisabled();expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+ const index=await page.evaluate(async()=>{const m=await import('/assets/v7-search/index.mjs');return await m.loadIndex();});expect(index.length).toBe(555);expect(JSON.stringify(index)).not.toMatch(/synthetic-export|synthetic-six-section-review|mapped-activities|NOT-FOR-WEBSITE/);
+});

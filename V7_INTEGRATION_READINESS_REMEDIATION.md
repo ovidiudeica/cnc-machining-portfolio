@@ -182,3 +182,6 @@ Predecessor CI 9/9, LRCE 8/8, privacy 203/203. LRC10–12 synthetic conservation
 
 ## 12.10.8.4.6 — Six-Section Projections & Owner Compatibility
 Predecessor CI 9/9, LRCH 8/8, Privacy 211/211. Fixed synthetic count projection and bilingual preview; see V7_SIX_SECTION_PROJECTIONS.md. CI pending; no blocker closure.
+
+## 12.10.8.4.7 — Learning Records Integration QA
+Predecessor CI 9/9, Privacy 216/216, Chromium 119/119. LRC01–16 evidence and residuals in V7_LEARNING_RECORDS_INTEGRATION_QA.md; new integration tests pending. No blocker closure or start .8.5.
