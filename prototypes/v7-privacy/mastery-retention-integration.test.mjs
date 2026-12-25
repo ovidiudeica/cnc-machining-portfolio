@@ -53,3 +53,23 @@ test('RIR05 bound retention rejects definition drift and omitted reviews',async(
  const changed=structuredClone(r);changed.records.criteria[0].versions[1].criteria[0].evidenceType='simulation';await assert.rejects(evaluateBoundRetention(f.policy,changed,i));
  await assert.rejects(evaluateBoundRetention({...f.policy,reviews:[]},r,i));
 });
+
+test('private bundle snapshot rejects accessors and non-JSON fields before encryption',async()=>{
+ for(const path of ['../../candidate-v7/assets/private/private-records.mjs','../v7-mastery/private-records.mjs']){
+  const {validatePrivateBundle,sealPrivateBundle}=await import(path);
+  const valid=fixture().b;assert.deepEqual(validatePrivateBundle(valid),valid);
+  let reads=0;const getter=fixture().b;
+  Object.defineProperty(getter.records,'curriculumRevision',{enumerable:true,get(){reads++;return 'c';}});
+  assert.throws(()=>validatePrivateBundle(getter),/Invalid JSON descriptor/);
+  await assert.rejects(sealPrivateBundle(getter,'synthetic-integration-only'),/Invalid JSON descriptor/);
+  assert.equal(reads,0);
+  for(const mutate of [
+   b=>Object.defineProperty(b,'hidden',{value:true}),
+   b=>b[Symbol('hidden')]=true,
+   b=>b.evidence.extra=true,
+   b=>b.evidence.length=1,
+   b=>Object.setPrototypeOf(b.evidence,{}),
+   b=>b.records['version,curriculumRevision']=4
+  ]){const b=fixture().b;mutate(b);assert.throws(()=>validatePrivateBundle(b));}
+ }
+});
