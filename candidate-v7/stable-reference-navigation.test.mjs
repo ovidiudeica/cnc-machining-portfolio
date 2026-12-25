@@ -47,3 +47,12 @@ test('SRN-05 78 original reference associations and review scope; coherent graph
  assert.equal(registry.filter(x=>x.review.availability==='retrieved').length,22);assert.equal(registry.filter(x=>x.review.availability==='alternate-retrieved').length,1);assert.equal(registry.filter(x=>x.review.availability==='indexed-only').length,1);assert.ok(d.every(x=>x.verification==='pending'));
  const graph=buildNetwork(index,{revision,programs});for(const r of rows)assert.ok(graph.related('lesson:'+r.lesson).some(x=>x.record.key==='topic:'+r.id));for(const x of d)for(const s of x.sources)assert.ok(graph.related('document:'+x.id).some(e=>e.record.key===s.type+':'+s.id));assert.ok(index.every(x=>['training','library'].includes(x.destination.view)));
 });
+
+test('CFP12 coordinated plan index preserves base and rejects private or forged destinations',async()=>{
+ const plans=await read('v7-training/plans.json'),planGaps=await read('v7-training/plan-metadata-gaps.json');
+ const extended=buildIndex({...input,plans,planGaps});assert.equal(validateIndex(extended),true);assert.equal(extended.length,615);assert.deepEqual(extended.slice(0,555),index);
+ const {searchIndex}=await import('./assets/v7-search/engine.mjs');
+ for(const [kind,list] of Object.entries(plans))for(const p of list){const type=kind==='exercises'?'exercise':'project',r=extended.find(x=>x.key===type+':'+p.id);assert.deepEqual(r.title,p.title);assert.equal(searchIndex(extended,p.id,{type}).results[0].key,r.key);for(const lang of ['en','ro']){const q=new URLSearchParams(resultHref(r,lang).slice(1));assert.equal(q.get('view'),'about');assert.equal(q.get('lang'),lang);assert.equal(q.get('legacyRecord'),p.id);assert.equal(q.get('record'),type==='exercise'?'exercises':'portfolio');}}
+ for(const mutate of [r=>r.destination.params.record='journal',r=>r.destination.params.legacyRecord='EX-999',r=>r.destination.params.private='x',r=>r.destination.view='training',r=>r.type='lesson']){const bad=structuredClone(extended);mutate(bad[555]);assert.throws(()=>validateIndex(bad));}
+ const invalid=structuredClone(plans);invalid.exercises[0].difficulty={en:'invented',ro:'inventat'};assert.throws(()=>buildIndex({...input,plans:invalid,planGaps}));
+});
