@@ -25,7 +25,7 @@ for(const lang of ['en','ro'])test('CIM candidate accessibility inventory '+lang
  await page.route(axeUrl,route=>route.fulfill({contentType:'application/javascript',body:readFileSync(require.resolve('axe-core/axe.min.js'))}));
  await page.addScriptTag({url:axeUrl});
  const result=await page.evaluate(async()=>{const r=await window.axe.run();return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length,targets:v.nodes.map(n=>n.target)})),passes:r.passes.length};});
- console.log('CIM AXE '+JSON.stringify({view,lang,browser:page.context().browser()?.browserType().name(),...result}));expect(result.passes).toBeGreaterThan(0);
+ console.log('CIM AXE '+JSON.stringify({view,lang,browser:page.context().browser()?.browserType().name(),...result}));expect(result.passes).toBeGreaterThan(0);expect(result.violations).toEqual([]);
  expect(await page.locator('html').getAttribute('lang')).toBe(lang);
  }
 });
