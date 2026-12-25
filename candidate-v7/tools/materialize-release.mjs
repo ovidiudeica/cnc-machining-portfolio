@@ -1,4 +1,4 @@
-import {writeFile,rename,rm,mkdtemp,readFile,readdir,open} from 'node:fs/promises';
+import {writeFile,rename,rm,mkdtemp,readdir,open} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -27,7 +27,8 @@ export async function materialize(bundle,review,sourceCommit,...destinationOverr
  const manifest={version:2,digest:report.digest,sourceCommit,status:'review-candidate',authenticatedApproval:false,published:false,files:Object.fromEntries(Object.entries(bytes).map(([name,value])=>[name,hash(value)]))};
  bytes['manifest.json']=JSON.stringify(manifest,null,2)+'\n';
  for(const [name,value] of Object.entries(bytes))await writeFile(join(temp,name),value,{flag:'wx',mode:0o600});
- for(const [name,value] of Object.entries(bytes))if(!(await readFile(join(temp,name))).equals(Buffer.from(value)))throw Error('Staged bytes mismatch');
+ // Apply the same identity, inventory and exact-byte checks before promoting staging.
+ await verifyStagedReview(temp,bundle,review,sourceCommit);
  // A nonempty existing destination cannot be replaced by directory rename.
  await rename(temp,destination);
  return {destination,localReviewRoot:root,digest:report.digest,authenticatedApproval:false,publicationAuthorized:false,transferAuthorized:false,published:false};
