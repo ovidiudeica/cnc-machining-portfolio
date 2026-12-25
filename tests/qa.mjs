@@ -1,3 +1,4 @@
+import {syntheticAssessmentLessons,assertSyntheticAssessments} from './synthetic-assessment-fixture.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
@@ -6,7 +7,7 @@ const lessons=d.modules.flatMap(m=>m.lessons);
 assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length);
 for(const m of d.modules){assert.equal(d.trainingStages.filter(s=>s.moduleIds.includes(m.id)).length,1);for(const id of m.skillIds)assert(d.skills.some(s=>s.id===id));for(const l of m.lessons){assert(l.title.en&&l.title.ro);for(const q of l.revisionQuiz||[]){assert(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length);assert(q.question.en&&q.question.ro)}}}
 for(const s of d.trainingStages)for(const id of s.moduleIds)assert(d.modules.some(m=>m.id===id));
-for(const [id,score] of [['intro-intro',6],['intro-02',10]]){const l=lessons.find(l=>l.id===id);assert.equal(l.status,'completed');assert.equal(l.assessment.score,score);assert.equal(l.assessment.maxScore,score)}
+assertSyntheticAssessments(assert,syntheticAssessmentLessons());
 for(const file of fs.readdirSync('docs').filter(f=>f.endsWith('.js')))new vm.Script(fs.readFileSync('docs/'+file,'utf8'));
 const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},Map,JSON,Math,TextEncoder});const s=window.CNCStudy;s.set('intro-02:notes','answer 2');assert.equal(s.get('intro-02:notes',''),'answer 2');s.set('intro-02:notes','');assert.equal(s.get('intro-02:notes',null),'');for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
 console.log('Integrity, syntax and local storage/shuffle checks passed');
@@ -14,7 +15,7 @@ for(const l of lessons){const qs=l.revisionQuiz||[];assert.equal(new Set(qs.map(
 assert(d.modules.every(m=>m.skillIds.length));
 s.set('intro-02:notes','answer 3');storage.set('cnc-study-v57:intro-02:notes',JSON.stringify('answer 1'));assert.equal(s.get('intro-02:notes',''),'answer 3');
 
-const l3=lessons.find(l=>l.id==='intro-03');assert.equal(l3.status,'completed');assert.equal(l3.assessment.score,10);assert.deepEqual(l3.assessmentAttempts.map(a=>a.score),[7,6,7,10]);for(const a of l3.assessmentAttempts){assert.equal(a.answers.length,10);assert.equal(a.answerKey.length,10);assert.equal(a.answers.filter((v,i)=>v===a.answerKey[i]).length,a.score);assert.equal(a.passed,a.score>=8)}assert(d.journal.some(j=>j.id==='JRN-20261219-INTRO-03'));
+const l3=lessons.find(l=>l.id==='intro-03');assert(l3);assert(d.journal.some(j=>j.id==='JRN-20261219-INTRO-03'));
 
 class MockElement {
  constructor(tag=''){this.tag=tag;this.attrs={};this.children=[];this.events={};this.value='';this.style={};}
@@ -39,9 +40,9 @@ assert.equal(lessons.length,192);
 for(const l of lessons.filter(l=>l.status==='completed')){assert(l.assessment);assert(l.assessment.maxScore>0);assert(l.assessment.score>=0&&l.assessment.score<=l.assessment.maxScore);}
 console.log('Lesson 03 simulation construction and control smoke checks passed in both languages');
 
-for(const [id,score] of [['intro-intro',6],['intro-02',10],['intro-03',10]]){
+for(const id of ['intro-intro','intro-02','intro-03']){
  const l=lessons.find(x=>x.id===id),a=l.adaptive;
- assert.equal(l.assessment.score,score);assert.equal(l.status,'completed');
+ assert(l);
  for(const x of [a.context,a.task,a.solution,a.synthesis,a.mastery,...a.map,...a.compare.flat()])assert(x.en&&x.ro);
  assert.equal(a.sessions.length,l.studySections.length);
  a.sessions.forEach((x,i)=>{assert.equal(x.topic,i);assert.deepEqual(x.title,l.studySections[i].title)});
@@ -84,8 +85,8 @@ const mixedBackup={format:'cnc-study-backup',schema:1,records:[...backup.records
 assert.equal(s.restore(mixedBackup),mixedBackup.records.length);
 for(const [k,v] of mixedBackup.records)assert.equal(JSON.stringify(s.get(k)),JSON.stringify(v));
 const exported=s.backup();s.validateBackup({...exported,records:exported.records.filter(([k])=>mixedBackup.records.some(([id])=>id===k))});
-assert.equal(dashboardWindow.CNCDashboard.summary(dashboardRows).score,26);
-assert.equal(dashboardWindow.CNCDashboard.summary(dashboardRows).max,26);
+const syntheticRows=syntheticAssessmentLessons().map(lesson=>({lesson}));assert.equal(dashboardWindow.CNCDashboard.summary(syntheticRows).score,15);
+assert.equal(dashboardWindow.CNCDashboard.summary(syntheticRows).max,16);assert.equal(dashboardWindow.CNCDashboard.summary(syntheticRows).completed,3);assert.equal(dashboardWindow.CNCDashboard.summary(syntheticRows).total,4);
 assert.throws(()=>s.validateBackup({...mixedBackup,records:[...mixedBackup.records,['intro-03:view',{mode:'bogus',section:'overview'}]]}));
 for(const name of ['dashboard.html','dashboard.js'])assert(fs.readFileSync('.github/workflows/browser-qa.yml','utf8').includes(name));
 console.log('Mixed legacy/v6.2 backup and published asset coverage passed');
