@@ -1,14 +1,24 @@
 # V7 implementation checkpoint
 Date: 2026-12-24. Documentation-only handoff accepted by owner. Normative requirements remain in [Master Plan](V7_MASTER_PLAN.md), [ADR](V7_ADR_001_AND_BLOCKER_RECONCILIATION.md) and [remediation register](V7_INTEGRATION_READINESS_REMEDIATION.md). This checkpoint does not supersede them.
 
-## Verified baseline
+## Current verified checkpoint — 12.10.8.7.4.1 Phase B
+- Verified CI source HEAD: `71e0b7021faff4ab8be78bfd174a58b1ddbbc9ab` on `architecture-v7`; the nine push workflows below report this exact SHA. The `.7.4` implementation commit is `363011a0cf738de10933eacfed9e5c1d18890fe8`. Phase B documentation edits are uncommitted and do not change that CI evidence.
+- Nine push workflows completed successfully at the exact HEAD: Learning platform QA run 51684848594/job 159768788722; V7 release rehearsal 51684848615/job 159768788967; V7 design foundation QA 51684848573/job 159768788804; V7 synthetic browser privacy QA 51684848570/job 159768788225; V7 privacy prototype QA 51684848559/job 159768788603; V7 full migration rehearsal 51684848556/jobs 159768788731 (Ubuntu) and 159768789071 (Windows); V7 design browser QA 51684848584/job 159768788712; Browser QA 51684848568/job 159768788300; V7 candidate QA 51684848549/job 159768788255.
+- Targeted verified results: Privacy prototype QA 374/374, 0 failed/cancelled/skipped (run 51684848559/job 159768788603); Candidate Browser QA 130 passed, 0 failed/cancelled/skipped (run 51684848549/job 159768788255); release rehearsal 19/19, 0 failed/cancelled/skipped (run 51684848615/job 159768788967). The Learning platform QA workflow succeeded but its `navigation-ux-baseline.mjs` step was skipped; Browser QA succeeded with its server readiness loop step skipped. Workflow success is not a claim that every step ran.
+- UPM13–18 pass individually in the privacy TAP output as tests #331–336: snapshot binding, stable IDs, isolated anchors, bilingual search/filter, rejected restricted inputs, ranking-engine/copy isolation. Candidate browser tests #129–130 pass for `UPM synthetic index isolated navigation en` and `... ro` (run 51684848549/job 159768788255).
+- Scoped synthetic technical acceptance: `.7.4` UPM13–18 implementation and these exact-HEAD checks are accepted within their fixed fixture scope only. This is not formal acceptance of parent `.7`, does not close CFP12, and does not promote any formal blocker.
+- Remaining limits: index contains one synthetic exercise and one fixed synthetic companion project; no 50-exercise/10-project plan coverage, actual plan metadata, production-route integration, multi-mount collision handling, full ranking regression, or index-bytes digest binding is demonstrated. CFP12 remains incomplete.
+- Next planned operation: 12.10.8.7.5 UPM19–24 Unified Topics, Aliases & Graph Materialization, subject to its separately scoped authorization and exact-predecessor evidence. No `.7.5` implementation is authorized by this documentation entry.
+- Formal status unchanged: B18 partial; B29/B34/B40, EXP-G06/07 and AGR09–11 open; Stage 12.10 OPEN; 12.11 and production NO-GO. No history, authority, release, or governance status promotion.
+
+## Historical baseline (superseded by current checkpoint above)
 - Development: architecture-v7, source SHA ad02c89b2445bdc03cc3131a3b9a9d92b87b1bed.
 - Push workflows: 9/9 successful, independently queried for source SHA.
 - AGRI 35/35 and Privacy QA 286/286: prior reported counts, not independently recounted in this handoff.
 - Last implemented increment: 12.10.8.6.2.3, [bounded Git evidence](V7_GIT_EVIDENCE_BOUNDARY.md).
 - Production baseline documented as V6.2.3; no deployment authorized.
 
-## Next authorized increment
+## Historical next increment (superseded; authorization was scoped to that handoff)
 12.10.8.6.2.4 Trusted Local Evidence Finalization: AGR-G20–25 and AGRI36–45; target Privacy QA 296/296, not yet achieved. Original individual definitions unavailable in current handoff. Recover from source and tests; explicitly label any reconstructed requirements and mapping, do not claim exact historical equivalence. Inspect git-evidence-boundary.mjs, git-snapshot-verification.mjs, local-review-verification.mjs under candidate-v7/tools and prototypes/v7-privacy/git-snapshot-verification.test.mjs.
 Documented residuals: physical object corruption not tested; actual subprocess timeout not tested; mutation during command not tested; v1 working-tree races; no atomic snapshot, hostile filesystem guarantee or full fsck. These are documented limitations, not an authoritative AGR-G20–25 mapping.
 Acceptance: bounded changes, preserve existing assertions, negative tests, exact SHA and CI evidence, report unresolved limits. Run tests before commit where available. Never fabricate results.
