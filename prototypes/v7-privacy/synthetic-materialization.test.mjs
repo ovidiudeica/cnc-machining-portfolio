@@ -42,3 +42,10 @@ test('UPM-30 private handover and invalid batch fail closed',()=>{
  assert.throws(()=>importSyntheticBatch(canonical([{...a,privateHandover:'synthetic-private'}]),text,f.expected));
  assert.deepEqual(importSyntheticBatch(canonical([a]),text,f.expected),[a.bundle]);
 });
+
+import {createUnifiedReview} from '../../candidate-v7/assets/v7-training/unified-review.mjs';
+import {createHash} from 'node:crypto';
+test('UPM-43 integrated Node bundle to bilingual review',async()=>{const b=JSON.parse(importSyntheticBundle(text,f.expected)),u=await createUnifiedReview(b.snapshot,f.expected,f.raw);for(const lang of ['en','ro']){const l=u.lesson(lang);assert.equal(l.lang,lang);assert.equal(l.digest,u.digest);assert.equal(l.revision,u.revision);assert.equal(u.index.records()[0].title[lang],l.sections.exercises[0].question);assert.equal(u.graph.records.find(r=>r.type==='exercise').title[lang],l.sections.exercises[0].question);}});
+test('UPM-45 exact artifact hashes and revision',async()=>{const u=await createUnifiedReview(f.snapshot,f.expected,f.raw),s=JSON.parse(f.snapshot);assert.equal(u.revision,s.manifest.binding.revision);for(const [k,v] of Object.entries(s.artifacts)){assert.equal(u.files()[k].sha256,createHash('sha256').update(v).digest('hex'));assert.equal(u.files()[k].bytes,Buffer.byteLength(v));}await assert.rejects(createUnifiedReview(f.snapshot+' ',f.expected,f.raw));});
+test('UPM-46 restricted classifications denied across integrated outputs',async()=>{for(const label of ['D03','D06','D07'])await assert.rejects(createUnifiedReview(f.snapshot,f.expected,f.raw,label));const u=await createUnifiedReview(f.snapshot,f.expected,f.raw);assert.doesNotMatch(JSON.stringify([u.lesson('en'),u.lesson('ro'),u.index.records(),u.graph.records]),/D03|D06|D07/);});
+test('UPM-47 no authority promotion',async()=>{const u=await createUnifiedReview(f.snapshot,f.expected,f.raw);for(const v of [u.lesson('en'),u.lesson('ro'),JSON.parse(f.snapshot).manifest,JSON.parse(text)])for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(v[k],false);});

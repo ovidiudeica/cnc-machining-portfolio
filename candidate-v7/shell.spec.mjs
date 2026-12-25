@@ -580,3 +580,17 @@ for(const lang of ['en','ro'])test('UPM unified graph navigation '+lang,async({p
  await expect(page.locator('#synthetic-topic-graph section').first()).toBeFocused();
  await expect(page.locator('#synthetic-topic-graph')).not.toContainText(/Synthetic answer|Răspuns sintetic/);
 });
+
+for(const lang of ['en','ro'])test('UPM-44 integrated isolated review '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html');
+ const result=await page.evaluate(async({f,lang})=>{
+  const {createUnifiedReview}=await import('/assets/v7-training/unified-review.mjs');
+  const {mountBoundSyntheticReview}=await import('/assets/v7-training/synthetic-review-view.mjs');
+  const u=await createUnifiedReview(f.snapshot,f.expected,f.raw),roots=Array.from({length:3},()=>document.createElement('div'));document.body.append(...roots);
+  try{const l=await mountBoundSyntheticReview(roots[0],f.snapshot,f.expected,f.raw,'D01',lang);u.index.mount(roots[1],lang);u.graph.mount(roots[2],lang);
+   const digests=roots.map(r=>r.firstChild.dataset.digest);let printed;const append=roots[0].append;roots[0].append=function(...nodes){append.apply(this,nodes);for(const n of nodes)if(n.tagName==='IFRAME')n.contentWindow.print=()=>{printed=n.contentDocument.querySelector('article').dataset.digest;};};roots[0].querySelector('button').click();
+   return {digests,printed,revision:l.revision,expected:u.digest,clean:!roots[0].querySelector('iframe'),text:roots.map(r=>r.textContent).join(' '),files:u.files()};
+  }finally{u.graph.unmount(roots[2]);roots.forEach(r=>r.remove());}
+ },{f:boundFixture(),lang});
+ expect(result.digests).toEqual(Array(3).fill(result.expected));expect(result.printed).toBe(result.expected);expect(result.revision).toBe('synthetic-renderer-v1');expect(result.files).toEqual(JSON.parse(boundFixture().snapshot).manifest.files);expect(result.clean).toBeTruthy();expect(result.text).not.toMatch(/Synthetic answer|Răspuns sintetic|D03|D06|D07/);
+});
