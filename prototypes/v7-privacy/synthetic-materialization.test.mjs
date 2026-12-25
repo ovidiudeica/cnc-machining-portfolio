@@ -68,3 +68,9 @@ test('UPM-EQA02 fixed fixture boundary denies arbitrary graph text',async()=>{
  const raw=syntheticGraphPackage();const obj=JSON.parse(raw);obj.graph.topics[0].title.en='synthetic-D03-marker';const changed=JSON.stringify(obj),b=JSON.parse(f.expected),token='synthetic-'+createHash('sha256').update(changed).digest('hex'),artifacts=canonical(Object.fromEntries(['graph','index','lessons','projection'].map(kind=>[kind,canonical({version:1,kind,binding:b,data:[token]})])));
  await assert.rejects(createUnifiedReview(buildSnapshot(f.expected,artifacts),f.expected,changed));
 });
+
+test('UPM-EQA04 restored mapping rejects early generation and wrong source',async()=>{
+ const n=successor(text,'synthetic-fake-restore',2);
+ await assert.rejects(createUnifiedReview(JSON.parse(n.bundle).snapshot,n.expected,f.raw,'D01','synthetic-renderer-v1'));
+ await assert.rejects(createUnifiedReview(f.snapshot,f.expected,f.raw,'D01','synthetic-wrong'));
+});

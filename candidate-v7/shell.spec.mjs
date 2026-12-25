@@ -594,3 +594,27 @@ for(const lang of ['en','ro'])test('UPM-44 integrated isolated review '+lang,asy
  },{f:boundFixture(),lang});
  expect(result.digests).toEqual(Array(3).fill(result.expected));expect(result.printed).toBe(result.expected);expect(result.revision).toBe('synthetic-renderer-v1');expect(result.files).toEqual(JSON.parse(boundFixture().snapshot).manifest.files);expect(result.clean).toBeTruthy();expect(result.text).not.toMatch(/Synthetic answer|Răspuns sintetic|D03|D06|D07/);
 });
+
+import {createSyntheticRollback} from './tools/synthetic-rollback.mjs';
+import {buildSnapshot} from './tools/unified-snapshot.mjs';
+import {exportSyntheticBundle} from './tools/synthetic-bundle.mjs';
+import {syntheticGraphPackage} from './assets/v7-training/synthetic-review-view.mjs';
+import {createHash as rollbackHash} from 'node:crypto';
+const rollbackCanon=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(rollbackCanon).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+rollbackCanon(v[k])).join(',')+'}';
+function restoredFixture(){
+ const f=boundFixture(),c=createSyntheticRollback(exportSyntheticBundle(f.snapshot,f.expected),f.expected),first=c.snapshot(),raw=syntheticGraphPackage(undefined,'synthetic-browser-next'),binding={...JSON.parse(f.expected),revision:'synthetic-browser-next',generation:2,baseDigest:first.token.digest},expected=rollbackCanon(binding),token='synthetic-'+rollbackHash('sha256').update(raw).digest('hex'),artifacts=rollbackCanon(Object.fromEntries(['graph','index','lessons','projection'].map(kind=>[kind,rollbackCanon({version:1,kind,binding,data:[token]})]))),next=c.activate(exportSyntheticBundle(buildSnapshot(expected,artifacts),expected),expected,first.token);
+ c.setEligibility(first.token.digest,true);const restored=c.rollback(first.token.digest,'synthetic-browser-restored',next.token);
+ return {raw:f.raw,snapshot:JSON.parse(restored.active).snapshot,expected:restored.expected,source:first.token.revision,digest:restored.token.digest,revision:restored.token.revision};
+}
+for(const lang of ['en','ro'])test('UPM-EQA03 restored DOM and print '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html');const f=restoredFixture();
+ const result=await page.evaluate(async({f,lang})=>{
+  const {createUnifiedReview}=await import('/assets/v7-training/unified-review.mjs');const {mountBoundSyntheticReview}=await import('/assets/v7-training/synthetic-review-view.mjs');
+  const roots=Array.from({length:3},()=>document.createElement('div'));document.body.append(...roots);
+  try{const u=await createUnifiedReview(f.snapshot,f.expected,f.raw,'D01',f.source);await mountBoundSyntheticReview(roots[0],f.snapshot,f.expected,f.raw,'D01',lang,'practice',f.source);u.index.mount(roots[1],lang);u.graph.mount(roots[2],lang);
+   let printed;const append=roots[0].append;roots[0].append=function(...nodes){append.apply(this,nodes);for(const n of nodes)if(n.tagName==='IFRAME')n.contentWindow.print=()=>{const a=n.contentDocument.querySelector('article');printed={revision:a.dataset.revision,digest:a.dataset.digest,text:a.textContent};};};roots[0].querySelector('button').click();
+   const denied=[];for(const label of ['D03','D06','D07']){const before=roots[0].innerHTML;try{await mountBoundSyntheticReview(roots[0],f.snapshot,f.expected,f.raw,label,lang,'practice',f.source);denied.push(false);}catch{denied.push(before===roots[0].innerHTML);}}
+   const result={metadata:roots.map(r=>[r.firstChild.dataset.revision,r.firstChild.dataset.digest]),printed,denied,clean:!roots[0].querySelector('iframe')};u.graph.unmount(roots[2]);return result;
+  }finally{roots.forEach(r=>r.remove());}
+ },{f,lang});expect(result.metadata).toEqual(Array(3).fill([f.revision,f.digest]));expect(result.printed.revision).toBe(f.revision);expect(result.printed.digest).toBe(f.digest);expect(result.printed.text).not.toMatch(/Synthetic answer|Răspuns sintetic|D03|D06|D07/);expect(result.denied).toEqual([true,true,true]);expect(result.clean).toBeTruthy();
+});

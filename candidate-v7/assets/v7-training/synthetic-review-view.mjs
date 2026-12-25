@@ -64,6 +64,9 @@ export async function boundSyntheticProjection(snapshot,expectedBinding,raw,clas
  const p=projectSyntheticPackage(raw,classification,lang,profile);
  if(typeof expectedBinding!=='string'||bytes(expectedBinding).length>4096||typeof snapshot!=='string'||bytes(snapshot).length>8388608)throw Error('Invalid review binding');
  const b=boundedJson(expectedBinding);if(!b||!exact(b,['baseDigest','generation','policy','revision','sourceCommit'])||canon(b)!==expectedBinding||typeof b.sourceCommit!=='string'||!/^[a-f0-9]{40}$/.test(b.sourceCommit)||typeof b.baseDigest!=='string'||!/^[a-f0-9]{64}$/.test(b.baseDigest)||b.policy!=='ADR-V7-001/DC-1'||(restoredSourceRevision===null?b.revision!==p.revision:restoredSourceRevision!==p.revision||b.generation<2)||!Number.isSafeInteger(b.generation)||b.generation<1)throw Error('Invalid review binding');
+ if(!/^synthetic-[a-z0-9-]{1,64}$/.test(b.revision))throw Error('Invalid active revision');
+ // Restored rendering is a fixed-fixture mapping, not evidence of rollback authorization.
+ if(restoredSourceRevision!==null&&(b.generation<3||b.revision===p.revision||(raw!==JSON.stringify(fixture())&&raw!==syntheticGraphPackage(undefined,p.revision))))throw Error('Unsupported restored fixture');
  const packageDigest=await hash(raw),token='synthetic-'+packageDigest,artifacts={},files={};for(const kind of ['graph','index','lessons','projection']){const s=canon({version:1,kind,binding:b,data:[token]});artifacts[kind]=s;files[kind]={bytes:bytes(s).length,sha256:await hash(s)};}
  const manifest={version:1,scope:'synthetic-review-only',binding:b,files,authenticatedApproval:false,publicationAuthorized:false,transferAuthorized:false,published:false};const digest=await hash('cnc-v7-synthetic-snapshot-v1\0'+canon(manifest));if(snapshot!==canon({manifest,digest,artifacts}))throw Error('Snapshot package mismatch');return {...p,revision:b.revision,binding:b,digest,packageDigest,classificationBasis:'synthetic-label-only'};
 }
