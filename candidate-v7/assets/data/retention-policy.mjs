@@ -3,6 +3,8 @@ import {copyReviewJson} from './public-learning-records.mjs';
 import {parseMetadataJson} from './learning-metadata.mjs';
 import {validateRecords} from '../private/records.mjs';
 import {evaluateCriteria} from '../private/criteria.mjs';
+import {validateMasteryIdentity} from './mastery-identity.mjs';
+import {validateLearningReview} from './public-learning-records.mjs';
 import {POLICY_VERSION} from './classification.mjs';
 const fail=()=>{throw Error('Invalid retention policy input');};
 const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===k.split(',').sort().join(',');
@@ -40,3 +42,12 @@ export function evaluateRetentionPolicy(input,records){
  return {schemaVersion:1,kind:'retention-internal-review',source:{curriculumRevision:m.curriculumRevision,revision:p.revision},asOf:p.asOf,scope:'selected-records-only',rows,queue,authenticated:false,publicationAuthorized:false,...flags()};
 }
 export function readRetentionPolicy(raw,records){return evaluateRetentionPolicy(parseMetadataJson(raw),records);}
+
+// Bound internal projection: reject changed definitions and mismatched review selections.
+export async function evaluateBoundRetention(input,review,identity){
+ const r=validateLearningReview(review),p=copyReviewJson(input);
+ const i=await validateMasteryIdentity(identity,r);
+ if(JSON.stringify(p.reviews)!==JSON.stringify(r.reviews))fail();
+ const result=evaluateRetentionPolicy(p,r.records);
+ return {...result,source:{...result.source,reviewRevision:r.revision,identityRevision:i.revision}};
+}

@@ -4,7 +4,7 @@ import {createLearningReview,createWebsiteLearningReview} from '../../candidate-
 import {createMasteryIdentity,validateMasteryIdentity,compareMasteryIdentity,projectMasteryTruth} from '../../candidate-v7/assets/data/mastery-identity.mjs';
 import {aggregateCurriculum} from '../../candidate-v7/assets/data/curriculum-hierarchy.mjs';
 import {projectEvidenceProvenance} from '../../candidate-v7/assets/data/evidence-provenance.mjs';
-import {evaluateRetentionPolicy} from '../../candidate-v7/assets/data/retention-policy.mjs';
+import {evaluateBoundRetention,evaluateRetentionPolicy} from '../../candidate-v7/assets/data/retention-policy.mjs';
 import {sealPrivateBundle,openPrivateBundle,privateSession} from '../../candidate-v7/assets/private/private-records.mjs';
 import {POLICY_VERSION} from '../../candidate-v7/assets/data/classification.mjs';
 import catalog from '../../candidate-v7/assets/v7-training/catalog.mjs';
@@ -45,4 +45,11 @@ test('MRTI-02 digest boundary rejects changed definition before retention; direc
  assert.deepEqual(await checked(r,i),evaluateRetentionPolicy(f.policy,r.records));await assert.rejects(checked(changed,i));
  // Direct retention accepts a structurally valid changed definition: no digest field in its contract.
  assert.equal(evaluateRetentionPolicy(f.policy,changed.records).rows[0].history.length,1);
+});
+
+test('RIR05 bound retention rejects definition drift and omitted reviews',async()=>{
+ const f=fixture(),r=createLearningReview(f.b,f.selection,'review'),i=await createMasteryIdentity(r,'identity');
+ const result=await evaluateBoundRetention(f.policy,r,i);assert.equal(result.source.identityRevision,'identity');assert.deepEqual(result.rows,evaluateRetentionPolicy(f.policy,r.records).rows);flags(result);
+ const changed=structuredClone(r);changed.records.criteria[0].versions[1].criteria[0].evidenceType='simulation';await assert.rejects(evaluateBoundRetention(f.policy,changed,i));
+ await assert.rejects(evaluateBoundRetention({...f.policy,reviews:[]},r,i));
 });

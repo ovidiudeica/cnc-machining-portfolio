@@ -1,7 +1,7 @@
 // In-memory synthetic conservation only. No storage, migration writer or approval.
 import {copyReviewJson} from '../../candidate-v7/assets/data/public-learning-records.mjs';
 import {parseMetadataJson} from '../../candidate-v7/assets/data/learning-metadata.mjs';
-import {POLICY_VERSION,classifyCategory} from '../../candidate-v7/assets/data/classification.mjs';
+import {POLICY_VERSION,classifyCategory,assessDestination} from '../../candidate-v7/assets/data/classification.mjs';
 import {validateManifest} from './migration-vault.mjs';
 import {validateBrowserBackup} from './browser-backup.mjs';
 const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===k.split(',').sort().join(',');
@@ -54,4 +54,10 @@ export function reconcileHistorical(before,after){
  for(const d of differences)counts[d.status]++;
  const exactBrowserText=a.browserRaw===b.browserRaw,exactManifest=canonical(a.manifest)===canonical(b.manifest);
  return {schemaVersion:1,kind:'historical-reconciliation-report',sourceRevision:a.sourceRevision,counts,differences,exactBrowserText,exactManifest,conservationStatus:counts.missing||counts.changed||counts.added||!exactBrowserText||!exactManifest?'differences-detected':'conserved',reconciliationStatus:'incomplete',unresolvedCount:b.rows.length,manualReviewRequired:true,publicationAuthorized:false};
+}
+
+// Explicit review destinations; unresolved rows remain conserved, never migrated.
+export function conservationDestinations(input){
+ const r=conserveHistorical(input);
+ return {schemaVersion:1,sourceRevision:r.sourceRevision,rows:r.rows.map(x=>({identity:x.identity,classification:x.classification,mappingStatus:'unresolved',reviewDestination:x.category==='technical-journal'?'repository':x.category==='confidential-notes'?'restricted-archive':null})).map(x=>{const source=r.rows.find(y=>y.identity===x.identity);if(x.reviewDestination&&!assessDestination(source.category,x.reviewDestination).allowed)fail();return x;}),manualReviewRequired:true,publicationAuthorized:false,migrationAuthorized:false};
 }
