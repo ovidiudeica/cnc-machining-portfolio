@@ -20,7 +20,7 @@ test('review cannot transfer to another commit',async()=>{const {bundle,review}=
 test('missing privacy review blocks rehearsal',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,{...review,privacyReviewed:false},sourceCommit));});
 test('changed digest blocks review',async()=>{const {bundle,review}=await reviewFixture();await assert.rejects(verifyReview(bundle,{...review,digest:'0'.repeat(64)},sourceCommit));});
 
-import {materialize} from './materialize-release.mjs';
+import {materialize,verifyStagedReview} from './materialize-release.mjs';
 import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -56,3 +56,5 @@ test('MAT tracked materialization reference inventory',()=>{
 });
 
 test('RIR06 manifest binds exact staged payload bytes',async()=>{const {createHash}=await import('node:crypto');const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit);try{const m=JSON.parse(await readFile(join(out.destination,'manifest.json'),'utf8'));assert.equal(m.version,2);assert.deepEqual(Object.keys(m.files).sort(),['history.json','knowledge.json','lessons.json']);for(const [name,digest] of Object.entries(m.files))assert.equal(createHash('sha256').update(await readFile(join(out.destination,name))).digest('hex'),digest);assert.equal(m.published,false);}finally{await rm(out.localReviewRoot,{recursive:true,force:true});}});
+
+test('RIR06 reimport rejects physical corruption even with recomputed manifest hash',async()=>{const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit);try{assert.equal((await verifyStagedReview(out.destination,bundle,review,sourceCommit)).verified,true);const p=join(out.destination,'knowledge.json'),m=join(out.destination,'manifest.json');const changed=Buffer.concat([await readFile(p),Buffer.from(' ')]);await fsPromises.writeFile(p,changed);const manifest=JSON.parse(await readFile(m,'utf8'));manifest.files['knowledge.json']=(await import('node:crypto')).createHash('sha256').update(changed).digest('hex');await fsPromises.writeFile(m,JSON.stringify(manifest,null,2)+'\n');await assert.rejects(verifyStagedReview(out.destination,bundle,review,sourceCommit),/Staged review mismatch/);}finally{await rm(out.localReviewRoot,{recursive:true,force:true});}});

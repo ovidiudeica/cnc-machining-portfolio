@@ -33,3 +33,16 @@ export async function materialize(bundle,review,sourceCommit,...destinationOverr
  return {destination,localReviewRoot:root,digest:report.digest,authenticatedApproval:false,publicationAuthorized:false,transferAuthorized:false,published:false};
  }catch(error){try{await rm(root,{recursive:true,force:true});}catch(cleanup){throw new AggregateError([error,cleanup],'Review materialization and cleanup failed');}throw error;}
 }
+
+// Reimport compares against independently supplied review inputs, not a self-asserted manifest.
+export async function verifyStagedReview(directory,bundle,review,sourceCommit){
+ bundle=structuredClone(bundle);review=structuredClone(review);
+ const report=await verifyReview(bundle,review,sourceCommit);
+ const history=structuredClone(bundle.history),{heads}=validateHistory(history),knowledge=updateKnowledge(await loadReleaseBase(),{generation:1,active:history});
+ const files={'history.json':history,'lessons.json':Object.fromEntries(heads),'knowledge.json':knowledge};
+ const bytes=Object.fromEntries(Object.entries(files).map(([name,value])=>[name,JSON.stringify(value,null,2)+'\n']));
+ const manifest={version:2,digest:report.digest,sourceCommit,status:'review-candidate',authenticatedApproval:false,published:false,files:Object.fromEntries(Object.entries(bytes).map(([name,value])=>[name,createHash('sha256').update(value).digest('hex')]))};
+ bytes['manifest.json']=JSON.stringify(manifest,null,2)+'\n';
+ for(const [name,value] of Object.entries(bytes)){const path=join(directory,name),stat=await lstat(path);if(!stat.isFile()||stat.size!==Buffer.byteLength(value)||!(await readFile(path)).equals(Buffer.from(value)))throw Error('Staged review mismatch');}
+ return {digest:report.digest,verified:true,authenticatedApproval:false,publicationAuthorized:false,published:false};
+}
