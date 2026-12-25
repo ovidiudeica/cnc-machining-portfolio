@@ -11,6 +11,9 @@ for(const lang of ['en','ro'])test('CIM candidate navigation and local links '+l
   const links=await page.locator('nav a[href]').evaluateAll(nodes=>nodes.map(n=>n.href));
   expect(links.length).toBeGreaterThan(0);
   for(const href of links){expect(new URL(href).origin).toBe(origin);expect((await request.get(href)).ok()).toBeTruthy();}
+  const localLinks=await page.locator('a[href]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.href).filter(h=>h.startsWith(location.origin+'/')))]);
+  for(const href of localLinks){const url=new URL(href);expect((await request.get(url.href)).ok(),url.pathname).toBeTruthy();}
+  console.log('CIM LINKS '+JSON.stringify({view,lang,count:localLinks.length}));
   expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
  }
  expect(errors).toEqual([]);
