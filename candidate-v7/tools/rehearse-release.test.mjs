@@ -66,3 +66,28 @@ test('RIR06 reimport rejects unmanifested payload and directory aliases',async()
  test('RIR06 reimport rejects replacement between path inspection and open',async()=>{const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit);const original=fsPromises.open;const target=join(out.destination,'history.json');let swapped=false;try{fsPromises.open=async(path,...args)=>{if(path===target&&!swapped){swapped=true;const bytes=await readFile(target);await fsPromises.rename(target,join(out.localReviewRoot,'original.json'));await fsPromises.writeFile(target,bytes);}return original(path,...args);};syncBuiltinESMExports();await assert.rejects(verifyStagedReview(out.destination,bundle,review,sourceCommit),/Staged review mismatch/);assert.equal(swapped,true);}finally{fsPromises.open=original;syncBuiltinESMExports();await rm(out.localReviewRoot,{recursive:true,force:true});}});
 
  test('RIR06 reimport rejects directory replacement during verification',async()=>{const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit);const original=fsPromises.open;let swapped=false;try{fsPromises.open=async(path,...args)=>{if(!swapped&&path===join(out.destination,'history.json')){swapped=true;const previous=join(out.localReviewRoot,'previous');await fsPromises.rename(out.destination,previous);await fsPromises.symlink(previous,out.destination,'junction');}return original(path,...args);};syncBuiltinESMExports();await assert.rejects(verifyStagedReview(out.destination,bundle,review,sourceCommit),/Staged review mismatch/);assert.equal(swapped,true);}finally{fsPromises.open=original;syncBuiltinESMExports();await rm(out.localReviewRoot,{recursive:true,force:true});}});
+
+test('RIR06 pre-promotion rejects unmanifested staging payload and cleans root',async()=>{
+ const {bundle,review}=await reviewFixture();
+ const original={writeFile:fsPromises.writeFile,rename:fsPromises.rename};
+ let root, injected=false, promoted=false;
+ try{
+  fsPromises.writeFile=async(path,...args)=>{
+   await original.writeFile(path,...args);
+   if(!injected&&String(path).endsWith('manifest.json')){
+    injected=true;
+    root=join(path,'..','..');
+    await original.writeFile(join(path,'..','unexpected.json'),'{}',{flag:'wx'});
+   }
+  };
+  fsPromises.rename=async(...args)=>{promoted=true;return original.rename(...args);};
+  syncBuiltinESMExports();
+  await assert.rejects(materialize(bundle,review,sourceCommit),/Staged review mismatch/);
+  assert.equal(injected,true);
+  assert.equal(promoted,false);
+  await assert.rejects(fsPromises.lstat(root),{code:'ENOENT'});
+ }finally{
+  Object.assign(fsPromises,original);syncBuiltinESMExports();
+  if(root)await rm(root,{recursive:true,force:true});
+ }
+});
