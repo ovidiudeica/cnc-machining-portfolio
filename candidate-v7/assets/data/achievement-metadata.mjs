@@ -1,7 +1,7 @@
 // Isolated internal review; no persistence or publication authority.
 import {copyReviewJson,validateLearningReview} from './public-learning-records.mjs';
 import {parseMetadataJson} from './learning-metadata.mjs';
-import {POLICY_VERSION,classifyCategory} from './classification.mjs';
+import {POLICY_VERSION,classifyCategory,assessDestination} from './classification.mjs';
 const fail=()=>{throw Error('Invalid achievement metadata');};
 const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join(',')===k.split(',').sort().join(',');
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x)&&!['constructor','prototype','__proto__'].includes(x);
@@ -37,4 +37,18 @@ export function readAchievementMetadata(raw,context){return validateAchievementM
 export function projectAchievementReview(input,context){
  const c=copyReviewJson(context),x=validateAchievementMetadata(input,c);
  return {schemaVersion:1,kind:'achievement-internal-review',source:{...x.source,metadataRevision:x.revision},manualReviewRequired:true,publicationAuthorized:false,scope:'selected-records-only',plans:c.plans,entries:x.entries};
+}
+
+// Destination eligibility is not approval; explicit selection is mandatory.
+export function projectAchievementDestinations(input,context,selection){
+ const x=validateAchievementMetadata(input,context),s=copyReviewJson(selection);
+ if(!Array.isArray(s)||s.length>1000)fail();
+ const entries=new Map(x.entries.map(a=>[a.id,a])),seen=new Set(),rows=[];
+ for(const item of s){
+  if(!exact(item,'id,destination')||!entries.has(item.id)||seen.has(item.id))fail();
+  const a=entries.get(item.id),policy=assessDestination(a.category,item.destination);
+  if(!policy.allowed)fail();seen.add(item.id);
+  rows.push({id:a.id,category:a.category,classification:a.classification,destination:item.destination,status:a.status});
+ }
+ return {schemaVersion:1,kind:'achievement-destination-review',source:{...x.source,metadataRevision:x.revision},rows,manualReviewRequired:true,publicationAuthorized:false,migrationAuthorized:false};
 }

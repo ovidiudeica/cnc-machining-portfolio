@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateAchievementMetadata as validate,readAchievementMetadata as read,projectAchievementReview as project} from '../../candidate-v7/assets/data/achievement-metadata.mjs';
+import {validateAchievementMetadata as validate,readAchievementMetadata as read,projectAchievementReview as project,projectAchievementDestinations as destinations} from '../../candidate-v7/assets/data/achievement-metadata.mjs';
 import {createLearningReview} from '../../candidate-v7/assets/data/public-learning-records.mjs';
 import {POLICY_VERSION} from '../../candidate-v7/assets/data/classification.mjs';
 const fixture=()=>{
@@ -18,3 +18,10 @@ test('LRCE-05 evidence closure and no raw reference in output',()=>{const {input
 test('LRCE-06 strict dates provenance and unknown fields',()=>{for(const patch of [{date:'2026-02-30'},{origin:'unknown'},{originalDocument:'x'},{status:'verified'}]){const {input,context}=fixture();Object.assign(input.entries[2],patch);assert.throws(()=>validate(input,context));}});
 test('LRCE-07 source and identity integrity',()=>{for(const change of [f=>f.input.source.planRevision='wrong',f=>f.input.entries[3].planId='missing',f=>f.input.entries[3].id='s',f=>f.context.plans.push(f.context.plans[0])]){const f=fixture();change(f);assert.throws(()=>validate(f.input,f.context));}});
 test('LRCE-08 detached output and empty selection',()=>{const {input,context}=fixture();const before=JSON.stringify([input,context]);const x=project(input,context);x.entries[0].id='changed';assert.equal(JSON.stringify([input,context]),before);input.entries=[];assert.deepEqual(project(input,context).entries,[]);});
+
+test('RIR04 explicit achievement destination selection denies incompatible and unselected records',()=>{
+ const {input,context}=fixture(),s=[{id:'c',destination:'repository'},{id:'cert',destination:'website'}];
+ const x=destinations(input,context,s);assert.deepEqual(x.rows.map(r=>r.id),['c','cert']);assert.equal(x.publicationAuthorized,false);assert.equal(x.migrationAuthorized,false);assert.equal(x.manualReviewRequired,true);assert.ok(!JSON.stringify(x).includes('synthetic-reference'));assert.deepEqual(destinations(input,context,[]).rows,[]);
+ for(const bad of [[{id:'missing',destination:'repository'}],[{id:'cert',destination:'linkedin'}],[...s,s[0]],[{id:'c',destination:'repository',approved:true}]])assert.throws(()=>destinations(input,context,bad));
+ Object.assign(input.entries[2],{category:'general-certifications',classification:'D04'});assert.throws(()=>destinations(input,context,s));assert.equal(destinations(input,context,[{id:'cert',destination:'linkedin'}]).rows[0].classification,'D04');
+});
