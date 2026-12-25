@@ -16,13 +16,16 @@ for(const lang of ['en','ro'])test('CIM candidate navigation and local links '+l
  expect(errors).toEqual([]);
 });
 for(const lang of ['en','ro'])test('CIM candidate accessibility inventory '+lang,async({page})=>{
- await page.goto(origin+'/index.html?lang='+lang);
+ for(const view of ['home','about','training','library']){
+ await page.goto(origin+'/index.html?view='+view+'&lang='+lang);
  await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
  // Serve the pinned test dependency via a test-only same-origin intercepted URL.
  const axeUrl=origin+'/__qa_axe.js';
+ await page.unroute(axeUrl);
  await page.route(axeUrl,route=>route.fulfill({contentType:'application/javascript',body:readFileSync(require.resolve('axe-core/axe.min.js'))}));
  await page.addScriptTag({url:axeUrl});
  const result=await page.evaluate(async()=>{const r=await window.axe.run();return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length})),passes:r.passes.length};});
- console.log('CIM AXE '+JSON.stringify(result));expect(result.passes).toBeGreaterThan(0);
+ console.log('CIM AXE '+JSON.stringify({view,lang,...result}));expect(result.passes).toBeGreaterThan(0);
  expect(await page.locator('html').getAttribute('lang')).toBe(lang);
+ }
 });
