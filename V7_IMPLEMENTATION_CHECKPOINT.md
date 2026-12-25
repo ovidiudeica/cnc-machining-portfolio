@@ -158,3 +158,6 @@ Software SHA ce6a577a0edda86f150530f019cdf865d310e6f9 and predecessor 5cf7589895
 
 ## 2026-12-25 — 12.10.8.7.9 scoped synthetic E2E acceptance
 Software SHA 4c66ec223110478bdba7c592510fd65c61f2ba1e CI9/9; Privacy426/426, Candidate Node24/24, Playwright136/136, Browser53/53, rehearsal19/19. UPM43–47 and EQA01–04 pass; CAS rollback to fixed-fixture DOM/index/graph/print EN/RO with exact active binding. Restored source mapping is not authenticated authority. UPM48 legacy regression pass and readiness assessment records About synthetic demonstration exposure: mandatory exclusion before release, no actual removal or release approval. Original Privacy/Candidate ZIP CRC and Drive SHA256 verified. Permanent report https://docs.google.com/document/d/1jgWuWH4zMU61c-HhTyOeAHW9hx4Ch9VgH9Y9c_yRZfA/edit . Documentary CI pending. GTH-08 OPEN, CFP12 incomplete, B32 PARTIAL, all formal blockers unchanged; parent .7 and 12.10 OPEN; 12.11 and production NO-GO.
+
+## 12.10.8.8 maintenance checkpoint (2026-12-25)
+Tested SHA cdaf6c083c2a3cc32f3e0b18f4e8a20f1732b6ad: CI9/9. See [maintenance and RN assessment](V7_INTEGRATION_READINESS_REMEDIATION.md). Scoped synthetic evidence only; permanent original ZIP conservation and final .9 reconciliation pending. All formal blockers unchanged; 12.10 OPEN, 12.11 and production NO-GO.
