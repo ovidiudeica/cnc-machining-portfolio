@@ -5,9 +5,9 @@ import {privateSession,sealPrivateBundle} from './private/private-records.mjs';
 import {attachGrid} from './v7-design/grid.mjs';
 import {card} from './v7-design/cards.mjs';
 import catalog from './v7-training/catalog.mjs';
-import {renderSyntheticLearningPreview} from './data/synthetic-learning-view.mjs';
+// Synthetic renderer is injected only by the isolated browser QA harness.
 
-export function mountAbout(main,lang,{route,navigate}){
+export function mountAbout(main,lang,{route,navigate,renderSyntheticLearningPreview=null}){
  const ro=lang==='ro',tr=(en,r)=>ro?r:en,session=privateSession();
  let preview=false,epoch=0,selected=aboutDestination(route.get('record'))?.id??null,legacyRecord=route.get('legacyRecord')??null;
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n;};
@@ -34,7 +34,8 @@ export function mountAbout(main,lang,{route,navigate}){
   b.append(visual.querySelector('svg'),title);buttons.set(c.id,b);
   b.addEventListener('click',()=>navigate(c.id,'card'));grid.append(b);
  }
- const previewToggle=el('button',tr('Show synthetic demonstration','Arată demonstrația sintetică'));
+ const previewToggle=typeof renderSyntheticLearningPreview==='function'?el('button',tr('Show synthetic demonstration','Arată demonstrația sintetică')):null;
+ if(previewToggle){
  previewToggle.type='button';previewToggle.className='about-preview-toggle';previewToggle.setAttribute('aria-pressed','false');previewToggle.setAttribute('aria-controls','about-public-detail');
  previewToggle.addEventListener('click',()=>{
   preview=!preview;previewToggle.setAttribute('aria-pressed',String(preview));previewToggle.textContent=preview?tr('Hide synthetic demonstration','Ascunde demonstrația sintetică'):tr('Show synthetic demonstration','Arată demonstrația sintetică');
@@ -45,7 +46,8 @@ export function mountAbout(main,lang,{route,navigate}){
    if(preview)renderSyntheticLearningPreview(content,selected,lang);
   }
  });
- panel.append(grid,previewToggle,publicDetail,owner);main.append(panel);
+ }
+ panel.append(grid);if(previewToggle)panel.append(previewToggle);panel.append(publicDetail,owner);main.append(panel);
  const stopGrid=attachGrid(grid,{min:220,gap:16,max:3});
  function renderPublic(focusSubview=false){
   const section=aboutSectionFor(selected);

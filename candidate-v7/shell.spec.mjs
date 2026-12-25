@@ -618,3 +618,21 @@ for(const lang of ['en','ro'])test('UPM-EQA03 restored DOM and print '+lang,asyn
   }finally{roots.forEach(r=>r.remove());}
  },{f,lang});expect(result.metadata).toEqual(Array(3).fill([f.revision,f.digest]));expect(result.printed.revision).toBe(f.revision);expect(result.printed.digest).toBe(f.digest);expect(result.printed.text).not.toMatch(/Synthetic answer|Răspuns sintetic|D03|D06|D07/);expect(result.denied).toEqual([true,true,true]);expect(result.clean).toBeTruthy();
 });
+
+// UPM48: normal shell has no demonstration control or renderer import.
+for(const lang of ['en','ro'])test('UPM48 normal shell excludes demonstration '+lang,async({page})=>{
+ const requests=[];page.on('request',r=>requests.push(r.url()));
+ await page.goto('http://127.0.0.1:8766/index.html?view=about&lang='+lang+'&record=dashboard&preview=true');
+ for(const id of ['dashboard','assessments','revision','skills','courses','portfolio']){
+  await page.locator('[data-record='+id+']').click();
+  await expect(page.locator('.about-preview-toggle,#synthetic-learning-preview')).toHaveCount(0);
+ }
+ expect(requests.filter(u=>/synthetic-learning-(view|preview)\\.mjs|synthetic-six-sections\\.mjs/.test(u))).toEqual([]);
+});
+// Preserve every existing demonstration assertion through explicit QA-only injection.
+test.beforeEach(async({page},info)=>{
+ if(!/^(ADR evidence |ASI browser .*preview|LRCS six-section preview|LRCI encrypted export and preview)/.test(info.title))return;
+ await page.route('**/assets/about.mjs',route=>route.fulfill({contentType:'application/javascript',body:
+  "import {mountAbout as mount} from './about.mjs?qa-original=1';import {renderSyntheticLearningPreview} from './data/synthetic-learning-view.mjs';export function mountAbout(main,lang,options){return mount(main,lang,{...options,renderSyntheticLearningPreview});}"
+ }));
+});
