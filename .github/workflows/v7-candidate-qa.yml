@@ -17,15 +17,17 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '22'
+          node-version: '22.23.5'
+      - run: node --version
       - run: node --test candidate-v7/visual-revision.test.mjs
       - run: node --test candidate-v7/interactive-adaptive.test.mjs
       - run: node --test candidate-v7/plan-metadata.test.mjs
       - run: node --test candidate-v7/stable-reference-navigation.test.mjs
       - run: node --test candidate-v7/print-status.test.mjs
-      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: |
           python3 -m http.server 8766 --bind 127.0.0.1 --directory candidate-v7 >/tmp/v7-candidate.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8766/index.html >/dev/null && break; sleep 1; done
           npx playwright test candidate-v7/shell.spec.mjs --reporter=list
+          npx playwright test candidate-v7/maintenance.spec.mjs --browser=all --reporter=list

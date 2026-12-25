@@ -1,0 +1,24 @@
+import {test,expect} from '@playwright/test';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const origin='http://127.0.0.1:8766';
+for(const lang of ['en','ro'])test('CIM candidate navigation and local links '+lang,async({page,request})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ for(const view of ['home','about','training','library']){
+  await page.goto(origin+'/index.html?view='+view+'&lang='+lang);
+  await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+  const links=await page.locator('nav a[href]').evaluateAll(nodes=>nodes.map(n=>n.href));
+  expect(links.length).toBeGreaterThan(0);
+  for(const href of links){expect(new URL(href).origin).toBe(origin);expect((await request.get(href)).ok()).toBeTruthy();}
+  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
+ }
+ expect(errors).toEqual([]);
+});
+for(const lang of ['en','ro'])test('CIM candidate accessibility inventory '+lang,async({page})=>{
+ await page.goto(origin+'/index.html?lang='+lang);
+ await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
+ await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+ const result=await page.evaluate(async()=>{const r=await window.axe.run();return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length})),passes:r.passes.length};});
+ console.log('CIM AXE '+JSON.stringify(result));expect(result.passes).toBeGreaterThan(0);
+ expect(await page.locator('html').getAttribute('lang')).toBe(lang);
+});
