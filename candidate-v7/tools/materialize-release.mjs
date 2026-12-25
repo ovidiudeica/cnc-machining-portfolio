@@ -44,6 +44,6 @@ export async function verifyStagedReview(directory,bundle,review,sourceCommit){
  const manifest={version:2,digest:report.digest,sourceCommit,status:'review-candidate',authenticatedApproval:false,published:false,files:Object.fromEntries(Object.entries(bytes).map(([name,value])=>[name,createHash('sha256').update(value).digest('hex')]))};
  bytes['manifest.json']=JSON.stringify(manifest,null,2)+'\n';
  if(!(await lstat(directory)).isDirectory()||JSON.stringify((await readdir(directory)).sort())!==JSON.stringify(Object.keys(bytes).sort()))throw Error('Staged review mismatch');
- for(const [name,value] of Object.entries(bytes)){const path=join(directory,name),stat=await lstat(path);if(!stat.isFile()||stat.size!==Buffer.byteLength(value)||!(await readFile(path)).equals(Buffer.from(value)))throw Error('Staged review mismatch');}
+ for(const [name,value] of Object.entries(bytes)){const path=join(directory,name),stat=await lstat(path);if(!stat.isFile()||stat.nlink!==1||stat.size!==Buffer.byteLength(value)||!(await readFile(path)).equals(Buffer.from(value)))throw Error('Staged review mismatch');}
  return {digest:report.digest,verified:true,authenticatedApproval:false,publicationAuthorized:false,published:false};
 }
