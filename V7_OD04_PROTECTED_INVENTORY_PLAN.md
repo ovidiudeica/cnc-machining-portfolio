@@ -1,0 +1,16 @@
+# OD-04 Protected Historical Inventory & Data Reconciliation — preparation only
+Baseline 4aa92fca7add2e63f50a6170447998b9b0a6dcfd; owner decision 2026-12-25.
+
+
+## OD-02/03 owner decision and OD-04 preparation (2026-12-25)
+Owner selects personal laptop for independent backup and protected processing, and accepts the proposed infrastructure. OD-02/03 OWNER ACCEPTED (selection only); OD-01 CLOSED per original archive finalization. B04 OPEN: actual independent project copy, manifest and recovery not verified. B06 U/BLOCKED: owner assurance is not technical evidence of encryption, access controls, non-sync or temporary/paging protection. No waiver or N/A decision. No additional machine inspection authorized here. OD-04 PREPARED/HOLD: separate explicit authorization and applicable protection evidence required before protected source access or actual backup. See V7_OD04_PROTECTED_INVENTORY_PLAN.md. Feature Freeze active; all formal blocker states unchanged; 12.10 OPEN, 12.11 and production NO-GO.
+
+## Execution gates and proposed sequence
+1. Owner separately authorizes exact protected source scope, backup and local processing; identify source revision and physical independence from source, without exposing secrets. Establish applicable B06 protection evidence or separately documented validated alternative; stop if unavailable. No full clone authorized by this plan.
+2. Preserve originals; establish independent full project backup, including applicable historical refs, artifacts and browser exports, under separately approved scope. Restricted archives require two independent encrypted copies and separate recovery material under ADR-001. Verify exact manifest, hashes and isolated restoration before migration/deletion. Laptop selection alone does not establish independence or recovery.
+3. Metadata-only inventory first: source category, revision, format, counts and disposition; no raw values in public Git, chat, CI or Drive. Identify missing or ambiguous sources explicitly.
+4. After explicit protected access approval, locally classify historical records under D01–D07; preserve original values and provenance in protected storage; no automatic publication or mastery. Reconcile progress, assessments, exercises, projects, courses, certificates, journal, Notes/Mistakes and browser schema1 records; preserve unresolved mappings.
+5. For 22 historical skills, extract only manually reviewed definition-only envelope of unique IDs and bilingual titles; exclude levels, results, evidence and personal values. Validate using existing synthetic-tested extractor; propose explicit resource mappings and retain unresolved entries. No portfolio.json access in preparation.
+6. Compare source and destination counts, stable IDs, exact preservation and provenance; document gaps and recovery evidence using sanitized aggregate report. Separate authorization for actual migration, deletion, publication or settings changes.
+## Acceptance
+OD-04 remains HOLD until explicit scope approval and applicable B04/B06 evidence. B04/B06 formal states unchanged; no actual backup, restore, protected inventory or software execution in this increment. RIR01–05 historical reconciliation not accepted. GOV07 not started; Ruleset disabled; no main/Pages/settings changes.
