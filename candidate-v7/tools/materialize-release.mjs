@@ -1,4 +1,5 @@
-import {writeFile,rename,rm,mkdtemp} from 'node:fs/promises';
+import {writeFile,rename,rm,mkdtemp,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {realpath,lstat,chmod} from 'node:fs/promises';
@@ -20,8 +21,13 @@ export async function materialize(bundle,review,sourceCommit,...destinationOverr
  await chmod(root,0o700);
  const destination=join(root,'review-candidate');
  const temp=await mkdtemp(join(root,'.staging-'));
- const files={'history.json':history,'lessons.json':Object.fromEntries(heads),'knowledge.json':knowledge,'manifest.json':{version:1,digest:report.digest,sourceCommit,status:'review-candidate',authenticatedApproval:false,published:false}};
- for(const [name,value] of Object.entries(files))await writeFile(join(temp,name),JSON.stringify(value,null,2)+'\n',{flag:'wx',mode:0o600});
+ const files={'history.json':history,'lessons.json':Object.fromEntries(heads),'knowledge.json':knowledge};
+ const bytes=Object.fromEntries(Object.entries(files).map(([name,value])=>[name,JSON.stringify(value,null,2)+'\n']));
+ const hash=value=>createHash('sha256').update(value).digest('hex');
+ const manifest={version:2,digest:report.digest,sourceCommit,status:'review-candidate',authenticatedApproval:false,published:false,files:Object.fromEntries(Object.entries(bytes).map(([name,value])=>[name,hash(value)]))};
+ bytes['manifest.json']=JSON.stringify(manifest,null,2)+'\n';
+ for(const [name,value] of Object.entries(bytes))await writeFile(join(temp,name),value,{flag:'wx',mode:0o600});
+ for(const [name,value] of Object.entries(bytes))if(!(await readFile(join(temp,name))).equals(Buffer.from(value)))throw Error('Staged bytes mismatch');
  // A nonempty existing destination cannot be replaced by directory rename.
  await rename(temp,destination);
  return {destination,localReviewRoot:root,digest:report.digest,authenticatedApproval:false,publicationAuthorized:false,transferAuthorized:false,published:false};

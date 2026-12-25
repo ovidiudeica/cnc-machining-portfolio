@@ -54,3 +54,5 @@ test('MAT tracked materialization reference inventory',()=>{
  const paths=result.stdout.trim().split('\n').map(p=>p.replace(/^HEAD:/,'')).sort();
  assert.deepEqual(paths,['candidate-v7/tools/materialize-release.mjs','candidate-v7/tools/rehearse-release.test.mjs']);
 });
+
+test('RIR06 manifest binds exact staged payload bytes',async()=>{const {createHash}=await import('node:crypto');const {bundle,review}=await reviewFixture();const out=await materialize(bundle,review,sourceCommit);try{const m=JSON.parse(await readFile(join(out.destination,'manifest.json'),'utf8'));assert.equal(m.version,2);assert.deepEqual(Object.keys(m.files).sort(),['history.json','knowledge.json','lessons.json']);for(const [name,digest] of Object.entries(m.files))assert.equal(createHash('sha256').update(await readFile(join(out.destination,name))).digest('hex'),digest);assert.equal(m.published,false);}finally{await rm(out.localReviewRoot,{recursive:true,force:true});}});
