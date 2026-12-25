@@ -59,5 +59,5 @@ export function reconcileHistorical(before,after){
 // Explicit review destinations; unresolved rows remain conserved, never migrated.
 export function conservationDestinations(input){
  const r=conserveHistorical(input);
- return {schemaVersion:1,sourceRevision:r.sourceRevision,rows:r.rows.map(x=>({identity:x.identity,classification:x.classification,mappingStatus:'unresolved',reviewDestination:x.category==='technical-journal'?'repository':x.category==='confidential-notes'?'restricted-archive':null})).map(x=>{const source=r.rows.find(y=>y.identity===x.identity);if(x.reviewDestination&&!assessDestination(source.category,x.reviewDestination).allowed)fail();return x;}),manualReviewRequired:true,publicationAuthorized:false,migrationAuthorized:false};
+ return {schemaVersion:1,sourceRevision:r.sourceRevision,rows:r.rows.map(x=>{const reviewDestination=x.category==='technical-journal'?'repository':x.category==='confidential-notes'?'restricted-archive':null;if(reviewDestination&&!assessDestination(x.category,reviewDestination).allowed)fail();return {identity:x.identity,classification:x.classification,mappingStatus:'unresolved',reviewDestination};}),manualReviewRequired:true,publicationAuthorized:false,migrationAuthorized:false};
 }
