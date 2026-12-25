@@ -3,12 +3,14 @@ import {importSyntheticBundle,exportSyntheticBundle} from './synthetic-bundle.mj
 import {buildSnapshot} from './unified-snapshot.mjs';
 const canonical=v=>v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(canonical).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
 // In-memory synthetic policy registry, not authenticated authority.
-export function createSyntheticRollback(initial,expected){
+export function createSyntheticRollback(initial,expected,maxSnapshots=64){
+ if(!Number.isSafeInteger(maxSnapshots)||maxSnapshots<1||maxSnapshots>64)throw Error('Invalid registry capacity');
  const cas=createSyntheticCAS(initial,expected),known=new Map(),revisions=new Set();
  function remember(s){known.set(s.token.digest,s);revisions.add(s.token.revision);}
  remember(cas.snapshot());
  const revoked=new Set(),eligible=new Set();
  function activate(bundle,binding,base,fault='none'){
+  if(known.size>=maxSnapshots)throw Error('Registry capacity reached');
   const revision=JSON.parse(importSyntheticBundle(bundle,binding)).revision;
   if(revisions.has(revision))throw Error('Known revision');
   const s=cas.activate(cas.prepare(bundle,binding,base),fault);remember(s);return s;
