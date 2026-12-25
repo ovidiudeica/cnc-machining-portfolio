@@ -556,3 +556,27 @@ test('UPM-RHQA browser rejected binding preserves existing DOM and detached targ
 test('UPM-RHQA print cleanup on render and print exceptions',async({page})=>{await page.goto('http://127.0.0.1:8766/index.html');expect(await page.evaluate(async()=>{const {printIsolatedReview}=await import('/assets/v7-training/print-view.mjs');const root=document.createElement('div');document.body.append(root);try{let render=false,print=false,append=false;try{printIsolatedReview(root,()=>{throw Error('synthetic-render');});}catch{render=!root.querySelector('iframe');}const original=root.append;root.append=function(n){original.call(this,n);n.contentWindow.print=()=>{throw Error('synthetic-print');};};try{printIsolatedReview(root,d=>d.createElement('article'));}catch{print=!root.querySelector('iframe');}root.append=function(n){original.call(this,n);throw Error('synthetic-append');};try{printIsolatedReview(root,d=>d.createElement('article'));}catch{append=!root.querySelector('iframe');}return render&&print&&append;}finally{root.remove();}})).toBeTruthy();});
 
 for(const lang of ['en','ro'])test('UPM synthetic index isolated navigation '+lang,async({page})=>{await page.goto('http://127.0.0.1:8766/index.html');const result=await page.evaluate(async({f,lang})=>{const {createSyntheticIndex}=await import('/assets/v7-search/synthetic-index.mjs');const a=await createSyntheticIndex(f.snapshot,f.expected,f.raw);const root=document.createElement('div');document.body.append(root);try{a.mount(root,lang);const links=[...root.querySelectorAll('a')];return {digest:root.firstChild.dataset.digest,targets:links.map(l=>{l.click();return document.activeElement.id===l.hash.slice(1);}),text:root.textContent};}finally{root.remove();}},{f:boundFixture(),lang});expect(result.digest).toBe(JSON.parse(boundFixture().snapshot).digest);expect(result.targets).toEqual([true,true]);expect(result.text).not.toMatch(/Synthetic answer|Răspuns sintetic/);});
+
+for(const lang of ['en','ro'])test('UPM unified graph navigation '+lang,async({page})=>{
+ await page.goto('http://127.0.0.1:8766/index.html');
+ const result=await page.evaluate(async ({lang,f})=>{
+  const {createSyntheticGraph}=await import('/assets/v7-search/synthetic-graph.mjs');
+  const graph=await createSyntheticGraph(f.snapshot,f.expected,f.raw),root=document.createElement('div');
+  root.id='synthetic-topic-graph';
+  document.body.append(root);
+  const mounted=graph.mount(root,lang);
+  return {digest:mounted.digest,revision:mounted.revision};
+ },{lang,f:boundFixture()});
+ expect(result.digest).toBe(JSON.parse(boundFixture().snapshot).digest);
+ expect(result.revision).toBe('synthetic-renderer-v1');
+ const link=page.locator('#synthetic-topic-graph a').first();
+ await expect(link).toHaveText(lang==='ro'?'Prelucrare sintetică':'Synthetic machining');
+ await link.click();
+ await expect(page).toHaveURL(/#synthetic-graph-\d+-topic-synthetic-machining$/);
+ await expect(page.locator('#synthetic-topic-graph section').first()).toBeFocused();
+ await page.goBack();
+ await expect(page).not.toHaveURL(/#synthetic-graph-\d+-topic-synthetic-machining$/);
+ await page.goForward();
+ await expect(page.locator('#synthetic-topic-graph section').first()).toBeFocused();
+ await expect(page.locator('#synthetic-topic-graph')).not.toContainText(/Synthetic answer|Răspuns sintetic/);
+});
