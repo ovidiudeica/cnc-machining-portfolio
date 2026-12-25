@@ -5,7 +5,7 @@ const sha=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 const snapshot=(x,keys)=>{
  if(x===null||typeof x!=='object'||Object.getPrototypeOf(x)!==Object.prototype||Reflect.ownKeys(x).length!==keys.length)throw Error('structure');
  const out=Object.create(null);
- for(const k of keys){const d=Object.getOwnPropertyDescriptor(x,k);if(!d||!Object.hasOwn(d,'value'))throw Error('structure');out[k]=d.value;}
+ for(const k of keys){const d=Object.getOwnPropertyDescriptor(x,k);if(!d||!d.enumerable||!Object.hasOwn(d,'value'))throw Error('structure');out[k]=d.value;}
  return Object.freeze(out);
 };
 const replayIds=x=>{
@@ -13,7 +13,7 @@ const replayIds=x=>{
  const n=Object.getOwnPropertyDescriptor(x,'length').value;
  if(!Number.isSafeInteger(n)||n<0||n>1000||Reflect.ownKeys(x).length!==n+1)throw Error('replay');
  const ids=new Set();
- for(let i=0;i<n;i++){const d=Object.getOwnPropertyDescriptor(x,String(i));if(!d||!Object.hasOwn(d,'value')||!token(d.value)||ids.has(d.value))throw Error('replay');ids.add(d.value);}
+ for(let i=0;i<n;i++){const d=Object.getOwnPropertyDescriptor(x,String(i));if(!d||!d.enumerable||!Object.hasOwn(d,'value')||!token(d.value)||ids.has(d.value))throw Error('replay');ids.add(d.value);}
  return ids;
 };
 const binding=['issuer','audience','repositoryId','purpose','digest','head','policy','destination','authorId'];

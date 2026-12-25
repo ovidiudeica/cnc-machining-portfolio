@@ -14,3 +14,8 @@ test('AGRA-06 sparse and accessor replay lists denied',()=>{deny('replay-or-revi
 test('AGRA-07 overridden replay methods and duplicates denied',()=>{let a=[c.approvalId];a.includes=()=>false;deny('replay-or-revision-rejected',c,{...s,usedApprovalIds:a});deny('replay-or-revision-rejected',c,{...s,usedApprovalIds:['x','x']});});
 test('AGRA-08 local evidence-shaped flags cannot elevate provider authority',()=>{deny('invalid-structure',{...c,localGitVerified:true,localManifestVerified:true});deny('provider-unavailable');});
 test('AGRA-09 result immutable',()=>{const r=inspectProviderClaim(e,c,s);assert.ok(Object.isFrozen(r));assert.throws(()=>{r.publicationAuthorized=true},TypeError);assert.equal(r.publicationAuthorized,false);});
+
+test('RIR06 hidden claim, binding, state and replay fields fail closed',()=>{
+ for(const [obj,key,slot] of [[c,'actorId',0],[e,'issuer',2],[s,'now',1]]){const hidden={...obj};Object.defineProperty(hidden,key,{enumerable:false});const args=[c,s,e];args[slot]=hidden;deny('invalid-structure',...args);}
+ const ids=['unused'];Object.defineProperty(ids,'0',{enumerable:false});deny('replay-or-revision-rejected',c,{...s,usedApprovalIds:ids});deny('provider-unavailable');
+});
