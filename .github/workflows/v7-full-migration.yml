@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '22'
       - run: node --test prototypes/v7-privacy/full-migration.test.mjs prototypes/v7-privacy/archive-bridge.test.mjs prototypes/v7-privacy/browser-archive.test.mjs prototypes/v7-privacy/browser-backup.test.mjs prototypes/v7-privacy/owner-migrate.test.mjs prototypes/v7-privacy/classified-backup.test.mjs prototypes/v7-privacy/architecture-integration.test.mjs
