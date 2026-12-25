@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const origin='http://127.0.0.1:8766';
@@ -17,7 +18,10 @@ for(const lang of ['en','ro'])test('CIM candidate navigation and local links '+l
 for(const lang of ['en','ro'])test('CIM candidate accessibility inventory '+lang,async({page})=>{
  await page.goto(origin+'/index.html?lang='+lang);
  await expect(page.locator('nav a[aria-current=page]')).toBeVisible();
- await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+ // Serve the pinned test dependency via a test-only same-origin intercepted URL.
+ const axeUrl=origin+'/__qa_axe.js';
+ await page.route(axeUrl,route=>route.fulfill({contentType:'application/javascript',body:readFileSync(require.resolve('axe-core/axe.min.js'))}));
+ await page.addScriptTag({url:axeUrl});
  const result=await page.evaluate(async()=>{const r=await window.axe.run();return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length})),passes:r.passes.length};});
  console.log('CIM AXE '+JSON.stringify(result));expect(result.passes).toBeGreaterThan(0);
  expect(await page.locator('html').getAttribute('lang')).toBe(lang);
