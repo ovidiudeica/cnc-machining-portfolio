@@ -1,4 +1,4 @@
-import {writeFile,rename,rm,mkdtemp,readFile,readdir} from 'node:fs/promises';
+import {writeFile,rename,rm,mkdtemp,readFile,readdir,open} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -44,6 +44,6 @@ export async function verifyStagedReview(directory,bundle,review,sourceCommit){
  const manifest={version:2,digest:report.digest,sourceCommit,status:'review-candidate',authenticatedApproval:false,published:false,files:Object.fromEntries(Object.entries(bytes).map(([name,value])=>[name,createHash('sha256').update(value).digest('hex')]))};
  bytes['manifest.json']=JSON.stringify(manifest,null,2)+'\n';
  if(!(await lstat(directory)).isDirectory()||JSON.stringify((await readdir(directory)).sort())!==JSON.stringify(Object.keys(bytes).sort()))throw Error('Staged review mismatch');
- for(const [name,value] of Object.entries(bytes)){const path=join(directory,name),stat=await lstat(path);if(!stat.isFile()||stat.nlink!==1||stat.size!==Buffer.byteLength(value)||!(await readFile(path)).equals(Buffer.from(value)))throw Error('Staged review mismatch');}
+ for(const [name,value] of Object.entries(bytes)){const path=join(directory,name),stat=await lstat(path);if(!stat.isFile()||stat.nlink!==1||stat.size!==Buffer.byteLength(value))throw Error('Staged review mismatch');const handle=await open(path,'r');try{const opened=await handle.stat();if(!opened.isFile()||opened.nlink!==1||opened.dev!==stat.dev||opened.ino!==stat.ino||opened.size!==stat.size)throw Error('Staged review mismatch');if(!(await handle.readFile()).equals(Buffer.from(value)))throw Error('Staged review mismatch');const after=await handle.stat(),current=await lstat(path);if(after.nlink!==1||after.size!==stat.size||!current.isFile()||current.nlink!==1||current.dev!==stat.dev||current.ino!==stat.ino||current.size!==stat.size)throw Error('Staged review mismatch');}finally{await handle.close();}}
  return {digest:report.digest,verified:true,authenticatedApproval:false,publicationAuthorized:false,published:false};
 }
