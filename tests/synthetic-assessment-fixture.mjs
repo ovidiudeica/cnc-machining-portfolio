@@ -2,7 +2,12 @@
 export const syntheticAssessmentLessons=()=>[
  {id:'synthetic-a',status:'completed',assessment:{score:4,maxScore:4}},
  {id:'synthetic-b',status:'completed',assessment:{score:6,maxScore:6}},
- {id:'synthetic-c',status:'completed',assessment:{score:5,maxScore:6},assessmentAttempts:[0,2,4,5].map(score=>({score,answers:Array.from({length:6},(_,i)=>i<score?'A':'B'),answerKey:Array(6).fill('A'),passed:score>=4}))},
+ {id:'synthetic-c',status:'completed',assessment:{score:5,maxScore:6},assessmentAttempts:[
+ {score:0,answers:['B','B','B','B','B','B'],passed:false},
+ {score:2,answers:['A','B','B','A','B','B'],passed:false},
+ {score:4,answers:['A','A','B','A','B','A'],passed:true},
+ {score:5,answers:['A','A','A','B','A','A'],passed:true}
+ ].map(a=>({...a,answerKey:['A','A','A','A','A','A']}))},
  {id:'synthetic-d',status:'planned',assessment:{score:0,maxScore:6}}
 ];
 export function assertSyntheticAssessments(assert,lessons){

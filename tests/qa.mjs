@@ -8,6 +8,15 @@ assert.equal(new Set(lessons.map(l=>l.id)).size,lessons.length);
 for(const m of d.modules){assert.equal(d.trainingStages.filter(s=>s.moduleIds.includes(m.id)).length,1);for(const id of m.skillIds)assert(d.skills.some(s=>s.id===id));for(const l of m.lessons){assert(l.title.en&&l.title.ro);for(const q of l.revisionQuiz||[]){assert(Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length);assert(q.question.en&&q.question.ro)}}}
 for(const s of d.trainingStages)for(const id of s.moduleIds)assert(d.modules.some(m=>m.id===id));
 assertSyntheticAssessments(assert,syntheticAssessmentLessons());
+for(const corrupt of [
+ rows=>{rows[0].status='planned';},
+ rows=>{rows[1].assessment.maxScore=7;},
+ rows=>{rows[2].assessmentAttempts[0].answers[0]='A';},
+ rows=>{rows[2].assessmentAttempts[2].passed=false;},
+ rows=>{rows[2].assessmentAttempts[3].score=6;},
+ rows=>{rows[2].assessmentAttempts[1].answerKey.pop();}
+]){const rows=syntheticAssessmentLessons();corrupt(rows);assert.throws(()=>assertSyntheticAssessments(assert,rows),{name:'AssertionError'});}
+
 for(const file of fs.readdirSync('docs').filter(f=>f.endsWith('.js')))new vm.Script(fs.readFileSync('docs/'+file,'utf8'));
 const storage=new Map(),window={addEventListener(){}};vm.runInNewContext(fs.readFileSync('docs/study.js','utf8'),{window,localStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},Map,JSON,Math,TextEncoder});const s=window.CNCStudy;s.set('intro-02:notes','answer 2');assert.equal(s.get('intro-02:notes',''),'answer 2');s.set('intro-02:notes','');assert.equal(s.get('intro-02:notes',null),'');for(let i=0;i<50;i++)assert.equal(Array.from(s.shuffle([0,1,2,3])).sort().join(','),'0,1,2,3');
 console.log('Integrity, syntax and local storage/shuffle checks passed');
