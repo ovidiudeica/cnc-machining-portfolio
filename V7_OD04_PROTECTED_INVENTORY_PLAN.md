@@ -14,3 +14,7 @@ Owner selects personal laptop for independent backup and protected processing, a
 6. Compare source and destination counts, stable IDs, exact preservation and provenance; document gaps and recovery evidence using sanitized aggregate report. Separate authorization for actual migration, deletion, publication or settings changes.
 ## Acceptance
 OD-04 remains HOLD until explicit scope approval and applicable B04/B06 evidence. B04/B06 formal states unchanged; no actual backup, restore, protected inventory or software execution in this increment. RIR01–05 historical reconciliation not accepted. GOV07 not started; Ruleset disabled; no main/Pages/settings changes.
+
+
+## OD-04 Phase A closure / Phase B preparation (2026-12-25)
+Baseline 8c86170a4fbd7d0828acc6c85debce40501178aa CI9/9; 575 nontruncated tree entries. Phase A scoped metadata PASS, report V7_OD04_PHASE_A_B.md privately conserved in Drive ID 12JqF68nue_VxcIlpWXOKL16IauZqtBnv, 4604 bytes, SHA256 46fb561d7fe8cd806fb32e9a9e27013a50dc483e71b0a42bcd3945868a14e08a. Owner laptop selection accepted. Phase B PREPARED/HOLD: exact source scope, independent encrypted copies where required, authenticated manifest, isolated restore, exact browser text and canonical manifest comparison, 22 definition-only IDs and bilingual titles with explicit unresolved mappings. Existing contracts synthetic only, not production migration. B04 OPEN, B06 U/BLOCKED; no protected values, actual backup, restore, migration or software changes. Feature Freeze active; all formal gates unchanged.
