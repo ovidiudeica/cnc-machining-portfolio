@@ -16,10 +16,10 @@ const freezeTree=value=>{
  return value;
 };
 
-export async function createSyntheticGraph(snapshot,expected,raw,classification='D01'){
+export async function createSyntheticGraph(snapshot,expected,raw,classification='D01',restoredSourceRevision=null){
  if(!['D01','D02'].includes(classification))throw Error('Restricted graph classification');
- const en=await boundSyntheticProjection(snapshot,expected,raw,classification,'en');
- const ro=await boundSyntheticProjection(snapshot,expected,raw,classification,'ro');
+ const en=await boundSyntheticProjection(snapshot,expected,raw,classification,'en','practice',restoredSourceRevision);
+ const ro=await boundSyntheticProjection(snapshot,expected,raw,classification,'ro','practice',restoredSourceRevision);
  if(en.revision!==ro.revision||en.digest!==ro.digest||en.packageDigest!==ro.packageDigest||JSON.stringify(en.binding)!==JSON.stringify(ro.binding))throw Error('Mixed synthetic graph revision');
  const exercise=en.sections.exercises[0];
  const exerciseRo=ro.sections.exercises[0];

@@ -49,3 +49,22 @@ test('UPM-43 integrated Node bundle to bilingual review',async()=>{const b=JSON.
 test('UPM-45 exact artifact hashes and revision',async()=>{const u=await createUnifiedReview(f.snapshot,f.expected,f.raw),s=JSON.parse(f.snapshot);assert.equal(u.revision,s.manifest.binding.revision);for(const [k,v] of Object.entries(s.artifacts)){assert.equal(u.files()[k].sha256,createHash('sha256').update(v).digest('hex'));assert.equal(u.files()[k].bytes,Buffer.byteLength(v));}await assert.rejects(createUnifiedReview(f.snapshot+' ',f.expected,f.raw));});
 test('UPM-46 restricted classifications denied across integrated outputs',async()=>{for(const label of ['D03','D06','D07'])await assert.rejects(createUnifiedReview(f.snapshot,f.expected,f.raw,label));const u=await createUnifiedReview(f.snapshot,f.expected,f.raw);assert.doesNotMatch(JSON.stringify([u.lesson('en'),u.lesson('ro'),u.index.records(),u.graph.records]),/D03|D06|D07/);});
 test('UPM-47 no authority promotion',async()=>{const u=await createUnifiedReview(f.snapshot,f.expected,f.raw);for(const v of [u.lesson('en'),u.lesson('ro'),JSON.parse(f.snapshot).manifest,JSON.parse(text)])for(const k of ['authenticatedApproval','publicationAuthorized','transferAuthorized','published'])assert.equal(v[k],false);});
+
+import {createSyntheticRollback} from '../../candidate-v7/tools/synthetic-rollback.mjs';
+import {syntheticGraphPackage} from '../../candidate-v7/assets/v7-training/synthetic-review-view.mjs';
+test('UPM-EQA01 CAS rollback restores renderable payload with exact new binding',async()=>{
+ const c=createSyntheticRollback(text,f.expected),first=c.snapshot(),raw=syntheticGraphPackage(undefined,'synthetic-next-render'),b={...JSON.parse(f.expected),revision:'synthetic-next-render',generation:2,baseDigest:first.token.digest},expected=canonical(b),token='synthetic-'+createHash('sha256').update(raw).digest('hex'),artifacts=canonical(Object.fromEntries(['graph','index','lessons','projection'].map(kind=>[kind,canonical({version:1,kind,binding:b,data:[token]})]))),bundle=exportSyntheticBundle(buildSnapshot(expected,artifacts),expected);
+ const next=c.activate(bundle,expected,first.token),active=await createUnifiedReview(JSON.parse(next.active).snapshot,next.expected,raw);
+ assert.equal(active.digest,next.token.digest);c.setEligibility(first.token.digest,true);
+ const restored=c.rollback(first.token.digest,'synthetic-restored-render',next.token),s=JSON.parse(restored.active).snapshot;
+ await assert.rejects(createUnifiedReview(s,restored.expected,f.raw));
+ const u=await createUnifiedReview(s,restored.expected,f.raw,'D01',first.token.revision);
+ assert.equal(u.digest,restored.token.digest);assert.equal(u.revision,restored.token.revision);
+ for(const lang of ['en','ro']){assert.equal(u.lesson(lang).revision,u.revision);assert.deepEqual(u.lesson(lang).sections,(await createUnifiedReview(f.snapshot,f.expected,f.raw)).lesson(lang).sections);}
+ for(const k of ['graph','index','lessons','projection'])assert.deepEqual(JSON.parse(JSON.parse(s).artifacts[k]).data,JSON.parse(JSON.parse(f.snapshot).artifacts[k]).data);
+ await assert.rejects(createUnifiedReview(s,restored.expected,raw,'D01',first.token.revision));
+});
+test('UPM-EQA02 fixed fixture boundary denies arbitrary graph text',async()=>{
+ const raw=syntheticGraphPackage();const obj=JSON.parse(raw);obj.graph.topics[0].title.en='synthetic-D03-marker';const changed=JSON.stringify(obj),b=JSON.parse(f.expected),token='synthetic-'+createHash('sha256').update(changed).digest('hex'),artifacts=canonical(Object.fromEntries(['graph','index','lessons','projection'].map(kind=>[kind,canonical({version:1,kind,binding:b,data:[token]})])));
+ await assert.rejects(createUnifiedReview(buildSnapshot(f.expected,artifacts),f.expected,changed));
+});
