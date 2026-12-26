@@ -109,8 +109,8 @@
           "ro": "Experiență industrială transferabilă"
         },
         "body": {
-          "en": "STOLL CMS and M1plus experience provides conceptual familiarity with computer-controlled production, programs, setup, quality checks and troubleshooting. Metal cutting, tool geometry, tolerances and precision metrology require new training.",
-          "ro": "Experiența STOLL CMS și M1plus oferă familiaritate conceptuală cu producția computerizată, programele, reglajul, verificările și diagnosticarea. Așchierea metalelor, geometria sculelor, toleranțele și metrologia de precizie necesită formare nouă."
+          "en": "Experience with computer-controlled industrial production can provide transferable concepts: programs, setup, quality checks and troubleshooting. Metal cutting, tool geometry, tolerances and precision metrology require separate training.",
+          "ro": "Experiența în producția industrială controlată computerizat poate oferi concepte transferabile: programe, reglaj, verificări de calitate și diagnosticare. Așchierea metalelor, geometria sculelor, toleranțele și metrologia de precizie necesită instruire separată."
         },
         "id": "theory-topic-intro-intro-transferable-industrial-experience",
         "legacyAnchor": "theory-topic-7"
@@ -347,8 +347,8 @@
           "ro": "Neconformitate și trasabilitate"
         },
         "body": {
-          "en": "If a part is out of tolerance, stop safely according to procedure, isolate affected parts and notify the responsible person. Do not change programs, offsets or parameters without authorisation. Traceability links part number, drawing revision, job, material batch, machine, program revision, operator and inspection records. Logistics and ERP experience is transferable.",
-          "ro": "Dacă piesa este în afara toleranței, oprește în siguranță conform procedurii, izolează piesele afectate și informează responsabilul. Nu modifica programe, corecții sau parametri fără autorizare. Trasabilitatea leagă codul piesei, revizia desenului, lucrarea, lotul, mașina, revizia programului, operatorul și inspecțiile. Experiența logistică și ERP este transferabilă."
+          "en": "If a part is out of tolerance, stop safely according to procedure, isolate affected parts and notify the responsible person. Do not change programs, offsets or parameters without authorisation. Traceability links part number, drawing revision, job, material batch, machine, program revision, operator and inspection records. Inventory control and documented material movements illustrate transferable traceability principles.",
+          "ro": "Dacă o piesă este în afara toleranței, oprește în siguranță conform procedurii, izolează piesele afectate și informează persoana responsabilă. Nu modifica programe, corecții sau parametri fără autorizare. Trasabilitatea leagă codul piesei, revizia desenului, lucrarea, lotul de material, mașina, revizia programului, operatorul și înregistrările de inspecție. Controlul stocurilor și mișcările documentate ale materialelor ilustrează principii transferabile de trasabilitate."
         },
         "id": "theory-topic-intro-02-nonconformity-traceability",
         "legacyAnchor": "theory-topic-8"
@@ -649,8 +649,8 @@
           "ro": "Recapitulare finală"
         },
         "body": {
-          "en": "The learner corrected HMC axial identification and boring radial positioning. Final unscored check confirmed Z/Y/X for HMC, X/Z for boring, and 3 mm radial removal for a bore enlarged from 30 to 36 mm.",
-          "ro": "Cursantul a corectat identificarea axei axiale HMC și poziția radială la alezare. Verificarea finală fără punctaj a confirmat Z/Y/X pentru HMC, X/Z pentru alezare și 3 mm îndepărtare radială la mărirea alezajului de la 30 la 36 mm."
+          "en": "Practice review: identify Z as axial on a conventional HMC, Y as vertical and X as transverse. For boring, X determines radial position and Z longitudinal feed. In a hypothetical bore enlarged from 30 to 36 mm, radial removal is (36 − 30)/2 = 3 mm. These are theoretical model answers, not a learner result or machine-operation authorisation.",
+          "ro": "Recapitulare practică teoretică: identifică Z ca axă axială la un HMC convențional, Y ca verticală și X ca transversală. La alezarea cu cuțit, X stabilește poziția radială, iar Z avansul longitudinal. Pentru un alezaj ipotetic mărit de la 30 la 36 mm, îndepărtarea radială este (36 − 30)/2 = 3 mm. Acestea sunt răspunsuri model teoretice, nu un rezultat al cursantului sau o autorizare de operare a mașinii."
         },
         "id": "theory-topic-intro-03-final-remedial-review",
         "legacyAnchor": "theory-topic-13"
