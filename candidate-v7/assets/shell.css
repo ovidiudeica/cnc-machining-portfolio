@@ -151,3 +151,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .about-redesign .private-controls input::file-selector-button{font:inherit;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:var(--cnc-surface);color:var(--cnc-text);border:1px solid var(--cnc-control-border);border-radius:6px;padding:6px;cursor:pointer}
 .about-redesign .private-controls button{white-space:normal;overflow-wrap:anywhere}
 .about-redesign #private-status{color:var(--cnc-muted);overflow-wrap:anywhere}
+
+/* V7.1.06: catalog navigation only; lesson branch and shared components unchanged. */
+#training-catalog.training-redesign .training-grid{grid-auto-rows:1fr;gap:var(--cnc-space-4)}
+#training-catalog.training-redesign .training-grid>.card{min-height:0;min-block-size:var(--cnc-target);padding:var(--cnc-space-3);grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--cnc-space-3);row-gap:4px;align-content:center;align-items:center;justify-items:start;text-align:start;color:var(--cnc-text)}
+#training-catalog.training-redesign .card-icon{width:28px;height:28px;grid-row:1 / span 2}
+#training-catalog.training-redesign .card-title,#training-catalog.training-redesign .card-meta{grid-column:2;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#training-catalog.training-redesign .card-title{line-height:1.35}
+#training-catalog.training-redesign .card-meta{font-weight:400}
+#training-catalog.training-redesign .training-grid>.card:hover{background:var(--cnc-surface-active);border-color:var(--cnc-accent)}

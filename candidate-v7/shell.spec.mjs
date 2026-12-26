@@ -724,3 +724,33 @@ for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])test('A
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.locator('.shell-language-link').click();await expect(page.locator('html')).toHaveAttribute('lang',lang==='en'?'ro':'en');expect(errors).toEqual([]);
 });
+
+// TCR: actual public catalog, three levels x two languages x five widths.
+for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])for(const level of ['overview','stage','module'])test('TCR catalog '+level+' '+lang+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const base='http://127.0.0.1:8766/index.html?view=training&lang='+lang;
+ await page.goto(base);
+ const catalog=await page.evaluate(async()=> (await import('/assets/v7-training/catalog.mjs')).default);
+ expect(catalog.stages).toHaveLength(4);expect(catalog.modules).toHaveLength(24);expect(new Set(catalog.modules.flatMap(m=>m.lessons.map(l=>l.id))).size).toBe(192);
+ const stage=catalog.stages[0],module=catalog.modules.find(m=>m.id===stage.moduleIds[0]);
+ const route=level==='overview'?base:base+'&stage='+stage.id+(level==='module'?'&module='+module.id:'');
+ const items=level==='overview'?catalog.stages:level==='stage'?stage.moduleIds.map(id=>catalog.modules.find(m=>m.id===id)):module.lessons;
+ await page.goto(route);const grid=page.locator('.training-redesign .training-grid'),cards=grid.locator('a.card');
+ await expect(cards).toHaveCount(items.length);
+ for(const [i,item] of items.entries()){
+  const p=new URLSearchParams({view:'training',lang});p.set('stage',level==='overview'?item.id:stage.id);if(level!=='overview')p.set('module',level==='stage'?item.id:module.id);if(level==='module')p.set('lesson',item.id);
+  await expect(cards.nth(i)).toHaveAttribute('href','?'+p);await expect(cards.nth(i).locator('.card-title')).toHaveText(item.title[lang]);
+  const meta=level==='module'?(lang==='ro'?'Lecția ':'Lesson ')+(i+1):level==='stage'?item.lessons.length+' '+(lang==='ro'?'lecții':'lessons'):item.moduleIds.length+' '+(lang==='ro'?'module':'modules')+' · '+item.moduleIds.reduce((n,id)=>n+catalog.modules.find(m=>m.id===id).lessons.length,0)+' '+(lang==='ro'?'lecții':'lessons');
+  await expect(cards.nth(i).locator('.card-meta')).toHaveText(meta);
+ }
+ await expect.poll(async()=>grid.evaluate(e=>{const n=Number(e.style.getPropertyValue('--columns'));return n>0&&e.children.length%n===0})).toBe(true);
+ const measures=await cards.evaluateAll(es=>{const lum=s=>{const v=s.match(/[0-9.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);return es.map(e=>{const s=getComputedStyle(e);return {height:e.getBoundingClientRect().height,border:ratio(s.borderTopColor,s.backgroundColor),title:ratio(getComputedStyle(e.querySelector('.card-title')).color,s.backgroundColor),meta:ratio(getComputedStyle(e.querySelector('.card-meta')).color,s.backgroundColor)}})});
+ for(const m of measures){expect(m.height).toBeGreaterThanOrEqual(44);expect(m.border).toBeGreaterThanOrEqual(3);expect(m.title).toBeGreaterThanOrEqual(4.5);expect(m.meta).toBeGreaterThanOrEqual(4.5);}
+ await cards.first().focus();await page.keyboard.press('Tab');await expect(cards.nth(1)).toBeFocused();expect(await cards.nth(1).evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.evaluate(()=>document.documentElement.style.fontSize='');const href=await cards.first().getAttribute('href');await cards.first().click();await expect(page).toHaveURL(new URL(href,route).href);
+ if(level==='module'){await expect(page.locator('.lesson-print-button')).toBeVisible();await expect(page.locator('.training-redesign')).toHaveCount(0);}
+ await page.goBack();await expect(cards).toHaveCount(items.length);await page.goForward();await expect(page).toHaveURL(new URL(href,route).href);await page.goBack();
+ await page.locator('.shell-language-link').click();await expect(page.locator('html')).toHaveAttribute('lang',lang==='en'?'ro':'en');await expect(cards).toHaveCount(items.length);expect(errors).toEqual([]);
+});
