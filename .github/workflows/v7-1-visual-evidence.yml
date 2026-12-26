@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '22.23.5'
@@ -36,11 +36,12 @@ jobs:
           const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
           const head=git('rev-parse','HEAD');
           const candidateTree=git('rev-parse','HEAD:candidate-v7');
-          if(git('rev-parse','HEAD^')!==baseline)throw Error('Unexpected implementation parent');
+          const implementation='63a371cc636138c0dfbb6fd76f9958edfe6de7a6';
+          if(git('rev-parse','HEAD^')!==implementation||git('rev-parse','HEAD^^')!==baseline||candidateTree!=='11f4270372d8e9bfa23ed2dab41bf6effcadff30')throw Error('Unexpected recovery provenance');
           const {root,publicationAuthorized}=await rehearseDistribution();
           const paths=await inventory(root);
           const allowed=new Set(distributionPaths);
-          const manifest={schema:1,head,baseline,candidateTree,publicationAuthorized,scope:'allowlisted O15 O19 comparative candidate; no private data',files:[],captures:[]};
+          const manifest={schema:1,head,baseline,implementation,candidateTree,baselineCandidateTree:git('rev-parse',baseline+':candidate-v7'),publicationAuthorized,scope:'allowlisted O15 O19 comparative candidate; no private data',files:[],captures:[]};
           if(publicationAuthorized!==false||paths.length!==133||allowed.size!==133||paths.some(p=>!allowed.has(p)))throw Error('Unexpected distribution inventory');
           const candidateFiles=new Map(),baselineFiles=new Map();
           for(const p of paths){
@@ -143,7 +144,9 @@ jobs:
             for(const width of [320,390,768,1024,1440])await layout(version,lang,width,'intro','intro-03','revision',async(page,base)=>{
              const fields=page.locator('.adaptive-tools textarea[data-adaptive-synthesis]');if(await fields.count()!==4)throw Error('Synthesis field inventory');const boxes=await fields.evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),l=e.parentElement;return {x:b.x,w:b.width,y:b.y,labelY:l.getBoundingClientRect().y,gap:getComputedStyle(l).rowGap,associated:e.labels.length===1&&e.labels[0]===l};}));
              if(version==='after'&&boxes.some(b=>Math.abs(b.x-boxes[0].x)>1||Math.abs(b.w-boxes[0].w)>1||b.y<=b.labelY||b.gap!=='8px'||!b.associated))throw Error('O19 alignment');
-             const form=page.locator('.adaptive-tools .adaptive-tool').filter({has:fields.first()});await targetCapture(form,version+'-data-organisation-'+lang+'-'+width+'.png',{version,screen:'data-organisation',lesson:'intro-03',lang,width,boxes,...base});
+             const form=page.locator('.adaptive-tools .adaptive-tool').filter({has:page.locator('textarea[data-adaptive-synthesis]')});
+             if(await form.count()!==1||!await form.isVisible()||await form.locator('textarea').count()!==4||await form.locator('textarea[data-adaptive-synthesis]').count()!==4)throw Error('Expected one visible Data organisation panel with four synthesis fields');
+             await targetCapture(form,version+'-data-organisation-'+lang+'-'+width+'.png',{version,screen:'data-organisation',lesson:'intro-03',lang,width,boxes,...base});
             });
            }
            // Compare the same semantic readiness in isolated, fresh browser contexts.
