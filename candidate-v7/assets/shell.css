@@ -139,3 +139,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .home-destinations .card{align-content:start;justify-items:start;text-align:start;gap:var(--cnc-space-3);}
 .home-card-title{font-size:1.125rem;}
 .home-card-description{color:var(--cnc-muted);font-weight:400;}
+
+/* V7.1.05: About Me presentation only. */
+.about-redesign .about-intro{color:var(--cnc-muted);max-width:76ch;margin-block:0 24px}
+.about-redesign .about-grid>.card{align-content:start;justify-items:start;text-align:start;padding:20px;min-height:0;background:var(--cnc-surface);border:1px solid var(--cnc-control-border)}
+.about-redesign .about-grid>.card[aria-pressed=true]{border-color:var(--cnc-accent);background:#20374A}
+.about-redesign .about-card-description{color:var(--cnc-muted);font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.about-redesign .about-public-detail:not(:empty),.about-redesign .about-owner{background:var(--cnc-surface);border:1px solid var(--cnc-divider);border-radius:12px;padding:clamp(12px,3vw,24px)}
+.about-redesign .private-controls{max-width:36rem;grid-template-columns:minmax(0,1fr);gap:12px}
+.about-redesign .private-controls input{box-sizing:border-box;width:100%;min-height:44px;background:var(--cnc-bg);color:var(--cnc-text);border:1px solid var(--cnc-control-border);border-radius:8px}
+.about-redesign .private-controls input::file-selector-button{font:inherit;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:var(--cnc-surface);color:var(--cnc-text);border:1px solid var(--cnc-control-border);border-radius:6px;padding:6px;cursor:pointer}
+.about-redesign .private-controls button{white-space:normal;overflow-wrap:anywhere}
+.about-redesign #private-status{color:var(--cnc-muted);overflow-wrap:anywhere}

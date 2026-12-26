@@ -702,3 +702,25 @@ for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])test('H
  await page.goto(base+'home&lang='+lang);
  await page.locator('.shell-language-link').click();await expect(page.locator('html')).toHaveAttribute('lang',lang==='en'?'ro':'en');
 });
+
+// AMR: scoped bilingual About Me presentation and preserved public navigation.
+for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])test('AMR about '+lang+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const base='http://127.0.0.1:8766/index.html?view=about&lang='+lang;
+ await page.goto(base);
+ const cards=page.locator('.about-redesign .about-grid>.card');await expect(cards).toHaveCount(6);
+ await expect(page.locator('.about-card-description')).toHaveCount(6);
+ await expect(page.locator('#private-status')).toHaveText(lang==='ro'?'Date personale blocate.':'Private records locked.');
+ await expect(page.locator('#private-password')).toHaveValue('');
+ await expect(page.locator('.private-controls button').last()).toBeDisabled();
+ await expect(page.locator('.about-preview-toggle,#synthetic-learning-preview')).toHaveCount(0);
+ await cards.first().focus();await page.keyboard.press('Tab');await expect(cards.nth(1)).toBeFocused();
+ expect(await cards.nth(1).evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
+ for(const id of ['dashboard','assessments','revision','skills','courses','portfolio']){await page.locator('[data-record='+id+']').click();await expect(page.locator('[data-record='+id+']')).toHaveAttribute('aria-pressed','true');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();}
+ for(const id of ['dashboard','progress','roadmap','assessments','exercises','journal','revision','retention','skills','courses','certificates','portfolio']){await page.goto(base+'&record='+id);await expect(page.locator('#about-public-detail h2')).toBeVisible();}
+ await page.goto(base);await cards.first().click();await cards.nth(1).click();await page.goBack();await expect(cards.first()).toHaveAttribute('aria-pressed','true');await page.goForward();await expect(cards.nth(1)).toHaveAttribute('aria-pressed','true');
+ const ratios=await page.evaluate(()=>{const lum=s=>{const v=s.match(/[0-9.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);return [...document.querySelectorAll('.about-card-description')].map(e=>ratio(getComputedStyle(e).color,getComputedStyle(e.closest('button')).backgroundColor));});for(const ratio of ratios)expect(ratio).toBeGreaterThanOrEqual(4.5);
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.locator('.shell-language-link').click();await expect(page.locator('html')).toHaveAttribute('lang',lang==='en'?'ro':'en');expect(errors).toEqual([]);
+});
