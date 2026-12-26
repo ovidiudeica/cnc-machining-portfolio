@@ -636,3 +636,29 @@ test.beforeEach(async({page},info)=>{
   "import {mountAbout as mount} from './about.mjs?qa-original=1';import {renderSyntheticLearningPreview} from './data/synthetic-learning-view.mjs';export function mountAbout(main,lang,options){return mount(main,lang,{...options,renderSyntheticLearningPreview});}"
  }));
 });
+
+/* V7.1.02: safe public lesson fixture, no private records. Exercise actual computed styles. */
+for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])test('DS shared controls '+lang+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:844});
+ await page.goto('http://127.0.0.1:8766/index.html?view=training&stage=STAGE-01&module=intro&lesson=intro-intro&lang='+lang);
+ await expect(page.locator('.lesson-print-button')).toBeVisible();
+ await expect(page.locator('#lesson-print-profile')).toBeVisible();
+ await expect(page.locator('.reading-controls button').first()).toBeVisible();
+ const r=await page.evaluate(()=>{
+  const channel=x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;};
+  const lum=rgb=>{const n=rgb.match(/[0-9.]+/g).slice(0,3).map(Number).map(channel);return .2126*n[0]+.7152*n[1]+.0722*n[2];};
+  const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  const controls=[...document.querySelectorAll('.lesson-print-button,#lesson-print-profile,.reading-controls button')];
+  const root=getComputedStyle(document.documentElement);
+  return {count:controls.length,tokens:['--cnc-bg','--cnc-surface','--cnc-control-border','--cnc-accent','--cnc-text'].map(k=>root.getPropertyValue(k).trim().toUpperCase()),all:controls.map(el=>{const s=getComputedStyle(el);return {contrast:ratio(s.color,s.backgroundColor),border:ratio(s.borderTopColor,s.backgroundColor),height:el.getBoundingClientRect().height,pressed:el.getAttribute('aria-pressed'),shadow:s.boxShadow};}),overflow:document.documentElement.scrollWidth>innerWidth+1};
+ });
+ expect(r.count).toBeGreaterThanOrEqual(5);
+ expect(r.tokens).toEqual(['#0B1119','#172331','#647B90','#38BDF8','#E2E8F0']);
+ for(const c of r.all){expect(c.contrast).toBeGreaterThanOrEqual(4.5);expect(c.border).toBeGreaterThanOrEqual(3);expect(c.height).toBeGreaterThanOrEqual(44);if(c.pressed==='true')expect(c.shadow).not.toBe('none');}
+ expect(r.overflow).toBe(false);
+ await page.locator('#lesson-print-profile').focus();
+ await page.keyboard.press('Tab');
+ await expect(page.locator('.lesson-print-button')).toBeFocused();
+ expect(await page.locator('.lesson-print-button').evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');
+ if(width===320||width===768){await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);await expect(page.locator('.lesson-print-button')).toBeVisible();}
+});

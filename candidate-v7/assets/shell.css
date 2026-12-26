@@ -1,24 +1,111 @@
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0d141c;color:#eef5fa}*{box-sizing:border-box}body{margin:0}header,main,footer{padding:clamp(16px,3vw,32px);max-width:1440px;margin:auto}header,footer{border-bottom:1px solid #647b90}nav,.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center}a{color:#7dd3fc;overflow-wrap:anywhere}nav a,.top a{padding:12px;display:inline-block}nav a[aria-current=page]{border-bottom:3px solid #38bdf8}a:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}.skip{position:absolute;top:-200px;padding:12px;background:#16222e}.skip:focus{top:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{display:grid;place-items:center;min-height:156px;border:1px solid #647b90;border-radius:12px;background:#16222e;padding:16px;text-align:center;text-decoration:none;font-weight:650}.notice{color:#b2c2cf}h1{overflow-wrap:anywhere}@media(max-width:720px){.grid{grid-template-columns:1fr}}
-.about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.about-grid button{color:#eef5fa;font:inherit;cursor:pointer;overflow-wrap:anywhere}.private-controls{display:grid;gap:10px;max-width:36rem;margin-block:20px}.private-controls input,.private-controls button{min-width:0;max-width:100%;font:inherit;padding:10px}.private-controls button{min-height:44px;color:#eef5fa;background:#16222e;border:1px solid #647b90;border-radius:6px}.private-controls button:disabled{color:#b2c2cf;background:#16222e;opacity:1;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}@media(max-width:1000px){.about-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.about-grid{grid-template-columns:1fr}}
-#training-catalog .grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr))}#training-catalog [hidden]{display:none!important}.card-icon{width:32px;height:32px;color:#38bdf8}.card-title{font-size:1rem;margin:0;overflow-wrap:anywhere}.card-meta{font-size:.875rem;color:#b2c2cf}.reading-controls{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}#training-catalog button{font:inherit;padding:10px;min-height:44px}#training-catalog img,#lesson-print-sheet img{max-width:100%;height:auto}#training-catalog fieldset{min-width:0;margin-block:12px}#training-catalog fieldset label{display:block}#training-catalog article{overflow-wrap:anywhere}#lesson-print-sheet{display:none}@media print{@page{size:A4;margin:16mm}body.lesson-printing>*:not(#lesson-print-sheet){display:none!important}body.lesson-printing #lesson-print-sheet{display:block;color:#000;background:#fff}#lesson-print-sheet figure{break-inside:avoid}}
-.legacy-tools,.legacy-tools section,.legacy-tools fieldset{min-width:0;max-width:100%;overflow-wrap:anywhere}.legacy-tools svg{display:block;width:100%;max-width:600px;height:auto}.legacy-tools label{display:block;margin:8px 0}.legacy-tools input,.legacy-tools select{max-width:100%;box-sizing:border-box}.legacy-tools input[type=range],.legacy-tools input[type=number],.legacy-tools select{display:block;width:100%}.legacy-tools button{min-height:44px;margin:4px}.legacy-tools .workflow-step-name{min-width:0;overflow-wrap:anywhere}
+/* V7.1.02 Industrial Hybrid: shared design tokens; no page structure or data changes. */
+:root {
+  color-scheme: dark;
+  --cnc-bg: #0B1119;
+  --cnc-surface: #172331;
+  --cnc-surface-active: #20374A;
+  --cnc-divider: #354758;
+  --cnc-control-border: #647B90;
+  --cnc-accent: #38BDF8;
+  --cnc-text: #E2E8F0;
+  --cnc-muted: #A9B9CA;
+  --cnc-success: #86EFAC;
+  --cnc-warning: #FBBF24;
+  --cnc-error: #F87171;
+  --cnc-on-accent: #0B1119;
+  --cnc-overlay: rgb(0 0 0 / 67%);
+  --cnc-font-ui: system-ui, sans-serif;
+  --cnc-font-code: ui-monospace, monospace;
+  --cnc-text-body: 1rem;
+  --cnc-text-small: .875rem;
+  --cnc-text-h1: clamp(2rem, 3vw, 3rem);
+  --cnc-text-h2: clamp(1.375rem, 2vw, 1.75rem);
+  --cnc-space-1: 4px;
+  --cnc-space-2: 8px;
+  --cnc-space-3: 12px;
+  --cnc-space-4: 16px;
+  --cnc-space-5: 24px;
+  --cnc-space-6: 32px;
+  --cnc-space-7: 48px;
+  --cnc-radius-control: 8px;
+  --cnc-radius-card: 12px;
+  --cnc-target: 44px;
+  --cnc-container: 1440px;
+  --cnc-reading-measure: 76ch;
+  --cnc-focus: 3px solid var(--cnc-accent);
+  font-family: var(--cnc-font-ui);
+  font-size: 100%;
+  background: var(--cnc-bg);
+  color: var(--cnc-text);
+}
+*{box-sizing:border-box}body{margin:0}header,main,footer{padding:clamp(16px,3vw,32px);max-width:var(--cnc-container);margin:auto}header,footer{border-bottom:1px solid var(--cnc-divider)}nav,.top{display:flex;flex-wrap:wrap;gap:var(--cnc-space-3);align-items:center}a{color:var(--cnc-accent);overflow-wrap:anywhere}nav a,.top a{padding:12px;display:inline-block}nav a[aria-current=page]{border-bottom:3px solid var(--cnc-accent)}a:focus-visible{outline:3px solid var(--cnc-accent);outline-offset:3px}.skip{position:absolute;top:-200px;padding:12px;background:var(--cnc-surface)}.skip:focus{top:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cnc-space-4)}.card{display:grid;place-items:center;min-height:156px;border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-card);background:var(--cnc-surface);padding:16px;text-align:center;text-decoration:none;font-weight:650}.notice{color:var(--cnc-muted)}h1{overflow-wrap:anywhere}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cnc-space-4)}.about-grid button{color:var(--cnc-text);font:inherit;cursor:pointer;overflow-wrap:anywhere}.private-controls{display:grid;gap:10px;max-width:36rem;margin-block:20px}.private-controls input,.private-controls button{min-width:0;max-width:100%;font:inherit;padding:10px}.private-controls button{min-height:var(--cnc-target);color:var(--cnc-text);background:var(--cnc-surface);border:1px solid var(--cnc-control-border);border-radius:6px}.private-controls button:disabled{color:var(--cnc-muted);background:var(--cnc-surface);opacity:1;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid var(--cnc-accent);outline-offset:3px}@media(max-width:1000px){.about-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.about-grid{grid-template-columns:1fr}}
+#training-catalog .grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr))}#training-catalog [hidden]{display:none!important}.card-icon{width:32px;height:32px;color:var(--cnc-accent)}.card-title{font-size:1rem;margin:0;overflow-wrap:anywhere}.card-meta{font-size:var(--cnc-text-small);color:var(--cnc-muted)}.reading-controls{display:flex;flex-wrap:wrap;gap:var(--cnc-space-2);margin-block:16px}#training-catalog button{font:inherit;padding:10px;min-height:var(--cnc-target)}#training-catalog img,#lesson-print-sheet img{max-width:100%;height:auto}#training-catalog fieldset{min-width:0;margin-block:12px}#training-catalog fieldset label{display:block}#training-catalog article{overflow-wrap:anywhere}#lesson-print-sheet{display:none}@media print{@page{size:A4;margin:16mm}body.lesson-printing>*:not(#lesson-print-sheet){display:none!important}body.lesson-printing #lesson-print-sheet{display:block;color:#000;background:#fff}#lesson-print-sheet figure{break-inside:avoid}}
+.legacy-tools,.legacy-tools section,.legacy-tools fieldset{min-width:0;max-width:100%;overflow-wrap:anywhere}.legacy-tools svg{display:block;width:100%;max-width:600px;height:auto}.legacy-tools label{display:block;margin:8px 0}.legacy-tools input,.legacy-tools select{max-width:100%;box-sizing:border-box}.legacy-tools input[type=range],.legacy-tools input[type=number],.legacy-tools select{display:block;width:100%}.legacy-tools button{min-height:var(--cnc-target);margin:4px}.legacy-tools .workflow-step-name{min-width:0;overflow-wrap:anywhere}
 
-#library-grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr))}main section[aria-labelledby=library-title]{min-width:0;overflow-wrap:anywhere}main section[aria-labelledby=library-title] input,main section[aria-labelledby=library-title] select{display:block;max-width:100%;min-height:44px;font:inherit;margin:8px 0 16px;padding:8px}main section[aria-labelledby=library-title] details{border:1px solid #647b90;border-radius:8px;padding:12px;margin:8px 0}main section[aria-labelledby=library-title] summary{cursor:pointer;min-height:28px}main section[aria-labelledby=library-title] output{display:block;margin:12px 0}main section[aria-labelledby=library-title] svg{max-width:100%;height:auto}main section[aria-labelledby=library-title] table{width:100%;table-layout:fixed;border-collapse:collapse}main section[aria-labelledby=library-title] td,main section[aria-labelledby=library-title] th{border:1px solid #647b90;padding:8px;text-align:left;overflow-wrap:anywhere}
+#library-grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr))}main section[aria-labelledby=library-title]{min-width:0;overflow-wrap:anywhere}main section[aria-labelledby=library-title] input,main section[aria-labelledby=library-title] select{display:block;max-width:100%;min-height:var(--cnc-target);font:inherit;margin:8px 0 16px;padding:8px}main section[aria-labelledby=library-title] details{border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);padding:12px;margin:8px 0}main section[aria-labelledby=library-title] summary{cursor:pointer;min-height:28px}main section[aria-labelledby=library-title] output{display:block;margin:12px 0}main section[aria-labelledby=library-title] svg{max-width:100%;height:auto}main section[aria-labelledby=library-title] table{width:100%;table-layout:fixed;border-collapse:collapse}main section[aria-labelledby=library-title] td,main section[aria-labelledby=library-title] th{border:1px solid var(--cnc-control-border);padding:8px;text-align:left;overflow-wrap:anywhere}
 
-#global-search{font:inherit;padding:10px 16px;min-height:44px;color:#eef5fa;background:#16222e;border:1px solid #647b90;border-radius:8px;cursor:pointer}#global-search-dialog{width:min(680px,calc(100% - 24px));max-height:85vh;overflow:auto;background:#16222e;color:#eef5fa;border:1px solid #647b90;border-radius:12px;padding:20px;box-sizing:border-box}#global-search-dialog::backdrop{background:#000a}#global-search-dialog input,#global-search-dialog select,#global-search-dialog button{display:block;max-width:100%;font:inherit;min-height:44px;margin:8px 0 16px;padding:8px}#search-query,#search-type{width:100%}#search-results{padding-left:20px}#search-results li{padding:10px 0;overflow-wrap:anywhere}#search-results small{display:block;color:#b2c2cf}.related-knowledge{border:1px solid #647b90;border-radius:8px;padding:12px;margin-block:20px}.related-knowledge summary{cursor:pointer}.related-knowledge li{margin-block:8px;overflow-wrap:anywhere}
+#global-search{font:inherit;padding:10px 16px;min-height:var(--cnc-target);color:var(--cnc-text);background:var(--cnc-surface);border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);cursor:pointer}#global-search-dialog{width:min(680px,calc(100% - 24px));max-height:85vh;overflow:auto;background:var(--cnc-surface);color:var(--cnc-text);border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-card);padding:20px;box-sizing:border-box}#global-search-dialog::backdrop{background:var(--cnc-overlay)}#global-search-dialog input,#global-search-dialog select,#global-search-dialog button{display:block;max-width:100%;font:inherit;min-height:var(--cnc-target);margin:8px 0 16px;padding:8px}#search-query,#search-type{width:100%}#search-results{padding-left:20px}#search-results li{padding:10px 0;overflow-wrap:anywhere}#search-results small{display:block;color:var(--cnc-muted)}.related-knowledge{border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);padding:12px;margin-block:20px}.related-knowledge summary{cursor:pointer}.related-knowledge li{margin-block:8px;overflow-wrap:anywhere}
 
 /* ADR-V7-001: six primary About Me cards, shared divisor-based sizing. */
 .about-grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr));grid-auto-rows:1fr}
-.about-grid>.card{min-width:0;align-content:center;gap:12px;min-height:156px;height:100%}
-.about-grid>.card[aria-pressed=true],.about-subviews button[aria-pressed=true]{border-color:#38bdf8;box-shadow:inset 0 0 0 1px #38bdf8}
+.about-grid>.card{min-width:0;align-content:center;gap:var(--cnc-space-3);min-height:156px;height:100%}
+.about-grid>.card[aria-pressed=true],.about-subviews button[aria-pressed=true]{border-color:var(--cnc-accent);box-shadow:inset 0 0 0 1px var(--cnc-accent)}
 .about-public-detail,.about-owner{min-width:0;overflow-wrap:anywhere;margin-block:24px}
 .about-public-detail:empty{display:none}
-.about-subviews{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
-.about-subviews button{min-height:44px;max-width:100%;padding:10px;border:1px solid #647b90;border-radius:8px;background:#16222e;color:#eef5fa;font:inherit;overflow-wrap:anywhere;cursor:pointer}
-.about-owner{border-top:1px solid #647b90;padding-top:16px}
+.about-subviews{display:flex;flex-wrap:wrap;gap:var(--cnc-space-2);margin-block:16px}
+.about-subviews button{min-height:var(--cnc-target);max-width:100%;padding:10px;border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);background:var(--cnc-surface);color:var(--cnc-text);font:inherit;overflow-wrap:anywhere;cursor:pointer}
+.about-owner{border-top:1px solid var(--cnc-divider);padding-top:16px}
 
 /* Candidate-only synthetic preview, visually distinct from approved evidence. */
-.about-preview-toggle{font:inherit;min-height:44px;margin-top:16px;max-width:100%;white-space:normal;padding:10px;color:#eef5fa;background:#16222e;border:1px solid #647b90;border-radius:8px}
-#synthetic-learning-preview{border:1px dashed #d6b36a;border-radius:8px;padding:12px;margin-block:16px;overflow-wrap:anywhere}
-#synthetic-learning-preview article{border-top:1px solid #647b90;padding-block:8px}
+.about-preview-toggle{font:inherit;min-height:var(--cnc-target);margin-top:16px;max-width:100%;white-space:normal;padding:10px;color:var(--cnc-text);background:var(--cnc-surface);border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control)}
+#synthetic-learning-preview{border:1px dashed var(--cnc-warning);border-radius:var(--cnc-radius-control);padding:12px;margin-block:16px;overflow-wrap:anywhere}
+#synthetic-learning-preview article{border-top:1px solid var(--cnc-control-border);padding-block:8px}
 #synthetic-learning-preview dt{font-weight:600}#synthetic-learning-preview dd{margin-inline-start:0;margin-bottom:8px}
+
+/* Shared controls: retain native semantics, existing selectors, routing and layout. */
+body { font-size: var(--cnc-text-body); line-height: 1.5; }
+h1 { font-size: var(--cnc-text-h1); line-height: 1.2; }
+h2 { font-size: var(--cnc-text-h2); line-height: 1.3; }
+code, pre, kbd, samp { font-family: var(--cnc-font-code); }
+pre { max-inline-size: 100%; overflow-x: auto; }
+button, select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) {
+  font: inherit;
+  line-height: 1.4;
+  color: var(--cnc-text);
+  background-color: var(--cnc-surface);
+  border: 1px solid var(--cnc-control-border);
+  border-radius: var(--cnc-radius-control);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--cnc-target);
+  padding: var(--cnc-space-2) var(--cnc-space-3);
+  overflow-wrap: anywhere;
+}
+button, select { cursor: pointer; }
+textarea { resize: vertical; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--cnc-accent); }
+input::placeholder, textarea::placeholder { color: var(--cnc-muted); opacity: 1; }
+button:hover:not(:disabled), select:hover:not(:disabled), a.card:hover {
+  border-color: var(--cnc-accent);
+  background-color: var(--cnc-surface-active);
+}
+button:active:not(:disabled), button[aria-pressed="true"] {
+  background-color: var(--cnc-surface-active);
+  border-color: var(--cnc-accent);
+  box-shadow: inset 0 0 0 1px var(--cnc-accent);
+}
+button:disabled, select:disabled, input:disabled, textarea:disabled {
+  color: var(--cnc-muted);
+  background-color: var(--cnc-surface);
+  border-color: var(--cnc-control-border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: var(--cnc-focus);
+  outline-offset: 3px;
+}
+.card { min-inline-size: 0; overflow-wrap: anywhere; }
+#training-catalog article p, #training-catalog article li { max-inline-size: var(--cnc-reading-measure); }
+@media print { body.lesson-printing { color-scheme: light; } }
