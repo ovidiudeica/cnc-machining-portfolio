@@ -1,3 +1,7 @@
+# V7 — Visual QA status correction (pending CI and deployment)
+
+- VIS-01: distinguish public preview from internal integration candidate in EN/RO; formal acceptance remains pending. See V7_VISUAL_QA_CLOSURE.md.
+
 # v6.2.3 — Reliability & Quality Assurance (2026-12-20, published and software-validated)
 
 - Remove unused navigation code and validate public asset dependencies.
