@@ -16,7 +16,6 @@ export async function sanitizeRoute(search,hash='',knowledge=loadKnowledge){
  const lesson=one(raw,'lesson'),module=one(raw,'module'),stage=one(raw,'stage');
  const m=catalog.modules.find(x=>lesson?x.lessons.some(l=>l.id===lesson):x.id===module),s=m?catalog.stages.find(x=>x.moduleIds.includes(m.id)):catalog.stages.find(x=>x.id===stage);
  if(s)q.set('stage',s.id);if(m){q.set('module',m.id);if(m.lessons.some(l=>l.id===lesson)){q.set('lesson',lesson);if(sections.includes(h))anchor=h;}}
- if(['compact','section','full'].includes(one(raw,'mode')))q.set('mode',one(raw,'mode'));
  }
  if(view==='library'&&libraryCards.some(c=>c.id===record))q.set('record',record);
  if(h&&!anchor&&['training','library'].includes(view)){try{const {index}=await knowledge();const match=index.find(x=>x.destination.view===view&&(x.destination.anchor===h||x.anchorAliases?.includes(h))&&Object.entries(x.destination.params).every(([k,val])=>q.get(k)===val));if(match)anchor=match.destination.anchor;}catch{}}

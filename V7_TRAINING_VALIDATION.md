@@ -21,3 +21,6 @@ Conditional approval to develop Stage 08 Technical Library in isolation. Not app
 - Educational content completeness and review of projected nested/free-text fields, SVGs and references.
 - Privacy migration, owner backup/restore reconciliation, historical exposure audit, operational encrypted records, publication separation.
 - Production route compatibility and full integration QA. No production release until applicable gates pass.
+
+## V7.1.07 scope amendment (not a new validation result)
+The historical three-mode and public lesson Print/PDF requirements above are superseded only upon validated retirement. Candidate target: six simultaneously rendered sections, semantic contents, bilingual navigation, stable anchors, temporary practice and protected educational content. Preserve isolated review printing and unrelated PDF functions. ULI-01–32 pending; see V7_1_07_LESSON_INTERFACE.md. Historical results and limitations unchanged.

@@ -4,7 +4,6 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import catalog from './assets/v7-training/catalog.mjs';
 import {projectVisual} from './assets/v7-training/visuals.mjs';
-import {printProjection} from './assets/v7-training/print-view.mjs';
 const read=async path=>readFile(new URL('./assets/v7-training/'+path,import.meta.url),'utf8');
 const json=async path=>JSON.parse(await read(path));
 const gitBlob=text=>createHash('sha1').update('blob '+Buffer.byteLength(text)+'\0').update(text).digest('hex');
@@ -23,9 +22,8 @@ test('VRC-02 exact six approved source blobs reconstructed without new metadata'
  assert.equal(gitBlob(await read('content/intro.json')),'60480df53b86be5c52083aa65fb681e530ef983c','approved corrected raw intro source');
  for(const [m,hash] of Object.entries(baseline)){const data=await json('content/'+m+'.json');for(const l of Object.values(data)){for(const v of l.visuals){delete v.id;delete v.labels;}for(const t of l.studySections){delete t.id;delete t.legacyAnchor;}}assert.equal(gitBlob(JSON.stringify(data,null,2)),hash,m);}
 });
-test('VRC-03 EN/RO label projection preserves every geometry and matches print',async()=>{
+test('VRC-03 EN/RO label projection preserves every geometry',async()=>{
  const all=await inventory();for(const m of Object.values(all))for(const l of Object.values(m))for(const lang of ['en','ro']){
- const print=printProjection(l,{}, {},lang);assert.deepEqual(print.visuals,l.visuals.map(v=>projectVisual(v,lang)));
  for(const v of l.visuals){const out=projectVisual(v,lang);assert.equal(geometry(out.svg),geometry(v.svg));assert.equal(out.id,v.id);assert.equal(out.title,v.title[lang]);assert.equal(out.caption,v.caption[lang]);assert.deepEqual([...out.svg.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map(x=>x[1]),[...v.svg.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map(x=>v.labels[x[1]][lang].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')));}
  }
  const byId=Object.fromEntries((await visuals()).map(v=>[v.id,v]));
@@ -38,4 +36,12 @@ test('VRC-05 all 52 revision cards retain exact baseline blob, stable IDs and bi
  const raw=await read('revision.json');assert.equal(gitBlob(raw),'9612946437d0f9f25faa6d46f663643af777412b');const data=JSON.parse(raw),ids=[];
  for(const [lesson,count] of [['intro-intro',8],['intro-02',12],['intro-03',32]]){const cards=data[lesson].cards;assert.equal(cards.length,count);for(const [i,c] of cards.entries()){assert.equal(c.id,lesson+'-review-'+String(i+1).padStart(3,'0'));ids.push(c.id);for(const lang of ['en','ro'])for(const key of ['question','answer'])assert.ok(c[key][lang].trim());}}
  assert.equal(new Set(ids).size,52);assert.equal(Object.keys(data).length,3);
+});
+
+// VR-01–04: the original projection is unchanged; width is presentation-only.
+import {diagramSize} from './assets/v7-training/content-view.mjs';
+test('VR readable width preserves all 16 original projections in both languages',async()=>{
+ const all=await visuals();assert.equal(all.length,16);let labels=0;
+ for(const v of all)for(const lang of ['en','ro']){const p=projectVisual(v,lang),d=diagramSize(p.svg);assert.ok(d.readable*d.font/d.width>=15);assert.deepEqual(d,diagramSize(v.svg));assert.equal(geometry(p.svg),geometry(v.svg));labels+=Object.keys(v.labels).length;}
+ assert.equal(labels,126);assert.throws(()=>diagramSize('<svg/>'));
 });

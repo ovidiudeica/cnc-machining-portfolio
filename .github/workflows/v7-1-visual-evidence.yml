@@ -1,0 +1,185 @@
+name: V7.1.07 isolated O15 O19 comparative visual evidence
+on:
+  push:
+    branches: [v7.1-design-system]
+    paths:
+      - '.github/workflows/v7-1-visual-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    name: Candidate visual evidence only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.23.5'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Capture exact allowlisted candidate on loopback
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright';
+          import {rehearseDistribution, inventory, distributionPaths} from './candidate-v7/tools/distribution-rehearsal.mjs';
+          import {readFile, mkdir, writeFile, rm} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {createServer} from 'node:http';
+          import {join, extname} from 'node:path';
+          const baseline='20b5e9568d8efcd6e698f14a4309365b829ff79c';
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          const head=git('rev-parse','HEAD');
+          const candidateTree=git('rev-parse','HEAD:candidate-v7');
+          const implementation='63a371cc636138c0dfbb6fd76f9958edfe6de7a6';
+          if(git('rev-parse','HEAD^')!==implementation||git('rev-parse','HEAD^^')!==baseline||candidateTree!=='11f4270372d8e9bfa23ed2dab41bf6effcadff30')throw Error('Unexpected recovery provenance');
+          const {root,publicationAuthorized}=await rehearseDistribution();
+          const paths=await inventory(root);
+          const allowed=new Set(distributionPaths);
+          const manifest={schema:1,head,baseline,implementation,candidateTree,baselineCandidateTree:git('rev-parse',baseline+':candidate-v7'),publicationAuthorized,scope:'allowlisted O15 O19 comparative candidate; no private data',files:[],captures:[]};
+          if(publicationAuthorized!==false||paths.length!==133||allowed.size!==133||paths.some(p=>!allowed.has(p)))throw Error('Unexpected distribution inventory');
+          const candidateFiles=new Map(),baselineFiles=new Map();
+          for(const p of paths){
+            const bytes=await readFile(join(root,p));
+            const sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            if(sha!==git('rev-parse',head+':candidate-v7/'+p))throw Error('Git blob mismatch: '+p);
+            manifest.files.push({path:p,gitBlob:sha,bytes:bytes.length});
+            const old=execFileSync('git',['show',baseline+':candidate-v7/'+p]);const oldSha=createHash('sha1').update('blob '+old.length+'\0').update(old).digest('hex');if(oldSha!==git('rev-parse',baseline+':candidate-v7/'+p))throw Error('Baseline Git blob mismatch: '+p);manifest.files.at(-1).baselineGitBlob=oldSha;manifest.files.at(-1).baselineBytes=old.length;candidateFiles.set(p,bytes);baselineFiles.set(p,old);
+          }
+          const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
+          const server=createServer(async(req,res)=>{
+            try{
+              const raw=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html',old=raw.startsWith('baseline/'),p=old?raw.slice(9):raw;
+              if(req.method!=='GET'||!allowed.has(p)){res.writeHead(404);res.end();return;}
+              res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store'});
+              res.end((old?baselineFiles:candidateFiles).get(p));
+            }catch{res.writeHead(500);res.end();}
+          });
+          await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+          const origin='http://127.0.0.1:'+server.address().port;
+          const out='v71-visual-evidence';
+          const {default:catalog}=await import('./candidate-v7/assets/v7-training/catalog.mjs');
+          const intro=catalog.modules.find(m=>m.id==='intro');
+          const introStage=catalog.stages.find(s=>s.moduleIds.includes(intro.id));
+          const screens=[['header-contents','','intro-intro'],['full-lesson','theory','intro-intro'],['visual-lab','visual-lab','intro-03'],['exercises-assessment','exercises','intro-intro'],['revision','revision','intro-03'],['references-navigation','references','intro-intro']];
+          manifest.limitations=['Representative lessons only; not all 192','Computed solid-color contrast samples only; not exhaustive WCAG','CSS text scaling, not browser zoom','Forward sampled on section anchors','Reset visible in header-contents; revision screenshot captures revision tools','Public lesson Print retired; no PDF supplements','SVG label size is computed conservatively from authored font sizes and rendered width; no independent getBBox or exhaustive collision audit','O19 screenshots represent intro-03; all three adaptive lessons covered by VRQ-C','Touch gestures and native zoom require separate observation'];
+          let browser;
+          try{
+           await mkdir(out,{recursive:true});browser=await chromium.launch();manifest.browser=browser.version();
+           for(const lang of ['en','ro'])for(const [width,height] of [[1440,900],[390,844]]){
+            const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:lang==='ro'?'ro-RO':'en-GB',serviceWorkers:'block'});
+            let blocked=0;await context.route('**/*',route=>{if(new URL(route.request().url()).origin===origin)return route.continue();blocked++;return route.abort();});
+            try{for(const [screen,anchor,lesson] of screens){
+             const page=await context.newPage();let pageErrors=0;page.on('pageerror',()=>pageErrors++);const before=blocked;
+             try{
+              const url=origin+'/index.html?view=training&stage='+introStage.id+'&module=intro&lesson='+lesson+'&lang='+lang+(anchor?'#'+anchor:'');
+              await page.goto(url,{waitUntil:'load'});const root=page.locator('.lesson-redesign');await root.waitFor({state:'visible'});
+              if(anchor)await root.locator('#'+anchor).waitFor({state:'visible'});
+              await root.locator('#lesson-section-panel[data-ready=true]').waitFor();
+              if(await root.locator('.reading-part').count()!==6||await root.locator('#lesson-sections a').count()!==6)throw Error('Unified sections missing');
+              if(await root.locator('.lesson-print-controls,.reading-controls,[data-reading-mode]').count())throw Error('Retired controls present');
+              await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.scrollTo(0,0);});
+              const info=await page.evaluate(()=>({lang:document.documentElement.lang,viewportWidth:innerWidth,viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight}));
+              if(info.lang!==lang||info.documentWidth>width+1)throw Error('Render mismatch '+screen);
+              const measure=()=>page.evaluate(()=>{
+               const lum=c=>{const a=c.match(/[0-9.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+               const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+               const bg=e=>{for(let n=e;n;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}return 'rgb(255,255,255)';};
+               return [...document.querySelectorAll('.lesson-redesign button,.lesson-redesign select,.lesson-redesign a.card,.lesson-redesign .lesson-header h2,.lesson-redesign .lesson-header p,.lesson-redesign .lesson-reading-panel h3,.lesson-redesign .lesson-reading-panel p')].filter(e=>e.getClientRects().length).map(e=>{const s=getComputedStyle(e),inside=bg(e),outside=bg(e.parentElement);return {tag:e.tagName,text:e.textContent.trim().slice(0,100),textContrast:ratio(s.color,inside),borderInside:ratio(s.borderTopColor,inside),borderOutside:ratio(s.borderTopColor,outside),fillOutside:ratio(inside,outside),outlineContrast:ratio(s.outlineColor,outside),outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,active:e.matches('[aria-pressed=true],[aria-current=location]'),disabled:e.matches(':disabled'),focused:e===document.activeElement,hover:e.matches(':hover'),height:e.getBoundingClientRect().height};});
+              });
+              const normal=await measure();const controls=root.locator('#lesson-sections a');if(await controls.count()!==6)throw Error('Contents links missing');
+              await controls.first().hover();const hover=await measure();await controls.first().focus();await page.keyboard.press('Tab');const focus=await measure();
+              const reflow=await page.evaluate(async()=>{document.documentElement.style.fontSize='200%';await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,pass:document.documentElement.scrollWidth<=innerWidth+1};});
+              await page.evaluate(()=>{document.documentElement.style.fontSize='';document.activeElement.blur();window.scrollTo(0,0);});await page.mouse.move(0,0);
+              if(!reflow.pass)throw Error('Reflow '+screen+' '+JSON.stringify(reflow));
+              const filename=screen+'-'+lang+'-'+width+'.png';
+              const bytes=await (async()=>{
+               if(screen==='full-lesson')return page.screenshot({path:join(out,filename),fullPage:true,animations:'disabled',caret:'hide'});
+               const bounds={ 'header-contents':['.lesson-header','.lesson-practice-actions'], 'visual-lab':['[aria-labelledby=visual-lab]','[aria-labelledby=visual-lab]'], 'exercises-assessment':['[aria-labelledby=exercises]','[aria-labelledby=assessment]'],revision:['[aria-labelledby=revision]','[aria-labelledby=revision]'],'references-navigation':['[aria-labelledby=references]','.lesson-navigation']}[screen];
+               const clip=await page.evaluate(([first,last])=>{const a=document.querySelector(first).getBoundingClientRect(),b=document.querySelector(last).getBoundingClientRect();return {x:0,y:Math.floor(a.top+scrollY),width:innerWidth,height:Math.ceil(b.bottom-a.top)};},bounds);
+               return page.screenshot({path:join(out,filename),fullPage:true,clip,animations:'disabled',caret:'hide'});
+              })();
+              let forward=null;
+              if(screen==='header-contents'){await root.locator('[data-section=theory]').click();await root.locator('[data-section=visual-lab]').click();await page.goBack();await page.waitForFunction(()=>document.activeElement?.id==='theory'&&location.hash==='#theory');await page.goForward();await page.waitForFunction(()=>document.activeElement?.id==='visual-lab'&&location.hash==='#visual-lab');forward={pass:true,hash:new URL(page.url()).hash};}
+              if(pageErrors||blocked!==before)throw Error('Unsafe render '+screen);
+              manifest.captures.push({filename,version:"after",screen,lesson,anchor,lang,width,height,...info,normal,hover,focus,reflow,forward,pageErrors,externalRequestsBlocked:blocked-before,sha256:createHash('sha256').update(bytes).digest('hex')});
+              console.log('CAPTURE '+filename+' '+info.documentWidth+'x'+info.documentHeight);
+             }finally{await page.close();}
+            }}finally{await context.close();}
+           }
+           // Targeted comparative images: 16 placements x 2 languages x 2 versions,
+           // 5 form widths x 2 languages x 2 versions, plus 8 after detail captures.
+           const visualLessons=[['intro','intro-intro'],['intro','intro-02'],['intro','intro-03'],['intro','intro-06'],['drawings','drawings-02'],['drawings','drawings-03'],['metrology','metrology-07'],['tools','tools-05'],['coordinates','coordinates-02'],['coordinates','coordinates-04'],['coordinates','coordinates-08'],['workholding','workholding-02']];
+           const details=new Set(['VIS-intro-03-turning-axes','VIS-intro-03-origins','VIS-coordinates-02-positions','VIS-workholding-02-location']);
+           const layout=async(version,lang,width,module,lesson,anchor,fn)=>{
+            const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,locale:lang==='ro'?'ro-RO':'en-GB',serviceWorkers:'block'});let blocked=0,errors=0;
+            try{await context.route('**/*',r=>{if(new URL(r.request().url()).origin===origin)return r.continue();blocked++;return r.abort();});const page=await context.newPage();page.on('pageerror',()=>errors++);
+             await page.goto(origin+(version==='before'?'/baseline':'')+'/index.html?view=training&lang='+lang+'&module='+module+'&lesson='+lesson+'#'+anchor);
+             await page.locator('#lesson-section-panel[data-ready=true]').waitFor();await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
+             const check=()=>page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth,storage:localStorage.length+sessionStorage.length}));
+             const normal=await check();if(normal.document>width+1||normal.storage)throw Error('Unsafe targeted layout');
+             await page.evaluate(()=>document.documentElement.style.fontSize='200%');const reflow=await check();await page.evaluate(()=>document.documentElement.style.fontSize='');if(version==='after'&&(reflow.document>width+1||reflow.storage))throw Error('Targeted reflow');
+             const start=manifest.captures.length;await fn(page,{normal,reflow});if(blocked||errors||(await check()).storage)throw Error('Unsafe targeted capture');for(const c of manifest.captures.slice(start)){c.pageErrors=errors;c.externalRequestsBlocked=blocked;}
+            }finally{await context.close();}
+           };
+           const targetCapture=async(locator,filename,metadata)=>{const bytes=await locator.screenshot({path:join(out,filename),animations:'disabled',caret:'hide'});manifest.captures.push({filename,...metadata,sha256:createHash('sha256').update(bytes).digest('hex')});console.log('CAPTURE '+filename);};
+           const diagramMeasure=f=>f.evaluate(f=>{const img=f.querySelector('img'),v=f.querySelector('.diagram-viewport'),svg=decodeURIComponent(img.src.split(',')[1]),w=+svg.match(/viewBox="0 0 (\d+) (\d+)"/)[1],font=Math.min(...[...svg.matchAll(/font-size="(\d+)"/g)].map(m=>+m[1]));const b=img.getBoundingClientRect();return {sourceWidth:w,sourceMinimumFont:font,effectiveMinimumFont:font*b.width/w,imageWidth:b.width,imageHeight:b.height,localClientWidth:v?.clientWidth??null,localScrollWidth:v?.scrollWidth??null,localScrollLeft:v?.scrollLeft??null,mode:f.dataset.diagramMode??'baseline',alt:img.alt};});
+           for(const version of ['before','after'])for(const lang of ['en','ro']){
+            let count=0;for(const [module,lesson] of visualLessons)await layout(version,lang,390,module,lesson,'visual-lab',async(page,base)=>{
+             for(const f of await page.locator('figure[data-visual-id]').all()){
+              const id=await f.getAttribute('data-visual-id'),metrics=await diagramMeasure(f);let fit=null,focus=null;count++;
+              if(version==='after'){
+               if(metrics.effectiveMinimumFont<14||metrics.mode!=='readable')throw Error('Readable width '+id);
+               const buttons=f.locator('.diagram-controls button'),viewport=f.locator('.diagram-viewport');await buttons.nth(1).click();fit=await diagramMeasure(f);if(fit.localScrollWidth>fit.localClientWidth+1)throw Error('Fit overflow '+id);await buttons.first().click();await page.keyboard.press('Tab');await page.keyboard.press('Tab');focus=await viewport.evaluate(e=>({style:getComputedStyle(e).outlineStyle,width:getComputedStyle(e).outlineWidth,active:document.activeElement===e}));if(!focus.active||focus.style!=='solid')throw Error('Diagram focus '+id);await viewport.evaluate(e=>e.blur());
+              }
+              await targetCapture(f,version+'-svg-'+id+'-'+lang+'-390.png',{version,screen:'diagram',module,lesson,id,lang,width:390,metrics,fit,focus,...base});
+              if(version==='after'&&details.has(id)){const viewport=f.locator('.diagram-viewport');await viewport.evaluate(e=>e.scrollLeft=e.scrollWidth);const end=await diagramMeasure(f);if(Math.abs(end.localScrollWidth-end.localClientWidth-end.localScrollLeft)>1)throw Error('Diagram end unreachable '+id);await targetCapture(f,'after-detail-'+id+'-'+lang+'-390.png',{version,screen:'diagram-detail',module,lesson,id,lang,width:390,metrics:end,...base});}
+             }
+            });if(count!==16)throw Error('Visual placement inventory '+version+' '+lang);
+            for(const width of [320,390,768,1024,1440])await layout(version,lang,width,'intro','intro-03','revision',async(page,base)=>{
+             const fields=page.locator('.adaptive-tools textarea[data-adaptive-synthesis]');if(await fields.count()!==4)throw Error('Synthesis field inventory');const boxes=await fields.evaluateAll(es=>es.map(e=>{const b=e.getBoundingClientRect(),l=e.parentElement;return {x:b.x,w:b.width,y:b.y,labelY:l.getBoundingClientRect().y,gap:getComputedStyle(l).rowGap,associated:e.labels.length===1&&e.labels[0]===l};}));
+             if(version==='after'&&boxes.some(b=>Math.abs(b.x-boxes[0].x)>1||Math.abs(b.w-boxes[0].w)>1||b.y<=b.labelY||b.gap!=='8px'||!b.associated))throw Error('O19 alignment');
+             const form=page.locator('.adaptive-tools .adaptive-tool').filter({has:page.locator('textarea[data-adaptive-synthesis]')});
+             if(await form.count()!==1||!await form.isVisible()||await form.locator('textarea').count()!==4||await form.locator('textarea[data-adaptive-synthesis]').count()!==4)throw Error('Expected one visible Data organisation panel with four synthesis fields');
+             await targetCapture(form,version+'-data-organisation-'+lang+'-'+width+'.png',{version,screen:'data-organisation',lesson:'intro-03',lang,width,boxes,...base});
+            });
+           }
+           // Compare the same semantic readiness in isolated, fresh browser contexts.
+           manifest.performance=[];
+           const median=xs=>xs.slice().sort((a,b)=>a-b)[Math.floor(xs.length/2)];
+           for(const [lang,width,height,lesson,tools,adaptive] of [['en',1440,900,'intro-intro',3,4],['ro',390,844,'intro-03',7,5]]){
+            const times={baseline:[],candidate:[]};
+            for(let i=0;i<5;i++)for(const version of (i%2?['candidate','baseline']:['baseline','candidate'])){
+             const context=await browser.newContext({viewport:{width,height},serviceWorkers:'block'});let blocked=0,errors=0;
+             try{await context.route('**/*',r=>{if(new URL(r.request().url()).origin===origin)return r.continue();blocked++;return r.abort();});const page=await context.newPage();page.on('pageerror',()=>errors++);
+              const start=performance.now(),url=origin+(version==='baseline'?'/baseline':'')+'/index.html?view=training&stage='+introStage.id+'&module=intro&lesson='+lesson+'&lang='+lang;
+              await page.goto(url);await page.waitForFunction(({tools,adaptive})=>document.querySelectorAll('.reading-part').length===6&&!!document.querySelector('[data-educational-status]')&&!!document.querySelector('form[data-practice-quiz]')&&!!document.querySelector('#revision-flashcard')&&!!document.querySelector('[aria-labelledby=references] ul')&&document.querySelectorAll('[aria-labelledby=visual-lab] .interactive-panel').length===tools&&document.querySelectorAll('.adaptive-tools .adaptive-tool').length===adaptive,{tools,adaptive});
+              await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+              if(blocked||errors)throw Error('Unsafe performance sample');times[version].push(Math.round(performance.now()-start));
+             }finally{await context.close();}
+            }
+            const baselineMedian=median(times.baseline),candidateMedian=median(times.candidate),degradationPercent=100*(candidateMedian/baselineMedian-1);manifest.performance.push({lang,width,height,lesson,times,baselineMedian,candidateMedian,degradationPercent,status:degradationPercent>20?'REVIEW':'PASS'});
+           }
+           if(manifest.captures.length!==116||new Set(manifest.captures.map(c=>c.filename)).size!==116)throw Error('Incomplete capture inventory');
+           manifest.mandatoryStatus='PASS';
+           console.log('O15 O19 EVIDENCE 42 Before + 74 After = 116/116; allowlisted files 133/133; no deployment');
+          }catch(e){manifest.error=String(e);throw e;}
+          finally{
+           if(manifest.mandatoryStatus!=='PASS')manifest.mandatoryStatus='FAIL';
+           await mkdir(out,{recursive:true});
+           await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+           if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));await rm(root,{recursive:true,force:true});
+          }
+          NODE
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v7-1-07-o15-o19-comparative-evidence
+          path: v71-visual-evidence/
+          if-no-files-found: error
+          retention-days: 14

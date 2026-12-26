@@ -12,6 +12,7 @@ export function mountAbout(main,lang,{route,navigate,renderSyntheticLearningPrev
  let preview=false,epoch=0,selected=aboutDestination(route.get('record'))?.id??null,legacyRecord=route.get('legacyRecord')??null;
  const el=(tag,t)=>{const n=document.createElement(tag);if(t)n.textContent=t;return n;};
  const panel=el('section'),grid=el('div'),publicDetail=el('section'),owner=el('section'),detail=el('section');
+ panel.className='about-redesign';
  grid.className='about-grid';grid.setAttribute('role','group');grid.setAttribute('aria-label',tr('About Me sections','Secțiuni Despre mine'));
  publicDetail.id='about-public-detail';publicDetail.className='about-public-detail';
  owner.className='about-owner';owner.setAttribute('aria-labelledby','owner-title');
@@ -26,12 +27,22 @@ export function mountAbout(main,lang,{route,navigate,renderSyntheticLearningPrev
  controls.append(label(file.id,tr('Encrypted manifest','Manifest criptat')),file,label(password.id,tr('Passphrase','Parolă')),password,unlock,lock,save);
  detail.id='private-detail';
  owner.append(ownerTitle,el('p',tr('Optional local access to encrypted records; does not publish them.','Acces local opțional la date criptate; nu le publică.')),status,controls,detail);
+ const descriptions={
+ dashboard:tr('Explore the curriculum and training roadmap.','Explorează programa și parcursul de formare.'),
+ assessments:tr('Explore assessment and exercise plans.','Explorează planurile de evaluare și exerciții.'),
+ revision:tr('Explore revision and retention resources.','Explorează resursele de recapitulare și retenție.'),
+ skills:tr('Explore the skills matrix.','Explorează matricea competențelor.'),
+ courses:tr('Explore courses and certificate sections.','Explorează secțiunile de cursuri și certificate.'),
+ portfolio:tr('Explore CNC project plans.','Explorează planurile proiectelor CNC.')
+ };
  const buttons=new Map();
  for(const c of aboutSections){
   const b=el('button');b.type='button';b.className='card';b.dataset.record=c.id;b.setAttribute('aria-controls','about-public-detail');
   const visual=card({family:c.family,title:c[lang]});
   const title=el('span',c[lang]);title.className='card-title';
-  b.append(visual.querySelector('svg'),title);buttons.set(c.id,b);
+  const description=el('span',descriptions[c.id]);description.className='about-card-description';description.id='about-description-'+c.id;
+  b.setAttribute('aria-labelledby','about-title-'+c.id);title.id='about-title-'+c.id;b.setAttribute('aria-describedby',description.id);
+  b.append(visual.querySelector('svg'),title,description);buttons.set(c.id,b);
   b.addEventListener('click',()=>navigate(c.id,'card'));grid.append(b);
  }
  const previewToggle=typeof renderSyntheticLearningPreview==='function'?el('button',tr('Show synthetic demonstration','Arată demonstrația sintetică')):null;
@@ -47,7 +58,8 @@ export function mountAbout(main,lang,{route,navigate,renderSyntheticLearningPrev
   }
  });
  }
- panel.append(grid);if(previewToggle)panel.append(previewToggle);panel.append(publicDetail,owner);main.append(panel);
+ const intro=el('p',tr('Explore the CNC learning portfolio and training resources.','Explorează portofoliul de învățare CNC și resursele de formare.'));intro.className='about-intro';
+ panel.append(intro,grid);if(previewToggle)panel.append(previewToggle);panel.append(publicDetail,owner);main.append(panel);
  const stopGrid=attachGrid(grid,{min:220,gap:16,max:3});
  function renderPublic(focusSubview=false){
   const section=aboutSectionFor(selected);
