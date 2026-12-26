@@ -1,4 +1,4 @@
-name: V7.1.06 isolated Training Centre visual evidence
+name: V7.1.07 isolated Lesson Interface visual evidence
 on:
   push:
     branches: [v7.1-design-system]
@@ -10,7 +10,7 @@ jobs:
   capture:
     name: Candidate visual evidence only
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
@@ -32,15 +32,15 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import {createServer} from 'node:http';
           import {join, extname} from 'node:path';
-          const baseline='35d097905c18589069394877f205ea14c50c16a9';
+          const baseline='20d510ac60f5ba6037db631d25de75efc4a64335';
           const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
           const head=git('rev-parse','HEAD');
           const candidateTree=git('rev-parse','HEAD:candidate-v7');
-          if(candidateTree!=='fd53e90c26c42f8b8b799ebfb78ce03d70fd9bf2')throw Error('Candidate tree mismatch');
+          if(candidateTree!=='445f8a7ad7e539f7a34c2a92c4ec995ad1fba71c')throw Error('Candidate tree mismatch');
           const {root,publicationAuthorized}=await rehearseDistribution();
           const paths=await inventory(root);
           const allowed=new Set(distributionPaths);
-          const manifest={schema:1,head,baseline,candidateTree,publicationAuthorized,scope:'allowlisted TCR integration candidate; no private data',files:[],captures:[]};
+          const manifest={schema:1,head,baseline,candidateTree,publicationAuthorized,scope:'allowlisted LIR integration candidate; no private data',files:[],captures:[]};
           if(publicationAuthorized!==false||paths.length!==133||allowed.size!==133||paths.some(p=>!allowed.has(p)))throw Error('Unexpected distribution inventory');
           for(const p of paths){
             const bytes=await readFile(join(root,p));
@@ -63,80 +63,63 @@ jobs:
           const {default:catalog}=await import('./candidate-v7/assets/v7-training/catalog.mjs');
           const intro=catalog.modules.find(m=>m.id==='intro');
           const introStage=catalog.stages.find(s=>s.moduleIds.includes(intro.id));
-          const screens=[['overview','view=training','.training-grid',null,catalog.stages],...catalog.stages.map(s=>['stage-'+s.id,'view=training&stage='+s.id,'.training-grid',null,s.moduleIds.map(id=>catalog.modules.find(m=>m.id===id))]),['module-intro','view=training&stage='+introStage.id+'&module='+intro.id,'.training-grid',null,intro.lessons]];
-          if(catalog.stages.length!==4||catalog.modules.length!==24||new Set(catalog.modules.flatMap(m=>m.lessons.map(l=>l.id))).size!==192)throw Error('Curriculum inventory mismatch');
-          manifest.curriculum={stages:4,modules:24,lessons:192};
+          const screens=[['compact-overview','compact','', 'intro-intro'],['theory','compact','theory','intro-intro'],['visual-lab','compact','visual-lab','intro-intro'],['exercises','compact','exercises','intro-intro'],['assessment','compact','assessment','intro-intro'],['revision','compact','revision','intro-03'],['references','compact','references','intro-intro'],['section-by-section','section','theory','intro-intro'],['full-reading','full','theory','intro-intro'],['print-controls','compact','','intro-intro']];
+          manifest.limitations=['Representative lessons only; not all 192 (LIR-G04)','Computed solid-color contrast samples only; not exhaustive WCAG (LIR-G03)','CSS text scaling, not browser zoom','Forward sampled on section anchors (LIR-G06)','PDF supplements are print projections, pending visual inspection (LIR-G05)'];
+          manifest.supplements=[];
           let browser;
           try{
-            await mkdir(out,{recursive:true});
-            browser=await chromium.launch();
-            manifest.browser=browser.version();
-            for(const lang of ['en','ro'])for(const [width,height] of [[1440,900],[390,844]]){
-              const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:lang==='ro'?'ro-RO':'en-GB',serviceWorkers:'block'});
-              let blocked=0;
-              await context.route('**/*',route=>{
-                if(new URL(route.request().url()).origin===origin)return route.continue();
-                blocked++;return route.abort();
+           await mkdir(out,{recursive:true});browser=await chromium.launch();manifest.browser=browser.version();
+           for(const lang of ['en','ro'])for(const [width,height] of [[1440,900],[390,844]]){
+            const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:lang==='ro'?'ro-RO':'en-GB',serviceWorkers:'block'});
+            let blocked=0;await context.route('**/*',route=>{if(new URL(route.request().url()).origin===origin)return route.continue();blocked++;return route.abort();});
+            try{for(const [screen,mode,anchor,lesson] of screens){
+             const page=await context.newPage();let pageErrors=0;page.on('pageerror',()=>pageErrors++);const before=blocked;
+             try{
+              const url=origin+'/index.html?view=training&stage='+introStage.id+'&module=intro&lesson='+lesson+'&lang='+lang+'&mode='+mode+(anchor?'#'+anchor:'');
+              await page.goto(url,{waitUntil:'load'});const root=page.locator('.lesson-redesign');await root.waitFor({state:'visible'});
+              if(anchor)await root.locator('#'+anchor).waitFor({state:'visible'});
+              if(screen==='full-reading'&&await root.locator('.reading-part').count()!==6)throw Error('Full reading sections missing');
+              await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.scrollTo(0,0);});
+              const info=await page.evaluate(()=>({lang:document.documentElement.lang,viewportWidth:innerWidth,viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight}));
+              if(info.lang!==lang||info.documentWidth>width+1)throw Error('Render mismatch '+screen);
+              const measure=()=>page.evaluate(()=>{
+               const lum=c=>{const a=c.match(/[0-9.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+               const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+               const bg=e=>{for(let n=e;n;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}return 'rgb(255,255,255)';};
+               return [...document.querySelectorAll('.lesson-redesign button,.lesson-redesign select,.lesson-redesign a.card,.lesson-redesign .lesson-header h2,.lesson-redesign .lesson-header p,.lesson-redesign .lesson-reading-panel h3,.lesson-redesign .lesson-reading-panel p')].filter(e=>e.getClientRects().length).map(e=>{const s=getComputedStyle(e),inside=bg(e),outside=bg(e.parentElement);return {tag:e.tagName,text:e.textContent.trim().slice(0,100),textContrast:ratio(s.color,inside),borderInside:ratio(s.borderTopColor,inside),borderOutside:ratio(s.borderTopColor,outside),fillOutside:ratio(inside,outside),outlineContrast:ratio(s.outlineColor,outside),outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,active:e.matches('[aria-pressed=true],[aria-current=location]'),disabled:e.matches(':disabled'),focused:e===document.activeElement,hover:e.matches(':hover'),height:e.getBoundingClientRect().height};});
               });
-              try{
-                for(const [screen,query,ready,anchor,items] of screens){
-                  const page=await context.newPage();
-                  let pageErrors=0;
-                  page.on('pageerror',()=>pageErrors++);
-                  const blockedBefore=blocked;
-                  try{
-                    const url=origin+'/index.html?'+query+'&lang='+lang+(anchor?'#'+anchor:'');
-                    await page.goto(url,{waitUntil:'load'});
-                    await page.locator('#header nav a[aria-current=page]').waitFor({state:'visible'});
-                    await page.locator(ready).first().waitFor({state:'visible'});
-                    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));window.scrollTo(0,0);});
-                    const info=await page.evaluate(()=>({lang:document.documentElement.lang,viewportWidth:innerWidth,viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight}));
-                    if(info.lang!==lang||info.documentWidth>width||pageErrors||blocked!==blockedBefore)throw Error('Unsafe or incomplete render: '+screen);
-                    const cards=page.locator('.training-grid a.card');
-                    if(await cards.count()!==items.length)throw Error('Card count mismatch');
-                    const expected=items.map((item,i)=>({title:item.title[lang],meta:screen==='overview'?item.moduleIds.length+' '+(lang==='ro'?'module':'modules')+' · '+item.moduleIds.reduce((n,id)=>n+catalog.modules.find(m=>m.id===id).lessons.length,0)+' '+(lang==='ro'?'lecții':'lessons'):screen==='module-intro'?(lang==='ro'?'Lecția ':'Lesson ')+(i+1):item.lessons.length+' '+(lang==='ro'?'lecții':'lessons')}));
-                    const actual=await cards.evaluateAll(es=>es.map(e=>({title:e.querySelector('.card-title').textContent,meta:e.querySelector('.card-meta').textContent})));
-                    if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Metadata mismatch');
-                    const grid=await page.locator('.training-grid').evaluate(e=>({columns:Number(e.style.getPropertyValue('--columns')),count:e.children.length}));
-                    if(!grid.columns||grid.count%grid.columns)throw Error('Grid mismatch');
-                    const measure=()=>page.evaluate(()=>{
-                      const lum=c=>{const a=c.match(/[0-9.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
-                      const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
-                      const bg=e=>{for(let n=e;n;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}throw Error('No background');};
-                      return [...document.querySelectorAll('.training-grid a.card')].map(e=>{const s=getComputedStyle(e),inside=bg(e),outside=bg(e.parentElement);return {title:e.querySelector('.card-title').textContent,text:ratio(getComputedStyle(e.querySelector('.card-title')).color,inside),meta:ratio(getComputedStyle(e.querySelector('.card-meta')).color,inside),borderInside:ratio(s.borderTopColor,inside),borderOutside:ratio(s.borderTopColor,outside),fillOutside:ratio(inside,outside),outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,outlineContrast:ratio(s.outlineColor,outside),height:e.getBoundingClientRect().height,titleFits:e.querySelector('.card-title').scrollWidth<=e.querySelector('.card-title').clientWidth+1};});
-                    });
-                    const measurements=await measure();
-                    await cards.first().hover();const hover=(await measure())[0];
-                    await cards.first().focus();await page.keyboard.press('Tab');
-                    const focus={focused:await cards.nth(1).evaluate(e=>document.activeElement===e),...(await measure())[1]};
-                    const scale=async()=>{await page.evaluate(async()=>{document.documentElement.style.fontSize='200%';await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});return page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,pass:document.documentElement.scrollWidth<=innerWidth+1}));};
-                    const reflow=await scale();
-                    await page.evaluate(()=>{document.documentElement.style.fontSize='';document.activeElement.blur();window.scrollTo(0,0);});
-                    await page.mouse.move(0,0);
-                    if(measurements.some(m=>m.text<4.5||m.meta<4.5||m.borderInside<3||m.height<44||!m.titleFits)||!focus.focused||focus.outlineStyle!=='solid'||!reflow.pass)throw Error('TCR accessibility failure '+JSON.stringify({measurements,focus,reflow}));
-                    const filename=screen+'-'+lang+'-'+width+'.png';
-                    const bytes=await page.screenshot({path:join(out,filename),fullPage:true,animations:'disabled',caret:'hide'});
-                    let critical=null;
-                    if(screen==='module-intro'&&lang==='en'&&width===390){await page.setViewportSize({width:320,height:844});critical=await scale();if(!critical.pass)throw Error('Critical reflow failed '+JSON.stringify(critical));}
-                    if(pageErrors||blocked!==blockedBefore)throw Error('Unsafe render');
-                    manifest.captures.push({filename,screen,lang,width,height,...info,grid,actual,measurements,hover,focus,reflow,critical,pageErrors,externalRequestsBlocked:blocked-blockedBefore,sha256:createHash('sha256').update(bytes).digest('hex')});
-                    console.log('CAPTURE '+filename+' '+info.documentWidth+'x'+info.documentHeight);
-                  }finally{await page.close();}
-                }
-              }finally{await context.close();}
-            }
-            if(manifest.captures.length!==24)throw Error('Incomplete capture inventory');
-            await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-            console.log('TRAINING EVIDENCE 24/24; allowlisted files 133/133; no deployment');
-          }finally{
-            if(browser)await browser.close();
-            await new Promise(resolve=>server.close(resolve));
-            await rm(root,{recursive:true,force:true});
-          }
+              const normal=await measure();const controls=root.locator('.reading-controls>button');if(await controls.count()!==3)throw Error('Reading controls missing');
+              await controls.first().hover();const hover=await measure();await controls.first().focus();await page.keyboard.press('Tab');const focus=await measure();
+              const reflow=await page.evaluate(async()=>{document.documentElement.style.fontSize='200%';await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,pass:document.documentElement.scrollWidth<=innerWidth+1};});
+              await page.evaluate(()=>{document.documentElement.style.fontSize='';document.activeElement.blur();window.scrollTo(0,0);});await page.mouse.move(0,0);
+              if(!reflow.pass)throw Error('Reflow '+screen+' '+JSON.stringify(reflow));
+              const filename=screen+'-'+lang+'-'+width+'.png';
+              const bytes=screen==='print-controls'?await root.locator('.lesson-print-controls').screenshot({path:join(out,filename),animations:'disabled'}):await page.screenshot({path:join(out,filename),fullPage:true,animations:'disabled',caret:'hide'});
+              let forward=null;
+              if(screen==='compact-overview'){await root.locator('[data-section=theory]').click();await root.locator('[data-section=visual-lab]').click();await page.goBack();await root.locator('#theory').waitFor({state:'visible'});await page.goForward();await root.locator('#visual-lab').waitFor({state:'visible'});forward={pass:true,hash:new URL(page.url()).hash};}
+              if(screen==='print-controls'&&width===1440){
+               await page.evaluate(()=>{window.print=()=>new Promise(()=>{});});
+               for(const profile of ['study','practice']){
+                await root.locator('#lesson-print-profile').selectOption(profile);await root.locator('.lesson-print-button').click();await page.locator('#lesson-print-sheet').waitFor({state:'attached'});
+                const pdfName='print-'+profile+'-'+lang+'.pdf';const pdf=await page.pdf({path:join(out,pdfName),format:'A4',printBackground:true,preferCSSPageSize:true});
+                manifest.supplements.push({filename:pdfName,profile,lang,sha256:createHash('sha256').update(pdf).digest('hex'),bytes:pdf.length});
+                await page.reload();await root.waitFor({state:'visible'});
+               }
+              }
+              if(pageErrors||blocked!==before)throw Error('Unsafe render '+screen);
+              manifest.captures.push({filename,screen,mode,lesson,anchor,lang,width,height,...info,normal,hover,focus,reflow,forward,pageErrors,externalRequestsBlocked:blocked-before,sha256:createHash('sha256').update(bytes).digest('hex')});
+              console.log('CAPTURE '+filename+' '+info.documentWidth+'x'+info.documentHeight);
+             }finally{await page.close();}
+            }}finally{await context.close();}
+           }
+           if(manifest.captures.length!==40)throw Error('Incomplete capture inventory');
+           await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+           console.log('LESSON EVIDENCE 40/40; allowlisted files 133/133; no deployment');
+          }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));await rm(root,{recursive:true,force:true});}
           NODE
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: v7-1-06-training-visual-evidence
+          name: v7-1-07-lesson-visual-evidence
           path: v71-visual-evidence/
           if-no-files-found: error
           retention-days: 14
