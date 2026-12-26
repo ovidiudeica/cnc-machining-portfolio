@@ -1,0 +1,121 @@
+name: V7.1 isolated visual evidence
+on:
+  push:
+    branches: [v7.1-design-system]
+    paths:
+      - '.github/workflows/v7-1-visual-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  capture:
+    name: Candidate visual evidence only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.23.5'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Capture exact allowlisted candidate on loopback
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright';
+          import {rehearseDistribution, inventory, distributionPaths} from './candidate-v7/tools/distribution-rehearsal.mjs';
+          import {readFile, mkdir, writeFile, rm} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {createServer} from 'node:http';
+          import {join, extname} from 'node:path';
+          const baseline='37f6f747997a221702cd83de01b92ac2c2686733';
+          const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+          const head=git('rev-parse','HEAD');
+          const candidateTree=git('rev-parse','HEAD:candidate-v7');
+          if(candidateTree!==git('rev-parse',baseline+':candidate-v7'))throw Error('Candidate differs from accepted software');
+          const {root,publicationAuthorized}=await rehearseDistribution();
+          const paths=await inventory(root);
+          const allowed=new Set(distributionPaths);
+          const manifest={schema:1,head,baseline,candidateTree,publicationAuthorized,scope:'allowlisted unmodified integration candidate; locked owner mode; no private data',files:[],captures:[]};
+          if(publicationAuthorized!==false||paths.length!==133||allowed.size!==133||paths.some(p=>!allowed.has(p)))throw Error('Unexpected distribution inventory');
+          for(const p of paths){
+            const bytes=await readFile(join(root,p));
+            const sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+            if(sha!==git('rev-parse',baseline+':candidate-v7/'+p))throw Error('Git blob mismatch: '+p);
+            manifest.files.push({path:p,gitBlob:sha,bytes:bytes.length});
+          }
+          const mime={'.html':'text/html; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
+          const server=createServer(async(req,res)=>{
+            try{
+              const p=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
+              if(req.method!=='GET'||!allowed.has(p)){res.writeHead(404);res.end();return;}
+              res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream','Cache-Control':'no-store'});
+              res.end(await readFile(join(root,p)));
+            }catch{res.writeHead(500);res.end();}
+          });
+          await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+          const origin='http://127.0.0.1:'+server.address().port;
+          const out='v71-visual-evidence';
+          const screens=[
+            ['home','view=home','#main .grid .card',null],
+            ['about','view=about','.about-grid .card',null],
+            ['training','view=training','#training-catalog .card',null],
+            ['stage','view=training&stage=STAGE-01','#training-catalog .card',null],
+            ['module','view=training&stage=STAGE-01&module=intro','#training-catalog .card',null],
+            ['lesson','view=training&stage=STAGE-01&module=intro&lesson=intro-intro','.lesson-print-button',null],
+            ['theory','view=training&stage=STAGE-01&module=intro&lesson=intro-intro','#lesson-section-panel article','theory'],
+            ['library','view=library','#library-grid .card',null]
+          ];
+          let browser;
+          try{
+            await mkdir(out,{recursive:true});
+            browser=await chromium.launch();
+            manifest.browser=browser.version();
+            for(const lang of ['en','ro'])for(const [width,height] of [[1440,900],[390,844]]){
+              const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:lang==='ro'?'ro-RO':'en-GB',serviceWorkers:'block'});
+              let blocked=0;
+              await context.route('**/*',route=>{
+                if(new URL(route.request().url()).origin===origin)return route.continue();
+                blocked++;return route.abort();
+              });
+              try{
+                for(const [screen,query,ready,anchor] of screens){
+                  const page=await context.newPage();
+                  let pageErrors=0;
+                  page.on('pageerror',()=>pageErrors++);
+                  const blockedBefore=blocked;
+                  try{
+                    const url=origin+'/index.html?'+query+'&lang='+lang+(anchor?'#'+anchor:'');
+                    await page.goto(url,{waitUntil:'load'});
+                    await page.locator('#header nav a[aria-current=page]').waitFor({state:'visible'});
+                    await page.locator(ready).first().waitFor({state:'visible'});
+                    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));window.scrollTo(0,0);});
+                    const info=await page.evaluate(()=>({lang:document.documentElement.lang,viewportWidth:innerWidth,viewportHeight:innerHeight,documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight}));
+                    if(info.lang!==lang||pageErrors||blocked!==blockedBefore)throw Error('Unsafe or incomplete render: '+screen);
+                    const filename=screen+'-'+lang+'-'+width+'.png';
+                    const bytes=await page.screenshot({path:join(out,filename),fullPage:true,animations:'disabled',caret:'hide'});
+                    manifest.captures.push({filename,screen,lang,width,height,...info,pageErrors,externalRequestsBlocked:blocked-blockedBefore,sha256:createHash('sha256').update(bytes).digest('hex')});
+                    console.log('CAPTURE '+filename+' '+info.documentWidth+'x'+info.documentHeight);
+                  }finally{await page.close();}
+                }
+              }finally{await context.close();}
+            }
+            if(manifest.captures.length!==32)throw Error('Incomplete capture inventory');
+            await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+            console.log('VISUAL EVIDENCE 32/32; allowlisted files 133/133; no deployment');
+          }finally{
+            if(browser)await browser.close();
+            await new Promise(resolve=>server.close(resolve));
+            await rm(root,{recursive:true,force:true});
+          }
+          NODE
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: v7-1-02-candidate-visual-evidence
+          path: v71-visual-evidence/
+          if-no-files-found: error
+          retention-days: 14
