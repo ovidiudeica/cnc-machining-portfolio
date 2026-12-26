@@ -60,7 +60,7 @@ jobs:
           await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
           const origin='http://127.0.0.1:'+server.address().port;
           const out='v71-visual-evidence';
-          const screens=[['overview','view=about','.about-grid',null],['progress','view=about&record=dashboard','#about-public-detail h2',null],['assessments','view=about&record=assessments','#about-public-detail h2',null],['owner-locked','view=about','#private-status','owner-title']];
+          const screens=[['owner-locked','view=about','#private-status',null]];
           let browser;
           try{
             await mkdir(out,{recursive:true});
@@ -102,18 +102,31 @@ jobs:
                     if(!measurements.length||measurements.some(m=>m.contrast<4.5)||!focus.focused||focus.style!=='solid'||!reflow)throw Error('About Me accessibility measurement failed');
                     if(await page.locator('#private-password').inputValue()!=='')throw Error('Unexpected private input');
                     if(!await page.locator('.private-controls button').last().isDisabled())throw Error('Owner export not locked');
-                    if(screen==='owner-locked')await page.locator('#owner-title').scrollIntoViewIfNeeded();
+                    const nonText=await page.evaluate(()=>{
+                      const lum=c=>{const a=c.match(/[0-9.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+                      const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+                      const bg=e=>{for(let n=e;n;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}throw Error('No background');};
+                      const rows=[...document.querySelectorAll('.about-grid button,.private-controls input,.private-controls button')].map(e=>{const s=getComputedStyle(e),outside=bg(e.parentElement),inside=bg(e);return {element:e.id||e.textContent,disabled:e.disabled,border:s.borderTopColor,borderStyle:s.borderTopStyle,borderWidth:s.borderTopWidth,inside,outside,borderOutside:ratio(s.borderTopColor,outside),borderInside:ratio(s.borderTopColor,inside),fillOutside:ratio(inside,outside)};});
+                      const e=document.querySelector('#private-file'),s=getComputedStyle(e,'::file-selector-button'),outside=bg(e),inside=s.backgroundColor;
+                      rows.push({element:'::file-selector-button',disabled:false,border:s.borderTopColor,borderStyle:s.borderTopStyle,borderWidth:s.borderTopWidth,inside,outside,borderOutside:ratio(s.borderTopColor,outside),borderInside:ratio(s.borderTopColor,inside),fillOutside:ratio(inside,outside),textContrast:ratio(s.color,inside)});
+                      return rows;
+                    });
+                    console.log('NON_TEXT '+JSON.stringify(nonText));
+                    const nativeLocalization='VE-G02: native file chooser may display English browser chrome in RO; no software change';
+                    const panel=page.locator('.about-owner');
+                    const bounds=await panel.boundingBox();
+                    if(!bounds||bounds.width<=0||bounds.height<=0)throw Error('Missing owner panel');
                     const filename=screen+'-'+lang+'-'+width+'.png';
-                    const bytes=await page.screenshot({path:join(out,filename),fullPage:screen!=='owner-locked',animations:'disabled',caret:'hide'});
-                    manifest.captures.push({filename,screen,lang,width,height,...info,measurements,focus,reflow,pageErrors,externalRequestsBlocked:blocked-blockedBefore,sha256:createHash('sha256').update(bytes).digest('hex')});
+                    const bytes=await panel.screenshot({path:join(out,filename),animations:'disabled',caret:'hide'});
+                    manifest.captures.push({filename,screen,lang,width,height,...info,measurements,nonText,nativeLocalization,panelBounds:bounds,focus,reflow,pageErrors,externalRequestsBlocked:blocked-blockedBefore,sha256:createHash('sha256').update(bytes).digest('hex')});
                     console.log('CAPTURE '+filename+' '+info.documentWidth+'x'+info.documentHeight);
                   }finally{await page.close();}
                 }
               }finally{await context.close();}
             }
-            if(manifest.captures.length!==16)throw Error('Incomplete capture inventory');
+            if(manifest.captures.length!==4)throw Error('Incomplete capture inventory');
             await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-            console.log('VISUAL EVIDENCE 16/16; allowlisted files 133/133; no deployment');
+            console.log('SUPPLEMENTAL OWNER EVIDENCE 4/4; allowlisted files 133/133; no deployment');
           }finally{
             if(browser)await browser.close();
             await new Promise(resolve=>server.close(resolve));
@@ -122,7 +135,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: v7-1-05-about-visual-evidence
+          name: v7-1-05-owner-contrast-supplement
           path: v71-visual-evidence/
           if-no-files-found: error
           retention-days: 14
