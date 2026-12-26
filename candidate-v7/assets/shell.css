@@ -188,3 +188,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .lesson-redesign .lesson-navigation{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
 .lesson-redesign .lesson-navigation a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);overflow-wrap:anywhere}
 }
+
+/* V7.1.07 O15/O19 — scoped public lesson presentation only. */
+.lesson-redesign .diagram-viewer{min-width:0;max-width:100%}
+.lesson-redesign .diagram-controls{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px}
+.lesson-redesign .diagram-controls button[aria-pressed=true]{border-color:var(--cnc-accent);background:var(--cnc-surface-active)}
+.lesson-redesign .diagram-hint{color:var(--cnc-muted);margin-block:8px}
+.lesson-redesign .diagram-viewport{display:block;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.lesson-redesign .diagram-viewport:focus-visible{outline:var(--cnc-focus);outline-offset:3px}
+#training-catalog.lesson-redesign .diagram-viewport>img{display:block;height:auto;max-width:none;width:max(min(100%,var(--diagram-native-width)),var(--diagram-readable-width))}
+#training-catalog.lesson-redesign .diagram-viewer[data-diagram-mode=fit] .diagram-viewport>img{width:min(100%,var(--diagram-native-width))}
+.lesson-redesign .adaptive-tools label:has(>textarea[data-adaptive-synthesis]){display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.lesson-redesign .adaptive-tools textarea[data-adaptive-synthesis]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-inline:0;resize:vertical}

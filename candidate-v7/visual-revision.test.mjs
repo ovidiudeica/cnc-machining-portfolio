@@ -37,3 +37,11 @@ test('VRC-05 all 52 revision cards retain exact baseline blob, stable IDs and bi
  for(const [lesson,count] of [['intro-intro',8],['intro-02',12],['intro-03',32]]){const cards=data[lesson].cards;assert.equal(cards.length,count);for(const [i,c] of cards.entries()){assert.equal(c.id,lesson+'-review-'+String(i+1).padStart(3,'0'));ids.push(c.id);for(const lang of ['en','ro'])for(const key of ['question','answer'])assert.ok(c[key][lang].trim());}}
  assert.equal(new Set(ids).size,52);assert.equal(Object.keys(data).length,3);
 });
+
+// VR-01–04: the original projection is unchanged; width is presentation-only.
+import {diagramSize} from './assets/v7-training/content-view.mjs';
+test('VR readable width preserves all 16 original projections in both languages',async()=>{
+ const all=await visuals();assert.equal(all.length,16);let labels=0;
+ for(const v of all)for(const lang of ['en','ro']){const p=projectVisual(v,lang),d=diagramSize(p.svg);assert.ok(d.readable*d.font/d.width>=15);assert.deepEqual(d,diagramSize(v.svg));assert.equal(geometry(p.svg),geometry(v.svg));labels+=Object.keys(v.labels).length;}
+ assert.equal(labels,126);assert.throws(()=>diagramSize('<svg/>'));
+});
