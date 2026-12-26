@@ -1,4 +1,4 @@
-name: V7.1.04 isolated homepage visual evidence
+name: V7.1.05 isolated About Me visual evidence
 on:
   push:
     branches: [v7.1-design-system]
@@ -32,15 +32,15 @@ jobs:
           import {execFileSync} from 'node:child_process';
           import {createServer} from 'node:http';
           import {join, extname} from 'node:path';
-          const baseline='3bc8e89dc5f4f519f13c54f796fa6b65979c7f49';
+          const baseline='66482580ac290ce0440fdeb49ec67f165bb44968';
           const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
           const head=git('rev-parse','HEAD');
           const candidateTree=git('rev-parse','HEAD:candidate-v7');
-          if(candidateTree!=='fb0c014fc51b0f4a23471c38d1312757de9dec65')throw Error('Candidate tree mismatch');
+          if(candidateTree!=='75080b48800900b0a85f75fc74872533e9b695c0')throw Error('Candidate tree mismatch');
           const {root,publicationAuthorized}=await rehearseDistribution();
           const paths=await inventory(root);
           const allowed=new Set(distributionPaths);
-          const manifest={schema:1,head,baseline,candidateTree,publicationAuthorized,scope:'allowlisted HP integration candidate; locked owner mode; no private data',files:[],captures:[]};
+          const manifest={schema:1,head,baseline,candidateTree,publicationAuthorized,scope:'allowlisted AMR integration candidate; locked owner mode; no private data',files:[],captures:[]};
           if(publicationAuthorized!==false||paths.length!==133||allowed.size!==133||paths.some(p=>!allowed.has(p)))throw Error('Unexpected distribution inventory');
           for(const p of paths){
             const bytes=await readFile(join(root,p));
@@ -60,7 +60,7 @@ jobs:
           await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
           const origin='http://127.0.0.1:'+server.address().port;
           const out='v71-visual-evidence';
-          const screens=[['home','view=home','.home-primary',null]];
+          const screens=[['overview','view=about','.about-grid',null],['progress','view=about&record=dashboard','#about-public-detail h2',null],['assessments','view=about&record=assessments','#about-public-detail h2',null],['owner-locked','view=about','#private-status','owner-title']];
           let browser;
           try{
             await mkdir(out,{recursive:true});
@@ -91,26 +91,29 @@ jobs:
                       const lum=c=>{const a=c.match(/[0-9.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
                       const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
                       const bg=e=>{for(let n=e;n;n=n.parentElement){const c=getComputedStyle(n).backgroundColor;if(c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return c;}throw Error('No opaque background');};
-                      return [...document.querySelectorAll('.home-hero h2,.home-hero p,.home-primary,.home-card-title,.home-card-description')].map(e=>({text:e.textContent,contrast:ratio(getComputedStyle(e).color,bg(e))}));
+                      return [...document.querySelectorAll('.about-intro,.about-grid .card-title,.about-card-description,.about-subviews button,.about-owner h2,.about-owner p,.private-controls label,.private-controls input,.private-controls button,.about-public-detail h2')].map(e=>({text:e.textContent,contrast:ratio(getComputedStyle(e).color,bg(e))}));
                     });
-                    await page.locator('#header nav a').last().focus();
+                    await page.locator('.about-grid button').first().focus();
                     await page.keyboard.press('Tab');
-                    const focus=await page.locator('.home-primary').evaluate(e=>({focused:document.activeElement===e,style:getComputedStyle(e).outlineStyle,width:getComputedStyle(e).outlineWidth}));
+                    const focus=await page.locator('.about-grid button').nth(1).evaluate(e=>({focused:document.activeElement===e,style:getComputedStyle(e).outlineStyle,width:getComputedStyle(e).outlineWidth}));
                     await page.evaluate(()=>document.documentElement.style.fontSize='200%');
                     const reflow=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
                     await page.evaluate(()=>{document.documentElement.style.fontSize='';document.activeElement.blur();window.scrollTo(0,0);});
-                    if(!measurements.length||measurements.some(m=>m.contrast<4.5)||!focus.focused||focus.style!=='solid'||!reflow)throw Error('Homepage accessibility measurement failed');
+                    if(!measurements.length||measurements.some(m=>m.contrast<4.5)||!focus.focused||focus.style!=='solid'||!reflow)throw Error('About Me accessibility measurement failed');
+                    if(await page.locator('#private-password').inputValue()!=='')throw Error('Unexpected private input');
+                    if(!await page.locator('.private-controls button').last().isDisabled())throw Error('Owner export not locked');
+                    if(screen==='owner-locked')await page.locator('#owner-title').scrollIntoViewIfNeeded();
                     const filename=screen+'-'+lang+'-'+width+'.png';
-                    const bytes=await page.screenshot({path:join(out,filename),fullPage:true,animations:'disabled',caret:'hide'});
+                    const bytes=await page.screenshot({path:join(out,filename),fullPage:screen!=='owner-locked',animations:'disabled',caret:'hide'});
                     manifest.captures.push({filename,screen,lang,width,height,...info,measurements,focus,reflow,pageErrors,externalRequestsBlocked:blocked-blockedBefore,sha256:createHash('sha256').update(bytes).digest('hex')});
                     console.log('CAPTURE '+filename+' '+info.documentWidth+'x'+info.documentHeight);
                   }finally{await page.close();}
                 }
               }finally{await context.close();}
             }
-            if(manifest.captures.length!==4)throw Error('Incomplete capture inventory');
+            if(manifest.captures.length!==16)throw Error('Incomplete capture inventory');
             await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-            console.log('VISUAL EVIDENCE 4/4; allowlisted files 133/133; no deployment');
+            console.log('VISUAL EVIDENCE 16/16; allowlisted files 133/133; no deployment');
           }finally{
             if(browser)await browser.close();
             await new Promise(resolve=>server.close(resolve));
@@ -119,7 +122,7 @@ jobs:
           NODE
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: v7-1-04-homepage-visual-evidence
+          name: v7-1-05-about-visual-evidence
           path: v71-visual-evidence/
           if-no-files-found: error
           retention-days: 14
