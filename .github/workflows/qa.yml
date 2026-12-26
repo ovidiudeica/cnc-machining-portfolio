@@ -1,14 +1,45 @@
-name: Learning platform QA
-on: [push, pull_request]
+name: Learning platform QA — V7
+on:
+  pull_request:
+    branches: [main, v7-delivery-validation]
+  push:
+    branches: [main, v7-delivery-validation]
+permissions:
+  contents: read
 jobs:
-  integrity:
-    runs-on: ubuntu-latest
+  candidate:
+    name: v7-candidate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NODE_OPTIONS: --trace-deprecation
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          node-version: '22'
-      - run: node tests/qa.mjs
-      - run: node tests/link-integrity.mjs
-      - if: github.ref == 'refs/heads/navigation-ux-v622' || github.head_ref == 'navigation-ux-v622' || github.ref == 'refs/heads/reliability-qa-v623' || github.head_ref == 'reliability-qa-v623'
-        run: node tests/navigation-ux-baseline.mjs
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.23.5'
+      - run: node --version
+      - run: |
+          node --input-type=module <<'JS'
+          import {distributionPaths,inventory} from './candidate-v7/tools/distribution-rehearsal.mjs';
+          import {readFile} from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          assert.deepEqual(await inventory('docs'),[...distributionPaths].sort());
+          for(const p of distributionPaths) assert.deepEqual(await readFile('docs/'+p),await readFile('candidate-v7/'+p));
+          JS
+      - run: node --test candidate-v7/visual-revision.test.mjs
+      - run: node --test candidate-v7/interactive-adaptive.test.mjs
+      - run: node --test candidate-v7/plan-metadata.test.mjs
+      - run: node --test candidate-v7/stable-reference-navigation.test.mjs
+      - run: node --test candidate-v7/print-status.test.mjs
+      - run: node --test candidate-v7/tools/distribution-rehearsal.test.mjs
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: |
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory candidate-v7 >/tmp/v7-candidate.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8766/index.html >/dev/null && break; sleep 1; done
+          npx playwright test candidate-v7/shell.spec.mjs --reporter=list
+          npx playwright test candidate-v7/maintenance.spec.mjs --browser=all --reporter=list
+          npx playwright test candidate-v7/distribution.spec.mjs --reporter=list

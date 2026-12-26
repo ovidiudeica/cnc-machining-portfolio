@@ -1,0 +1,145 @@
+{
+  "workholding-intro": {
+    "body": {
+      "en": "Workholding locates and restrains a workpiece against machining forces. Actual setup requires supervised verification.",
+      "ro": "Fixarea poziționează și imobilizează piesa împotriva forțelor de prelucrare. Reglajul real necesită verificare supravegheată."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-02": {
+    "body": {
+      "en": "The conceptual 3-2-1 locating principle uses three primary, two secondary and one tertiary locating contacts to constrain a rigid part. Clamping maintains contact; actual fixtures require force and stability analysis. Check: distinguish locating from clamping.",
+      "ro": "Principiul conceptual 3-2-1 utilizează trei contacte primare, două secundare și unul terțiar pentru constrângerea unei piese rigide. Strângerea menține contactul; dispozitivele reale necesită analiza forțelor și stabilității. Verificare: diferențiază poziționarea de strângere."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": [
+      {
+        "title": {
+          "en": "3-2-1 location concept",
+          "ro": "Concept de poziționare 3-2-1"
+        },
+        "caption": {
+          "en": "Separate views of three mutually perpendicular datum planes: three non-collinear primary contacts, two separated secondary contacts and one tertiary contact. Locators require appropriate restraint; not a fixture design.",
+          "ro": "Vederi separate ale celor trei plane de referință reciproc perpendiculare: trei contacte primare necoliniare, două contacte secundare separate și un contact terțiar. Poziționarea necesită fixare adecvată; nu este proiect de dispozitiv."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 300\"><rect width=\"650\" height=\"300\" rx=\"12\" fill=\"#f8fafc\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"#e2e8f0\"><rect x=\"25\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"235\" y=\"65\" width=\"185\" height=\"155\"/><rect x=\"445\" y=\"65\" width=\"180\" height=\"155\"/></g><g fill=\"#2563eb\"><circle cx=\"60\" cy=\"95\" r=\"9\"/><circle cx=\"175\" cy=\"95\" r=\"9\"/><circle cx=\"110\" cy=\"190\" r=\"9\"/></g><g fill=\"#16a34a\"><circle cx=\"270\" cy=\"145\" r=\"9\"/><circle cx=\"385\" cy=\"145\" r=\"9\"/></g><circle cx=\"535\" cy=\"145\" r=\"9\" fill=\"#dc2626\"/><g font-family=\"Arial\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"117\" y=\"40\">XY — primary / primar</text><text x=\"327\" y=\"40\">XZ — secondary / secundar</text><text x=\"535\" y=\"40\">YZ — tertiary / terțiar</text><text x=\"117\" y=\"250\">3 non-collinear points</text><text x=\"327\" y=\"250\">2 separated points</text><text x=\"535\" y=\"250\">1 point</text><text x=\"325\" y=\"280\">Three perpendicular datum planes / Trei plane de referință perpendiculare</text></g></svg>",
+        "id": "VIS-workholding-02-location",
+        "labels": {
+          "XY — primary / primar": {
+            "en": "XY — primary",
+            "ro": "XY — primar"
+          },
+          "XZ — secondary / secundar": {
+            "en": "XZ — secondary",
+            "ro": "XZ — secundar"
+          },
+          "YZ — tertiary / terțiar": {
+            "en": "YZ — tertiary",
+            "ro": "YZ — terțiar"
+          },
+          "3 non-collinear points": {
+            "en": "3 non-collinear points",
+            "ro": "3 puncte necoliniare"
+          },
+          "2 separated points": {
+            "en": "2 separated points",
+            "ro": "2 puncte separate"
+          },
+          "1 point": {
+            "en": "1 point",
+            "ro": "1 punct"
+          },
+          "Three perpendicular datum planes / Trei plane de referință perpendiculare": {
+            "en": "Three perpendicular datum planes",
+            "ro": "Trei plane de referință perpendiculare"
+          }
+        }
+      }
+    ]
+  },
+  "workholding-03": {
+    "body": {
+      "en": "Vices, chucks, collets and dedicated fixtures serve different geometries and processes. Excessive or uneven clamping may deform a part; insufficient restraint can permit movement. Actual selection requires supervised assessment. Check: why might a thin-walled part be sensitive to clamping?",
+      "ro": "Menghinele, mandrinele, bucșele elastice și dispozitivele dedicate servesc geometrii și procese diferite. Strângerea excesivă sau neuniformă poate deforma piesa; imobilizarea insuficientă permite deplasarea. Selecția reală necesită evaluare supravegheată. Verificare: de ce o piesă cu pereți subțiri poate fi sensibilă la strângere?"
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-04": {
+    "body": {
+      "en": "A free rigid body has three translational and three rotational degrees of freedom. Locating and restraint must address relevant motion.",
+      "ro": "Un corp rigid liber are trei grade de libertate de translație și trei de rotație. Poziționarea și imobilizarea trebuie să controleze mișcările relevante."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-05": {
+    "body": {
+      "en": "Consistent locating surfaces support repeatability. Dirt, burrs and wear can alter contact conditions.",
+      "ro": "Suprafețele de poziționare consecvente susțin repetabilitatea. Murdăria, bavurile și uzura pot modifica condițiile de contact."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-06": {
+    "body": {
+      "en": "Fixture geometry must permit required tool access and inspection while maintaining restraint. Virtual clearance checks do not replace physical verification.",
+      "ro": "Geometria dispozitivului trebuie să permită accesul sculei și inspecția menținând imobilizarea. Verificările virtuale nu înlocuiesc verificarea fizică."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-07": {
+    "body": {
+      "en": "Fixture locating features should relate to the intended manufacturing reference system. Drawing datums and physical locating surfaces are related but not identical concepts.",
+      "ro": "Elementele de poziționare trebuie corelate cu sistemul de referință al fabricației. Referințele desenului și suprafețele fizice sunt concepte legate, dar distincte."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-08": {
+    "body": {
+      "en": "Soft jaws can be shaped for a particular workpiece geometry. Their design and verification require authorised setup expertise.",
+      "ro": "Bacurile moi pot fi profilate pentru geometria unei piese. Proiectarea și verificarea necesită competență autorizată de reglaj."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-09": {
+    "body": {
+      "en": "Unsupported regions can deflect under load. Support design must consider machining forces, geometry and inspection access.",
+      "ro": "Regiunile nesusținute se pot deforma sub sarcină. Proiectarea susținerii trebuie să considere forțele, geometria și accesul la inspecție."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "workholding-10": {
+    "body": {
+      "en": "A controlled setup record identifies the fixture, reference features and required verification. It is not a substitute for training or physical checks.",
+      "ro": "O fișă controlată identifică dispozitivul, elementele de referință și verificările necesare. Nu înlocuiește instruirea sau verificările fizice."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}

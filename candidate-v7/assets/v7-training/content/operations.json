@@ -1,0 +1,102 @@
+{
+  "operations-intro": {
+    "body": {
+      "en": "Milling removes material with rotating cutting edges; turning produces surfaces using relative motion between a rotating workpiece and tool.",
+      "ro": "Frezarea îndepărtează materialul cu muchii rotative; strunjirea generează suprafețe prin mișcarea relativă dintre piesa rotativă și sculă."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-02": {
+    "body": {
+      "en": "Face milling generates broad surfaces; peripheral milling uses the cutter periphery; slotting and pocketing remove material within defined regions. Roughing prioritises material removal while finishing targets final geometry and surface requirements. Check: distinguish a slot from a pocket.",
+      "ro": "Frezarea frontală generează suprafețe largi; frezarea periferică utilizează periferia sculei; canelarea și frezarea buzunarelor îndepărtează material din regiuni definite. Degroșarea prioritizează îndepărtarea materialului, finisarea geometria finală și suprafața. Verificare: diferențiază un canal de un buzunar."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-03": {
+    "body": {
+      "en": "Facing generates an end surface; longitudinal turning changes external diameter; boring enlarges an existing internal hole. Grooving and threading create specific features. Check: distinguish drilling from boring.",
+      "ro": "Planarea frontală generează o suprafață de capăt; strunjirea longitudinală modifică diametrul exterior; alezarea cu cuțit mărește o gaură existentă. Canelarea și filetarea generează elemente specifice. Verificare: diferențiază găurirea de alezarea cu cuțit."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-04": {
+    "body": {
+      "en": "The two modes differ in the relationship between cutter rotation and feed direction. Chip thickness evolution and force direction differ; suitability depends on machine and setup.",
+      "ro": "Cele două moduri diferă prin relația dintre rotația frezei și direcția avansului. Evoluția grosimii așchiei și direcția forțelor diferă; adecvarea depinde de mașină și reglaj."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-05": {
+    "body": {
+      "en": "Drilling creates holes, boring enlarges or corrects existing holes, and reaming can improve size and finish. Each has distinct limitations.",
+      "ro": "Găurirea creează găuri, alezarea cu cuțit mărește sau corectează găurile existente, iar alezarea cu alezor poate îmbunătăți dimensiunea și finisarea. Fiecare are limite distincte."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-06": {
+    "body": {
+      "en": "Tool geometry, feed, vibration, material and wear influence surface texture. A visually smooth surface is not proof of compliance.",
+      "ro": "Geometria sculei, avansul, vibrațiile, materialul și uzura influențează textura. O suprafață aparent netedă nu dovedește conformitatea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-07": {
+    "body": {
+      "en": "Roughing and finishing serve different objectives. Remaining stock must be considered in the process plan rather than assumed from a generic value.",
+      "ro": "Degroșarea și finisarea au obiective diferite. Materialul rămas trebuie considerat în planul de proces, nu presupus dintr-o valoare generică."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-08": {
+    "body": {
+      "en": "Pitch is axial spacing between adjacent corresponding thread points. Lead is axial advance per revolution; for a single-start thread lead equals pitch.",
+      "ro": "Pasul este distanța axială dintre puncte corespondente adiacente. Avansul elicoidal este deplasarea axială pe rotație; la filetul cu un început este egal cu pasul."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-09": {
+    "body": {
+      "en": "A chamfer is a bevel; a fillet is a rounded transition. Both may affect assembly, stress distribution and inspection requirements.",
+      "ro": "Teșitura este o suprafață oblică; racordarea este o tranziție rotunjită. Ambele pot influența asamblarea, distribuția tensiunilor și inspecția."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "operations-10": {
+    "body": {
+      "en": "Classify a flat face, cylindrical outside surface and internal hole by likely operation families. Multiple routes may be valid depending on drawing and equipment.",
+      "ro": "Clasifică o față plană, o suprafață cilindrică exterioară și o gaură după familiile probabile de operații. Mai multe trasee pot fi valide în funcție de desen și echipament."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}

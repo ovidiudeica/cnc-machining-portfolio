@@ -1,0 +1,102 @@
+{
+  "quality-intro": {
+    "body": {
+      "en": "Inspection compares measured characteristics against specified requirements. Record results and deviations.",
+      "ro": "Inspecția compară caracteristicile măsurate cu cerințele specificate. Înregistrează rezultatele și abaterile."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-02": {
+    "body": {
+      "en": "Inspection records should identify the part, drawing revision, characteristic, instrument, result and applicable acceptance rule. Traceability links records to relevant batches and process history. Check: why is drawing revision important?",
+      "ro": "Înregistrările de inspecție trebuie să identifice piesa, revizia desenului, caracteristica, instrumentul, rezultatul și regula de acceptare. Trasabilitatea leagă înregistrările de loturi și istoricul procesului. Verificare: de ce este importantă revizia desenului?"
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-03": {
+    "body": {
+      "en": "A nonconformity is failure to meet a requirement. Segregation and disposition follow authorised procedures. Process variation may arise from tool wear, thermal effects, material or measurement. Check: distinguish correcting a defective part from eliminating its root cause.",
+      "ro": "Neconformitatea reprezintă neîndeplinirea unei cerințe. Separarea și decizia asupra produsului urmează proceduri autorizate. Variația poate proveni din uzura sculei, efecte termice, material sau măsurare. Verificare: diferențiază corectarea unei piese defecte de eliminarea cauzei fundamentale."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-04": {
+    "body": {
+      "en": "First-off inspection checks initial output against specified requirements before further production where required. It does not eliminate later inspection obligations.",
+      "ro": "Inspecția primei piese verifică rezultatul inițial față de cerințe înaintea continuării producției, unde este necesar. Nu elimină obligațiile de inspecție ulterioară."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-05": {
+    "body": {
+      "en": "The mean of readings 10.01, 10.02 and 10.03 mm is 10.02 mm; the range is 0.02 mm. Three readings alone cannot establish process capability.",
+      "ro": "Media indicațiilor 10,01, 10,02 și 10,03 mm este 10,02 mm; amplitudinea este 0,02 mm. Trei indicații nu pot stabili singure capabilitatea procesului."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-06": {
+    "body": {
+      "en": "Correction addresses a detected nonconformity; corrective action addresses its cause to prevent recurrence. Effectiveness must be evaluated.",
+      "ro": "Corecția tratează o neconformitate detectată; acțiunea corectivă tratează cauza pentru prevenirea reapariției. Eficacitatea trebuie evaluată."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-07": {
+    "body": {
+      "en": "Control charts monitor process behaviour over time. Statistical control limits differ from engineering specification limits.",
+      "ro": "Diagramele de control monitorizează comportamentul procesului în timp. Limitele statistice de control diferă de limitele specificației tehnice."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-08": {
+    "body": {
+      "en": "For a stable process under appropriate assumptions, Cp = (USL−LSL)/(6σ). Cpk additionally accounts for centring. Reliable estimation requires adequate data.",
+      "ro": "Pentru un proces stabil și ipoteze adecvate, Cp = (USL−LSL)/(6σ). Cpk consideră suplimentar centrarea. Estimarea fiabilă necesită date suficiente."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-09": {
+    "body": {
+      "en": "Methods such as five whys and cause-and-effect diagrams organise investigation. Proposed causes must be tested against evidence.",
+      "ro": "Metode precum cinci de ce și diagramele cauză-efect organizează investigația. Cauzele propuse trebuie verificate cu dovezi."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "quality-10": {
+    "body": {
+      "en": "Draft a hypothetical report for a 20 ± 0.05 mm feature with a reading of 20.02 mm. Include revision, instrument, uncertainty and decision rule; do not claim actual inspection.",
+      "ro": "Redactează un raport ipotetic pentru o cotă de 20 ± 0,05 mm cu indicația 20,02 mm. Include revizia, instrumentul, incertitudinea și regula de decizie; nu pretinde inspecție reală."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}

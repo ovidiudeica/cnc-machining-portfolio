@@ -1,0 +1,1040 @@
+{
+  "intro-intro": {
+    "exercises": [
+      {
+        "question": {
+          "en": "Choose a typical process for a cylindrical bush and explain why.",
+          "ro": "Alege un proces tipic pentru o bucșă cilindrică și explică de ce."
+        },
+        "answer": {
+          "en": "Turning, because the geometry is predominantly rotational.",
+          "ro": "Strunjire, deoarece geometria este predominant de revoluție."
+        }
+      },
+      {
+        "question": {
+          "en": "An approved cycle produces a visibly damaged part. What is the operator's responsibility?",
+          "ro": "Un ciclu aprobat produce o piesă vizibil deteriorată. Care este responsabilitatea operatorului?"
+        },
+        "answer": {
+          "en": "Follow the safe stop and reporting procedure; do not make unauthorised adjustments.",
+          "ro": "Respectă procedura de oprire sigură și raportare; nu efectua reglaje neautorizate."
+        }
+      },
+      {
+        "question": {
+          "en": "Three parts measure 20.10 mm against a target of 20.00 mm. Does process consistency establish accuracy or conformity?",
+          "ro": "Trei piese măsoară 20,10 mm față de ținta de 20,00 mm. Constanța procesului demonstrează exactitatea sau conformitatea?"
+        },
+        "answer": {
+          "en": "No. Similar readings may share a deviation from the target. Measurement repeatability is a separate concept; conformity requires the applicable limits and decision rule.",
+          "ro": "Nu. Valorile similare pot prezenta aceeași abatere de la țintă. Repetabilitatea măsurării este un concept distinct; conformitatea necesită limitele și regula de decizie aplicabile."
+        }
+      },
+      {
+        "question": {
+          "en": "Explain the difference between a controller and a cutting tool.",
+          "ro": "Explică diferența dintre sistemul de comandă și scula așchietoare."
+        },
+        "answer": {
+          "en": "The controller commands motion; the cutting tool physically removes material.",
+          "ro": "Comanda dirijează mișcarea; scula îndepărtează fizic materialul."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "id": "intro-intro-quiz-1",
+        "question": {
+          "en": "What does CNC stand for?",
+          "ro": "Ce înseamnă CNC?"
+        },
+        "options": [
+          {
+            "en": "Computer Numerical Control",
+            "ro": "Comandă numerică computerizată"
+          },
+          {
+            "en": "Computer Network Control",
+            "ro": "Control computerizat al rețelei"
+          },
+          {
+            "en": "Central Numerical Calculation",
+            "ro": "Calcul numeric central"
+          },
+          {
+            "en": "Computerised Nominal Calibration",
+            "ro": "Calibrare nominală computerizată"
+          }
+        ],
+        "correct": 0,
+        "feedback": {
+          "en": "Computer Numerical Control",
+          "ro": "Comandă numerică computerizată"
+        }
+      },
+      {
+        "id": "intro-intro-quiz-2",
+        "question": {
+          "en": "What rotates in milling?",
+          "ro": "Ce se rotește la frezare?"
+        },
+        "options": [
+          {
+            "en": "Workpiece",
+            "ro": "Piesa"
+          },
+          {
+            "en": "Cutting tool",
+            "ro": "Scula așchietoare"
+          },
+          {
+            "en": "Fixture",
+            "ro": "Dispozitivul de fixare"
+          },
+          {
+            "en": "Machine enclosure",
+            "ro": "Carcasa mașinii"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "Cutting tool",
+          "ro": "Scula"
+        }
+      },
+      {
+        "id": "intro-intro-quiz-3",
+        "question": {
+          "en": "What rotates in conventional turning?",
+          "ro": "Ce se rotește la strunjirea convențională?"
+        },
+        "options": [
+          {
+            "en": "Fixture",
+            "ro": "Dispozitivul de fixare"
+          },
+          {
+            "en": "Tool holder",
+            "ro": "Portscula"
+          },
+          {
+            "en": "Workpiece",
+            "ro": "Piesa"
+          },
+          {
+            "en": "Control panel",
+            "ro": "Panoul de comandă"
+          }
+        ],
+        "correct": 2,
+        "feedback": {
+          "en": "Workpiece",
+          "ro": "Piesa"
+        }
+      },
+      {
+        "id": "intro-intro-quiz-4",
+        "question": {
+          "en": "Who typically sets up the machine?",
+          "ro": "Cine reglează mașina?"
+        },
+        "options": [
+          {
+            "en": "Inspector",
+            "ro": "Inspectorul"
+          },
+          {
+            "en": "Planner",
+            "ro": "Planificatorul"
+          },
+          {
+            "en": "Dispatcher",
+            "ro": "Expeditorul"
+          },
+          {
+            "en": "Setter",
+            "ro": "Reglorul"
+          }
+        ],
+        "correct": 3,
+        "feedback": {
+          "en": "Setter",
+          "ro": "Reglorul"
+        }
+      },
+      {
+        "id": "intro-intro-quiz-5",
+        "question": {
+          "en": "What is subtractive manufacturing?",
+          "ro": "Ce este fabricația subtractivă?"
+        },
+        "options": [
+          {
+            "en": "Adding layers",
+            "ro": "Adăugarea de straturi"
+          },
+          {
+            "en": "Removing material",
+            "ro": "Îndepărtarea materialului"
+          },
+          {
+            "en": "Joining components",
+            "ro": "Îmbinarea componentelor"
+          },
+          {
+            "en": "Changing material hardness",
+            "ro": "Modificarea durității"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "Material removal",
+          "ro": "Îndepărtarea materialului"
+        }
+      },
+      {
+        "id": "intro-intro-quiz-6",
+        "question": {
+          "en": "Is accuracy guaranteed?",
+          "ro": "Exactitatea este garantată?"
+        },
+        "options": [
+          {
+            "en": "Yes, regardless of setup",
+            "ro": "Da, indiferent de reglaj"
+          },
+          {
+            "en": "Yes, if the program loads",
+            "ro": "Da, dacă programul se încarcă"
+          },
+          {
+            "en": "No, machine and process factors matter",
+            "ro": "Nu, contează factorii mașinii și procesului"
+          },
+          {
+            "en": "Yes, for every repeated cycle",
+            "ro": "Da, la fiecare ciclu repetat"
+          }
+        ],
+        "correct": 2,
+        "feedback": {
+          "en": "No; multiple factors matter.",
+          "ro": "Nu; depinde de mai mulți factori."
+        }
+      }
+    ]
+  },
+  "intro-02": {
+    "exercises": [
+      {
+        "question": {
+          "en": "Calculate limits for 25.00 ±0.02 mm and compare a reading of 25.03 mm.",
+          "ro": "Calculează limitele pentru 25,00 ±0,02 mm și compară valoarea 25,03 mm."
+        },
+        "answer": {
+          "en": "24.98–25.02 mm; reading is 0.01 mm above the upper limit.",
+          "ro": "24,98–25,02 mm; valoarea este cu 0,01 mm peste limita superioară."
+        }
+      },
+      {
+        "question": {
+          "en": "Which records help trace a suspect batch?",
+          "ro": "Ce documente ajută la trasabilitatea unui lot suspect?"
+        },
+        "answer": {
+          "en": "Job card, material batch identification, drawing and program revisions, inspection records.",
+          "ro": "Fișa de lucru, identificarea lotului, reviziile desenului și programului, fișele de inspecție."
+        }
+      },
+      {
+        "question": {
+          "en": "Nominal 40.00 ±0.03 mm; measured 39.96 mm. Organise the data, calculate limits and state the decision.",
+          "ro": "Nominal 40,00 ±0,03 mm; măsurat 39,96 mm. Organizează datele, calculează limitele și precizează decizia."
+        },
+        "answer": {
+          "en": "Limits 39.97–40.03 mm; 0.01 mm below lower limit. Follow nonconformity procedure.",
+          "ro": "Limite 39,97–40,03 mm; cu 0,01 mm sub limita inferioară. Urmează procedura de neconformitate."
+        }
+      },
+      {
+        "question": {
+          "en": "A batch label disagrees with the job card. Can a correct diameter resolve the discrepancy?",
+          "ro": "Eticheta lotului diferă de fișa de lucru. Un diametru corect rezolvă discrepanța?"
+        },
+        "answer": {
+          "en": "No. Identity and dimensional conformity are separate requirements; seek authorised clarification.",
+          "ro": "Nu. Identitatea și conformitatea dimensională sunt cerințe distincte; solicită clarificare autorizată."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "id": "intro-02-quiz-1",
+        "question": {
+          "en": "Purpose of drawing?",
+          "ro": "Scopul desenului?"
+        },
+        "options": [
+          {
+            "en": "Geometry and requirements",
+            "ro": "Geometrie și cerințe"
+          },
+          {
+            "en": "Shift allocation",
+            "ro": "Repartizarea schimburilor"
+          },
+          {
+            "en": "Dispatch schedule",
+            "ro": "Programul expedierii"
+          },
+          {
+            "en": "Tool inventory only",
+            "ro": "Doar inventarul sculelor"
+          }
+        ],
+        "correct": 0,
+        "feedback": {
+          "en": "Geometry and requirements",
+          "ro": "Geometrie și cerințe"
+        }
+      },
+      {
+        "id": "intro-02-quiz-2",
+        "question": {
+          "en": "CAD meaning?",
+          "ro": "Ce înseamnă CAD?"
+        },
+        "options": [
+          {
+            "en": "Computer-Aided Dispatch",
+            "ro": "Expediere asistată de calculator"
+          },
+          {
+            "en": "Computer-Aided Design",
+            "ro": "Proiectare asistată de calculator"
+          },
+          {
+            "en": "Computer-Aided Diagnosis",
+            "ro": "Diagnosticare asistată de calculator"
+          },
+          {
+            "en": "Computer-Aided Documentation",
+            "ro": "Documentare asistată de calculator"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "Computer-Aided Design",
+          "ro": "Proiectare asistată de calculator"
+        }
+      },
+      {
+        "id": "intro-02-quiz-3",
+        "question": {
+          "en": "CAM purpose?",
+          "ro": "Scopul CAM?"
+        },
+        "options": [
+          {
+            "en": "Record attendance",
+            "ro": "Înregistrarea prezenței"
+          },
+          {
+            "en": "Approve material certificates",
+            "ro": "Aprobarea certificatelor de material"
+          },
+          {
+            "en": "Plan operations and toolpaths",
+            "ro": "Planificarea operațiilor și traiectoriilor"
+          },
+          {
+            "en": "Schedule transport",
+            "ro": "Planificarea transportului"
+          }
+        ],
+        "correct": 2,
+        "feedback": {
+          "en": "Plan operations and toolpaths",
+          "ro": "Planificarea operațiilor și traiectoriilor"
+        }
+      },
+      {
+        "id": "intro-02-quiz-4",
+        "question": {
+          "en": "First-off inspection?",
+          "ro": "Inspecția primei piese?"
+        },
+        "options": [
+          {
+            "en": "Check packaging",
+            "ro": "Verificarea ambalajului"
+          },
+          {
+            "en": "Check the last part only",
+            "ro": "Verificarea exclusiv a ultimei piese"
+          },
+          {
+            "en": "Count stock",
+            "ro": "Numărarea stocului"
+          },
+          {
+            "en": "Check the first part against requirements",
+            "ro": "Verificarea primei piese față de cerințe"
+          }
+        ],
+        "correct": 3,
+        "feedback": {
+          "en": "Check first part",
+          "ro": "Verificarea primei piese"
+        }
+      },
+      {
+        "id": "intro-02-quiz-5",
+        "question": {
+          "en": "Limits for 100 ±0.05 mm?",
+          "ro": "Limitele pentru 100 ±0,05 mm?"
+        },
+        "options": [
+          {
+            "en": "99.95–100.05 mm",
+            "ro": "99.95–100.05 mm"
+          },
+          {
+            "en": "99.90–100.10 mm",
+            "ro": "99.90–100.10 mm"
+          },
+          {
+            "en": "100.00–100.05 mm",
+            "ro": "100.00–100.05 mm"
+          },
+          {
+            "en": "99.50–100.50 mm",
+            "ro": "99.50–100.50 mm"
+          }
+        ],
+        "correct": 0,
+        "feedback": {
+          "en": "99.95–100.05 mm",
+          "ro": "99,95–100,05 mm"
+        }
+      },
+      {
+        "id": "intro-02-quiz-6",
+        "question": {
+          "en": "Is 100.08 mm within limits?",
+          "ro": "100,08 mm este în limite?"
+        },
+        "options": [
+          {
+            "en": "Yes, below upper limit",
+            "ro": "Da, sub limita superioară"
+          },
+          {
+            "en": "No, 0.03 mm above upper limit",
+            "ro": "Nu, cu 0,03 mm peste limita superioară"
+          },
+          {
+            "en": "No, 0.08 mm below lower limit",
+            "ro": "Nu, cu 0,08 mm sub limita inferioară"
+          },
+          {
+            "en": "Yes, exactly at upper limit",
+            "ro": "Da, exact la limita superioară"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "No, 0.03 mm above upper limit",
+          "ro": "Nu, cu 0,03 mm peste limita superioară"
+        }
+      },
+      {
+        "id": "intro-02-quiz-7",
+        "question": {
+          "en": "Nonconformity response?",
+          "ro": "Acțiune la neconformitate?"
+        },
+        "options": [
+          {
+            "en": "Continue and mix batches",
+            "ro": "Continuă și amestecă loturile"
+          },
+          {
+            "en": "Change offsets without approval",
+            "ro": "Modifică corecțiile fără aprobare"
+          },
+          {
+            "en": "Stop safely per procedure and report",
+            "ro": "Oprește în siguranță conform procedurii și raportează"
+          },
+          {
+            "en": "Discard all records",
+            "ro": "Elimină toate înregistrările"
+          }
+        ],
+        "correct": 2,
+        "feedback": {
+          "en": "Stop safely per procedure and report",
+          "ro": "Oprire sigură conform procedurii și raportare"
+        }
+      },
+      {
+        "id": "intro-02-quiz-8",
+        "question": {
+          "en": "Traceability purpose?",
+          "ro": "Scopul trasabilității?"
+        },
+        "options": [
+          {
+            "en": "Estimate cycle time",
+            "ro": "Estimarea timpului de ciclu"
+          },
+          {
+            "en": "Select spindle speed",
+            "ro": "Selectarea turației"
+          },
+          {
+            "en": "Calculate tool radius",
+            "ro": "Calcularea razei sculei"
+          },
+          {
+            "en": "Identify part or batch history",
+            "ro": "Identificarea istoricului piesei sau lotului"
+          }
+        ],
+        "correct": 3,
+        "feedback": {
+          "en": "Identify part or batch history",
+          "ro": "Identificarea istoricului piesei sau lotului"
+        }
+      },
+      {
+        "id": "intro-02-quiz-9",
+        "question": {
+          "en": "Dimensional record?",
+          "ro": "Document pentru verificări dimensionale?"
+        },
+        "options": [
+          {
+            "en": "Inspection sheet",
+            "ro": "Fișă de inspecție"
+          },
+          {
+            "en": "Dispatch schedule",
+            "ro": "Program de expediere"
+          },
+          {
+            "en": "Shift rota",
+            "ro": "Program de schimburi"
+          },
+          {
+            "en": "Tool purchase order",
+            "ro": "Comandă de achiziție scule"
+          }
+        ],
+        "correct": 0,
+        "feedback": {
+          "en": "Inspection sheet",
+          "ro": "Fișă de inspecție"
+        }
+      },
+      {
+        "id": "intro-02-quiz-10",
+        "question": {
+          "en": "Drawing revision mismatch?",
+          "ro": "Revizie necorespunzătoare?"
+        },
+        "options": [
+          {
+            "en": "Use whichever drawing is newer",
+            "ro": "Folosește desenul aparent mai nou"
+          },
+          {
+            "en": "Request clarification and authorised documentation",
+            "ro": "Solicită clarificări și documentația autorizată"
+          },
+          {
+            "en": "Ignore revision differences",
+            "ro": "Ignoră diferențele de revizie"
+          },
+          {
+            "en": "Choose the easier drawing",
+            "ro": "Alege desenul mai simplu"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "Request clarification and correct documentation",
+          "ro": "Solicită clarificare și documentație corectă"
+        }
+      }
+    ]
+  },
+  "intro-03": {
+    "exercises": [
+      {
+        "question": {
+          "en": "Which machine suits a stepped shaft?",
+          "ro": "Ce mașină este potrivită pentru un arbore în trepte?"
+        },
+        "answer": {
+          "en": "Turning centre, typically.",
+          "ro": "Centru de strunjire, în mod tipic."
+        }
+      },
+      {
+        "question": {
+          "en": "Which axis rotates about Y?",
+          "ro": "Ce axă se rotește în jurul Y?"
+        },
+        "answer": {
+          "en": "B.",
+          "ro": "B."
+        }
+      },
+      {
+        "question": {
+          "en": "Calculate displacement from (5,10,20) to (25,0,35) mm.",
+          "ro": "Calculează deplasarea de la (5,10,20) la (25,0,35) mm."
+        },
+        "answer": {
+          "en": "(+20,−10,+15) mm.",
+          "ro": "(+20,−10,+15) mm."
+        }
+      },
+      {
+        "question": {
+          "en": "Diameter decreases from 60 to 48 mm. Radial removal?",
+          "ro": "Diametrul scade de la 60 la 48 mm. Îndepărtare radială?"
+        },
+        "answer": {
+          "en": "6 mm.",
+          "ro": "6 mm."
+        }
+      },
+      {
+        "question": {
+          "en": "HMC: two holes directly above one another; axis?",
+          "ro": "HMC: două găuri suprapuse vertical; axa?"
+        },
+        "answer": {
+          "en": "Y",
+          "ro": "Y"
+        }
+      },
+      {
+        "question": {
+          "en": "HMC: increase the depth of a hole whose axis is parallel to the spindle; which axis?",
+          "ro": "HMC: mărești adâncimea unei găuri a cărei axă este paralelă cu arborele principal; ce axă?"
+        },
+        "answer": {
+          "en": "Z",
+          "ro": "Z"
+        }
+      },
+      {
+        "question": {
+          "en": "HMC: horizontal transverse positioning; axis?",
+          "ro": "HMC: poziționare orizontală transversală; axa?"
+        },
+        "answer": {
+          "en": "X",
+          "ro": "X"
+        }
+      },
+      {
+        "question": {
+          "en": "Identify operation and feed axis for a flat end face.",
+          "ro": "Identifică operația și axa de avans pentru fața frontală."
+        },
+        "answer": {
+          "en": "Facing, X",
+          "ro": "Planare, X"
+        }
+      },
+      {
+        "question": {
+          "en": "Identify operation and feed axis for a constant external diameter.",
+          "ro": "Identifică operația și axa de avans pentru diametru exterior constant."
+        },
+        "answer": {
+          "en": "External turning, Z",
+          "ro": "Strunjire exterioară, Z"
+        }
+      },
+      {
+        "question": {
+          "en": "Identify radial positioning and axial feed for boring.",
+          "ro": "Identifică poziționarea radială și avansul axial la alezare."
+        },
+        "answer": {
+          "en": "X and Z",
+          "ro": "X și Z"
+        }
+      },
+      {
+        "question": {
+          "en": "Bush: OD 70 to 60, ID 20 to 30, length 55 to 50 mm. Identify operations, radial removals and final wall thickness.",
+          "ro": "Bucșă: OD 70 la 60, ID 20 la 30, lungime 55 la 50 mm. Identifică operațiile, îndepărtările radiale și grosimea finală."
+        },
+        "answer": {
+          "en": "Facing, external turning, boring; 5 mm each radial removal; wall 15 mm.",
+          "ro": "Planare, strunjire exterioară, alezare; câte 5 mm radial; perete 15 mm."
+        }
+      },
+      {
+        "question": {
+          "en": "Bore 30 to 36 mm: radial axis and removal?",
+          "ro": "Alezaj 30 la 36 mm: axa radială și îndepărtarea?"
+        },
+        "answer": {
+          "en": "X, 3 mm",
+          "ro": "X, 3 mm"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a workpiece translate while a tool head rotates?",
+          "ro": "Poate piesa translata și capul portsculă roti?"
+        },
+        "answer": {
+          "en": "Yes, depending on machine kinematics.",
+          "ro": "Da, în funcție de cinematica mașinii."
+        }
+      },
+      {
+        "question": {
+          "en": "On a conventional HMC two holes differ only in height. Which axis changes? Which axis controls depth?",
+          "ro": "La un HMC convențional două găuri diferă doar ca înălțime. Ce axă se schimbă? Ce axă controlează adâncimea?"
+        },
+        "answer": {
+          "en": "Y changes height; Z controls axial depth.",
+          "ro": "Y modifică înălțimea; Z controlează adâncimea axială."
+        }
+      },
+      {
+        "question": {
+          "en": "A shaft changes from 54 to 42 mm diameter. Calculate signed radial change and removal magnitude.",
+          "ro": "Un arbore trece de la diametrul 54 la 42 mm. Calculează variația radială cu semn și grosimea îndepărtată."
+        },
+        "answer": {
+          "en": "Δr = −6 mm; removal magnitude 6 mm.",
+          "ro": "Δr = −6 mm; grosimea îndepărtată 6 mm."
+        }
+      },
+      {
+        "question": {
+          "en": "Explain why spindle rotation alone does not prove a controlled C axis.",
+          "ro": "Explică de ce rotația arborelui nu dovedește existența unei axe C controlate."
+        },
+        "answer": {
+          "en": "A controlled rotary positioning axis requires controlled angular positioning or interpolation, not merely spindle speed.",
+          "ro": "O axă rotativă de poziționare necesită poziționare unghiulară controlată sau interpolare, nu doar turație."
+        }
+      }
+    ],
+    "quiz": [
+      {
+        "id": "intro-03-quiz-1",
+        "question": {
+          "en": "Which spindle orientation defines a VMC?",
+          "ro": "Ce orientare definește VMC?"
+        },
+        "options": [
+          {
+            "en": "Vertical",
+            "ro": "Verticală"
+          },
+          {
+            "en": "Horizontal",
+            "ro": "Orizontală"
+          },
+          {
+            "en": "Diagonal",
+            "ro": "Diagonală"
+          },
+          {
+            "en": "None",
+            "ro": "Niciuna"
+          }
+        ],
+        "correct": 0,
+        "feedback": {
+          "en": "Vertical spindle.",
+          "ro": "Arbore vertical."
+        }
+      },
+      {
+        "id": "intro-03-quiz-2",
+        "question": {
+          "en": "Basic turning normally uses which axes?",
+          "ro": "Ce axe folosește strunjirea de bază?"
+        },
+        "options": [
+          {
+            "en": "X/Y",
+            "ro": "X/Y"
+          },
+          {
+            "en": "X/Z",
+            "ro": "X/Z"
+          },
+          {
+            "en": "A/B",
+            "ro": "A/B"
+          },
+          {
+            "en": "Y/C",
+            "ro": "Y/C"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "X radial and Z axial.",
+          "ro": "X radial și Z axial."
+        }
+      },
+      {
+        "id": "intro-03-quiz-3",
+        "question": {
+          "en": "Which axis is parallel to the spindle on a typical VMC?",
+          "ro": "Ce axă este paralelă cu arborele la VMC?"
+        },
+        "options": [
+          {
+            "en": "X",
+            "ro": "X"
+          },
+          {
+            "en": "Y",
+            "ro": "Y"
+          },
+          {
+            "en": "Z",
+            "ro": "Z"
+          },
+          {
+            "en": "A",
+            "ro": "A"
+          }
+        ],
+        "correct": 2,
+        "feedback": {
+          "en": "Z.",
+          "ro": "Z."
+        }
+      },
+      {
+        "id": "intro-03-quiz-4",
+        "question": {
+          "en": "A rotates around which axis?",
+          "ro": "A se rotește în jurul cărei axe?"
+        },
+        "options": [
+          {
+            "en": "X",
+            "ro": "X"
+          },
+          {
+            "en": "Y",
+            "ro": "Y"
+          },
+          {
+            "en": "Z",
+            "ro": "Z"
+          },
+          {
+            "en": "C",
+            "ro": "C"
+          }
+        ],
+        "correct": 0,
+        "feedback": {
+          "en": "A around X.",
+          "ro": "A în jurul X."
+        }
+      },
+      {
+        "id": "intro-03-quiz-5",
+        "question": {
+          "en": "C rotates around which axis?",
+          "ro": "C se rotește în jurul cărei axe?"
+        },
+        "options": [
+          {
+            "en": "X",
+            "ro": "X"
+          },
+          {
+            "en": "Y",
+            "ro": "Y"
+          },
+          {
+            "en": "Z",
+            "ro": "Z"
+          },
+          {
+            "en": "B",
+            "ro": "B"
+          }
+        ],
+        "correct": 2,
+        "feedback": {
+          "en": "C around Z.",
+          "ro": "C în jurul Z."
+        }
+      },
+      {
+        "id": "intro-03-quiz-6",
+        "question": {
+          "en": "Typical five-axis configuration?",
+          "ro": "Configurație tipică cinci axe?"
+        },
+        "options": [
+          {
+            "en": "Five linear",
+            "ro": "Cinci liniare"
+          },
+          {
+            "en": "Three linear and two rotary",
+            "ro": "Trei liniare și două rotative"
+          },
+          {
+            "en": "Two linear and three rotary",
+            "ro": "Două liniare și trei rotative"
+          },
+          {
+            "en": "One linear",
+            "ro": "Una liniară"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "Three linear plus two rotary.",
+          "ro": "Trei liniare plus două rotative."
+        }
+      },
+      {
+        "id": "intro-03-quiz-7",
+        "question": {
+          "en": "What distinguishes 3+2 machining?",
+          "ro": "Ce diferențiază prelucrarea 3+2?"
+        },
+        "options": [
+          {
+            "en": "No rotation",
+            "ro": "Fără rotație"
+          },
+          {
+            "en": "All axes always move",
+            "ro": "Toate axele se mișcă mereu"
+          },
+          {
+            "en": "Only turning",
+            "ro": "Doar strunjire"
+          },
+          {
+            "en": "Rotary orientation fixed during three-axis cut",
+            "ro": "Orientare rotativă fixă în timpul așchierii cu trei axe"
+          }
+        ],
+        "correct": 3,
+        "feedback": {
+          "en": "Indexed orientation then three-axis cutting.",
+          "ro": "Orientare indexată apoi așchiere cu trei axe."
+        }
+      },
+      {
+        "id": "intro-03-quiz-8",
+        "question": {
+          "en": "Diameter 40 to 30 mm: radial removal?",
+          "ro": "Diametru 40 la 30 mm: îndepărtare radială?"
+        },
+        "options": [
+          {
+            "en": "10 mm",
+            "ro": "10 mm"
+          },
+          {
+            "en": "5 mm",
+            "ro": "5 mm"
+          },
+          {
+            "en": "20 mm",
+            "ro": "20 mm"
+          },
+          {
+            "en": "30 mm",
+            "ro": "30 mm"
+          }
+        ],
+        "correct": 1,
+        "feedback": {
+          "en": "Half the diameter difference.",
+          "ro": "Jumătate din diferența diametrelor."
+        }
+      },
+      {
+        "id": "intro-03-quiz-9",
+        "question": {
+          "en": "In Cartesian linear coordinates (not lathe diameter mode), X changes from 10 to 40 mm. What is the signed displacement along X?",
+          "ro": "În coordonate carteziene liniare (nu în modul diametru al strungului), X trece de la 10 la 40 mm. Care este deplasarea cu semn pe X?"
+        },
+        "options": [
+          {
+            "en": "+30 mm",
+            "ro": "+30 mm"
+          },
+          {
+            "en": "−30 mm",
+            "ro": "−30 mm"
+          },
+          {
+            "en": "+50 mm",
+            "ro": "+50 mm"
+          },
+          {
+            "en": "−50 mm",
+            "ro": "−50 mm"
+          }
+        ],
+        "correct": 0,
+        "feedback": {
+          "en": "40 − 10 = +30 mm along X. In lathe diameter mode, the same coordinate change would represent +15 mm physical radial travel, assuming the same tool and offsets on the same side of centre.",
+          "ro": "40 − 10 = +30 mm pe X. În modul diametru al strungului, aceeași variație a coordonatei ar reprezenta +15 mm deplasare radială fizică, presupunând aceeași sculă și aceleași corecții, de aceeași parte a axei de rotație."
+        }
+      },
+      {
+        "id": "intro-03-quiz-10",
+        "question": {
+          "en": "Unexpected axis position: what should an operator do?",
+          "ro": "Poziție neașteptată: ce face operatorul?"
+        },
+        "options": [
+          {
+            "en": "Change offsets immediately",
+            "ro": "Modifică imediat decalajele originii sau corecțiile sculei"
+          },
+          {
+            "en": "Ignore it",
+            "ro": "Ignoră"
+          },
+          {
+            "en": "Follow safe procedure and report",
+            "ro": "Respectă procedura sigură și raportează"
+          },
+          {
+            "en": "Increase speed",
+            "ro": "Mărește viteza"
+          }
+        ],
+        "correct": 2,
+        "feedback": {
+          "en": "Do not make unauthorised changes.",
+          "ro": "Nu efectua modificări neautorizate."
+        }
+      }
+    ]
+  }
+}

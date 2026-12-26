@@ -1,0 +1,62 @@
+{
+  "cam-verify-01": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of machine and post selection in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Selectarea mașinii și postprocesorului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-verify-02": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of postprocessed code review in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Verificarea codului postprocesat» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-verify-03": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of stock simulation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Simularea semifabricatului» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-verify-04": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of collision limitations in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Limitările verificării coliziunilor» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-verify-05": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of setup sheets and documentation in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Fișe de reglaj și documentație» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "cam-verify-06": {
+    "body": {
+      "en": "Learning objective: explain and apply the principles of integrated virtual assignment in an appropriate theoretical or supervised learning context. Full lesson pending.",
+      "ro": "Obiectiv: explicarea și aplicarea principiilor temei «Lucrare virtuală integrată» într-un context teoretic sau supravegheat adecvat. Lecția completă urmează."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}
