@@ -109,3 +109,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .card { min-inline-size: 0; overflow-wrap: anywhere; }
 #training-catalog article p, #training-catalog article li { max-inline-size: var(--cnc-reading-measure); }
 @media print { body.lesson-printing { color-scheme: light; } }
+
+/* V7.1.03: global shell only; existing page layouts and tokens retained. */
+#header{background:var(--cnc-surface);display:grid;gap:var(--cnc-space-4);}
+#header .top{justify-content:space-between;gap:var(--cnc-space-4);}
+.shell-brand{display:flex;align-items:center;gap:var(--cnc-space-3);min-width:0;max-width:100%;}
+.shell-mark{display:grid;place-items:center;flex:0 0 44px;height:44px;border:1px solid var(--cnc-accent);border-radius:var(--cnc-radius-control);background:var(--cnc-surface-active);color:var(--cnc-accent);font:700 .875rem var(--cnc-font-code);}
+.shell-identity{display:grid;min-width:0;overflow-wrap:anywhere;}
+.shell-identity strong{font-size:1.125rem;letter-spacing:.04em;}
+.shell-identity span{color:var(--cnc-muted);font-size:var(--cnc-text-small);}
+.shell-tools,.shell-languages{display:flex;align-items:center;flex-wrap:wrap;gap:var(--cnc-space-2);min-width:0;max-width:100%;}
+.shell-languages{border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);padding:var(--cnc-space-1);}
+.shell-languages span,.shell-languages a{display:grid;place-items:center;min-height:var(--cnc-target);padding:var(--cnc-space-2);border-radius:var(--cnc-radius-control);}
+.shell-languages span{color:var(--cnc-accent);background:var(--cnc-surface-active);font-weight:700;}
+#header nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cnc-space-2);}
+#header nav a{display:flex;align-items:center;justify-content:center;min-height:var(--cnc-target);min-width:0;text-align:center;text-decoration:none;color:var(--cnc-text);border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);padding:var(--cnc-space-2);}
+#header nav a[aria-current=page]{background:var(--cnc-surface-active);color:var(--cnc-accent);border-color:var(--cnc-accent);box-shadow:inset 0 -3px 0 var(--cnc-accent);font-weight:700;}
+#header nav a:hover,.shell-languages a:hover{background:var(--cnc-surface-active);}
+@media(max-width:720px){#header nav{grid-template-columns:repeat(2,minmax(0,1fr));}#header .top{align-items:flex-start;}.shell-tools{width:100%;}}
