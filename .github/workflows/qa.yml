@@ -27,7 +27,23 @@ jobs:
           import {readFile} from 'node:fs/promises';
           import assert from 'node:assert/strict';
           assert.deepEqual(await inventory('docs'),[...distributionPaths].sort());
-          for(const p of distributionPaths) assert.deepEqual(await readFile('docs/'+p),await readFile('candidate-v7/'+p));
+          const transforms=new Map([
+            ['assets/shell.mjs',["tr('Integration candidate — not released.','Versiune în integrare — nepublicată.')","tr('Public V7 preview — formal acceptance pending.','Versiune publică V7 de previzualizare — acceptare formală în așteptare.')"]],
+            ['index.html',['<title>CNC — v7 integration candidate</title>','<title>CNC — V7 public preview</title>']]
+          ]);
+          for(const p of distributionPaths){
+            const source=await readFile('candidate-v7/'+p);
+            let expected=source;
+            if(transforms.has(p)){
+              const [before,after]=transforms.get(p);
+              const value=source.toString('utf8');
+              assert.deepEqual(Buffer.from(value),source,p+' UTF-8');
+              assert.equal(value.split(before).length,2,p+' exact source marker');
+              assert.equal(value.includes(after),false,p+' unexpected public marker');
+              expected=Buffer.from(value.replace(before,after));
+            }
+            assert.deepEqual(await readFile('docs/'+p),expected,p);
+          }
           JS
       - run: node --test candidate-v7/visual-revision.test.mjs
       - run: node --test candidate-v7/interactive-adaptive.test.mjs
