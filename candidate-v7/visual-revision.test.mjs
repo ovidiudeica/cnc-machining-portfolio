@@ -8,7 +8,8 @@ import {printProjection} from './assets/v7-training/print-view.mjs';
 const read=async path=>readFile(new URL('./assets/v7-training/'+path,import.meta.url),'utf8');
 const json=async path=>JSON.parse(await read(path));
 const gitBlob=text=>createHash('sha1').update('blob '+Buffer.byteLength(text)+'\0').update(text).digest('hex');
-const baseline={"intro":"643e810312c58bd7784ef57b37eb9f042b650140","drawings":"6fb0c8bb4e0119c0e5f1b33ae7204babb88d0368","metrology":"233f44e80971bcaca1ed24f69146876c526ea98a","tools":"945c76c9b6a4b5b142fcdef1dc3e6aef58317135","coordinates":"8a19118d61377dace601c4abcf450aaf9db13eb4","workholding":"77eb8edadec9b7d744c70505cf985ed1f6b04b94"};
+// TE-PR-01/02: approved six-field semantic correction; other five source baselines unchanged.
+const baseline={"intro":"1384dcbc763c8af53c7a8cd6e6ab98da99655149","drawings":"6fb0c8bb4e0119c0e5f1b33ae7204babb88d0368","metrology":"233f44e80971bcaca1ed24f69146876c526ea98a","tools":"945c76c9b6a4b5b142fcdef1dc3e6aef58317135","coordinates":"8a19118d61377dace601c4abcf450aaf9db13eb4","workholding":"77eb8edadec9b7d744c70505cf985ed1f6b04b94"};
 const expected=["VIS-coordinates-02-positions","VIS-coordinates-04-cartesian","VIS-coordinates-08-geometry","VIS-drawings-02-orthographic","VIS-drawings-03-tolerance","VIS-intro-02-digital-chain","VIS-intro-02-dimensional-limits","VIS-intro-03-machine-types","VIS-intro-03-origins","VIS-intro-03-turning-axes","VIS-intro-06-digital-chain","VIS-intro-intro-control-chain","VIS-intro-intro-machine-types","VIS-metrology-07-uncertainty","VIS-tools-05-overhang","VIS-workholding-02-location"];
 const inventory=async()=>Object.fromEntries(await Promise.all(catalog.modules.map(async m=>[m.id,await json('content/'+m.id+'.json')])));
 const visuals=async()=>Object.values(await inventory()).flatMap(m=>Object.values(m).flatMap(l=>l.visuals));
@@ -18,7 +19,8 @@ test('VRC-01 192 lesson records and all 16 stable visual placement IDs',async()=
  for(const m of catalog.modules){assert.deepEqual(Object.keys(all[m.id]).sort(),m.lessons.map(l=>l.id).sort());for(const l of Object.values(all[m.id])){total++;if(l.visuals.length)withVisuals++;seen.push(...l.visuals.map(v=>v.id));}}
  assert.equal(total,192);assert.equal(withVisuals,12);assert.deepEqual(seen.sort(),expected);assert.equal(new Set(seen).size,16);assert.equal(new Set((await visuals()).map(v=>v.svg)).size,14);
 });
-test('VRC-02 exact six baseline source blobs reconstructed without new metadata',async()=>{
+test('VRC-02 exact six approved source blobs reconstructed without new metadata',async()=>{
+ assert.equal(gitBlob(await read('content/intro.json')),'60480df53b86be5c52083aa65fb681e530ef983c','approved corrected raw intro source');
  for(const [m,hash] of Object.entries(baseline)){const data=await json('content/'+m+'.json');for(const l of Object.values(data)){for(const v of l.visuals){delete v.id;delete v.labels;}for(const t of l.studySections){delete t.id;delete t.legacyAnchor;}}assert.equal(gitBlob(JSON.stringify(data,null,2)),hash,m);}
 });
 test('VRC-03 EN/RO label projection preserves every geometry and matches print',async()=>{
