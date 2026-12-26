@@ -674,3 +674,31 @@ for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])test('G
  await page.keyboard.press('Tab');await expect(page.locator('.skip')).toBeFocused();await page.keyboard.press('Tab');await expect(header.locator('.shell-language-link')).toBeFocused();
  await header.locator('.shell-language-link').click();await expect(page.locator('html')).toHaveAttribute('lang',lang==='en'?'ro':'en');await expect(header.locator('nav a[aria-current=page]')).toHaveAttribute('href',/view=home/);
 });
+
+/* HP-01–09: actual candidate homepage, public routes only. */
+for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])test('HP homepage '+lang+' '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ const base='http://127.0.0.1:8766/index.html?view=';
+ await page.goto(base+'home&lang='+lang);
+ const hero=page.locator('.home-hero'),primary=hero.locator('.home-primary'),cards=page.locator('.home-destinations .card');
+ await expect(hero.locator('h2')).toHaveText(lang==='ro'?'Prelucrare și programare CNC':'CNC Machining & Programming');
+ await expect(page.locator('main h1')).toHaveCount(1);
+ await expect(primary).toHaveAttribute('href','./index.html?view=training&lang='+lang);
+ await expect(cards).toHaveCount(3);
+ for(const [i,view] of ['training','library','about'].entries()){
+  await expect(cards.nth(i)).toHaveAttribute('href','./index.html?view='+view+'&lang='+lang);
+  await expect(cards.nth(i).locator('.home-card-description')).not.toBeEmpty();
+ }
+ for(const a of await page.locator('.home-primary,.home-destinations .card').all())expect((await a.boundingBox()).height).toBeGreaterThanOrEqual(44);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.locator('#header nav a').last().focus();await page.keyboard.press('Tab');await expect(primary).toBeFocused();
+ expect(await primary.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.keyboard.press('Enter');await expect(page).toHaveURL(base+'training&lang='+lang);
+ for(const [i,view] of ['training','library','about'].entries()){
+  await page.goto(base+'home&lang='+lang);await cards.nth(i).click();await expect(page).toHaveURL(base+view+'&lang='+lang);
+ }
+ await page.goto(base+'home&lang='+lang);
+ await page.locator('.shell-language-link').click();await expect(page.locator('html')).toHaveAttribute('lang',lang==='en'?'ro':'en');
+});

@@ -127,3 +127,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 #header nav a[aria-current=page]{background:var(--cnc-surface-active);color:var(--cnc-accent);border-color:var(--cnc-accent);box-shadow:inset 0 -3px 0 var(--cnc-accent);font-weight:700;}
 #header nav a:hover,.shell-languages a:hover{background:var(--cnc-surface-active);}
 @media(max-width:720px){#header nav{grid-template-columns:repeat(2,minmax(0,1fr));}#header .top{align-items:flex-start;}.shell-tools{width:100%;}}
+
+/* V7.1.04: homepage only, existing Industrial Hybrid tokens. */
+.home-hero{display:grid;justify-items:start;gap:var(--cnc-space-4);min-width:0;padding:clamp(16px,4vw,48px);background:var(--cnc-surface);border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-card);overflow-wrap:anywhere;}
+.home-hero h2,.home-hero p{margin:0;max-width:var(--cnc-reading-measure);}
+.home-hero h2{font-size:var(--cnc-text-h1);}
+.home-eyebrow{color:var(--cnc-accent);font-weight:650;font-size:var(--cnc-text-small);}
+.home-primary{display:inline-flex;align-items:center;min-height:var(--cnc-target);max-width:100%;padding:var(--cnc-space-3) var(--cnc-space-4);border:1px solid var(--cnc-accent);border-radius:var(--cnc-radius-control);background:var(--cnc-accent);color:var(--cnc-on-accent);font-weight:700;text-decoration:none;overflow-wrap:anywhere;}
+.home-primary:hover,.home-primary:active{background:var(--cnc-surface-active);color:var(--cnc-accent);}
+.home-destinations{margin-block:var(--cnc-space-6);min-width:0;}
+.home-destinations .card{align-content:start;justify-items:start;text-align:start;gap:var(--cnc-space-3);}
+.home-card-title{font-size:1.125rem;}
+.home-card-description{color:var(--cnc-muted);font-weight:400;}
