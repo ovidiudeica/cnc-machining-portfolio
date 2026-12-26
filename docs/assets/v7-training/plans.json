@@ -1,0 +1,1162 @@
+{
+  "exercises": [
+    {
+      "id": "EX-001",
+      "title": {
+        "en": "Cartesian coordinate system",
+        "ro": "Sistem cartezian"
+      },
+      "body": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Identify origin, positive and negative axes, and coordinates of at least four points. Check axis orientation against the stated convention.",
+        "ro": "Identifică originea, axele pozitive și negative și coordonatele a minimum patru puncte. Verifică orientarea axelor conform convenției."
+      }
+    },
+    {
+      "id": "EX-002",
+      "title": {
+        "en": "Linear and circular interpolation",
+        "ro": "Interpolare liniară și circulară"
+      },
+      "body": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      },
+      "mode": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      },
+      "solution": {
+        "en": "Assessment rubric: distinguish straight and circular paths, identify plane and direction, compare simulated geometry with intended geometry, and save evidence. No simulation result is assumed.",
+        "ro": "Criterii: diferențiază traiectoriile drepte și circulare, identifică planul și sensul, compară geometria simulată cu cea dorită și salvează dovezile. Nu se presupune un rezultat."
+      }
+    },
+    {
+      "id": "EX-003",
+      "title": {
+        "en": "Work offset configuration",
+        "ro": "Configurarea originii piesei"
+      },
+      "body": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      },
+      "mode": {
+        "en": "Simulation",
+        "ro": "Simulare"
+      },
+      "solution": {
+        "en": "Assessment rubric: explain machine versus work origin, identify the virtual reference, document the simulator configuration and verify displayed coordinates against the intended geometry. Physical setup requires authorised supervision.",
+        "ro": "Criterii: explică originea mașinii față de originea piesei, identifică referința virtuală, documentează configurarea simulatorului și verifică coordonatele afișate față de geometria dorită. Reglajul fizic necesită supraveghere autorizată."
+      }
+    },
+    {
+      "id": "EX-004",
+      "title": {
+        "en": "Machine setup and tool measurement",
+        "ro": "Reglarea mașinii și măsurarea sculelor"
+      },
+      "body": {
+        "en": "Supervised practice",
+        "ro": "Practică supravegheată"
+      },
+      "mode": {
+        "en": "Supervised practice",
+        "ro": "Practică supravegheată"
+      },
+      "solution": {
+        "en": "Supervisor assessment only: verify approved procedure, safety briefing, tool identification, measurement records and acceptance by the assessor. No practical competence is claimed without observed performance.",
+        "ro": "Evaluare exclusiv de către supraveghetor: verificarea procedurii aprobate, instruirii de siguranță, identificării sculelor, înregistrărilor de măsurare și acceptării de către evaluator. Nu se declară competență practică fără performanță observată."
+      }
+    },
+    {
+      "id": "EX-005",
+      "title": {
+        "en": "Calculate spindle speed symbolically from cutting speed and diameter.",
+        "ro": "Calculează simbolic turația din viteza de așchiere și diametru."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "n = 1000 Vc/(πD), with Vc in m/min and D in mm.",
+        "ro": "n = 1000 Vc/(πD), cu Vc în m/min și D în mm."
+      }
+    },
+    {
+      "id": "EX-006",
+      "title": {
+        "en": "Convert 0.025 m to millimetres.",
+        "ro": "Transformă 0,025 m în milimetri."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "0.025 × 1000 = 25 mm.",
+        "ro": "0,025 × 1000 = 25 mm."
+      }
+    },
+    {
+      "id": "EX-007",
+      "title": {
+        "en": "Find the permitted limits for 20 ± 0.05 mm.",
+        "ro": "Determină limitele admise pentru 20 ± 0,05 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "19.95 to 20.05 mm.",
+        "ro": "19,95–20,05 mm."
+      }
+    },
+    {
+      "id": "EX-008",
+      "title": {
+        "en": "Find the displacement from (2,3) to (8,7).",
+        "ro": "Determină deplasarea de la (2,3) la (8,7)."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "ΔX = 6; ΔY = 4.",
+        "ro": "ΔX = 6; ΔY = 4."
+      }
+    },
+    {
+      "id": "EX-009",
+      "title": {
+        "en": "Explain the difference between machine and work coordinates.",
+        "ro": "Explică diferența dintre coordonatele mașinii și piesei."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Machine coordinates refer to the machine coordinate system; work coordinates refer to a selected workpiece origin. The relationship depends on the active offset and transformations.",
+        "ro": "Coordonatele mașinii se raportează la sistemul mașinii; coordonatele piesei la originea selectată a piesei. Relația depinde de corecția și transformările active."
+      }
+    },
+    {
+      "id": "EX-010",
+      "title": {
+        "en": "Distinguish milling from turning.",
+        "ro": "Diferențiază frezarea de strunjire."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Milling generally uses a rotating cutter; turning generally uses a rotating workpiece. Combined machines can perform both.",
+        "ro": "Frezarea utilizează în general o sculă rotativă; strunjirea utilizează în general o piesă rotativă. Mașinile combinate pot efectua ambele operații."
+      }
+    },
+    {
+      "id": "EX-011",
+      "title": {
+        "en": "Unit conversion",
+        "ro": "Conversia unităților"
+      },
+      "body": {
+        "en": "Convert 3.5 inches to mm using 25.4 mm/in.",
+        "ro": "Transformă 3,5 inci în mm folosind 25,4 mm/in."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "3.5 × 25.4 = 88.9 mm.",
+        "ro": "3,5 × 25,4 = 88,9 mm."
+      }
+    },
+    {
+      "id": "EX-012",
+      "title": {
+        "en": "Decimal arithmetic",
+        "ro": "Calcul zecimal"
+      },
+      "body": {
+        "en": "Calculate 18.75 + 2.125 − 0.375 mm.",
+        "ro": "Calculează 18,75 + 2,125 − 0,375 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "20.5 mm.",
+        "ro": "20,5 mm."
+      }
+    },
+    {
+      "id": "EX-013",
+      "title": {
+        "en": "Circle circumference",
+        "ro": "Circumferința cercului"
+      },
+      "body": {
+        "en": "Calculate the circumference of a 32 mm diameter circle.",
+        "ro": "Calculează circumferința unui cerc cu diametrul de 32 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "32π ≈ 100.53 mm.",
+        "ro": "32π ≈ 100,53 mm."
+      }
+    },
+    {
+      "id": "EX-014",
+      "title": {
+        "en": "Circle area",
+        "ro": "Aria cercului"
+      },
+      "body": {
+        "en": "Calculate the area of a circle of radius 12 mm.",
+        "ro": "Calculează aria unui cerc cu raza de 12 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "144π ≈ 452.39 mm².",
+        "ro": "144π ≈ 452,39 mm²."
+      }
+    },
+    {
+      "id": "EX-015",
+      "title": {
+        "en": "Right triangle",
+        "ro": "Triunghi dreptunghic"
+      },
+      "body": {
+        "en": "Find the hypotenuse for legs of 30 and 40 mm.",
+        "ro": "Determină ipotenuza pentru catete de 30 și 40 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "√(30²+40²) = 50 mm.",
+        "ro": "√(30²+40²) = 50 mm."
+      }
+    },
+    {
+      "id": "EX-016",
+      "title": {
+        "en": "Percentage change",
+        "ro": "Variație procentuală"
+      },
+      "body": {
+        "en": "Find the percentage increase from 80 to 100.",
+        "ro": "Determină creșterea procentuală de la 80 la 100."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "(100−80)/80 × 100 = 25%.",
+        "ro": "(100−80)/80 × 100 = 25%."
+      }
+    },
+    {
+      "id": "EX-017",
+      "title": {
+        "en": "Rectangular volume",
+        "ro": "Volum paralelipipedic"
+      },
+      "body": {
+        "en": "Calculate the volume of a 60 × 40 × 12 mm block.",
+        "ro": "Calculează volumul unui bloc de 60 × 40 × 12 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "60 × 40 × 12 = 28,800 mm³.",
+        "ro": "60 × 40 × 12 = 28 800 mm³."
+      }
+    },
+    {
+      "id": "EX-018",
+      "title": {
+        "en": "Quadrants",
+        "ro": "Cadrane"
+      },
+      "body": {
+        "en": "Identify the quadrants of (4,5), (−4,5), (−4,−5) and (4,−5).",
+        "ro": "Identifică cadranele punctelor (4,5), (−4,5), (−4,−5) și (4,−5)."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "I, II, III, IV respectively.",
+        "ro": "I, II, III, IV, respectiv."
+      }
+    },
+    {
+      "id": "EX-019",
+      "title": {
+        "en": "Absolute positions",
+        "ro": "Poziții absolute"
+      },
+      "body": {
+        "en": "List the four corners of a 40 × 20 rectangle with origin at its lower-left corner.",
+        "ro": "Enumeră cele patru colțuri ale unui dreptunghi 40 × 20 cu originea în colțul stânga-jos."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "(0,0), (40,0), (40,20), (0,20).",
+        "ro": "(0,0), (40,0), (40,20), (0,20)."
+      }
+    },
+    {
+      "id": "EX-020",
+      "title": {
+        "en": "Incremental displacement",
+        "ro": "Deplasare incrementală"
+      },
+      "body": {
+        "en": "Find successive displacements along (0,0), (12,0), (12,8), (0,8).",
+        "ro": "Determină deplasările succesive între (0,0), (12,0), (12,8), (0,8)."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "(+12,0), (0,+8), (−12,0).",
+        "ro": "(+12,0), (0,+8), (−12,0)."
+      }
+    },
+    {
+      "id": "EX-021",
+      "title": {
+        "en": "Point distance",
+        "ro": "Distanța dintre puncte"
+      },
+      "body": {
+        "en": "Find the distance between (−2,1) and (4,9).",
+        "ro": "Determină distanța dintre (−2,1) și (4,9)."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "√(6²+8²) = 10.",
+        "ro": "√(6²+8²) = 10."
+      }
+    },
+    {
+      "id": "EX-022",
+      "title": {
+        "en": "Midpoint",
+        "ro": "Punct median"
+      },
+      "body": {
+        "en": "Find the midpoint of (2,6) and (10,14).",
+        "ro": "Determină punctul median dintre (2,6) și (10,14)."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "(6,10).",
+        "ro": "(6,10)."
+      }
+    },
+    {
+      "id": "EX-023",
+      "title": {
+        "en": "Origin translation",
+        "ro": "Translația originii"
+      },
+      "body": {
+        "en": "Express point (30,20) relative to a new origin at (10,5), without rotation.",
+        "ro": "Exprimă punctul (30,20) față de originea nouă (10,5), fără rotație."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "(20,15).",
+        "ro": "(20,15)."
+      }
+    },
+    {
+      "id": "EX-024",
+      "title": {
+        "en": "Circle membership",
+        "ro": "Apartenența la cerc"
+      },
+      "body": {
+        "en": "Check whether (6,8) lies on a circle of radius 10 centred at (0,0).",
+        "ro": "Verifică dacă (6,8) aparține cercului cu raza 10 și centrul (0,0)."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Yes: 6²+8² = 100.",
+        "ro": "Da: 6²+8² = 100."
+      }
+    },
+    {
+      "id": "EX-025",
+      "title": {
+        "en": "Orthographic views",
+        "ro": "Vederi ortogonale"
+      },
+      "body": {
+        "en": "Sketch front, top and side views of a hypothetical rectangular block.",
+        "ro": "Schițează vederile frontală, de sus și laterală ale unui bloc dreptunghiular ipotetic."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "For a block of width W, depth D and height H, front view is W×H, top W×D and side D×H. Align corresponding features and identify the projection convention.",
+        "ro": "Pentru un bloc cu lățimea W, adâncimea D și înălțimea H, vederea frontală este W×H, cea de sus W×D, iar cea laterală D×H. Aliniază elementele și indică metoda de proiecție."
+      }
+    },
+    {
+      "id": "EX-026",
+      "title": {
+        "en": "Asymmetric tolerance",
+        "ro": "Toleranță asimetrică"
+      },
+      "body": {
+        "en": "Find the limits for 25 +0.04/−0.02 mm.",
+        "ro": "Determină limitele pentru 25 +0,04/−0,02 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "24.98 to 25.04 mm.",
+        "ro": "24,98–25,04 mm."
+      }
+    },
+    {
+      "id": "EX-027",
+      "title": {
+        "en": "Tolerance stack",
+        "ro": "Lanț de toleranțe"
+      },
+      "body": {
+        "en": "Calculate worst-case limits for the sum of 15 ±0.1 and 20 ±0.2 mm.",
+        "ro": "Calculează limitele în cazul extrem pentru suma 15 ±0,1 și 20 ±0,2 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "34.7 to 35.3 mm.",
+        "ro": "34,7–35,3 mm."
+      }
+    },
+    {
+      "id": "EX-028",
+      "title": {
+        "en": "Clearance calculation",
+        "ro": "Calculul jocului"
+      },
+      "body": {
+        "en": "Calculate diametral clearance for a 12.04 mm hole and 11.98 mm shaft.",
+        "ro": "Calculează jocul diametral pentru gaura de 12,04 mm și arborele de 11,98 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "12.04−11.98 = 0.06 mm.",
+        "ro": "12,04−11,98 = 0,06 mm."
+      }
+    },
+    {
+      "id": "EX-029",
+      "title": {
+        "en": "Section view",
+        "ro": "Vedere în secțiune"
+      },
+      "body": {
+        "en": "Sketch a section through a hypothetical block containing a through-hole.",
+        "ro": "Schițează o secțiune printr-un bloc ipotetic cu gaură străpunsă."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Show a cutting plane through the hole axis, hatch solid material intersected by the plane, leave the void unhatched and identify the section.",
+        "ro": "Indică planul de secționare prin axa găurii, hașurează materialul solid intersectat, lasă golul nehașurat și identifică secțiunea."
+      }
+    },
+    {
+      "id": "EX-030",
+      "title": {
+        "en": "Thread callout",
+        "ro": "Indicația filetului"
+      },
+      "body": {
+        "en": "Explain the nominal diameter and pitch in M10 × 1.5.",
+        "ro": "Explică diametrul nominal și pasul din M10 × 1,5."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Nominal diameter 10 mm; pitch 1.5 mm.",
+        "ro": "Diametru nominal 10 mm; pas 1,5 mm."
+      }
+    },
+    {
+      "id": "EX-031",
+      "title": {
+        "en": "Drawing review",
+        "ro": "Verificarea desenului"
+      },
+      "body": {
+        "en": "Create a checklist for part number, revision, units, tolerances and notes.",
+        "ro": "Creează o listă de verificare pentru codul piesei, revizie, unități, toleranțe și note."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Check part identifier, current revision, units, projection, dimensions, tolerances, datums, material and notes; record ambiguities for clarification.",
+        "ro": "Verifică identificatorul piesei, revizia curentă, unitățile, proiecția, dimensiunile, toleranțele, referințele, materialul și notele; consemnează ambiguitățile."
+      }
+    },
+    {
+      "id": "EX-032",
+      "title": {
+        "en": "Command classification",
+        "ro": "Clasificarea comenzilor"
+      },
+      "body": {
+        "en": "Classify G00, G01, G17, G21, M05 and M30 by function using the Haas Mill reference.",
+        "ro": "Clasifică G00, G01, G17, G21, M05 și M30 după funcție folosind referința Haas Mill."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "G00 positioning; G01 linear feed; G17 XY plane; G21 metric units; M05 spindle stop; M30 program end/reset. Verify against the applicable Haas Mill manual.",
+        "ro": "G00 poziționare; G01 avans liniar; G17 plan XY; G21 unități metrice; M05 oprire arbore; M30 sfârșit/resetare program. Verifică în manualul Haas Mill aplicabil."
+      }
+    },
+    {
+      "id": "EX-033",
+      "title": {
+        "en": "Modal states",
+        "ro": "Stări modale"
+      },
+      "body": {
+        "en": "Explain why modal state must be known when interpreting an isolated program block.",
+        "ro": "Explică de ce starea modală trebuie cunoscută la interpretarea unui bloc izolat."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "An isolated block may inherit units, plane, distance mode, feed mode and compensation from previous blocks. Its meaning cannot always be determined without that context.",
+        "ro": "Un bloc izolat poate moșteni unitățile, planul, modul de distanță, modul de avans și compensarea din blocurile anterioare. Sensul său nu poate fi întotdeauna stabilit fără context."
+      }
+    },
+    {
+      "id": "EX-034",
+      "title": {
+        "en": "Units and modes",
+        "ro": "Unități și moduri"
+      },
+      "body": {
+        "en": "Compare the meanings of G20/G21 and G90/G91 in Haas Mill documentation.",
+        "ro": "Compară semnificațiile G20/G21 și G90/G91 în documentația Haas Mill."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "G20/G21 select inch/metric units; G90/G91 select absolute/incremental distance modes in the Haas Mill context. These are different modal groups.",
+        "ro": "G20/G21 selectează inci/unități metrice; G90/G91 selectează modurile absolut/incremental în context Haas Mill. Sunt grupuri modale diferite."
+      }
+    },
+    {
+      "id": "EX-035",
+      "title": {
+        "en": "Plane interpretation",
+        "ro": "Interpretarea planului"
+      },
+      "body": {
+        "en": "Identify the coordinate planes associated with G17, G18 and G19 on Haas Mill.",
+        "ro": "Identifică planele asociate G17, G18 și G19 pe Haas Mill."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "G17: XY; G18: XZ; G19: YZ. The active plane affects relevant interpolation and cycle interpretation.",
+        "ro": "G17: XY; G18: XZ; G19: YZ. Planul activ influențează interpolarea și interpretarea ciclurilor relevante."
+      }
+    },
+    {
+      "id": "EX-036",
+      "title": {
+        "en": "Offset concepts",
+        "ro": "Concepte de corecții"
+      },
+      "body": {
+        "en": "Compare the purposes of G54, G43 and G40 without executing commands.",
+        "ro": "Compară scopurile G54, G43 și G40 fără executarea comenzilor."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "G54 selects a work coordinate system; G43 applies positive tool length compensation; G40 cancels cutter radius compensation. These are distinct functions.",
+        "ro": "G54 selectează un sistem de coordonate piesă; G43 aplică compensarea pozitivă a lungimii sculei; G40 anulează compensarea razei frezei. Sunt funcții distincte."
+      }
+    },
+    {
+      "id": "EX-037",
+      "title": {
+        "en": "Program control",
+        "ro": "Controlul programului"
+      },
+      "body": {
+        "en": "Compare M00, M01 and M30 using the controller reference.",
+        "ro": "Compară M00, M01 și M30 folosind referința comenzii."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "M00 pauses execution; M01 pauses conditionally when optional stop is enabled; M30 ends and resets the program. Consult the control manual for exact behaviour.",
+        "ro": "M00 întrerupe execuția; M01 întrerupe condiționat dacă oprirea opțională este activată; M30 încheie și resetează programul. Consultă manualul pentru comportamentul exact."
+      }
+    },
+    {
+      "id": "EX-038",
+      "title": {
+        "en": "Feed modes",
+        "ro": "Moduri de avans"
+      },
+      "body": {
+        "en": "Explain the difference between G94 and G95 in the Haas Mill context.",
+        "ro": "Explică diferența dintre G94 și G95 în contextul Haas Mill."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "G94 interprets feed as distance per minute; G95 as distance per revolution on Haas Mill. Verify applicable units and control version.",
+        "ro": "G94 interpretează avansul ca distanță pe minut; G95 ca distanță pe rotație la Haas Mill. Verifică unitățile și versiunea comenzii."
+      }
+    },
+    {
+      "id": "EX-039",
+      "title": {
+        "en": "Cycle interpretation",
+        "ro": "Interpretarea ciclurilor"
+      },
+      "body": {
+        "en": "Compare the conceptual purposes of G81, G83 and G80 without generating executable code.",
+        "ro": "Compară scopurile conceptuale G81, G83 și G80 fără generarea codului executabil."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "G81 is a basic drilling cycle, G83 a peck drilling cycle, and G80 cancels a canned cycle. This is conceptual classification, not execution guidance.",
+        "ro": "G81 este un ciclu simplu de găurire, G83 un ciclu de găurire în trepte, iar G80 anulează ciclul fix. Clasificare conceptuală, nu instrucțiuni de execuție."
+      }
+    },
+    {
+      "id": "EX-040",
+      "title": {
+        "en": "Controller comparison",
+        "ro": "Compararea comenzilor numerice"
+      },
+      "body": {
+        "en": "Find one documented difference between Haas Mill and a selected lathe control; cite both manuals.",
+        "ro": "Identifică o diferență documentată între Haas Mill și o comandă de strung; citează ambele manuale."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Haas Mill G98/G99 select canned-cycle return levels; Haas Lathe G98/G99 select feed per minute/revolution. Verify against the linked online manuals; check the installed control version separately.",
+        "ro": "Haas Mill G98/G99 selectează nivelurile de revenire ale ciclului fix; Haas Lathe G98/G99 selectează avansul pe minut/rotație. Verifică în manualele online asociate; verifică separat versiunea comenzii instalate."
+      }
+    },
+    {
+      "id": "EX-041",
+      "title": {
+        "en": "Program review checklist",
+        "ro": "Listă de verificare a programului"
+      },
+      "body": {
+        "en": "Draft a theoretical checklist covering units, offsets, tool identity, modal states and authorised verification.",
+        "ro": "Redactează o listă teoretică privind unitățile, corecțiile, identitatea sculei, stările modale și verificarea autorizată."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Review units, active coordinate system, tool identity, modal states, drawing revision, simulation assumptions and authorised verification records. A checklist alone does not approve execution.",
+        "ro": "Verifică unitățile, sistemul de coordonate activ, identitatea sculei, stările modale, revizia desenului, ipotezele simulării și documentele verificării autorizate. Lista singură nu aprobă execuția."
+      }
+    },
+    {
+      "id": "EX-042",
+      "title": {
+        "en": "Theoretical spindle speed",
+        "ro": "Turație teoretică"
+      },
+      "body": {
+        "en": "Calculate n for hypothetical D=25 mm and Vc=80 m/min. Arithmetic only, not a machine setting.",
+        "ro": "Calculează n pentru D=25 mm și Vc=80 m/min ipotetice. Doar calcul, nu reglaj."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "1000×80/(π×25) ≈ 1019 rpm; arithmetic only.",
+        "ro": "1000×80/(π×25) ≈ 1019 rot/min; doar calcul."
+      }
+    },
+    {
+      "id": "EX-043",
+      "title": {
+        "en": "Milling feed arithmetic",
+        "ro": "Calculul avansului la frezare"
+      },
+      "body": {
+        "en": "Calculate Vf for hypothetical fz=0.04 mm, z=4 and n=1000 rpm. Arithmetic only.",
+        "ro": "Calculează Vf pentru fz=0,04 mm, z=4 și n=1000 rot/min ipotetice. Doar calcul."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "0.04×4×1000 = 160 mm/min; arithmetic only.",
+        "ro": "0,04×4×1000 = 160 mm/min; doar calcul."
+      }
+    },
+    {
+      "id": "EX-044",
+      "title": {
+        "en": "Turning feed arithmetic",
+        "ro": "Calculul avansului la strunjire"
+      },
+      "body": {
+        "en": "Calculate theoretical feed velocity for f=0.15 mm/rev and n=600 rpm. Not operating advice.",
+        "ro": "Calculează viteza teoretică de avans pentru f=0,15 mm/rot și n=600 rot/min. Nu este recomandare de operare."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "0.15×600 = 90 mm/min; arithmetic only.",
+        "ro": "0,15×600 = 90 mm/min; doar calcul."
+      }
+    },
+    {
+      "id": "EX-045",
+      "title": {
+        "en": "Material removal arithmetic",
+        "ro": "Calculul debitului de material"
+      },
+      "body": {
+        "en": "Calculate ideal rectangular removal rate for hypothetical ap=2 mm, ae=5 mm and Vf=100 mm/min.",
+        "ro": "Calculează debitul dreptunghiular ideal pentru ap=2 mm, ae=5 mm și Vf=100 mm/min ipotetice."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "2×5×100 = 1000 mm³/min.",
+        "ro": "2×5×100 = 1000 mm³/min."
+      }
+    },
+    {
+      "id": "EX-046",
+      "title": {
+        "en": "Instrument selection",
+        "ro": "Selectarea instrumentului"
+      },
+      "body": {
+        "en": "Compare caliper, micrometer and bore gauge for three hypothetical dimensional tasks; justify selection using uncertainty requirements.",
+        "ro": "Compară șublerul, micrometrul și alezometrul pentru trei sarcini ipotetice; justifică alegerea prin cerințele de incertitudine."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "A caliper may suit general external dimensions, an outside micrometer tighter external measurements, and a bore gauge internal diameter comparison. Selection depends on range, calibration, uncertainty and the required decision rule.",
+        "ro": "Șublerul poate fi potrivit dimensiunilor exterioare generale, micrometrul exterior măsurărilor exterioare mai exigente, iar alezometrul comparării diametrelor interioare. Alegerea depinde de domeniu, calibrare, incertitudine și regula de decizie."
+      }
+    },
+    {
+      "id": "EX-047",
+      "title": {
+        "en": "Mean and range",
+        "ro": "Medie și amplitudine"
+      },
+      "body": {
+        "en": "Calculate mean and range for 20.01, 20.03, 20.02 and 20.00 mm.",
+        "ro": "Calculează media și amplitudinea pentru 20,01, 20,03, 20,02 și 20,00 mm."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Mean 20.015 mm; range 0.03 mm.",
+        "ro": "Media 20,015 mm; amplitudinea 0,03 mm."
+      }
+    },
+    {
+      "id": "EX-048",
+      "title": {
+        "en": "Thermal expansion",
+        "ro": "Dilatare termică"
+      },
+      "body": {
+        "en": "Calculate ΔL for hypothetical α=12 µm/(m·K), L=0.2 m and ΔT=5 K.",
+        "ro": "Calculează ΔL pentru α=12 µm/(m·K), L=0,2 m și ΔT=5 K ipotetice."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "12×0.2×5 = 12 µm.",
+        "ro": "12×0,2×5 = 12 µm."
+      }
+    },
+    {
+      "id": "EX-049",
+      "title": {
+        "en": "Inspection decision",
+        "ro": "Decizie de inspecție"
+      },
+      "body": {
+        "en": "For 10 ±0.02 mm and a reading of 10.019 mm, explain why uncertainty and decision rule matter.",
+        "ro": "Pentru 10 ±0,02 mm și indicația 10,019 mm, explică importanța incertitudinii și regulii de decizie."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "The upper limit is 10.020 mm; the indication is only 0.001 mm below it. Conformity cannot be concluded from the indication alone without uncertainty and the agreed decision rule.",
+        "ro": "Limita superioară este 10,020 mm; indicația este cu doar 0,001 mm sub aceasta. Conformitatea nu poate fi stabilită doar din indicație fără incertitudine și regula de decizie convenită."
+      }
+    },
+    {
+      "id": "EX-050",
+      "title": {
+        "en": "Nonconformity report",
+        "ro": "Raport de neconformitate"
+      },
+      "body": {
+        "en": "Draft a fictional report for an out-of-tolerance dimension, clearly distinguishing observation from suspected cause.",
+        "ro": "Redactează un raport fictiv pentru o dimensiune în afara toleranței, separând observația de cauza suspectată."
+      },
+      "mode": {
+        "en": "Theory",
+        "ro": "Teorie"
+      },
+      "solution": {
+        "en": "Fictional example: requirement 20.00±0.05 mm; observed 20.08 mm; instrument and decision rule to be documented. Record affected part, date, containment and review. Tool wear is a hypothesis, not an established cause.",
+        "ro": "Exemplu fictiv: cerință 20,00±0,05 mm; indicație 20,08 mm; instrumentul și regula de decizie trebuie documentate. Înregistrează piesa, data, izolarea și analiza. Uzura sculei este o ipoteză, nu o cauză stabilită."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "PRJ-001",
+      "title": {
+        "en": "Mounting plate",
+        "ro": "Placă de montaj"
+      },
+      "mode": {
+        "en": "CAD study",
+        "ro": "Studiu CAD"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      },
+      "objective": {
+        "en": "Model a rectangular plate with a four-hole pattern.",
+        "ro": "Modelează o placă dreptunghiulară cu patru găuri."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Dimensioned CAD model and drawing; verify hole spacing and overall dimensions.",
+        "ro": "Proiect de formare propus — neînceput. Model CAD cotat și desen; verifică distanțele dintre găuri și dimensiunile generale."
+      }
+    },
+    {
+      "id": "PRJ-002",
+      "title": {
+        "en": "Stepped shaft",
+        "ro": "Arbore în trepte"
+      },
+      "mode": {
+        "en": "CAD study",
+        "ro": "Studiu CAD"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      },
+      "objective": {
+        "en": "Model a shaft with two diameters and a shoulder.",
+        "ro": "Modelează un arbore cu două diametre și un umăr."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Revolved model and drawing; verify diameters and axial lengths.",
+        "ro": "Proiect de formare propus — neînceput. Model de revoluție și desen; verifică diametrele și lungimile axiale."
+      }
+    },
+    {
+      "id": "PRJ-003",
+      "title": {
+        "en": "Pocketed block",
+        "ro": "Bloc cu buzunar"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Foundation",
+        "ro": "Fundamente"
+      },
+      "objective": {
+        "en": "Model a rectangular pocket and explore a virtual milling strategy.",
+        "ro": "Modelează un buzunar dreptunghiular și explorează o strategie virtuală de frezare."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD model and simulated toolpath report; compare remaining stock to model.",
+        "ro": "Proiect de formare propus — neînceput. Model CAD și raport de simulare; compară materialul rămas cu modelul."
+      }
+    },
+    {
+      "id": "PRJ-004",
+      "title": {
+        "en": "Slotted bracket",
+        "ro": "Suport cu canal"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Design a bracket with a slot and mounting features.",
+        "ro": "Proiectează un suport cu canal și elemente de montaj."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Drawing, CAD model and virtual operation plan; verify feature locations.",
+        "ro": "Proiect de formare propus — neînceput. Desen, model CAD și plan virtual de operații; verifică pozițiile elementelor."
+      }
+    },
+    {
+      "id": "PRJ-005",
+      "title": {
+        "en": "Flanged bush",
+        "ro": "Bucșă cu flanșă"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Model an internal bore, flange and external cylindrical surfaces.",
+        "ro": "Modelează un alezaj interior, flanșă și suprafețe cilindrice exterioare."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD drawing and conceptual turning simulation; verify concentric geometry and lengths.",
+        "ro": "Proiect de formare propus — neînceput. Desen CAD și simulare conceptuală de strunjire; verifică geometria concentrică și lungimile."
+      }
+    },
+    {
+      "id": "PRJ-006",
+      "title": {
+        "en": "Bolt-circle flange",
+        "ro": "Flanșă cu găuri pe cerc"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Create an evenly spaced circular hole pattern.",
+        "ro": "Creează un model de găuri echidistante pe cerc."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Parametric model, coordinate table and virtual drilling study; verify angular spacing.",
+        "ro": "Proiect de formare propus — neînceput. Model parametric, tabel de coordonate și studiu virtual de găurire; verifică distanțarea unghiulară."
+      }
+    },
+    {
+      "id": "PRJ-007",
+      "title": {
+        "en": "Contoured plate",
+        "ro": "Placă profilată"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Intermediate",
+        "ro": "Intermediar"
+      },
+      "objective": {
+        "en": "Design a profile combining straight segments and arcs.",
+        "ro": "Proiectează un profil cu segmente drepte și arce."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD drawing and simulated contour study; check continuity and geometry.",
+        "ro": "Proiect de formare propus — neînceput. Desen CAD și studiu simulat de contur; verifică continuitatea și geometria."
+      }
+    },
+    {
+      "id": "PRJ-008",
+      "title": {
+        "en": "Two-sided component",
+        "ro": "Componentă prelucrată pe două fețe"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Advanced study",
+        "ro": "Studiu avansat"
+      },
+      "objective": {
+        "en": "Explore reference transfer between two virtual setups.",
+        "ro": "Explorează transferul referințelor între două reglaje virtuale."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Two-setup CAM study and reference diagram; document alignment assumptions and virtual clearance.",
+        "ro": "Proiect de formare propus — neînceput. Studiu CAM cu două reglaje și diagramă de referințe; documentează ipotezele de aliniere și degajarea virtuală."
+      }
+    },
+    {
+      "id": "PRJ-009",
+      "title": {
+        "en": "Curved surface study",
+        "ro": "Studiu de suprafață curbată"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Advanced study",
+        "ro": "Studiu avansat"
+      },
+      "objective": {
+        "en": "Compare virtual finishing strategies on a curved surface.",
+        "ro": "Compară strategii virtuale de finisare pe o suprafață curbată."
+      },
+      "body": {
+        "en": "Proposed training project — not started. CAD surface, simulated toolpaths and comparison of predicted residual material; record simulation limitations.",
+        "ro": "Proiect de formare propus — neînceput. Suprafață CAD, traiectorii simulate și comparație a materialului rezidual estimat; consemnează limitele simulării."
+      }
+    },
+    {
+      "id": "PRJ-010",
+      "title": {
+        "en": "Integrated manufacturing case study",
+        "ro": "Studiu integrat de fabricație"
+      },
+      "mode": {
+        "en": "Virtual CAD/CAM study",
+        "ro": "Studiu virtual CAD/CAM"
+      },
+      "difficulty": {
+        "en": "Advanced study",
+        "ro": "Studiu avansat"
+      },
+      "objective": {
+        "en": "Combine drawing interpretation, CAD, CAM, controller-specific code review and a hypothetical inspection plan.",
+        "ro": "Combină interpretarea desenului, CAD, CAM, analiza codului specific comenzii și un plan ipotetic de inspecție."
+      },
+      "body": {
+        "en": "Proposed training project — not started. Documented virtual case study with revision history, simulation findings and inspection criteria; no physical execution without authorised supervision.",
+        "ro": "Proiect de formare propus — neînceput. Studiu virtual documentat cu istoricul reviziilor, rezultate ale simulării și criterii de inspecție; fără execuție fizică fără supraveghere autorizată."
+      }
+    }
+  ]
+}

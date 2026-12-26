@@ -1,0 +1,125 @@
+{
+  "metrology-intro": {
+    "body": {
+      "en": "A tolerance defines permitted variation. Measurement uncertainty and instrument suitability affect acceptance decisions.",
+      "ro": "Toleranța definește variația permisă. Incertitudinea măsurării și adecvarea instrumentului influențează decizia de acceptare."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-02": {
+    "body": {
+      "en": "Calipers are versatile; micrometers are often suitable for tighter external size measurements. Bore gauges, indicators and CMMs address other characteristics. Resolution alone does not establish measurement accuracy. Check: distinguish resolution, repeatability and uncertainty.",
+      "ro": "Șublerele sunt versatile; micrometrele sunt adesea adecvate măsurărilor exterioare cu toleranțe mai strânse. Alezometrele, comparatoarele și CMM-urile măsoară alte caracteristici. Rezoluția singură nu stabilește exactitatea. Verificare: diferențiază rezoluția, repetabilitatea și incertitudinea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-03": {
+    "body": {
+      "en": "For 50 ± 0.05 mm, the specification limits are 49.95 and 50.05 mm. A reading of 50.04 mm lies inside the limits, but acceptance also depends on measurement uncertainty and the applicable decision rule. Check: calculate the tolerance width.",
+      "ro": "Pentru 50 ± 0,05 mm, limitele sunt 49,95 și 50,05 mm. Indicația 50,04 mm se află între limite, dar acceptarea depinde și de incertitudine și regula de decizie aplicabilă. Verificare: calculează lățimea câmpului de toleranță."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-04": {
+    "body": {
+      "en": "A zero check is not equivalent to calibration. Calibration establishes a relationship with reference values under specified conditions.",
+      "ro": "Verificarea zeroului nu este echivalentă cu calibrarea. Calibrarea stabilește relația cu valori de referință în condiții specificate."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-05": {
+    "body": {
+      "en": "For uniform temperature change, approximate length change is ΔL = αLΔT. With hypothetical α = 12 µm/(m·K), L = 0.1 m and ΔT = 5 K, ΔL = 6 µm.",
+      "ro": "Pentru variație uniformă de temperatură, modificarea aproximativă este ΔL = αLΔT. Cu α ipotetic = 12 µm/(m·K), L = 0,1 m și ΔT = 5 K, ΔL = 6 µm."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-06": {
+    "body": {
+      "en": "Repeated readings under similar conditions reveal short-term variation. Agreement between readings does not establish absence of systematic error.",
+      "ro": "Indicațiile repetate în condiții similare evidențiază variația pe termen scurt. Concordanța indicațiilor nu dovedește absența erorii sistematice."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-07": {
+    "body": {
+      "en": "Uncertainty characterises dispersion of values attributed to a measurand. It is not simply the instrument resolution or an observed error.",
+      "ro": "Incertitudinea caracterizează dispersia valorilor atribuite măsurandului. Nu este doar rezoluția instrumentului sau o eroare observată."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": [
+      {
+        "title": {
+          "en": "Measurement uncertainty",
+          "ro": "Incertitudine de măsurare"
+        },
+        "caption": {
+          "en": "Illustrative interval crosses upper specification limit.",
+          "ro": "Intervalul ilustrativ traversează limita superioară a specificației."
+        },
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 650 310\"><defs><marker id=\"a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6Z\" fill=\"#334155\"/></marker></defs><rect width=\"650\" height=\"310\" rx=\"12\" fill=\"#f8fafc\"/><g font-family=\"Arial,sans-serif\" font-size=\"17\" fill=\"#0f172a\"><rect x=\"65\" y=\"100\" width=\"400\" height=\"80\" fill=\"#dcfce7\"/><path d=\"M465 65V220\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M380 140H530M380 125V155M530 125V155\" stroke=\"#2563eb\" stroke-width=\"4\"/><circle cx=\"455\" cy=\"140\" r=\"7\" fill=\"#2563eb\"/><text x=\"465\" y=\"245\" text-anchor=\"middle\">USL</text><text x=\"455\" y=\"115\" text-anchor=\"middle\">x ± U</text></g></svg>",
+        "id": "VIS-metrology-07-uncertainty",
+        "labels": {
+          "USL": {
+            "en": "USL",
+            "ro": "USL (limita sup.)"
+          },
+          "x ± U": {
+            "en": "x ± U",
+            "ro": "x ± U"
+          }
+        }
+      }
+    ]
+  },
+  "metrology-08": {
+    "body": {
+      "en": "Gauge blocks provide reference lengths for dimensional metrology. Their use requires appropriate handling, calibration and environmental control.",
+      "ro": "Calele plan-paralele oferă lungimi de referință pentru metrologie dimensională. Utilizarea necesită manipulare, calibrare și control ambiental adecvate."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-09": {
+    "body": {
+      "en": "A coordinate measuring machine samples spatial points to evaluate geometry. Probe strategy, alignment and uncertainty affect results.",
+      "ro": "O mașină de măsurat în coordonate eșantionează puncte spațiale pentru evaluarea geometriei. Strategia palpării, alinierea și incertitudinea influențează rezultatele."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  },
+  "metrology-10": {
+    "body": {
+      "en": "For readings 15.01, 15.03 and 15.02 mm, calculate the mean and range. Reference answer: 15.02 mm and 0.02 mm; these do not establish accuracy.",
+      "ro": "Pentru indicațiile 15,01, 15,03 și 15,02 mm, calculează media și amplitudinea. Răspuns: 15,02 mm și 0,02 mm; acestea nu stabilesc exactitatea."
+    },
+    "objectives": [],
+    "studySections": [],
+    "examples": [],
+    "visuals": []
+  }
+}

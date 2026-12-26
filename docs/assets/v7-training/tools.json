@@ -1,0 +1,35 @@
+{
+  "intro-intro": {
+    "id": "intro-intro",
+    "interactiveTools": [
+      "process-selector"
+    ],
+    "simulations": [
+      "cutting-animation",
+      "component-3d"
+    ]
+  },
+  "intro-02": {
+    "id": "intro-02",
+    "interactiveTools": [
+      "tolerance-calculator",
+      "workflow-sequence"
+    ],
+    "simulations": [
+      "workflow-explorer"
+    ]
+  },
+  "intro-03": {
+    "id": "intro-03",
+    "interactiveTools": [],
+    "simulations": [
+      "linear-axes",
+      "rotary-axes",
+      "remedial-compare",
+      "remedial-hmc",
+      "remedial-holes",
+      "remedial-turn",
+      "remedial-diameter"
+    ]
+  }
+}

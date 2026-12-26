@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "kind": "educational-plan-metadata-gaps",
+  "source": {
+    "audit": "V7_CONTENT_PRESERVATION_SIGNOFF.md",
+    "auditBlob": "2eb3dc97f08e0ae9837ce479f0a7d78e2e3c2a54",
+    "checkpoint": "198eea2d1cbe78178b01673f448e978570be2c71",
+    "plansBlob": "7949858a8b0d7d91e2db0c6260e52374c84b0a7f"
+  },
+  "gaps": {
+    "exercises": [
+      {
+        "id": "EX-004",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "EX-005",
+        "fields": [
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-006",
+        "fields": [
+          "difficulty"
+        ]
+      },
+      {
+        "id": "EX-007",
+        "fields": [
+          "difficulty"
+        ]
+      },
+      {
+        "id": "EX-008",
+        "fields": [
+          "difficulty"
+        ]
+      },
+      {
+        "id": "EX-009",
+        "fields": [
+          "difficulty"
+        ]
+      },
+      {
+        "id": "EX-010",
+        "fields": [
+          "difficulty"
+        ]
+      },
+      {
+        "id": "EX-011",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-012",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-013",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-014",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-015",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-016",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-017",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-018",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-019",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-020",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-021",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-022",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-023",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-024",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-025",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-026",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-027",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-028",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-029",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-030",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-031",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-032",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-033",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-034",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-035",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-036",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-037",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-038",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-039",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-040",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-041",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-042",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-043",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-044",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-045",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-046",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-047",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-048",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-049",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      },
+      {
+        "id": "EX-050",
+        "fields": [
+          "category",
+          "difficulty",
+          "links"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "PRJ-003",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "PRJ-004",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "PRJ-005",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "PRJ-006",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "PRJ-007",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "PRJ-008",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "PRJ-009",
+        "fields": [
+          "links"
+        ]
+      },
+      {
+        "id": "PRJ-010",
+        "fields": [
+          "links"
+        ]
+      }
+    ]
+  }
+}
