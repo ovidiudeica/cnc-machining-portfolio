@@ -97,15 +97,6 @@ jobs:
               const bytes=screen==='print-controls'?await root.locator('.lesson-print-controls').screenshot({path:join(out,filename),animations:'disabled'}):await page.screenshot({path:join(out,filename),fullPage:true,animations:'disabled',caret:'hide'});
               let forward=null;
               if(screen==='compact-overview'){await root.locator('[data-section=theory]').click();await root.locator('[data-section=visual-lab]').click();await page.goBack();await root.locator('#theory').waitFor({state:'visible'});await page.goForward();await root.locator('#visual-lab').waitFor({state:'visible'});forward={pass:true,hash:new URL(page.url()).hash};}
-              if(screen==='print-controls'&&width===1440){
-               await page.evaluate(()=>{window.print=()=>new Promise(()=>{});});
-               for(const profile of ['study','practice']){
-                await root.locator('#lesson-print-profile').selectOption(profile);await root.locator('.lesson-print-button').click();await page.locator('#lesson-print-sheet').waitFor({state:'attached'});
-                const pdfName='print-'+profile+'-'+lang+'.pdf';const pdf=await page.pdf({path:join(out,pdfName),format:'A4',printBackground:true,preferCSSPageSize:true});
-                manifest.supplements.push({filename:pdfName,profile,lang,sha256:createHash('sha256').update(pdf).digest('hex'),bytes:pdf.length});
-                await page.reload();await root.waitFor({state:'visible'});
-               }
-              }
               if(pageErrors||blocked!==before)throw Error('Unsafe render '+screen);
               manifest.captures.push({filename,screen,mode,lesson,anchor,lang,width,height,...info,normal,hover,focus,reflow,forward,pageErrors,externalRequestsBlocked:blocked-before,sha256:createHash('sha256').update(bytes).digest('hex')});
               console.log('CAPTURE '+filename+' '+info.documentWidth+'x'+info.documentHeight);
@@ -113,11 +104,51 @@ jobs:
             }}finally{await context.close();}
            }
            if(manifest.captures.length!==40)throw Error('Incomplete capture inventory');
+           manifest.mandatoryStatus='PASS';
            await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
            console.log('LESSON EVIDENCE 40/40; allowlisted files 133/133; no deployment');
-          }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));await rm(root,{recursive:true,force:true});}
+           manifest.supplementErrors=[];
+           for(const lang of ['en','ro'])for(const profile of ['study','practice']){
+            const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
+            let blocked=0,errors=0;
+            await context.route('**/*',route=>{if(new URL(route.request().url()).origin===origin)return route.continue();blocked++;return route.abort();});
+            try{
+             const page=await context.newPage();page.on('pageerror',()=>errors++);
+             await page.goto(origin+'/index.html?view=training&stage='+introStage.id+'&module=intro&lesson=intro-intro&lang='+lang+'&mode=compact');
+             await page.locator('.lesson-redesign').waitFor();
+             await page.evaluate(()=>{window.print=()=>{const s=document.querySelector('#lesson-print-sheet');window.__snapshot={html:s.outerHTML,profile:s.dataset.printProfile,sections:[...s.querySelectorAll('[data-print-section]')].map(n=>n.dataset.printSection),answers:s.querySelectorAll('[data-model-answer]').length,printing:document.body.classList.contains('lesson-printing'),styles:[...document.querySelectorAll('link[rel=stylesheet],style')].map(n=>n.outerHTML).join(''),lang:s.lang};};});
+             await page.locator('#lesson-print-profile').selectOption(profile);await page.locator('.lesson-print-button').click();
+             await page.waitForFunction(()=>!!window.__snapshot);
+             const snap=await page.evaluate(()=>window.__snapshot);
+             if(snap.profile!==profile||snap.lang!==lang||!snap.printing||snap.sections.join(',')!=='theory,visual,exercises,assessment,revision,references'||(profile==='study'?snap.answers<=0:snap.answers!==0))throw Error('Invalid print projection');
+             if(await page.locator('#lesson-print-sheet').count()!==0)throw Error('Print cleanup failed');
+             const copy=await context.newPage();copy.on('pageerror',()=>errors++);
+             await copy.setContent('<!doctype html><html lang="'+lang+'"><head><base href="'+origin+'/">'+snap.styles+'</head><body class="lesson-printing">'+snap.html+'</body></html>',{waitUntil:'load'});
+             await copy.emulateMedia({media:'print'});
+             await copy.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));});
+             if(!await copy.locator('#lesson-print-sheet').isVisible())throw Error('Print projection invisible');
+             const pdf=await copy.pdf({format:'A4',printBackground:true,preferCSSPageSize:true});
+             const boxes=[...pdf.toString('latin1').matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)];
+             if(!boxes.length||boxes.some(m=>Math.abs(Number(m[1])-595.28)>2||Math.abs(Number(m[2])-841.89)>2))throw Error('PDF A4 MediaBox mismatch');
+             if(blocked||errors)throw Error('Unsafe PDF render');
+             const filename='print-'+profile+'-'+lang+'.pdf';await writeFile(join(out,filename),pdf);
+             manifest.supplements.push({filename,profile,lang,sections:snap.sections,answers:snap.answers,mediaBoxes:boxes.map(m=>[Number(m[1]),Number(m[2])]),sha256:createHash('sha256').update(pdf).digest('hex'),bytes:pdf.length});
+             console.log('PDF '+filename);
+            }catch(e){manifest.supplementErrors.push({lang,profile,error:String(e)});console.error('PDF FAILED '+lang+' '+profile+' '+e);}
+            finally{await context.close();}
+           }
+           if(manifest.supplements.length!==4)throw Error('Supplementary PDF evidence incomplete');
+          }catch(e){manifest.error=String(e);throw e;}
+          finally{
+           manifest.mandatoryStatus=manifest.captures.length===40?'PASS':'FAIL';
+           manifest.supplementStatus=manifest.supplements.length===4?'PASS':'FAIL';
+           await mkdir(out,{recursive:true});
+           await writeFile(join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+           if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));await rm(root,{recursive:true,force:true});
+          }
           NODE
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      - if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: v7-1-07-lesson-visual-evidence
           path: v71-visual-evidence/
