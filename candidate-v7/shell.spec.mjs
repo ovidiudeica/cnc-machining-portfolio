@@ -748,7 +748,9 @@ for(const lang of ['en','ro'])for(const width of [320,390,768,1024,1440])for(con
  for(const m of measures){expect(m.height).toBeGreaterThanOrEqual(44);expect(m.border).toBeGreaterThanOrEqual(3);expect(m.title).toBeGreaterThanOrEqual(4.5);expect(m.meta).toBeGreaterThanOrEqual(4.5);}
  await cards.first().focus();await page.keyboard.press('Tab');await expect(cards.nth(1)).toBeFocused();expect(await cards.nth(1).evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
- await page.evaluate(()=>document.documentElement.style.fontSize='200%');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.evaluate(async()=>{document.documentElement.style.fontSize='200%';await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
+ const reflow=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).map(e=>({tag:e.tagName,id:e.id,className:e.getAttribute('class'),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width})).slice(0,30)}));
+ expect(reflow.scrollWidth<=reflow.viewport+1,JSON.stringify(reflow)).toBe(true);
  await page.evaluate(()=>document.documentElement.style.fontSize='');const href=await cards.first().getAttribute('href');await cards.first().click();await expect(page).toHaveURL(new URL(href,route).href);
  if(level==='module'){await expect(page.locator('.lesson-print-button')).toBeVisible();await expect(page.locator('.training-redesign')).toHaveCount(0);}
  await page.goBack();await expect(cards).toHaveCount(items.length);await page.goForward();await expect(page).toHaveURL(new URL(href,route).href);await page.goBack();

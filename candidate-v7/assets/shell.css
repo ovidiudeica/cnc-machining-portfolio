@@ -160,3 +160,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 #training-catalog.training-redesign .card-title{line-height:1.35}
 #training-catalog.training-redesign .card-meta{font-weight:400}
 #training-catalog.training-redesign .training-grid>.card:hover{background:var(--cnc-surface-active);border-color:var(--cnc-accent)}
+
+/* TCR-G01: allow catalog headings to wrap at enlarged text sizes; no clipping. */
+#training-catalog.training-redesign{min-inline-size:0;max-inline-size:100%}
+#training-catalog.training-redesign>h2{max-inline-size:100%;overflow-wrap:anywhere}
