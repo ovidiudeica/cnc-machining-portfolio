@@ -40,7 +40,7 @@
 }
 *{box-sizing:border-box}body{margin:0}header,main,footer{padding:clamp(16px,3vw,32px);max-width:var(--cnc-container);margin:auto}header,footer{border-bottom:1px solid var(--cnc-divider)}nav,.top{display:flex;flex-wrap:wrap;gap:var(--cnc-space-3);align-items:center}a{color:var(--cnc-accent);overflow-wrap:anywhere}nav a,.top a{padding:12px;display:inline-block}nav a[aria-current=page]{border-bottom:3px solid var(--cnc-accent)}a:focus-visible{outline:3px solid var(--cnc-accent);outline-offset:3px}.skip{position:absolute;top:-200px;padding:12px;background:var(--cnc-surface)}.skip:focus{top:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cnc-space-4)}.card{display:grid;place-items:center;min-height:156px;border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-card);background:var(--cnc-surface);padding:16px;text-align:center;text-decoration:none;font-weight:650}.notice{color:var(--cnc-muted)}h1{overflow-wrap:anywhere}@media(max-width:720px){.grid{grid-template-columns:1fr}}
 .about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cnc-space-4)}.about-grid button{color:var(--cnc-text);font:inherit;cursor:pointer;overflow-wrap:anywhere}.private-controls{display:grid;gap:10px;max-width:36rem;margin-block:20px}.private-controls input,.private-controls button{min-width:0;max-width:100%;font:inherit;padding:10px}.private-controls button{min-height:var(--cnc-target);color:var(--cnc-text);background:var(--cnc-surface);border:1px solid var(--cnc-control-border);border-radius:6px}.private-controls button:disabled{color:var(--cnc-muted);background:var(--cnc-surface);opacity:1;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid var(--cnc-accent);outline-offset:3px}@media(max-width:1000px){.about-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.about-grid{grid-template-columns:1fr}}
-#training-catalog .grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr))}#training-catalog [hidden]{display:none!important}.card-icon{width:32px;height:32px;color:var(--cnc-accent)}.card-title{font-size:1rem;margin:0;overflow-wrap:anywhere}.card-meta{font-size:var(--cnc-text-small);color:var(--cnc-muted)}.reading-controls{display:flex;flex-wrap:wrap;gap:var(--cnc-space-2);margin-block:16px}#training-catalog button{font:inherit;padding:10px;min-height:var(--cnc-target)}#training-catalog img,#lesson-print-sheet img{max-width:100%;height:auto}#training-catalog fieldset{min-width:0;margin-block:12px}#training-catalog fieldset label{display:block}#training-catalog article{overflow-wrap:anywhere}#lesson-print-sheet{display:none}@media print{@page{size:A4;margin:16mm}body.lesson-printing>*:not(#lesson-print-sheet){display:none!important}body.lesson-printing #lesson-print-sheet{display:block;color:#000;background:#fff}#lesson-print-sheet figure{break-inside:avoid}}
+#training-catalog .grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr))}#training-catalog [hidden]{display:none!important}.card-icon{width:32px;height:32px;color:var(--cnc-accent)}.card-title{font-size:1rem;margin:0;overflow-wrap:anywhere}.card-meta{font-size:var(--cnc-text-small);color:var(--cnc-muted)}#training-catalog button{font:inherit;padding:10px;min-height:var(--cnc-target)}#training-catalog img{max-width:100%;height:auto}#training-catalog fieldset{min-width:0;margin-block:12px}#training-catalog fieldset label{display:block}#training-catalog article{overflow-wrap:anywhere}
 .legacy-tools,.legacy-tools section,.legacy-tools fieldset{min-width:0;max-width:100%;overflow-wrap:anywhere}.legacy-tools svg{display:block;width:100%;max-width:600px;height:auto}.legacy-tools label{display:block;margin:8px 0}.legacy-tools input,.legacy-tools select{max-width:100%;box-sizing:border-box}.legacy-tools input[type=range],.legacy-tools input[type=number],.legacy-tools select{display:block;width:100%}.legacy-tools button{min-height:var(--cnc-target);margin:4px}.legacy-tools .workflow-step-name{min-width:0;overflow-wrap:anywhere}
 
 #library-grid{grid-template-columns:repeat(var(--columns,1),minmax(0,1fr))}main section[aria-labelledby=library-title]{min-width:0;overflow-wrap:anywhere}main section[aria-labelledby=library-title] input,main section[aria-labelledby=library-title] select{display:block;max-width:100%;min-height:var(--cnc-target);font:inherit;margin:8px 0 16px;padding:8px}main section[aria-labelledby=library-title] details{border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);padding:12px;margin:8px 0}main section[aria-labelledby=library-title] summary{cursor:pointer;min-height:28px}main section[aria-labelledby=library-title] output{display:block;margin:12px 0}main section[aria-labelledby=library-title] svg{max-width:100%;height:auto}main section[aria-labelledby=library-title] table{width:100%;table-layout:fixed;border-collapse:collapse}main section[aria-labelledby=library-title] td,main section[aria-labelledby=library-title] th{border:1px solid var(--cnc-control-border);padding:8px;text-align:left;overflow-wrap:anywhere}
@@ -108,7 +108,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .card { min-inline-size: 0; overflow-wrap: anywhere; }
 #training-catalog article p, #training-catalog article li { max-inline-size: var(--cnc-reading-measure); }
-@media print { body.lesson-printing { color-scheme: light; } }
 
 /* V7.1.03: global shell only; existing page layouts and tokens retained. */
 #header{background:var(--cnc-surface);display:grid;gap:var(--cnc-space-4);}
@@ -165,20 +164,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 #training-catalog.training-redesign{min-inline-size:0;max-inline-size:100%}
 #training-catalog.training-redesign>h2{max-inline-size:100%;overflow-wrap:anywhere}
 
-/* V7.1.07 — lesson-only screen presentation; print projection unchanged. */
+/* V7.1.07 — unified lesson screen presentation; isolated review unchanged. */
 @media screen {
 #training-catalog.lesson-redesign{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .lesson-redesign .lesson-header{display:grid;gap:6px;padding:clamp(12px,2vw,24px);background:var(--cnc-surface);border:1px solid var(--cnc-divider);border-radius:var(--cnc-radius-card)}
 .lesson-redesign .lesson-header h2,.lesson-redesign .lesson-header p{margin:0;max-width:76ch}
 .lesson-redesign .lesson-educational-note{color:var(--cnc-muted)}
 .lesson-redesign .lesson-position{color:var(--cnc-accent);font-weight:600}
-.lesson-redesign .lesson-print-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px;margin-block:16px;background:var(--cnc-surface);border:1px solid var(--cnc-divider);border-radius:var(--cnc-radius-control)}
-.lesson-redesign .print-status{flex-basis:100%;margin:0;color:var(--cnc-muted)}
-.lesson-redesign .print-status:empty{display:none}
-.lesson-redesign .reading-controls{align-items:stretch;gap:8px}
-.lesson-redesign .reading-controls>button{flex:1 1 12rem}
 .lesson-redesign .lesson-practice-actions{display:flex;flex:1 1 100%;justify-content:flex-end;border-top:1px solid var(--cnc-divider);padding-top:8px}
-.lesson-redesign .lesson-section-grid{grid-auto-rows:1fr}
+.lesson-redesign .lesson-section-grid{grid-auto-rows:1fr;align-items:stretch;margin-block:12px}
+.lesson-redesign .reading-part h3:focus,.lesson-redesign .reading-part h4[tabindex]:focus{outline:var(--cnc-focus);outline-offset:3px;scroll-margin-top:12px}
+@media(max-width:600px){.lesson-redesign .lesson-practice-actions>button{width:100%}}
 .lesson-redesign .lesson-section-grid>.card{min-height:44px;padding:12px;grid-template-columns:28px minmax(0,1fr);align-items:center;justify-items:start;text-align:start;gap:12px}
 .lesson-redesign .lesson-section-grid .card-icon{width:28px;height:28px}
 .lesson-redesign .lesson-section-grid>.card[aria-current=location]{border-color:var(--cnc-accent);background:var(--cnc-surface-active)}
@@ -189,7 +185,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .lesson-redesign .lesson-reading-panel figure{margin:16px 0;max-width:100%}
 .lesson-redesign .lesson-reading-panel figcaption{color:var(--cnc-muted);max-width:76ch}
 .lesson-redesign .lesson-reading-panel textarea{box-sizing:border-box;width:100%;max-width:76ch}
-.lesson-redesign .lesson-navigation,.lesson-redesign .lesson-section-navigation{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
-.lesson-redesign .lesson-navigation a,.lesson-redesign .lesson-section-navigation a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);overflow-wrap:anywhere}
-@media(max-width:600px){.lesson-redesign .lesson-print-controls{display:grid;grid-template-columns:minmax(0,1fr)}.lesson-redesign .reading-controls>button{flex-basis:100%}.lesson-redesign .lesson-practice-actions>button{width:100%}}
+.lesson-redesign .lesson-navigation{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+.lesson-redesign .lesson-navigation a{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--cnc-control-border);border-radius:var(--cnc-radius-control);overflow-wrap:anywhere}
 }

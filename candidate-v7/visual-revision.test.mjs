@@ -4,7 +4,6 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import catalog from './assets/v7-training/catalog.mjs';
 import {projectVisual} from './assets/v7-training/visuals.mjs';
-import {printProjection} from './assets/v7-training/print-view.mjs';
 const read=async path=>readFile(new URL('./assets/v7-training/'+path,import.meta.url),'utf8');
 const json=async path=>JSON.parse(await read(path));
 const gitBlob=text=>createHash('sha1').update('blob '+Buffer.byteLength(text)+'\0').update(text).digest('hex');
@@ -23,9 +22,8 @@ test('VRC-02 exact six approved source blobs reconstructed without new metadata'
  assert.equal(gitBlob(await read('content/intro.json')),'60480df53b86be5c52083aa65fb681e530ef983c','approved corrected raw intro source');
  for(const [m,hash] of Object.entries(baseline)){const data=await json('content/'+m+'.json');for(const l of Object.values(data)){for(const v of l.visuals){delete v.id;delete v.labels;}for(const t of l.studySections){delete t.id;delete t.legacyAnchor;}}assert.equal(gitBlob(JSON.stringify(data,null,2)),hash,m);}
 });
-test('VRC-03 EN/RO label projection preserves every geometry and matches print',async()=>{
+test('VRC-03 EN/RO label projection preserves every geometry',async()=>{
  const all=await inventory();for(const m of Object.values(all))for(const l of Object.values(m))for(const lang of ['en','ro']){
- const print=printProjection(l,{}, {},lang);assert.deepEqual(print.visuals,l.visuals.map(v=>projectVisual(v,lang)));
  for(const v of l.visuals){const out=projectVisual(v,lang);assert.equal(geometry(out.svg),geometry(v.svg));assert.equal(out.id,v.id);assert.equal(out.title,v.title[lang]);assert.equal(out.caption,v.caption[lang]);assert.deepEqual([...out.svg.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map(x=>x[1]),[...v.svg.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map(x=>v.labels[x[1]][lang].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')));}
  }
  const byId=Object.fromEntries((await visuals()).map(v=>[v.id,v]));
